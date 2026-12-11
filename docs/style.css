@@ -29,6 +29,22 @@ p, li { overflow-wrap: anywhere; }
 pre { padding: 1.2rem; font-size: .84rem; background: #e9eee8; overflow: auto; border-left: 3px solid var(--accent); }
 code { font-family: ui-monospace, monospace; font-size: .92em; }
 blockquote { border-left: 3px solid var(--accent); padding-left: 1rem; margin: 1rem 0; font: 1.2rem/1.5 var(--serif); }
+article > :is(.note, .important) {
+  max-width: 82ch;
+  margin: 1rem 0;
+  padding: .9rem 1.15rem;
+  background: #edf6f2;
+  border: 1px solid #bad6cd;
+  border-left: 4px solid var(--accent);
+  border-radius: 5px;
+}
+article > .important {
+  background: #fff5e8;
+  border-color: #e6cfaf;
+  border-left-color: #a45e22;
+}
+article > :is(.note, .important) .title { display: none; }
+article > :is(.note, .important) p { margin: 0; }
 .hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 6%; padding: 4.5rem 0; }
 .hero h1 { font-size: clamp(3.4rem, 6.4vw, 5.15rem); line-height: 1.02; }
 .hero p { font-size: 1.2rem; }

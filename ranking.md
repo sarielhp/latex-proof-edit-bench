@@ -2,6 +2,7 @@
 
 [Sort by either grader](https://sarielhp.github.io/latex-proof-edit-bench/ranking.html) · [Tests](TESTS.md) · [Models](MODELS.md) · [Coverage](#how-far-the-ranking-reaches) · [Per-case scores](opus-grading.md#rankings-by-case) · [CSV](results/scores.csv) · [Reproduce the ranking](results/README.md#reproduce-the-tables)
 
+> [!NOTE]
 > **Scope.** This initial benchmark tests one proof at a time. It does not yet cover rewriting a long, complex argument that spans several interdependent lemmas and theorems. If there’s enough interest, we’ll add such cases.
 
 ## Six matched edits
