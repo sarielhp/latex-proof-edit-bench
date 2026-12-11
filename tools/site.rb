@@ -35,7 +35,7 @@ end
 def content(source)
   markdown = File.read(source)
   if source == 'README.md'
-    markdown.sub!(/.*?(?=^An editor gets)/m, '')
+    markdown = markdown.split('<!-- overview -->', 2).fetch(1)
   elsif source == 'ranking.md'
     markdown.sub!('# Proof-editing ranking', '# Model rankings')
     markdown.sub!(/\[Sort by either grader\]\([^)]+\) · /, '')
@@ -65,7 +65,7 @@ def hero
     <section class="hero">
       <div>
         <h1>LaTeX Proof<br>Edit Bench</h1>
-        <p>Which models can simplify a proof while preserving the mathematics the rest of the paper depends on?</p>
+        <p>Which AI models can reliably rewrite mathematical proofs, and where do they fail?</p>
         <a class="button" href="ranking.html">View model rankings &nbsp; →</a>
       </div>
       <aside>

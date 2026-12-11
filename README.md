@@ -2,11 +2,16 @@
 
 **[View the model rankings →](ranking.md)** · [Website](https://sarielhp.github.io/latex-proof-edit-bench/) · [All 28 settings](ranking.md#how-far-the-ranking-reaches) · [Scores by case](opus-grading.md#rankings-by-case) · [Download CSV](results/scores.csv)
 
-Which models can simplify, reorganize, and repair **existing LaTeX proofs** while preserving the mathematics the rest of the paper depends on?
+**Which AI models can reliably rewrite mathematical proofs, and where do they fail?**
+
+<!-- overview -->
+Editing mathematical manuscripts is one of the most useful applications of large language models (LLMs), especially when AI generated the first draft. You can ask an LLM to replace a page of case analysis with a single argument, bring the main idea to the front, or reorganize a proof so the next lemma follows immediately.
+
+A rewrite can read better and still be wrong. In one of our tests, several editors showed how to construct **an** optimal spanning tree. The next paragraph needed a proof that the construction covers **every** optimal spanning tree. Without that step, the calculation can leave out trees that should count, even though the LaTeX compiles perfectly.
+
+LaTeX Proof Edit Bench gives each AI editor a manuscript excerpt, a marked proof, and a specific editing request. The harness inserts the rewrite into the paper and compiles it. Reviewers check the mathematics, including what later arguments rely on, and score how much the edit improves the proof’s structure and clarity. **A mathematical gap earns zero.**
 
 [Try it offline](#try-it-offline) · [Compare editors](#compare-editors) · [Add a case](CONTRIBUTING.md) · [Browse 13 tests](GUIDE.md#what-the-cases-ask)
-
-An editor gets a LaTeX manuscript, a marked proof, and an editing brief. It might need to replace a case split with a single argument, reorganize a proof around an algorithm, or catch a claim that fails at the boundary. The harness inserts the edit into the paper and compiles it. A reviewer checks the mathematics, the structure of the rewrite, and the exposition.
 
 ## A one-line edit
 
@@ -20,7 +25,7 @@ Every common divisor divides $3v_n-2u_n=1$.
 
 A tempting alternative says the two residues modulo seven are different. That argument also compiles. The pair 4 and 10 shows why it fails. The [grading rubric](cases/bezout/rubric.txt) allows other correct simplifications.
 
-The [conditioned spanning trees case](cases/conditioned-trees) asks for a more substantial rewrite. A paper enumerates optimal trees. The next paragraph needs a matrix update when some edges are required and others are forbidden. A reviewer must check that the new argument covers **every** optimal tree, even with ties and parallel edges. [Read a passing edit](results/astra63-trees/review/b8cc62a27550bafe/proof.tex) · [Inspect a missed inference](results/astra63-low-trees/review/28eda1909f7d465a/grade.json)
+For a harder example, compare two edits of the [conditioned spanning trees proof](cases/conditioned-trees). The [passing edit](results/astra63-trees/review/b8cc62a27550bafe/proof.tex) accounts for every optimum. The [other edit](results/astra63-low-trees/review/28eda1909f7d465a/proof.tex) gets the conditional determinant right but [leaves a gap in the argument](results/astra63-low-trees/review/28eda1909f7d465a/grade.json).
 
 ## Try it offline
 
