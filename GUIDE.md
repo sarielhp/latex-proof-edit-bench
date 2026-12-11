@@ -1,4 +1,4 @@
-# Running LaTeX Proof Edit Bench
+# Running the LaTeX Proof Editing Benchmark
 
 [Rankings](ranking.md) · [Test catalog](TESTS.md) · [Models](MODELS.md) · [Add a case](CONTRIBUTING.md) · [Results archive](results/README.md)
 
@@ -157,9 +157,9 @@ Follow the [case tutorial](CONTRIBUTING.md) for a worked example, a local suite,
 
 The bezout case adapts the mathematical statement named imo_1959_p1 in miniF2F. Its manuscript and editing materials are new. This public item makes a reproducible warm-up and has a high chance of being familiar. [miniF2F statement](https://github.com/openai/miniF2F/blob/main/lean/src/test.lean#L584-L590)
 
-ImProver evaluates optimization of existing Lean proofs, including modularity and readability. Proofbench adopts the existing-proof editing setup. Its natural-language mathematical assessment requires a reviewer. [ImProver](https://arxiv.org/abs/2410.04753)
+ImProver evaluates optimization of existing Lean proofs, including modularity and readability. This benchmark adopts the existing-proof editing setup. Its natural-language mathematical assessment requires a reviewer. [ImProver](https://arxiv.org/abs/2410.04753)
 
-ProofGrader's ProofBench uses expert scores and problem-specific marking schemes for natural-language proofs. This supports giving reviewers concrete obligations and accepting mathematically different solutions. Proofbench adds an independent score for the editorial work. [ProofGrader](https://proofgrader.github.io/)
+ProofGrader's ProofBench uses expert scores and problem-specific marking schemes for natural-language proofs. This supports giving reviewers concrete obligations and accepting mathematically different solutions. This benchmark adds an independent score for the editorial work. [ProofGrader](https://proofgrader.github.io/)
 
 arXivEdits aligns versions of scientific papers and annotates sentence-level revisions. That is a source of realistic editing patterns; the published annotations do not supply the theorem-specific correctness decisions needed here. The ordered-shortcut case has a research analogue in the backward-pair geometry of segment Fréchet queries. [arXivEdits](https://aclanthology.org/2022.emnlp-main.641/) · [Efficient Fréchet Distance Queries for Segments](https://doi.org/10.4230/LIPIcs.ESA.2022.29)
 

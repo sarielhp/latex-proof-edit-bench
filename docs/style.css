@@ -46,7 +46,7 @@ article > .important {
 article > :is(.note, .important) .title { display: none; }
 article > :is(.note, .important) p { margin: 0; }
 .hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 6%; padding: 4.5rem 0; }
-.hero h1 { font-size: clamp(3.4rem, 6.4vw, 5.15rem); line-height: 1.02; }
+.hero h1 { font-size: clamp(2.6rem, 6.4vw, 5.15rem); line-height: 1.02; text-wrap: balance; }
 .hero p { font-size: 1.2rem; }
 .button { display: inline-block; padding: .78rem 1.3rem; background: var(--accent); color: white; text-decoration: none; font-weight: 600; border-radius: 5px; }
 .button:hover { background: var(--ink); color: white; }

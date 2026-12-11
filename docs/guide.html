@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Run tests · LaTeX Proof Edit Bench</title>
+  <title>Run tests · LaTeX Proof Editing Benchmark</title>
   <link href="style.css" rel="stylesheet">
   <script src="site.js" defer></script>
 </head>
 <body>
   <header><nav><a href="index.html">Overview</a> <a href="ranking.html">Rankings</a> <a href="tests.html">Tests</a> <a href="models.html">Models</a> <a href="reviews.html">Reviews</a> <a href="guide.html" aria-current="page">Run tests</a> <a href="cases.html">Add a case</a> <a href="data.html">Data</a> <a href="https://github.com/sarielhp/latex-proof-edit-bench">GitHub ↗</a></nav></header>
   <main>
-    <article><h1 id="running-latex-proof-edit-bench">Running LaTeX Proof Edit Bench</h1>
+    <article><h1 id="running-the-latex-proof-editing-benchmark">Running the LaTeX Proof Editing Benchmark</h1>
 <p><a href="ranking.html">Rankings</a> · <a href="tests.html">Test catalog</a> · <a href="models.html">Models</a> · <a href="cases.html">Add a case</a> · <a href="data.html">Results archive</a></p>
 <h2 id="try-it-offline">Try it offline</h2>
 <p>Use Ruby 3.3+, GNU <code>timeout</code>, and pdfLaTeX with <code>amsmath</code>, <code>amssymb</code>, and <code>amsthm</code>. On Debian or Ubuntu the TeX packages are in <code>texlive-latex-base</code>, <code>texlive-latex-recommended</code>, and <code>texlive-fonts-recommended</code>. Run these commands from the repository root.</p>
@@ -196,8 +196,8 @@
 <p>Follow the <a href="cases.html">case tutorial</a> for a worked example, a local suite, and calibration.</p>
 <h2 id="related-work">Related work</h2>
 <p>The bezout case adapts the mathematical statement named imo_1959_p1 in miniF2F. Its manuscript and editing materials are new. This public item makes a reproducible warm-up and has a high chance of being familiar. <a href="https://github.com/openai/miniF2F/blob/main/lean/src/test.lean#L584-L590">miniF2F statement</a></p>
-<p>ImProver evaluates optimization of existing Lean proofs, including modularity and readability. Proofbench adopts the existing-proof editing setup. Its natural-language mathematical assessment requires a reviewer. <a href="https://arxiv.org/abs/2410.04753">ImProver</a></p>
-<p>ProofGrader's ProofBench uses expert scores and problem-specific marking schemes for natural-language proofs. This supports giving reviewers concrete obligations and accepting mathematically different solutions. Proofbench adds an independent score for the editorial work. <a href="https://proofgrader.github.io/">ProofGrader</a></p>
+<p>ImProver evaluates optimization of existing Lean proofs, including modularity and readability. This benchmark adopts the existing-proof editing setup. Its natural-language mathematical assessment requires a reviewer. <a href="https://arxiv.org/abs/2410.04753">ImProver</a></p>
+<p>ProofGrader's ProofBench uses expert scores and problem-specific marking schemes for natural-language proofs. This supports giving reviewers concrete obligations and accepting mathematically different solutions. This benchmark adds an independent score for the editorial work. <a href="https://proofgrader.github.io/">ProofGrader</a></p>
 <p>arXivEdits aligns versions of scientific papers and annotates sentence-level revisions. That is a source of realistic editing patterns; the published annotations do not supply the theorem-specific correctness decisions needed here. The ordered-shortcut case has a research analogue in the backward-pair geometry of segment Fréchet queries. <a href="https://aclanthology.org/2022.emnlp-main.641/">arXivEdits</a> · <a href="https://doi.org/10.4230/LIPIcs.ESA.2022.29">Efficient Fréchet Distance Queries for Segments</a></p>
 <h2 id="verification">Verification</h2>
 <p>Run ruby test/bench_test.rb for the end-to-end adapter, retry, ranking, PDF and blind-ballot checks. The tests use local CLI stand-ins. All thirteen references, original drafts and intentionally flawed controls compiled in the development environment.</p>
@@ -206,6 +206,6 @@
 <p>The <a href="https://sarielhp.github.io/latex-proof-edit-bench/">GitHub Pages site</a> uses static files from the main branch’s docs directory. Run <code>ruby tools/site.rb</code> with Pandoc 3.11 after changing the Markdown pages. The builder reads the same ranking table shown on GitHub and renders the guides and detailed reviews. Commit the generated HTML alongside the source change. The harness itself runs independently of Pandoc.</p>
 </article>
   </main>
-  <footer>LaTeX Proof Edit Bench &nbsp; · &nbsp; <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/GUIDE.md">Source on GitHub</a></footer>
+  <footer>LaTeX Proof Editing Benchmark &nbsp; · &nbsp; <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/GUIDE.md">Source on GitHub</a></footer>
 </body>
 </html>

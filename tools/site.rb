@@ -66,7 +66,7 @@ def hero
   <<~HTML
     <section class="hero">
       <div>
-        <h1>LaTeX Proof<br>Edit Bench</h1>
+        <h1>LaTeX Proof Editing Benchmark</h1>
         <p>Which AI models can reliably rewrite mathematical proofs, and where do they fail?</p>
         <a class="button" href="ranking.html">View model rankings &nbsp; →</a>
       </div>
@@ -94,7 +94,7 @@ PAGES.each do |source, (file, title)|
     <head>
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
-      <title>#{title} · LaTeX Proof Edit Bench</title>
+      <title>#{title} · LaTeX Proof Editing Benchmark</title>
       <link href="style.css" rel="stylesheet">
       <script src="site.js" defer></script>
     </head>
@@ -103,7 +103,7 @@ PAGES.each do |source, (file, title)|
       <main>
         #{hero if source == 'README.md'}<article>#{content(source)}</article>
       </main>
-      <footer>LaTeX Proof Edit Bench &nbsp; · &nbsp; <a href="#{REPO}/blob/main/#{source}">Source on GitHub</a></footer>
+      <footer>LaTeX Proof Editing Benchmark &nbsp; · &nbsp; <a href="#{REPO}/blob/main/#{source}">Source on GitHub</a></footer>
     </body>
     </html>
   HTML

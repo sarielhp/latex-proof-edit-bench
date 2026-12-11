@@ -1,4 +1,4 @@
-# Working on Proofbench
+# Working on the LaTeX Proof Editing Benchmark
 
 Use Ruby for the harness and ProjectTmp for temporary work. Run commands from this directory. See [GUIDE.md](GUIDE.md) for runner settings and [CONTRIBUTING.md](CONTRIBUTING.md) for new cases. Use runs/ for local experiments. The results/ directory is a historical snapshot. The published comparison lives in [ranking.md](ranking.md).
 

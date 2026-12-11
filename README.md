@@ -1,4 +1,4 @@
-# LaTeX Proof Edit Bench
+# LaTeX Proof Editing Benchmark
 
 **[View the model rankings →](ranking.md)** · [Tests and best outputs](TESTS.md) · [Models tested](MODELS.md) · [Website](https://sarielhp.github.io/latex-proof-edit-bench/)
 
