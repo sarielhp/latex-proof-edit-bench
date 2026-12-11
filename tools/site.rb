@@ -69,7 +69,7 @@ def hero
         <a class="button" href="ranking.html">View model rankings &nbsp; →</a>
       </div>
       <aside>
-        <div class="label">A proof edit &nbsp; / &nbsp; Bézout</div>
+        <div class="label">A proof edit &nbsp; / &nbsp; <span>Bézout identity</span></div>
         <p>For <i>u</i> = 21<i>n</i> + 4 and <i>v</i> = 14<i>n</i> + 3, prove that gcd(<i>u</i>, <i>v</i>) = 1.</p>
         <p class="draft">First consider parity. Next rule out seven. Finally consider all other primes…</p>
         <p class="edit"><i>Proof.</i> Every common divisor divides</p>
