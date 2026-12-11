@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Undoing the starts and then applying the negative parts of the net changes constructs the pointwise minimum. Two root queries suffice even for boundary filaments, and the relative histogram proves the bounds without scanning the grid."
+}

@@ -1,0 +1,1 @@
+Turn the two tables into a short probabilistic proof. Keep the exact decay factor and make it clear why a cell with many descriptions is charged only once.

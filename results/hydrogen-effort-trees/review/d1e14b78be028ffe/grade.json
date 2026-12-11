@@ -1,0 +1,6 @@
+{
+  "math": 2,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The mixed event and shorter queries follow from one coefficient extraction, with a correctly signed Schur complement. The construction cites Kruskal for the full equivalence and never proves that each optimum must saturate every cost prefix."
+}

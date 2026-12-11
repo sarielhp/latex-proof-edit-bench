@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is the product formula P_q = q^{|D|}(1-q)^{|K|}. The submission supports it only with 'since the sampling is independent'. It never says that D and K are disjoint, so the events 'D is in the sample' and 'K misses the sample' depend on separate elements. It also never says that the remaining elements are unrestricted. Without disjointness the formula can fail, so this is a local gap that needs one explicit inference. The rest is correct. The ratio is computed exactly, and dividing is valid because P_{p/2} > 0 when 0 < p < 1. Since (1-p)/(1-p/2) < 1, replacing |K| by the smaller k can only increase the bound, and 2^{|D|} <= 2^b gives the other direction. Empty D or K causes no problem. Both enumerations are replaced by the single product formula, which fully carries out the brief. The proof is clear and ready to paste."
+}

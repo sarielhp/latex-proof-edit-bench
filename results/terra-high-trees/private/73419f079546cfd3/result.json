@@ -1,0 +1,12 @@
+{
+  "requested": [
+    "codex",
+    "gpt-6.1-terra",
+    "high"
+  ],
+  "started_utc": "2026-12-11 18:36:05 UTC",
+  "executable": "codex",
+  "runner_seconds": 38.51,
+  "gate": "ok",
+  "length_ratio": 1.7549668874172186
+}

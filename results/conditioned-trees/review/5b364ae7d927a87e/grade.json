@@ -1,0 +1,6 @@
+{
+  "math": 2,
+  "structure": 0,
+  "clarity": 1,
+  "reason": "Only full-tree minors are identified. The passage suggests enumerating shorter inclusions and conditioning by a ratio; it does not give the signed determinant, single block update, or residual projection proof."
+}

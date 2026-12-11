@@ -1,0 +1,74 @@
+\begin{proof}
+For a subspace \(U\) with orthogonal projection \(P_U\), write
+\([M]_U=P_UM|_U\). Extend each inverse on a complementary subspace
+by zero on its orthogonal complement.
+
+For each eigenvalue \(\lambda\) of \(A_0\), put
+\(E=\ker(A_0-\lambda I)\), let \(R\) be the inverse of
+\(A_0-\lambda I\) on \(E^\perp\), and form the operators on \(E\)
+\[
+ H=[A_1]_E,\qquad B=[A_2-A_1RA_1]_E.
+\]
+For each eigenvalue \(\alpha\) of \(H\), put \(F=\ker(H-\alpha I)\)
+and let \(S\) be the inverse of \(H-\alpha I\) on \(E\ominus F\).
+Form
+\[
+ \begin{aligned}
+ C_\alpha
+ &=\bigl[A_3-A_2RA_1-A_1RA_2
+             +A_1R(A_1-\alpha I)RA_1\bigr]_E,\\
+ K&=[B]_F,\qquad L=[C_\alpha-BSB]_F .
+ \end{aligned}
+\]
+For each eigenvalue \(\beta\) of \(K\), put \(G=\ker(K-\beta I)\).
+Output \((\lambda,\alpha,\beta,\gamma)\) for the eigenvalues \(\gamma\)
+of \(D=[L]_G\), counted with multiplicity. All these operators are
+self-adjoint and depend only on the indicated eigenspaces.
+
+To verify the rule, fix a group \((\lambda,\alpha,\beta)\) and a real
+\(x\notin\sigma(D)\). Set \(h=\lambda+t\alpha+t^2\beta+t^3x\).
+In \(A(t)-hI\), the block on \(E^\perp\) has inverse
+\[
+ R-tR(A_1-\alpha I)R+O(t^2)
+\]
+when extended by zero. Substituting this expansion in its Schur
+complement on \(E\) and dividing by \(t\) gives
+\[
+ H-\alpha I+t(B-\beta I)+t^2(C_\alpha-xI)+o(t^2).
+\]
+The block on \(E\ominus F\) now has inverse \(S+O(t)\), and its
+off-diagonal coupling to \(F\) is \(tP_FB|_{E\ominus F}+O(t^2)\).
+Taking its Schur complement and dividing by \(t\) therefore gives on \(F\)
+\[
+ K-\beta I+t(L-xI)+o(t).
+\]
+Here the block on \(F\ominus G\) has bounded inverse and its coupling
+to \(G\) is \(O(t)\). Its Schur correction is thus \(O(t^2)\), so one
+last Schur complement and division by \(t\) gives \(D-xI+o(1)\) on
+\(G\). All remainders are in operator norm.
+
+Write \(n_{<}(M,a)\) for the number of eigenvalues of \(M\) strictly
+below \(a\). Each Schur elimination preserves inertia by congruence
+and splits off the eliminated block. Division by \(t>0\) preserves
+inertia as well. The three eliminated blocks and the final block
+have invertible limits, so their negative indices agree with those
+of their limits for all sufficiently small \(t\). Hence
+\[
+ n_{<}(A(t),h)
+ =n_{<}(A_0,\lambda)+n_{<}(H,\alpha)
+  +n_{<}(K,\beta)+n_{<}(D,x).
+\]
+The right side counts precisely the output records lexicographically
+below \((\lambda,\alpha,\beta,x)\), since each eigenspace is exhausted
+by the eigenspaces at the next stage.
+
+Sort the records lexicographically and fix the record at position \(j\),
+with last coefficient \(\gamma\). For every sufficiently small
+\(\varepsilon>0\), the counts at \(x=\gamma-\varepsilon\) and
+\(x=\gamma+\varepsilon\) are respectively less than \(j\) and at least
+\(j\), including when \(\gamma\) is repeated. The corresponding trial
+heights thus bound the \(j\)-th eigenvalue for all sufficiently small
+\(t\). Its distance from \(\lambda+t\alpha+t^2\beta+t^3\gamma\) is
+at most \(\varepsilon t^3\), which proves the asserted \(o(t^3)\)
+remainder.
+\end{proof}

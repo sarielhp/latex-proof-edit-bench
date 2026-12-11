@@ -1,0 +1,86 @@
+\begin{proof}
+At each distinct cost, contract the components formed by all strictly
+cheaper edges and retain the edges of the current cost with their
+original identities. In each connected component of this level graph,
+orient the edges arbitrarily, take the incidence matrix with one vertex
+row deleted, and multiply column \(e\) by \(\sqrt{a_e}\). A loop has
+zero column, including an edge made into a loop by contraction.
+Assemble these matrices on disjoint row and column blocks to obtain
+\(B\), indexed by \(E\) on its columns. A level component on \(k\)
+contracted vertices contributes \(k-1\) rows and reduces the number of
+components by \(k-1\) when the level is added. Thus \(B\) has
+\(|V|-1=r\) rows.
+
+By Kruskal's theorem, the minimum spanning trees are exactly the
+unions of one spanning tree from each level component. Indeed, any
+such choices can be taken first within their respective ties, and
+every Kruskal run connects each level component before proceeding.
+In a component on \(k\) vertices, a selection of \(k-1\) edges that
+is not a tree contains a cycle, whose incidence columns are dependent.
+For a tree the unweighted reduced incidence determinant is \(\pm1\),
+by expanding successively along the row of a leaf other than the
+deleted vertex. Consequently, for \(|F|=r\), the square of
+\(\det B_{:,F}\) is \(\prod_{e\in F}a_e\) if \(F\) is a minimum
+spanning tree, and zero otherwise. Indeed, a selection with too few
+columns in any block cannot have full row rank, and with the correct
+number in every block the determinant factors up to sign. This argument
+keeps parallel edges as distinct columns.
+
+In particular \(B\) has full row rank. Put
+\[
+ Q=(BB^{\mathsf T})^{-1/2}B,\qquad
+ K=Q^{\mathsf T}Q=B^{\mathsf T}(BB^{\mathsf T})^{-1}B .
+\]
+Since \(QQ^{\mathsf T}=\mathrm{Id}_r\), \(K\) is the orthogonal
+projection onto the row space of \(B\), of rank \(r\).
+Row normalization multiplies all maximal minors by the same factor,
+and Cauchy--Binet gives \(\sum_{|F|=r}\det(Q_{:,F})^2=1\).
+Thus these squares are the tree probabilities. For
+\(Z=\operatorname{diag}(z_e:e\in E)\), Cauchy--Binet and Sylvester's
+identity now give
+\[
+ \mathbb E\prod_{e\in T}(1+z_e)
+ =\det\!\bigl(Q(\mathrm{Id}+Z)Q^{\mathsf T}\bigr)
+ =\det(\mathrm{Id}+ZK).
+\]
+Comparing coefficients of \(\prod_{e\in S}z_e\) by row multilinearity
+gives \(\Pr(S\subseteq T)=\det K_{SS}\).
+
+Order \(D=I\cup J\) with \(I\) first, let \(P\) be the diagonal
+projection on the \(J\)-coordinates of \(D\), and put
+\(M=K_{DD}-P\). For \(S\subseteq R\), set \(z_j=-1\) on \(J\) and
+\(z_e=0\) outside \(D\cup S\) in the generating identity. The
+coefficient of \(\prod_{e\in I\cup S}z_e\) on the left is
+\(\Pr(A_{I,J},\,S\subseteq T)\). On the right, take the \(K\)-row
+on \(I\cup S\), expand along the identity rows outside \(D\cup S\),
+and factor \(-1\) from each \(J\)-row. This yields
+\[
+ \Pr(A_{I,J},\,S\subseteq T)
+ =(-1)^{|J|}
+ \det\begin{pmatrix}M&K_{DS}\\ K_{SD}&K_{SS}\end{pmatrix}.
+\]
+Taking \(S=\varnothing\) gives the signed mixed-event determinant
+\(\Pr(A_{I,J})=(-1)^{|J|}\det M\). Hence elimination on \(D\) is
+legitimate exactly when the event has positive probability.
+In that case a single block elimination gives the symmetric matrix
+\[
+ H=K^{I,J}=K_{RR}-K_{RD}M^{-1}K_{DR}.
+\]
+For every \(S\subseteq R\), the Schur complement in the displayed
+determinant is \(H_{SS}\). Division by the event probability therefore
+gives \(\Pr(S\subseteq T\mid A_{I,J})=\det H_{SS}\).
+
+Finally, on \(A_{I,J}\) exactly \(r-|I|\) edges of \(T\) lie in \(R\).
+Expanding by principal minors and using the conditional inclusion
+identities gives
+\[
+ \det(\mathrm{Id}_R+tH)
+ =\sum_{S\subseteq R}t^{|S|}\det H_{SS}
+ =\mathbb E\bigl[(1+t)^{|T\cap R|}\mid A_{I,J}\bigr]
+ =(1+t)^{r-|I|}.
+\]
+Since \(H\) is real symmetric, the left side is the product of
+\(1+t\lambda\) over its eigenvalues. Every nonzero eigenvalue is
+therefore \(1\), with total multiplicity \(r-|I|\). Thus \(H\) is an
+orthogonal projection of the asserted rank, also when \(R\) is empty.
+\end{proof}

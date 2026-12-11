@@ -1,0 +1,12 @@
+{
+  "requested": [
+    "codex",
+    "gpt-6.2-sol",
+    "high"
+  ],
+  "started_utc": "2026-12-11 18:20:56 UTC",
+  "executable": "codex",
+  "runner_seconds": 12.31,
+  "gate": "ok",
+  "length_ratio": 0.6782945736434108
+}

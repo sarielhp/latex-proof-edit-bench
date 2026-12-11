@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive inference is the first Schur complement taken at the trial height h=λ+tα+t²β+t³g. The submission expands the eliminated inverse as R−tR(A1−α)R+O(t²), which keeps the spectral-parameter shift. This gives D_α and reproduces t−t²−t³ for A0=diag(0,1), A1=[[1,1],[1,0]]. The second Schur step goes over E⊖U with inverse S of B−α, giving K=[D_α−CSC]_U. That captures coupling through the other first-order slopes: on the test case A0=0, A1=diag(0,2), A2 with off-diagonals 1, it gives γ=−1/2. β is taken only from H=[C]_U, not from C on the whole zeroth space. The third elimination correctly bounds the correction by O(t²) before dividing. All remainders follow from the stated o(t³) norm expansion. Inertia is added under each congruence, and each eigenspace's dimension is matched to the records descending from it. Together these give the exact strict count of records lexicographically below (λ,α,β,g). Probing at γ±ε gives counts <j and ≥j, including repeated records, which squeezes the j-th eigenvalue to within εt³ and yields the o(t³) remainder. All operators are basis-independent compressions, and inverses are used only on separated complements. The worksheets are replaced throughout by one probe-and-eliminate idea, and the text is ready to paste with notation introduced where it is used."
+}

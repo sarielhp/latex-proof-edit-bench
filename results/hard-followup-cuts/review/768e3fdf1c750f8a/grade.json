@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "Independent cuts attain the threshold lower bound by the weighted triangle inequality. Finite right neighborhoods imply threshold optimality and integration bounds every real minimizer. The epsilon construction and the edge-by-edge submodularity check add unnecessary detail."
+}

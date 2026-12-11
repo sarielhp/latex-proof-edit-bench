@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "One hierarchy of compressed self-adjoint operators gives every coefficient. The proof keeps the correct shift in the outer inverse and the slope-complement term, then turns the inertia counts into a multiplicity-preserving little-o bound."
+}

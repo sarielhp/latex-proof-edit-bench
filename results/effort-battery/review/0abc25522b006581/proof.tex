@@ -1,0 +1,17 @@
+\begin{proof}
+Fix a vertical side coordinate \(x\). Closedness gives \(L\cup R\subseteq C\). Away from the finitely many horizontal side levels, membership in each section is locally constant in \(y\). Thus a point of \(C\) at such a level is interior to \(P_k\) exactly when its level belongs to both \(L\) and \(R\). Since \(P_k\) is closed, the boundary on this line has length \(|C|-|L\cap R|\). In particular, a level in \(C\setminus(L\cup R)\) contributes once, so the formula includes boundary filaments. Between consecutive vertical side coordinates the section is constant, so no vertical boundary length occurs there. Summing proves the vertical formula, and interchanging the axes proves the horizontal one.
+
+For the vertical sweep, build a balanced binary tree on the elementary intervals between consecutive distinct horizontal side levels. Endpoints can be ignored in all length computations. For each node \(v\), store the minimum depth \(m_v\) on its span and, for \(0\le j<k\), the length \(h_v(j)\) at depth \(m_v+j\). Initialize all depths to zero. A uniform signed increment shifts the minimum and leaves the array unchanged. Keep the increment as a lazy tag and push it to both children before descending. After a partial update, take \(m_v\) to be the smaller child minimum and set
+\[
+ h_v(j)=\sum_{u\text{ child of }v}h_u\bigl(j-(m_u-m_v)\bigr),
+\]
+with out-of-range entries read as zero. Since \(m_u-m_v\ge0\), no omitted child entry can enter the parent's stored range. This proves the invariant for signed interval updates of any magnitude. At any state of nonnegative depth, the length at depth at least \(k\) in a node is its span length minus \(\sum_{0\le j<k,\ m_v+j<k}h_v(j)\). Applying this rule to the canonical nodes of a query interval, with pending tags pushed on descent, gives the threshold length there.
+
+At \(x\), let \(d_L,d_R\) be the two slab depths. Sort the endpoints of the batch's signed intervals and accumulate their endpoint changes, grouping ties, to obtain disjoint intervals on which \(\delta=d_R-d_L\) is constant. Let \(D\) be the union of the intervals with \(\delta<0\). Before updating, read \(|L|\) at the root and query \(|L\cap D|\) by summing over those intervals. Apply all entering sides with increment \(+1\). The root now gives \(|C|\), since the leaving rectangles still cover their closed sides. Apply all leaving sides with increment \(-1\) to obtain the right slab, and query \(|R\cap D|\). On \(D\) the smaller depth is \(d_R\), and elsewhere it is \(d_L\), so
+\[
+ |L\cap R|=|L|-|L\cap D|+|R\cap D|.
+\]
+These queries use the complete batch even when starts and ends coincide.
+
+A batch of \(b\) sides has \(O(b)\) endpoints and constant-change intervals (the net changes can also be formed directly from the original sides). Each interval update or query visits \(O(\log(2n))\) tree nodes and costs \(O(k\log(2n))\). There are \(2n\) sides per sweep, and sorting the coordinates and batch endpoints costs \(O(n\log(2n))\) in total. The two sweeps therefore take \(O(kn\log(2n))\) time and use \(O(kn)\) space for the tree and events. Their lengths add, since vertical and horizontal pieces intersect only in a finite set.
+\end{proof}

@@ -1,0 +1,13 @@
+{
+  "text": "\\begin{proof}\nFor $t\\in(0,L]$, let $X_t=\\{v:x_v\\ge t\\}$. The identities\n\\[\n |x_u-x_v|=\\int_0^L\n \\bigl|{\\bf1}_{X_t}(u)-{\\bf1}_{X_t}(v)\\bigr|\\,dt,\n \\qquad\n |x_v-b_v|=\\int_0^L\n \\bigl|{\\bf1}_{X_t}(v)-{\\bf1}_{\\{b_v\\ge t\\}}\\bigr|\\,dt\n\\]\ngive, since $\\{v:b_v\\ge t\\}=B_j$ for\n$t\\in(c_{j-1},c_j]$,\n\\[\n J(x)=\\sum_{j=1}^m\\int_{c_{j-1}}^{c_j}H_j(X_t)\\,dt\n \\ge \\sum_{j=1}^m d_j\\min_{S\\subseteq V}H_j(S).\n\\]\n\nConversely, choose an arbitrary minimizer $S_j$ of $H_j$ for each\n$j$, independently, and put\n\\[\n x_v=\\sum_{j=1}^m d_j{\\bf1}_{S_j}(v).\n\\]\nSince $b_v=\\sum_j d_j{\\bf1}_{B_j}(v)$, the triangle inequality gives\n\\[\n \\begin{aligned}\n J(x)\n &\\le \\sum_{j=1}^m d_j\n \\left(\n \\sum_{uv\\in F}w_{uv}\n \\bigl|{\\bf1}_{S_j}(u)-{\\bf1}_{S_j}(v)\\bigr|\n +\\sum_{v\\in V}a_v\n \\bigl|{\\bf1}_{S_j}(v)-{\\bf1}_{B_j}(v)\\bigr|\n \\right)\\\\\n &=\\sum_{j=1}^m d_j\\min_{S\\subseteq V}H_j(S).\n \\end{aligned}\n\\]\nTogether with the lower bound, this proves the lemma and shows that\nthe stated recovery works for any independently chosen optimizing\nsets, with their given slab widths.\n\nFor the extremal claim, the edge cut function is submodular, while\nthe vertex term of $H_j$ is modular. Thus\n\\[\n H_j(A\\cap C)+H_j(A\\cup C)\\le H_j(A)+H_j(C)\n \\qquad(A,C\\subseteq V).\n\\]\nIt follows that the intersection $S_j^-$ and union $S_j^+$ of all\nminimizers of $H_j$ are themselves minimizers. The vectors\n\\[\n x_v^-=\\sum_{j=1}^m d_j{\\bf1}_{S_j^-}(v),\n \\qquad\n x_v^+=\\sum_{j=1}^m d_j{\\bf1}_{S_j^+}(v)\n\\]\ntherefore minimize $J$ by the preceding argument.\n\nNow let $x$ be any real minimizer of $J$. Equality in the integral\nlower bound implies that, for each $j$, the set $X_t$ minimizes\n$H_j$ for almost every $t\\in(c_{j-1},c_j]$. Hence\n$S_j^-\\subseteq X_t\\subseteq S_j^+$ for almost every such $t$.\nIntegrating the corresponding indicator inequalities yields\n$x_v^-\\le x_v\\le x_v^+$ for every $v$. Thus $x^-$ and $x^+$ are\nrespectively the coordinatewise least and greatest among all real\nminimizers of $J$.\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "codex",
+      "gpt-6.1-terra",
+      "high"
+    ],
+    "started_utc": "2026-12-11 18:35:58 UTC",
+    "executable": "codex",
+    "runner_seconds": 22.45
+  }
+}

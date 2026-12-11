@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Selecting one witness after exposure and before thinning controls a union without multiplicity. Independence supplies the exact conflict ratio and the weighted sum closes the proof."
+}

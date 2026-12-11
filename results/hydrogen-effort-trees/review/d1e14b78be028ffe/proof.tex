@@ -1,0 +1,78 @@
+\begin{proof}
+If $r=0$, then $|V|=1$, every edge is a loop, $T=\varnothing$ is the unique spanning tree, and $K=0\in\mathbb{R}^{E\times E}$ is an orthogonal projection of rank $0$ satisfying all claims (with $K^{I,J}=0\in\mathbb{R}^{R\times R}$ whenever $I=\varnothing$, the only positive-probability case). Assume henceforth that $r\ge 1$.
+
+Let $w_1 < w_2 < \dots < w_m$ be the distinct edge costs in $E$, and set $E_k = \{e\in E : w_e = w_k\}$ for $k=1,\dots,m$. Let $\mathcal{C}_k$ be the set of connected components of $G_{<k} = (V,\bigcup_{j<k} E_j)$, and set $\mathcal{C}_{m+1} = \{V\}$ since $G$ is connected. Contracting each component in $\mathcal{C}_k$ to a single vertex in $(V,E_k)$ gives a multigraph $H_k = (\mathcal{C}_k, E_k)$ whose edges retain their original identities in $E_k$. By Kruskal's theorem, a subset $T\subseteq E$ is a minimum-cost spanning tree of $G$ if and only if $T\cap E_k$ is a spanning forest of $H_k$ for every $k=1,\dots,m$. Each spanning forest of $H_k$ has size $r_k = |\mathcal{C}_k| - |\mathcal{C}_{k+1}|$, and $\sum_{k=1}^m r_k = |\mathcal{C}_1| - |\mathcal{C}_{m+1}| = |V|-1 = r$.
+
+For each $k$, orient every non-loop edge $e\in E_k$ arbitrarily from $u(e)\in\mathcal{C}_k$ to $v(e)\in\mathcal{C}_k$. Form the $\mathcal{C}_k\times E_k$ matrix whose $e$-column is zero if $e$ is a loop in $H_k$ (including original loops of $G$), and otherwise has $-\sqrt{a_e}$ in row $u(e)$, $+\sqrt{a_e}$ in row $v(e)$, and $0$ elsewhere; parallel edges retain distinct columns indexed by their edge identities in $E_k$. Deleting one row from each connected component of $H_k$ yields $B_k\in\mathbb{R}^{r_k\times E_k}$. For any $S_k\subseteq E_k$ of size $r_k$, if $S_k$ contains a loop or a cycle in $H_k$, then the columns of $(B_k)_{*,S_k}$ are linearly dependent and $\det (B_k)_{*,S_k}=0$. Otherwise $S_k$ is a spanning forest of $H_k$; factoring out $\sqrt{a_e}$ from each column $e\in S_k$ leaves a block-diagonal matrix whose blocks are reduced incidence matrices of trees, each having determinant $\pm 1$ by induction on non-root leaves. Thus
+\[
+(\det (B_k)_{*,S_k})^2 =
+\begin{cases}
+\prod_{e\in S_k} a_e & \text{if } S_k \text{ is a spanning forest of } H_k,\\
+0 & \text{otherwise.}
+\end{cases}
+\]
+Let $B = \operatorname{diag}(B_1,\dots,B_m)\in\mathbb{R}^{r\times E}$. Since $H_k$ has at least one spanning forest and $a_e>0$, each $B_k$ has full row rank $r_k$, so $B$ has full row rank $r$ and $BB^{\mathsf T}\in\mathbb{R}^{r\times r}$ is symmetric positive definite. Define
+\[
+Q = (BB^{\mathsf T})^{-1/2}B \in \mathbb{R}^{r\times E}, \qquad
+K = Q^{\mathsf T}Q = B^{\mathsf T}(BB^{\mathsf T})^{-1}B \in \mathbb{R}^{E\times E}.
+\]
+Then $K$ is real symmetric, $K^2 = B^{\mathsf T}(BB^{\mathsf T})^{-1}(BB^{\mathsf T})(BB^{\mathsf T})^{-1}B = K$ so $K$ is an orthogonal projection, and $\operatorname{rank}(K) = \operatorname{tr}(K) = \operatorname{tr}\bigl((BB^{\mathsf T})^{-1}BB^{\mathsf T}\bigr) = r$.
+
+For any $U\subseteq E$ with $|U|=r$, block-diagonality of $B$ implies that $\det B_{*,U} = 0$ unless $|U\cap E_k|=r_k$ for all $k$, in which case $\det B_{*,U} = \prod_{k=1}^m \det (B_k)_{*,U\cap E_k}$. Hence $(\det B_{*,U})^2 = \prod_{e\in U} a_e$ if $U$ belongs to the set $\mathcal{T}$ of minimum-cost spanning trees of $G$, and $0$ otherwise. Since $Q_{*,U} = (BB^{\mathsf T})^{-1/2}B_{*,U}$, we have $(\det Q_{*,U})^2 = \det(BB^{\mathsf T})^{-1}(\det B_{*,U})^2$. Applying Cauchy--Binet to $I_r = QQ^{\mathsf T}$ gives
+\[
+1 = \det(QQ^{\mathsf T}) = \sum_{\substack{U\subseteq E\\ |U|=r}} (\det Q_{*,U})^2 = \frac{1}{\det(BB^{\mathsf T})}\sum_{U\in\mathcal{T}}\prod_{e\in U} a_e,
+\]
+so $\det(BB^{\mathsf T}) = \sum_{U\in\mathcal{T}}\prod_{e\in U}a_e$ and $(\det Q_{*,U})^2 = \Pr(T=U)$ for all $U\subseteq E$ with $|U|=r$.
+
+Now let $I,J\subseteq E$ be disjoint and $R = E\setminus(I\cup J)$. For $t>0$, set
+\[
+M(t) = t\,Q_{*,I}Q_{*,I}^{\mathsf T} + Q_{*,R}Q_{*,R}^{\mathsf T}
+= \begin{pmatrix}\sqrt{t}\,Q_{*,I} & Q_{*,R}\end{pmatrix}\begin{pmatrix}\sqrt{t}\,Q_{*,I} & Q_{*,R}\end{pmatrix}^{\mathsf T} \in \mathbb{R}^{r\times r}.
+\]
+By Cauchy--Binet,
+\[
+\det M(t) = \sum_{\substack{U\subseteq I\cup R\\ |U|=r}} t^{|U\cap I|}(\det Q_{*,U})^2.
+\]
+Since $|U\cap I|\le |I|$ with equality if and only if $I\subseteq U$, the right-hand side is a polynomial in $t$ of degree at most $|I|$ whose $t^{|I|}$-coefficient is
+\[
+\sum_{\substack{W\subseteq R\\ |W|=r-|I|}} (\det Q_{*,I\cup W})^2 = \Pr(A_{I,J}).
+\]
+On the other hand, $QQ^{\mathsf T}=I_r$ gives $Q_{*,R}Q_{*,R}^{\mathsf T} = I_r - Q_{*,I}Q_{*,I}^{\mathsf T} - Q_{*,J}Q_{*,J}^{\mathsf T}$, so
+\[
+M(t) = I_r + \begin{pmatrix}Q_{*,I} & Q_{*,J}\end{pmatrix}\begin{pmatrix}(t-1)Q_{*,I}^{\mathsf T}\\ -Q_{*,J}^{\mathsf T}\end{pmatrix}.
+\]
+By Sylvester's determinant identity, for all $t>0$ (and hence as polynomials in $t$),
+\[
+\det M(t) = \det\begin{pmatrix}I_{|I|}+(t-1)K_{II} & (t-1)K_{IJ}\\ -K_{JI} & I_{|J|}-K_{JJ}\end{pmatrix}.
+\]
+By multilinearity in the first $|I|$ rows, extracting the coefficient of $t^{|I|}$ yields the signed mixed-event determinant
+\[
+\Pr(A_{I,J}) = \det\begin{pmatrix}K_{II} & K_{IJ}\\ -K_{JI} & I_{|J|}-K_{JJ}\end{pmatrix} = (-1)^{|J|}\det M_{I,J},
+\qquad
+M_{I,J} = \begin{pmatrix}K_{II} & K_{IJ}\\ K_{JI} & K_{JJ}-I_{|J|}\end{pmatrix}.
+\]
+In particular, taking $I=S$ and $J=\varnothing$ gives $\Pr(S\subseteq T) = \det K_{SS}$ for all $S\subseteq E$.
+
+Let $C = I\cup J$. Since $\Pr(A_{I,J}) = (-1)^{|J|}\det M_{I,J} \ge 0$, block elimination on $C$ is legitimate if and only if $M_{I,J}$ is invertible, which holds if and only if $\Pr(A_{I,J}) > 0$. Assume $\Pr(A_{I,J}) > 0$ and define the conditional kernel on $R$ by the Schur complement
+\[
+K^{I,J} = K_{RR} - K_{RC}M_{I,J}^{-1}K_{CR} \in \mathbb{R}^{R\times R}
+\]
+(which is the $0\times 0$ matrix when $R=\varnothing$). For any $S\subseteq R$, applying the mixed-event identity to $(I\cup S, J)$ and using the Schur complement determinant formula for $M_{I,J}$ gives
+\[
+\Pr(A_{I\cup S,J})
+= (-1)^{|J|}\det\begin{pmatrix}M_{I,J} & K_{CS}\\ K_{SC} & K_{SS}\end{pmatrix}
+= (-1)^{|J|}(\det M_{I,J})\det\bigl(K_{SS}-K_{SC}M_{I,J}^{-1}K_{CS}\bigr)
+= \Pr(A_{I,J})\det K^{I,J}_{SS},
+\]
+so $\Pr(S\subseteq T \mid A_{I,J}) = \det K^{I,J}_{SS}$.
+
+Finally, we verify that $K^{I,J}$ is an orthogonal projection of rank $r-|I|$ on $R$. Symmetry of $K$ and $M_{I,J}$ implies $(K^{I,J})^{\mathsf T} = K^{I,J}$. If $R=\varnothing$, then $\Pr(A_{I,J})>0$ implies $T=I$ on $A_{I,J}$, so $r-|I|=0$ and $K^{I,J}$ is the $0\times 0$ projection of rank $0$. For $R\neq\varnothing$, write $D_I = \operatorname{diag}(I_{|I|},0_{|J|})$ and $D_J = \operatorname{diag}(0_{|I|},I_{|J|})$, so $D_I+D_J = I_{|C|}$, $D_JD_I=0$, $K_{CC} = M_{I,J}+D_J$, and $I_{|C|}-K_{CC} = D_I - M_{I,J}$. Writing $K^2 = K$ in $(C,R)$-block form gives $K_{RR}^2 = K_{RR} - K_{RC}K_{CR}$, $K_{RR}K_{RC} = K_{RC}(I_{|C|}-K_{CC})$, $K_{CR}K_{RR} = (I_{|C|}-K_{CC})K_{CR}$, and $K_{CR}K_{RC} = K_{CC}(I_{|C|}-K_{CC})$. Expanding $(K^{I,J})^2 - K^{I,J}$ therefore yields
+\[
+(K^{I,J})^2 - K^{I,J} = K_{RC}\Bigl[-I_{|C|} - (D_I-M_{I,J})M_{I,J}^{-1} - M_{I,J}^{-1}(D_I-M_{I,J}) + M_{I,J}^{-1}(M_{I,J}+D_J)(D_I-M_{I,J})M_{I,J}^{-1} + M_{I,J}^{-1}\Bigr]K_{CR}.
+\]
+Using $D_JD_I=0$, the bracketed matrix simplifies to $M_{I,J}^{-1}(I_{|C|}-D_I-D_J) = 0$, so $(K^{I,J})^2 = K^{I,J}$. Because $K^{I,J}$ is a real symmetric projection, its rank equals its trace:
+\[
+\operatorname{rank}(K^{I,J}) = \operatorname{tr}(K^{I,J}) = \sum_{e\in R}\det K^{I,J}_{\{e\},\{e\}} = \sum_{e\in R}\Pr(e\in T\mid A_{I,J}) = \mathbb{E}\bigl[|T\cap R|\;\big|\;A_{I,J}\bigr] = r - |I|,
+\]
+since $|T\cap R| = |T\setminus I| = r-|I|$ on $A_{I,J}$.
+\end{proof}

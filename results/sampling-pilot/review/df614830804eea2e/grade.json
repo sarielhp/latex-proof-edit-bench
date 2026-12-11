@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 2,
+  "reason": "The first-witness events partition visibility outside the conflict set. Independent half-sampling then gives disjoint survival events and the correct factor; nonnegative weights justify the extension. The argument is readable, though writing the full partition and sums is more elaborate than conditioning once."
+}

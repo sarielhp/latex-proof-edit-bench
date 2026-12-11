@@ -1,0 +1,11 @@
+{
+  "text": "\\begin{proof}\nMake a symmetric table with a slot for every pair of labels. Copy the\nsingleton values onto the diagonal. From each two-by-two minor recover\nthe magnitude of the corresponding table entry. For each remaining\nslot make two copies of the table, insert the two possible signs,\nand reject completed copies that are not projections or disagree\nwith some reported three-by-three minor. Each triangle enforces a\nsign product. To compare two surviving copies, change vertex signs\nuntil their entries agree on a spanning forest. Every remaining\nedge closes a cycle. Subdivide that cycle into triangles by joining\nits first vertex to the others in cyclic order, and multiply the\ntriangle products to recover the missing edge sign. Thus all surviving\ncopies give identical principal minors, and even the report alone\nsuffices. Finally expand all minors in a table to recover the law.\n\\end{proof}\n",
+  "metadata": {
+    "requested": [
+      "control",
+      "draft"
+    ],
+    "started_utc": "2026-12-11 18:05:56 UTC",
+    "runner_seconds": 0.0
+  }
+}

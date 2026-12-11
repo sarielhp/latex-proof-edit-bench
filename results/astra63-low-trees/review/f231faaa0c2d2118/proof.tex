@@ -1,0 +1,103 @@
+\begin{proof}
+Process the distinct costs in increasing order. At each cost, contract
+the components of the graph of all strictly cheaper edges and retain
+all edges of the current cost, with their original identities. In each
+connected component of this level graph, orient the edges arbitrarily,
+delete one row of the incidence matrix, and multiply each column $e$
+by $\sqrt{a_e}$. Loops, including those created by contraction, have
+zero columns. Assemble these matrices into a block diagonal matrix $B$
+with columns indexed by $E$.
+
+A component on $q$ vertices contributes $q-1$ rows, exactly the
+decrease in the number of components when its edges are added.
+Thus $B$ has $r$ rows. By Kruskal's theorem, the minimum spanning
+trees are precisely the unions of one spanning tree from each block.
+Indeed, after each level the chosen forest spans every component of
+the edges processed so far, and any prescribed local trees can be
+realized by processing their edges first within each tie. Conversely,
+every minimum tree can be obtained by breaking ties in its favor:
+if Kruskal first accepts an edge outside that tree, the tree path
+between its endpoints contains an edge crossing the current forest
+components. Such an edge must be strictly more expensive, since all
+tree edges of at most the current cost have already been processed,
+contradicting minimality by exchange.
+
+A nonsingular $r$-column minor of $B$ must select exactly as many
+columns from each block as it has rows. In a block, a cycle gives
+dependent columns, while the unweighted reduced incidence determinant
+of a tree is $\pm1$, by successive expansion at leaves other than the
+deleted vertex. Hence, writing $B_F$ for the columns indexed by $F$,
+for $|F|=r$ we have
+\[
+  \det(B_F)^2=
+  \begin{cases}
+    \prod_{e\in F}a_e,& F\text{ is a minimum spanning tree},\\
+    0,&\text{otherwise}.
+  \end{cases}
+\]
+In particular $B$ has full row rank. Put
+\[
+  Q=(BB^{\mathsf T})^{-1/2}B,\qquad
+  K=Q^{\mathsf T}Q=B^{\mathsf T}(BB^{\mathsf T})^{-1}B .
+\]
+Since $QQ^{\mathsf T}=\mathrm{Id}_r$, $K$ is the orthogonal projection
+onto the row space of $B$ and has rank $r$. By Cauchy--Binet,
+$\det(BB^{\mathsf T})=\sum_{|F|=r}\det(B_F)^2$, so
+$\Pr(T=F)=\det(Q_F)^2$ for $|F|=r$.
+
+For indeterminates $z_e$ let $Z=\operatorname{diag}(z_e:e\in E)$.
+Cauchy--Binet and Sylvester's determinant identity give
+\[
+ \mathbb E\prod_{e\in T}(1+z_e)
+ =\det\!\bigl(Q(\mathrm{Id}_E+Z)Q^{\mathsf T}\bigr)
+ =\det(\mathrm{Id}_E+ZK).
+\]
+Comparing coefficients of $\prod_{e\in S}z_e$ by multilinearity
+in the rows gives $\Pr(S\subseteq T)=\det K_{SS}$.
+
+Order $D=I\cup J$ with $I$ first, and put
+\[
+ P=\begin{pmatrix}0&0\\0&\mathrm{Id}_J\end{pmatrix},
+ \qquad M=K_{DD}-P .
+\]
+Set $z_e=-1$ on $J$ and $z_e=0$ on $R$ in the generating identity
+and take the coefficient of $\prod_{e\in I}z_e$. On the right this
+selects the rows of $K$ on $I$, those of $\mathrm{Id}_E-K$ on $J$,
+and identity rows on $R$. Expanding along the latter yields
+\[
+ \Pr(A_{I,J})
+ =\det\begin{pmatrix}
+ K_{II}&K_{IJ}\\
+ -K_{JI}&\mathrm{Id}_J-K_{JJ}
+ \end{pmatrix}
+ =(-1)^{|J|}\det M .
+\]
+Thus elimination of the whole block $M$ is legitimate exactly when
+$\Pr(A_{I,J})>0$. In that case define
+\[
+ K^{I,J}=K_{RR}-K_{RD}M^{-1}K_{DR}.
+\]
+For every $S\subseteq R$, the same mixed-event formula, with the
+indices ordered as $D,S$, gives by the Schur complement
+\[
+ \Pr(A_{I\cup S,J})
+ =(-1)^{|J|}\det\begin{pmatrix}
+ M&K_{DS}\\ K_{SD}&K_{SS}
+ \end{pmatrix}
+ =\Pr(A_{I,J})\det K^{I,J}_{SS}.
+\]
+Division gives all conditional inclusion probabilities from this
+single elimination.
+
+Finally, write $H=K^{I,J}$. It is real symmetric, and expanding
+$\det(\mathrm{Id}_R+tH)$ in principal minors gives
+\[
+ \det(\mathrm{Id}_R+tH)
+ =\mathbb E\!\left[(1+t)^{|T\cap R|}\mid A_{I,J}\right]
+ =(1+t)^{r-|I|}.
+\]
+Since the left side is the product of $1+t\lambda$ over the
+eigenvalues $\lambda$ of $H$, exactly $r-|I|$ eigenvalues are one
+and all others are zero. Thus $H$ is an orthogonal projection of
+rank $r-|I|$, also when $R$ is empty.
+\end{proof}

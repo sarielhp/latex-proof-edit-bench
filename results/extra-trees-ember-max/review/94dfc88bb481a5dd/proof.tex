@@ -1,0 +1,124 @@
+\begin{proof}
+Let $\gamma_1<\cdots <\gamma_d$ be the distinct edge costs. For each $t$, let
+$\mathcal P_{t-1}$ be the partition of $V$ into the components formed by the
+edges of cost $<\gamma_t$. Contract these blocks and let $H_t$ be the
+multigraph whose edges are the cost-$\gamma_t$ edges joining distinct blocks.
+Loops, and edges internal to a block of $\mathcal P_{t-1}$, are not edges of
+$H_t$. By Kruskal's theorem, with ties at each level arbitrary, a set $T$ is a
+minimum-cost spanning tree exactly when, for every connected component $C$ of
+every $H_t$ containing an edge, $T\cap E_C$ is a spanning tree of $C$, and $T$
+contains no other edge. Edges in no $E_C$---loops and edges whose ends are
+already joined by strictly cheaper edges---lie in no minimum tree. Parallel
+edges remain distinct columns below.
+
+For such a component $C$, let $v_C$ be its number of contracted vertices.
+Orient $E_C$, delete one contracted vertex row of its incidence matrix, and
+multiply the column of $e\in E_C$ by $\sqrt{a_e}$; call the result $B_C$.
+Concatenate the $B_C$ on disjoint row and column blocks, with zero columns for
+ineligible edges, to obtain $B$. Each $B_C$ has rank $v_C-1$. At level $t$ the
+components merge $\sum_C(v_C-1)$ blocks of $\mathcal P_{t-1}$; telescoping from
+singletons to the one block $\{V\}$ (as $G$ is connected) gives $\sum_C(v_C-1)=r$.
+Hence $B$ is $r\times |E|$ of full row rank. Put, for $r>0$,
+$Q=(BB^{\mathsf T})^{-1/2}B$ (empty if $r=0$) and
+\[
+K=Q^{\mathsf T}Q=B^{\mathsf T}(BB^{\mathsf T})^{-1}B,
+\]
+indexed by the original edges. Then $K$ is symmetric, $K^2=K$, and
+$\operatorname{rank}K=\operatorname{tr}K=\operatorname{tr}(QQ^{\mathsf T})=r$.
+
+For one component $C$ and $U\subseteq E_C$ with $|U|=v_C-1$,
+$(\det B_{C,U})^2=\prod_{e\in U}a_e$ if $U$ is a spanning tree of $C$, and $0$
+otherwise: leaf induction gives determinant $\pm1$ for the unweighted reduced
+incidence matrix of a tree, the column scalings contribute
+$\prod_{e\in U}a_e$, and a non-tree $U$ of this size contains a cycle
+(including a parallel pair), whose incidence columns are dependent. Now let
+$|U|=r$. Grouping the columns of $B_U$ by the sets $E_C$ and by ineligible
+edges makes $B_U$ block diagonal; a nonzero permutation term forces no
+ineligible edge and $|U\cap E_C|=v_C-1$ for all $C$, and then
+$\det B_U=\prod_C\det B_{C,U\cap E_C}$. Thus $\det B_U\ne0$ exactly for minimum
+trees $U$, with square $\prod_{e\in U}a_e$. By Cauchy--Binet,
+$\det(BB^{\mathsf T})=\sum_{|W|=r}(\det B_W)^2$ is the corresponding normalizing
+sum, and since $\det K_{UU}=(\det B_U)^2/\det(BB^{\mathsf T})$,
+\[
+\det K_{UU}=\Pr(T=U)\qquad (|U|=r),
+\]
+where $T$ denotes the random minimum tree.
+
+Let $S\subseteq E$. Summing the preceding display over the $|U|=r$ with
+$U\supseteq S$ gives $\Pr(S\subseteq T)$. Complete the orthonormal rows of $Q$
+to an orthogonal matrix with rows $Q^\perp$. For $|U|=r$, permute columns so
+that the stacked matrix has block form
+$\left(\begin{smallmatrix}P&*\\ C&D\end{smallmatrix}\right)$ with $P=Q_U$ and
+$D=Q^\perp_{U^c}$. Column orthonormality gives $P^{\mathsf T}P+C^{\mathsf T}C=I_r$,
+and row orthonormality in the lower block gives $CC^{\mathsf T}+DD^{\mathsf T}
+=I_{|E|-r}$. Sylvester's identity therefore yields
+$(\det P)^2=\det(I_r-C^{\mathsf T}C)=\det(I_{|E|-r}-CC^{\mathsf T})
+=\det(DD^{\mathsf T})=(\det D)^2$. Hence, with $W=U^c$ ranging over the subsets
+of $S^c$ of size $|E|-r$,
+\[
+\Pr(S\subseteq T)=\sum_{W\subseteq S^c}(\det Q^\perp_W)^2
+=\det\!\left(Q^\perp_{S^c}(Q^\perp_{S^c})^{\mathsf T}\right)
+\]
+by Cauchy--Binet. The last determinant equals
+$\det(I_{|E|-r}-Q^\perp_S(Q^\perp_S)^{\mathsf T})
+=\det(I_S-Q^\perp_S{}^{\mathsf T}Q^\perp_S)$ by Sylvester, and
+$Q^{\mathsf T}Q+Q^{\perp{\mathsf T}}Q^\perp=I$, so it is $\det K_{SS}$. Thus
+$\Pr(S\subseteq T)=\det K_{SS}$ for all $S$.
+
+Fix disjoint $I,J$, put $S=I\cup J$ and $R=E\setminus S$. Let $\Delta_J$ be the
+diagonal matrix on $S$ with entries $1$ on $J$ and $0$ on $I$, and define the
+signed matrix
+\[
+\mathcal M^{I,J}=K_{SS}-\Delta_J=
+\begin{pmatrix}K_{II}&K_{IJ}\\ K_{JI}&K_{JJ}-I_J\end{pmatrix}.
+\]
+Inclusion--exclusion over $J$ and the inclusion formula just proved give
+$\Pr(A_{I,J})=\sum_{U\subseteq J}(-1)^{|U|}\det K_{I\cup U,I\cup U}$.
+Expanding the $J$-rows $e_j^{\mathsf T}-K_{jS}$ of
+$\bigl(\begin{smallmatrix}K_{II}&K_{IJ}\\-K_{JI}&I_J-K_{JJ}\end{smallmatrix}\bigr)$
+and deleting unit row/column pairs for $J\setminus U$ gives exactly this sum;
+flipping the $J$-rows multiplies the determinant by $(-1)^{|J|}$. Therefore
+\[
+\Pr(A_{I,J})=(-1)^{|J|}\det\mathcal M^{I,J}.
+\]
+Consequently $\mathcal M^{I,J}$ is invertible iff $\Pr(A_{I,J})>0$, which is
+exactly when the elimination below is legitimate. In that case define, on $R$,
+\[
+K^{I,J}=K_{RR}-K_{RS}(\mathcal M^{I,J})^{-1}K_{SR}
+\]
+(empty if $R$ is empty). For $L\subseteq R$, simultaneously permuting indices
+to $I,J,L$ puts $\mathcal M^{I\cup L,J}$ in the block form
+$\left(\begin{smallmatrix}\mathcal M^{I,J}&K_{SL}\\K_{LS}&K_{LL}\end{smallmatrix}\right)$;
+the Schur complement formula gives
+$\det\mathcal M^{I\cup L,J}=\det\mathcal M^{I,J}\det K^{I,J}_{LL}$. Cancelling
+$(-1)^{|J|}$ and dividing by $\Pr(A_{I,J})>0$ yields
+\[
+\Pr(L\subseteq T\mid A_{I,J})
+=\frac{\Pr(A_{I\cup L,J})}{\Pr(A_{I,J})}=\det K^{I,J}_{LL}
+\qquad(L\subseteq R).
+\]
+
+It remains to identify $K^{I,J}$ as a projection. Write $X=Q_S$ and
+$\Theta=Q_RQ_R^{\mathsf T}=I_r-XX^{\mathsf T}$. Since
+$X^{\mathsf T}X=K_{SS}=\mathcal M^{I,J}+\Delta_J$, for
+$\Phi=I_r-X(\mathcal M^{I,J})^{-1}X^{\mathsf T}$ we have
+$K^{I,J}=Q_R^{\mathsf T}\Phi Q_R$, which is symmetric. Also
+$\Phi X=-X(\mathcal M^{I,J})^{-1}\Delta_J$, and
+\[
+\Theta\Phi
+=I-X(I-\Delta_J)(\mathcal M^{I,J})^{-1}X^{\mathsf T},
+\]
+because $X^{\mathsf T}X(\mathcal M^{I,J})^{-1}=I+\Delta_J(\mathcal M^{I,J})^{-1}$.
+Since $\Delta_J(I-\Delta_J)=0$, this gives $\Phi\Theta\Phi=\Phi$. Hence
+$(K^{I,J})^2=Q_R^{\mathsf T}\Phi\Theta\Phi Q_R=K^{I,J}$: an orthogonal projection.
+Its rank is its trace. With $\tau=\operatorname{tr}((\mathcal M^{I,J})^{-1}\Delta_J)$,
+$\operatorname{tr}\Phi=r-|S|-\tau$ and
+$X^{\mathsf T}\Phi X=-\Delta_J-\Delta_J(\mathcal M^{I,J})^{-1}\Delta_J$, whose
+trace is $-|J|-\tau$. Therefore
+\[
+\operatorname{rank}K^{I,J}=\operatorname{tr}(\Phi\Theta)
+=\operatorname{tr}\Phi-\operatorname{tr}(X^{\mathsf T}\Phi X)
+=r-|S|+|J|=r-|I|,
+\]
+including the empty cases under the usual conventions.
+\end{proof}

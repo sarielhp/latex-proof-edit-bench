@@ -1,0 +1,133 @@
+\begin{proof}
+For each distinct cost \(c\), contract every component formed by edges of
+cost strictly less than \(c\). In each connected component of the
+resulting graph formed by the nonloop edges of cost \(c\), orient these
+edges arbitrarily and form a reduced vertex-edge incidence matrix by
+deleting one vertex row. Multiply the column indexed by \(e\) by
+\(\sqrt{a_e}\). Assemble these matrices on disjoint row and column blocks,
+and give every edge that is a loop after contraction, including every
+original loop, a zero column. Edges retain their original labels, so
+parallel edges remain distinct. Taking all edges of cost \(c\) together
+preserves all optimal choices when costs are tied.
+
+Let \(B\) be the resulting matrix. Its rows are independent and their
+number is \(r\). Put
+\[
+Z=\det(BB^{\mathsf T})>0,\qquad
+K=B^{\mathsf T}(BB^{\mathsf T})^{-1}B .
+\]
+Then \(K\) is a real symmetric orthogonal projection of rank \(r\).
+If \(F\subseteq E\) has \(r\) edges, the block form of \(B\) and the
+unit-determinant property of reduced tree incidence matrices give
+\[
+(\det B_{\cdot F})^{2}=
+\begin{cases}
+\prod_{e\in F}a_e,&F\text{ is a minimum-cost spanning tree},\\
+0,&\text{otherwise}.
+\end{cases}
+\]
+Indeed, a nonzero minor selects a local spanning tree in every level
+component; by Kruskal's theorem these are precisely the compatible local
+choices that produce all minimum-cost spanning trees. Cauchy--Binet now
+gives
+\[
+Z=\sum_{F}\prod_{e\in F}a_e,
+\]
+where the sum is over minimum-cost spanning trees, and
+\[
+\det K_{FF}=\frac{(\det B_{\cdot F})^{2}}{Z}
+=\frac{\prod_{e\in F}a_e}{Z}.
+\]
+Thus \(\det K_{FF}\) is the probability of \(F\).
+
+For shorter queries, let \(Q=(BB^{\mathsf T})^{-1/2}B\), so that
+\(QQ^{\mathsf T}=\operatorname{Id}_r\) and \(K=Q^{\mathsf T}Q\).
+Cauchy--Binet, together with Laplace expansion of the order-\(r\) minors
+in a prescribed set of columns, yields for every \(S\subseteq E\)
+\[
+\det K_{SS}
+=\sum_{\substack{|F|=r\\S\subseteq F}}(\det Q_{\cdot F})^{2}
+=\sum_{\substack{F\text{ minimum-cost spanning tree}\\S\subseteq F}}
+ \frac{\prod_{e\in F}a_e}{Z}
+=\Pr(S\subseteq T).
+\]
+(If \(|S|>r\), both sides are zero.) This proves the lemma and also
+derives the mixed-event and conditional queries as follows.
+
+Fix disjoint \(I,J\), put \(L=I\cup J\), and let \(\Delta_J\) be the
+diagonal matrix on \(L\) whose diagonal entry is \(1\) on \(J\) and \(0\)
+on \(I\). Define
+\[
+M_{I,J}=K_{LL}-\Delta_J
+=\begin{pmatrix}
+K_{II}&K_{IJ}\\
+K_{JI}&K_{JJ}-\operatorname{Id}_J
+\end{pmatrix},\qquad p_{I,J}=\Pr(A_{I,J}).
+\]
+Inclusion-exclusion over the edges of \(J\), followed by expansion of the
+determinant by multilinearity in its \(J\)-diagonal entries, gives the
+signed mixed-event determinant
+\[
+p_{I,J}
+=\sum_{F\subseteq J}(-1)^{|F|}\det K_{I\cup F,I\cup F}
+=(-1)^{|J|}\det M_{I,J}.
+\]
+This is one determinant of order \(|I|+|J|\). In particular,
+\(M_{I,J}\) is invertible exactly when \(p_{I,J}>0\), which is therefore
+exactly when the following block elimination is legitimate.
+
+Assume \(p_{I,J}>0\), and on \(R=E\setminus L\) define
+\[
+K^{I,J}
+=K_{RR}-K_{RL}M_{I,J}^{-1}K_{LR}.
+\]
+For \(S\subseteq R\), the mixed matrix for \((I\cup S,J)\), with the
+rows and columns of \(L\) placed first, is
+\[
+M_{I\cup S,J}=
+\begin{pmatrix}
+M_{I,J}&K_{LS}\\
+K_{SL}&K_{SS}
+\end{pmatrix}.
+\]
+Its Schur-complement determinant formula therefore gives
+\[
+\begin{aligned}
+(-1)^{|J|}p_{I\cup S,J}
+&=\det M_{I\cup S,J}\\
+&=\det M_{I,J}\,
+ \det\!\left(K_{SS}-K_{SL}M_{I,J}^{-1}K_{LS}\right)\\
+&=(-1)^{|J|}p_{I,J}\det K^{I,J}_{SS}.
+\end{aligned}
+\]
+Consequently,
+\[
+\Pr(S\subseteq T\mid A_{I,J})=\det K^{I,J}_{SS}
+\qquad(S\subseteq R).
+\]
+
+It remains to verify the projection and rank claims. Write
+\[
+X=K_{LL},\qquad Y=K_{LR},\qquad A=K_{RR},\qquad D=\Delta_J,
+\]
+so \(M_{I,J}=X-D\) and
+\(K^{I,J}=A-Y^{\mathsf T}(X-D)^{-1}Y\). Since \(K^{2}=K\),
+\[
+X^{2}+YY^{\mathsf T}=X,\qquad XY+YA=Y,\qquad
+Y^{\mathsf T}Y+A^{2}=A.
+\]
+Direct substitution of these identities, using \(D^{2}=D\), gives
+\((K^{I,J})^{2}=K^{I,J}\). It is symmetric because \(K\) and \(M_{I,J}\)
+are symmetric, so it is an orthogonal projection. Moreover, conditioning
+on \(A_{I,J}\) makes every tree contain \(I\), avoid \(J\), and have
+exactly \(r-|I|\) edges in \(R\). Applying the conditional query to
+singletons therefore yields
+\[
+\operatorname{tr}K^{I,J}
+=\sum_{e\in R}\Pr(e\in T\mid A_{I,J})
+=r-|I|.
+\]
+An orthogonal projection has rank equal to its trace, proving the rank
+claim. If \(R\) is empty, the empty determinant is \(1\), and
+\(K^{I,J}\) is the empty projection of rank \(0=r-|I|\).
+\end{proof}

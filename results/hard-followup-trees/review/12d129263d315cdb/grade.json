@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The proof constructs prefix-maximal trees and uses positive cost gaps to characterize all optima. It checks both wrong block sizes and same-size cyclic selections. The mixed-event derivation and direct idempotence proof work, although the expanded block algebra obscures the main argument."
+}

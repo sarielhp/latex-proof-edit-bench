@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is correct. The proof picks one witness D(R') before thinning, and only when R' contains at least one witness. That witness survives thinning with probability 2^{-|D|} >= 2^{-b}, so the probability of containing any witness drops by at most a factor of 2^b. This bound is on the event that some witness is present, not a sum over individual witnesses, so many singleton witnesses cause no trouble. It also makes clear why a cell with many descriptions is charged only once, as the brief asks. An empty witness gives a factor of 1, and an empty witness family gives probability 0, so neither case divides by zero. Because K_c is disjoint from U\\K_c, the two events are independent, which gives the factors (1-p)^h and (1-p/2)^h. The ratio is below 1, which justifies replacing h by k when h >= k. Nonnegative weights justify extending the right-hand sum to all configurations. The subset tables are gone, and both sources of loss (thinning and conflicts) remain. One small point: the proof never explicitly identifies R' with the trace of R on U\\K_c, or the thinned sample with the trace of S. The meaning is clear from context and the text is ready to paste."
+}

@@ -1,0 +1,32 @@
+\begin{proof}
+Fix $c\in\mathcal C$, put $h=\lvert K_c\rvert$ and $U_c=U\setminus K_c$, and let $S_q$ denote the independent $q$-sample of $U$. Let
+\[
+\pi_q=\Pr\bigl[\text{the }q\text{-sample of }U_c\text{ contains a witness from }\mathcal D_c\bigr].
+\]
+Visibility of $c$ requires $S_q\cap K_c=\emptyset$, an event of probability $(1-q)^h$ depending only on $K_c$, while the witness event depends only on the disjoint set $U_c$; by independence of the two parts,
+\[
+\Pr_q[c\text{ visible}]=(1-q)^h\,\pi_q.
+\]
+
+Fix once and for all an order on $\mathcal D_c$, and for a set $X\subseteq U_c$ containing at least one witness let $D^*(X)$ be the \emph{first} witness contained in $X$; this is well defined whenever $X$ is counted in $\pi_p$.
+
+Couple the two sampling rates on $U_c$ as follows: draw $X\subseteq U_c$ at rate $p$, then keep each element of $X$ independently with probability $1/2$, calling the result $Y$. Each element of $U_c$ lies in $Y$ with probability $p/2$, independently, so $Y$ is a $p/2$-sample of $U_c$. If $X$ contains a witness, then $D^*(X)\subseteq X$, and each of its $\lvert D^*(X)\rvert$ elements survives the coin flips with probability $2^{-\lvert D^*(X)\rvert}$; the event $D^*(X)\subseteq Y$ in turn forces $Y$ to contain a witness. The crucial point is that $D^*(X)$ is chosen \emph{before} the coin flips and is a single witness for each visible $X$: a set $X$ containing many witnesses is charged through its first witness only, exactly once, so the bound below involves no overcounting. Hence
+\begin{align*}
+\pi_{p/2}
+&\ge \mathbf E\bigl[\mathbf 1\{X\text{ contains a witness}\}\,2^{-\lvert D^*(X)\rvert}\bigr]\\
+&\ge 2^{-b}\,\pi_p,
+\end{align*}
+since every witness has size at most $b$. Combining the two displays,
+\[
+\Pr_p[c\text{ visible}]
+=(1-p)^h\pi_p
+\le (1-p)^h\,2^b\,\pi_{p/2}
+=2^b\Bigl(\frac{1-p}{1-p/2}\Bigr)^{\!h}\Pr_{p/2}[c\text{ visible}].
+\]
+
+Now multiply by $w_c\ge 0$ and sum over all $c$ with $\lvert K_c\rvert\ge k$. Since $0<p<1$ implies $(1-p)/(1-p/2)<1$, replacing the exponent $h\ge k$ by $k$ can only increase the right-hand side; enlarging the sum on the right to all visible configurations gives exactly $\mathbf E Z_{p/2}(0)$, since every $c$ has $\lvert K_c\rvert\ge 0$. Therefore
+\[
+\mathbf E Z_p(k)\;\le\;
+2^b\Bigl(\frac{1-p}{1-p/2}\Bigr)^{\!k}\mathbf E Z_{p/2}(0).\qedhere
+\]
+\end{proof}

@@ -1,0 +1,84 @@
+\begin{proof}
+Let $c_1<\dots<c_m$ be the distinct edge costs occurring in $E$ (with $m=0$ if $E=\varnothing$), and set $E_k=\{e\in E:w_e=c_k\}$. For $1\le k\le m$, let $V_k$ be the set of connected components of $(V,E_1\cup\dots\cup E_{k-1})$, and let $V_{m+1}=\{V\}$ be the connected component set of $G$; thus $|V_1|=|V|$ and $|V_{m+1}|=1$. Form the level multigraph $G_k=(V_k,E_k)$ by mapping each endpoint of $e\in E_k$ to its component in $V_k$ while keeping the original identity of $e$. Equal-cost edges share $G_k$ without tie-breaking, parallel edges remain distinct edges of $G_k$, and original loops as well as edges joining vertices in the same component of $V_k$ become loops of $G_k$. Let the connected components of $G_k$ be $G_{k,1},\dots,G_{k,p_k}$, with vertex sets $V_{k,j}$ and edge sets $E_{k,j}$. Contracting the components of $G_k$ yields $V_{k+1}$, so $p_k=|V_{k+1}|$; putting $r_{k,j}=|V_{k,j}|-1$, we have $\sum_{j=1}^{p_k}r_{k,j}=|V_k|-|V_{k+1}|$ and hence $\sum_{k=1}^m\sum_{j=1}^{p_k}r_{k,j}=|V_1|-|V_{m+1}|=r$.
+
+We first characterize the set $\mathcal T_{\min}$ of minimum-cost spanning trees of $G$. For any spanning tree $T$ of $G$ and $0\le k\le m$, write $n_k(T)=|T\cap(E_1\cup\dots\cup E_k)|$. Because $T\cap(E_1\cup\dots\cup E_k)$ is acyclic in $(V,E_1\cup\dots\cup E_k)$, we have $n_k(T)\le |V|-|V_{k+1}|$, with equality at $k=m$. Summation by parts gives
+\[
+\sum_{e\in T}w_e
+= c_m r - \sum_{k=1}^{m-1}(c_{k+1}-c_k)n_k(T).
+\]
+By Kruskal's theorem, a greedy tree attains $n_k(T)=|V|-|V_{k+1}|$ for every $k$; since $c_{k+1}-c_k>0$, a spanning tree $T$ lies in $\mathcal T_{\min}$ if and only if $n_k(T)=|V|-|V_{k+1}|$ for all $1\le k\le m$. By induction on $k$, if $T\in\mathcal T_{\min}$ then $T\cap(E_1\cup\dots\cup E_{k-1})$ has component set $V_k$, so $T\cap E_k$ is acyclic in $G_k$ of size $n_k(T)-n_{k-1}(T)=|V_k|-|V_{k+1}|=\sum_{j=1}^{p_k}r_{k,j}$, forcing $T\cap E_{k,j}$ to be a spanning tree of $G_{k,j}$ for each $j$. Conversely, if $F\subseteq E$ is such that $F\cap E_{k,j}$ is a spanning tree of $G_{k,j}$ for every $(k,j)$, then inductively $F\cap(E_1\cup\dots\cup E_k)$ has component set $V_{k+1}$ and $|V|-|V_{k+1}|$ edges, hence is acyclic on $V$ with $n_k(F)=|V|-|V_{k+1}|$; at $k=m$ this shows $F\in\mathcal T_{\min}$.
+
+In each $G_{k,j}$, orient the edges of $E_{k,j}$ arbitrarily, delete one root row from the vertex-edge incidence matrix to obtain the $r_{k,j}\times|E_{k,j}|$ reduced incidence matrix $D_{k,j}$ (with zero rows if $r_{k,j}=0$, and zero columns on loops of $G_{k,j}$), and set $B_{k,j}=D_{k,j}\operatorname{diag}(\sqrt{a_e})_{e\in E_{k,j}}$. For any $F_{k,j}\subseteq E_{k,j}$ of size $r_{k,j}$, pruning leaves toward the root makes $(D_{k,j})_{*,F_{k,j}}$ signed-triangular with diagonal entries $\pm 1$ when $F_{k,j}$ is a spanning tree of $G_{k,j}$, whereas a loop or cycle produces a column dependence; hence $\big(\det(B_{k,j})_{*,F_{k,j}}\big)^2$ equals $\prod_{e\in F_{k,j}}a_e$ if $F_{k,j}$ is a spanning tree of $G_{k,j}$ and $0$ otherwise. Stack the row blocks of all $B_{k,j}$ into an $r\times|E|$ matrix $B$, placing each column at its original edge index $e\in E=\bigsqcup_{k,j}E_{k,j}$ and zeros outside block $(k,j)$. For $F\subseteq E$ with $|F|=r$, if $|F\cap E_{k,j}|\ne r_{k,j}$ for some $(k,j)$, then some row block has $|F\cap E_{k,j}|<r_{k,j}$ nonzero columns and $\det B_{*,F}=0$; otherwise $B_{*,F}$ is block-diagonal up to column permutation, so $(\det B_{*,F})^2=\prod_{k,j}\big(\det(B_{k,j})_{*,F\cap E_{k,j}}\big)^2$, which equals $\prod_{e\in F}a_e$ if $F\in\mathcal T_{\min}$ and $0$ otherwise.
+
+Set $L=BB^{\mathsf T}\in\mathbb R^{r\times r}$. By Cauchy--Binet,
+\[
+Z := \det L = \sum_{\substack{F\subseteq E\\ |F|=r}}(\det B_{*,F})^2 = \sum_{T\in\mathcal T_{\min}}\prod_{e\in T}a_e > 0,
+\]
+since $\mathcal T_{\min}\ne\varnothing$ and $a_e>0$. Choosing $T_0\in\mathcal T_{\min}$, we have $\det B_{*,T_0}\ne 0$, so $x^{\mathsf T}Lx=\|B^{\mathsf T}x\|_2^2\ge\|B_{*,T_0}^{\mathsf T}x\|_2^2>0$ for all $x\in\mathbb R^r\setminus\{0\}$; thus $L$ is symmetric positive definite (the $0\times 0$ matrix when $r=0$). Define the concrete $E\times E$ matrix
+\[
+K := B^{\mathsf T}(BB^{\mathsf T})^{-1}B = B^{\mathsf T}L^{-1}B,
+\]
+which is block-diagonal across $\bigsqcup_{k,j}E_{k,j}$ with nonzero blocks $B_{k,j}^{\mathsf T}(B_{k,j}B_{k,j}^{\mathsf T})^{-1}B_{k,j}$ where $r_{k,j}>0$ and zero rows and columns on level-graph loops. Writing $\mathrm{Id}_X$ for the identity matrix on $\mathbb R^X$ (and $\mathrm{Id}_r$ on $\mathbb R^r$), let $L^{1/2}$ be the symmetric positive definite square root of $L$ and put $Q=L^{-1/2}B\in\mathbb R^{r\times E}$. Then $QQ^{\mathsf T}=\mathrm{Id}_r$ and $K=Q^{\mathsf T}Q$. Consequently $K$ is real symmetric and idempotent ($K^2=Q^{\mathsf T}(QQ^{\mathsf T})Q=K$), hence an orthogonal projection, and $\operatorname{rank}(K)\le\operatorname{rank}(Q)\le r$ while $QKQ^{\mathsf T}=(QQ^{\mathsf T})^2=\mathrm{Id}_r$ has rank $r$, so $\operatorname{rank}(K)=r$. Moreover, $(\det Q_{*,F})^2=Z^{-1}(\det B_{*,F})^2=\Pr(T=F)$ for every $r$-subset $F\subseteq E$.
+
+Now fix disjoint $I,J\subseteq E$, put $M=I\cup J$ (ordered with $I$ before $J$) and $R=E\setminus M$, and let $\Pi_J=\operatorname{diag}(0_I,\mathrm{Id}_J)$ on $\mathbb R^M$. For $t\in\mathbb R$, let $W(t)$ be the $E\times E$ diagonal matrix with entries $1$ on $I$, $0$ on $J$, and $t$ on $R$. Applying Cauchy--Binet over $\mathbb R[t]$ to $Q$ and $W(t)Q^{\mathsf T}$ gives
+\[
+t^{|I|}\det\big(QW(t)Q^{\mathsf T}\big)
+= t^{|I|}\sum_{\substack{F\subseteq E\setminus J\\ |F|=r}}\Pr(T=F)\,t^{|F\cap R|}
+= t^r\sum_{\substack{F\subseteq E\setminus J\\ |F|=r}}\Pr(T=F)\,t^{|I\setminus F|},
+\]
+using $|I|+|F\cap R|=|I|+r-|F\cap I|=r+|I\setminus F|$ for $F\subseteq I\cup R$ of size $r$. On the other hand, $\mathrm{Id}_r=QQ^{\mathsf T}=Q_{*,I}Q_{*,I}^{\mathsf T}+Q_{*,J}Q_{*,J}^{\mathsf T}+Q_{*,R}Q_{*,R}^{\mathsf T}$ gives
+\[
+QW(t)Q^{\mathsf T} = Q_{*,I}Q_{*,I}^{\mathsf T}+t\,Q_{*,R}Q_{*,R}^{\mathsf T} = t\,\mathrm{Id}_r+(1-t)Q_{*,I}Q_{*,I}^{\mathsf T}-t\,Q_{*,J}Q_{*,J}^{\mathsf T}.
+\]
+For $t\ne 0$, set $Q_{*,M}=\begin{bmatrix}Q_{*,I}&Q_{*,J}\end{bmatrix}$ and $D(t)=\operatorname{diag}\!\big(\frac{1-t}{t}\mathrm{Id}_I,-\mathrm{Id}_J\big)$. By Sylvester's determinant identity and $Q_{*,M}^{\mathsf T}Q_{*,M}=K_{MM}$,
+\begin{align*}
+t^{|I|}\det\big(QW(t)Q^{\mathsf T}\big)
+&= t^{r+|I|}\det\big(\mathrm{Id}_r+Q_{*,M}D(t)Q_{*,M}^{\mathsf T}\big) \\
+&= t^{r+|I|}\det\big(\mathrm{Id}_M+D(t)K_{MM}\big) \\
+&= t^r\det\!\Big(\operatorname{diag}(t\,\mathrm{Id}_I,\mathrm{Id}_J)\big(\mathrm{Id}_M+D(t)K_{MM}\big)\Big) \\
+&= t^r\det\begin{bmatrix}t\,\mathrm{Id}_I+(1-t)K_{II} & (1-t)K_{IJ}\\ -K_{JI} & \mathrm{Id}_J-K_{JJ}\end{bmatrix}.
+\end{align*}
+Dividing by $t^r$ equates two polynomials for $t\ne 0$, hence also at $t=0$. Evaluating at $t=0$ yields the signed mixed-event determinant of order $|I|+|J|$:
+\[
+\Pr(A_{I,J})
+= \det\begin{bmatrix}K_{II} & K_{IJ}\\ -K_{JI} & \mathrm{Id}_J-K_{JJ}\end{bmatrix}
+= (-1)^{|J|}\det P_{I,J},
+\qquad
+P_{I,J} := K_{MM}-\Pi_J = \begin{bmatrix}K_{II} & K_{IJ}\\ K_{JI} & K_{JJ}-\mathrm{Id}_J\end{bmatrix}.
+\]
+Setting $I=S$ and $J=\varnothing$ gives $\Pr(S\subseteq T)=\Pr(A_{S,\varnothing})=\det K_{SS}$ for all $S\subseteq E$, establishing Lemma~\ref{lem:tree-queries}.
+
+To update under $A_{I,J}$, form $\begin{bmatrix}P_{I,J} & K_{MR}\\ K_{RM} & K_{RR}\end{bmatrix}$ directly from $K$ by subtracting $\mathrm{Id}_J$ on the $(J,J)$ block and eliminate the $M$-block. Block elimination with pivot $P_{I,J}$ is legitimate if and only if $\det P_{I,J}\ne 0$, which by $\Pr(A_{I,J})=(-1)^{|J|}\det P_{I,J}$ holds if and only if $\Pr(A_{I,J})>0$, that is, if and only if some minimum-cost spanning tree contains $I$ and avoids $J$ (in which case $(-1)^{|J'|}\det P_{I',J'}=\Pr(A_{I',J'})\ge\Pr(A_{I,J})>0$ for all $I'\subseteq I$ and $J'\subseteq J$, so sequential elimination on $P_{I,J}$ in any order also has nonzero pivots). When $\Pr(A_{I,J})>0$, define the conditional kernel on $R$ as the Schur complement
+\[
+K^{I,J} := K_{RR}-K_{RM}P_{I,J}^{-1}K_{MR},
+\]
+which is the $0\times 0$ matrix if $R=\varnothing$. For any $S\subseteq R$, ordering $(I\cup S)\cup J$ as $(M,S)$ permutes rows and columns of $P_{I\cup S,J}$ simultaneously into $\begin{bmatrix}P_{I,J} & K_{MS}\\ K_{SM} & K_{SS}\end{bmatrix}$, whose Schur complement on $S$ is $(K^{I,J})_{SS}$. Therefore
+\[
+\Pr(A_{I\cup S,J})
+= (-1)^{|J|}\det P_{I\cup S,J}
+= (-1)^{|J|}(\det P_{I,J})\det\big((K^{I,J})_{SS}\big)
+= \Pr(A_{I,J})\det\big((K^{I,J})_{SS}\big),
+\]
+and dividing by $\Pr(A_{I,J})$ gives $\Pr(S\subseteq T\mid A_{I,J})=\det\big((K^{I,J})_{SS}\big)$ for all $S\subseteq R$.
+
+Finally, $K^{I,J}$ is real symmetric because $K$ and $P_{I,J}$ are real symmetric. From $K^2=K$ on $M\cup R$ we have $K_{MR}K_{RM}=K_{MM}(\mathrm{Id}_M-K_{MM})$, $K_{MR}K_{RR}=(\mathrm{Id}_M-K_{MM})K_{MR}$ (and its transpose), and $K_{RR}^2=K_{RR}-K_{RM}K_{MR}$, whence $(K^{I,J})^2=K_{RR}-K_{RM}XK_{MR}$ with
+\[
+X = \mathrm{Id}_M + (\mathrm{Id}_M-K_{MM})P_{I,J}^{-1} + P_{I,J}^{-1}(\mathrm{Id}_M-K_{MM}) - P_{I,J}^{-1}K_{MM}(\mathrm{Id}_M-K_{MM})P_{I,J}^{-1}.
+\]
+Using $K_{MM}=P_{I,J}+\Pi_J$ and $\Pi_J^2=\Pi_J$,
+\[
+P_{I,J}XP_{I,J}
+= (P_{I,J}+\mathrm{Id}_M-K_{MM})P_{I,J}+(P_{I,J}-K_{MM})(\mathrm{Id}_M-K_{MM})
+= (\mathrm{Id}_M-\Pi_J)P_{I,J}-\Pi_J(\mathrm{Id}_M-P_{I,J}-\Pi_J)
+= P_{I,J},
+\]
+so $X=P_{I,J}^{-1}$ and $(K^{I,J})^2=K^{I,J}$; thus $K^{I,J}$ is an orthogonal projection on $\mathbb R^R$. Because an idempotent acts as the identity on its image and zero on its kernel ($\mathbb R^R=\operatorname{im}K^{I,J}\oplus\ker K^{I,J}$), its rank equals its trace. Taking $S=\{e\}$ for $e\in R$ yields
+\[
+\operatorname{rank}(K^{I,J})
+= \operatorname{tr}(K^{I,J})
+= \sum_{e\in R}\Pr(e\in T\mid A_{I,J})
+= \sum_{T'\in A_{I,J}}\Pr(T=T'\mid A_{I,J})\,|T'\cap R|
+= r-|I|,
+\]
+since every $T'\in A_{I,J}$ satisfies $|T'|=r$, $I\subseteq T'$, and $T'\cap J=\varnothing$, so $|T'\cap R|=|T'\setminus I|=r-|I|$ (including when $R=\varnothing$, where $T'=I$ forces $|I|=r$ and $\operatorname{rank}(K^{I,J})=0=r-|I|$).
+\end{proof}

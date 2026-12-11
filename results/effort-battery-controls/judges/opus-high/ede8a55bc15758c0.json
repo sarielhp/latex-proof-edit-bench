@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is writing the three depths on each event gap as b, b+s and b+s-e. With a = min(b, b+s-e), the middle depth is a + max(s,e). So the length to count is where max(0, k-max(s,e)) ≤ a < k, which is exactly |C| - |L∩R| and follows from the short section argument (L∪R ⊆ C, interior iff covered on both sides). This also handles filaments where both neighbours fall below k. Keeping intervals with s=e>0 covers the zero-net-change case; two unit squares sharing a side with k=2 give a=1, h=1 and length 1. Querying old depths when s≥e, or new depths after the update otherwise, avoids scanning atoms. The disjoint intervals within one event do not interfere. The tree node stores a minimum depth plus k offset bins. All depths are nonnegative, so a queried depth d<k has offset d-m<k and is always kept. Merging cannot pull a discarded bin into the parent's first k bins. A lazy shift of the minimum handles large jumps and depths returning to low levels. The bounds O(kn log 2n) time and O(kn) space follow, and the transposed sweep handles the horizontal terms and coincident endpoints. The only flaw is a minor wording slip ('the desired length is where…'), which does not affect readability."
+}

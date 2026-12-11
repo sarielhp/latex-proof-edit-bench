@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is correct. Applying Sylvester's identity gives E∏z_e = det(Id+(Z−Id)K). Row multilinearity then gives Pr(A_{I,J}) = (−1)^{|J|}det(K_DD−P_J), with the correct minus sign on J. From this the proof gets that M is invertible exactly when p>0, the right Schur complement for the conditional kernel, and idempotence from det(Id+tL) = (1+t)^{r−|I|} together with symmetry. The proof also handles loops, parallel edges, row rank, minor factorisation and empty blocks. The first gap is in the description of the minimum trees. The proof says they are 'precisely' the unions of local spanning trees, but it only argues that every such union is realisable by Kruskal. It never shows that an arbitrary optimal tree spans every component of each cheaper-cost prefix, and it does not explicitly derive that from Kruskal's theorem either. Without that converse, the claimed identity det(B_F)^2 ∝ activity product might give positive weight to a set of non-minimum trees or miss some minimum trees. This is a local gap that one exchange argument would close, so math is 3. The proof replaces all the enumeration with a single generating-polynomial argument, which earns full structure credit, and it is ready to paste."
+}

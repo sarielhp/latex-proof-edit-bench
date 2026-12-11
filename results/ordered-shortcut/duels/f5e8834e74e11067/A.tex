@@ -1,0 +1,24 @@
+\begin{proof}
+Let \(U\) denote the maximum on the right-hand side. In any traversal, the segment parameters at successive chain vertices occur in nondecreasing order. Each pair of these parameters is feasible for the corresponding \(M_{ij}\), and the traversal matches the prescribed endpoints. Thus \(E\ge U\).
+
+For the reverse inequality, set \(S_i=\{t\in[0,1]:h_i(t)\le U\}\). Each \(S_i\) is a closed interval by convexity and is nonempty since \(M_{ii}\le U\) and the minimum is attained on the compact parameter triangle. Write \(S_i=[\ell_i,r_i]\). For every \(i\le j\), a minimizing pair for \(M_{ij}\) gives \(s\in S_i\) and \(t\in S_j\) with \(s\le t\), so \(\ell_i\le r_j\). Assign the parameters
+\[
+ t_j=\max_{0\le i\le j}\ell_i\quad(0\le j<n),
+ \qquad t_n=1.
+\]
+They are nondecreasing, and \(\ell_j\le t_j\le r_j\) for \(j<n\). The endpoint bounds give \(0\in S_0\) and \(1\in S_n\), so \(t_0=0\) and \(t_n\in S_n\). On each edge, interpolate linearly from \(z_j\) to \(z_{j+1}\) and simultaneously from \(t_j\) to \(t_{j+1}\). The difference vector interpolates linearly between its endpoint values, so convexity of the squared norm bounds the squared distance by \(U\) throughout. This traversal proves \(E\le U\).
+
+To evaluate \(M_{ij}\), put \(d=B-A\), \(a=\|d\|^2\), \(b_k=(z_k-A)\cdot d\), and \(c_k=\|z_k-A\|^2\). If \(a=0\), then \(M_{ij}=\max\{c_i,c_j\}\). Otherwise \(h_k(x)=ax^2-2b_kx+c_k\) has its minimum on \([0,1]\) at
+\[
+ p_k=\min\{1,\max\{0,b_k/a\}\}.
+\]
+If \(p_i\le p_j\), the pair \((p_i,p_j)\) attains both individual minima, giving \(M_{ij}=\max\{h_i(p_i),h_j(p_j)\}\).
+
+Suppose \(p_i>p_j\). From any feasible pair \((s,t)\), move on the straight line toward \((p_i,p_j)\) until the two coordinates first agree. Such a point exists because the coordinate difference starts nonpositive and ends positive. By convexity, each cost along this line is at most its starting value, since its destination coordinate minimizes that cost. Hence \(M_{ij}\) is the minimum of \(g(x)=\max\{h_i(x),h_j(x)\}\) on the diagonal \(0\le x\le1\).
+
+Start with \(C=\{0,1,p_i,p_j\}\). Since \(p_i>p_j\) implies \(b_i>b_j\), the affine difference \(h_i-h_j\) has a unique zero
+\[
+ x_*=\frac{c_i-c_j}{2(b_i-b_j)}.
+\]
+Add \(x_*\) to \(C\) if it belongs to \([0,1]\). Between consecutive distinct points of \(C\), the same quadratic realizes \(g\) throughout and is monotone there, since its constrained minimizer is in \(C\). By continuity, its minimum on each such closed interval occurs at an endpoint. Thus \(M_{ij}=\min_{x\in C}g(x)\), which requires at most five evaluations.
+\end{proof}

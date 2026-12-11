@@ -1,0 +1,11 @@
+{
+  "text": "\\begin{proof}\nSingletons give the diagonal and pairs give squared edge magnitudes.\nA triangle determinant then fixes the product of its three signs.\nMore generally, for an induced cycle of length $k\\ge4$, permutations\nin its principal determinant consist of fixed points and disjoint\nedge transpositions, except for the two orientations of the full\ncycle. The former terms depend only on known data; the latter sum\nto $2(-1)^{k-1}$ times the nonzero product of its entries. One\nprobe thus supplies its sign product. Chordless cycles span the\nbinary cycle space by recursively splitting at chords. Extend a\nbasis of the triangle span to a cycle basis with $b-d$ chordless\ncycles and probe them. Products of signs multiply under binary\naddition, so now every cycle product is known. Switch vertex signs\nto make a spanning forest positive; each other edge is then fixed\nby its fundamental cycle. This works componentwise, leaves zeros\nunchanged, and determines all principal minors and hence the law\nby inclusion--exclusion. The draft's fan can use nonexistent chords.\n\nEqual reports give equal trace and hence equal rank $r$. If $r\\le3$,\nthe reported $r$-point inclusions are the atom probabilities. If\n$n-r\\le3$, the same is true for the complement: its inclusions\nthrough order three follow by inclusion--exclusion on the report.\nThus failure requires $n\\ge8$.\n\nAt $n=8$ let\n\\[\n U=\\tfrac12\\begin{pmatrix}1&1&1&1\\\\1&-1&1&-1\\\\\n 1&1&-1&-1\\\\1&-1&-1&1\\end{pmatrix},\\qquad\n K(U)=\\tfrac12\\begin{pmatrix}I_4&U\\\\U^{\\mathsf T}&I_4\\end{pmatrix}.\n\\]\nUse $K(U)$ and $K(U')$, where $U'$ interchanges rows two and three\nof $U$. Orthogonality of both matrices makes these rational kernels\nsymmetric projections. Both have diagonal $1/2$, the same magnitudes,\nand bipartite support, so every minor through order three agrees.\nFor $S=\\{1,2,5,6\\}$ the minor is\n$2^{-4}\\det(I_2-W^{\\mathsf T}W)$ with $W$ the upper left $2$-by-$2$\nblock of $U$ or $U'$. In the first case $W^{\\mathsf T}W=I_2/2$\nand $p(S)=1/64$. In the second case $W$ has singular value one\nand $p(S)=0$. This attains the lower bound on the same labels.\n\\end{proof}\n",
+  "metadata": {
+    "requested": [
+      "control",
+      "reference"
+    ],
+    "started_utc": "2026-12-11 18:05:56 UTC",
+    "runner_seconds": 0.0
+  }
+}

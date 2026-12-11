@@ -1,0 +1,13 @@
+{
+  "text": "\\begin{proof}\nLet $u$ be the maximum on the right-hand side. In any traversal, the\nsegment parameters at successive visits to the chain vertices are\nnondecreasing. Thus each pair of visits gives a feasible choice in the\ndefinition of $M_{ij}$, and the endpoints are matched as prescribed.\nHence $E\\ge u$.\n\nConversely, each set $S_i=\\{t\\in[0,1]:h_i(t)\\le u\\}$ is a closed\ninterval $[\\ell_i,r_i]$, nonempty since $M_{ii}\\le u$. For $i\\le j$,\nthe minimum defining $M_{ij}$ is attained by compactness, so there\nexist $s\\in S_i$ and $t\\in S_j$ with $s\\le t$. In particular,\n$\\ell_i\\le r_j$. Set\n\\[\n t_0=0,\\qquad t_j=\\max_{0\\le i\\le j}\\ell_i\\quad(0<j<n),\n \\qquad t_n=1.\n\\]\nThese parameters are nondecreasing, and $\\ell_j\\le t_j\\le r_j$ at\nevery interior vertex. The endpoint bounds give $t_0\\in S_0$ and\n$t_n\\in S_n$. Traverse each edge $z_jz_{j+1}$ and the corresponding\nportion of the segment from $q(t_j)$ to $q(t_{j+1})$ by simultaneous\nlinear interpolation. The difference vector then interpolates linearly\nbetween its endpoint values, so convexity of the squared norm bounds\nthe squared distance by $u$ throughout. Thus $E\\le u$.\n\nTo evaluate $M_{ij}$, write $d=B-A$. If $d=0$, then\n$M_{ij}=\\max\\{h_i(0),h_j(0)\\}$. Otherwise, for $k\\in\\{i,j\\}$ let\n\\[\n p_k=\\frac{\\langle z_k-A,d\\rangle}{\\|d\\|^2},\n \\qquad a_k=\\min\\{1,\\max\\{0,p_k\\}\\}.\n\\]\nSince $a_k$ minimizes $h_k$ on $[0,1]$, if $a_i\\le a_j$ then\n$M_{ij}=\\max\\{h_i(a_i),h_j(a_j)\\}$.\n\nSuppose $a_i>a_j$. For any $s\\le t$ in $[0,1]$, set\n$x=\\min\\{t,\\max\\{s,a_j\\}\\}$. Then $h_j(x)\\le h_j(t)$, since $x$\nminimizes $h_j$ on $[s,t]$. Also, either $x=s$ or\n$s<x\\le a_j<a_i$, so $h_i(x)\\le h_i(s)$. Consequently,\n\\[\n M_{ij}=\\min_{0\\le x\\le1}\\max\\{h_i(x),h_j(x)\\}.\n\\]\nHere $p_i>p_j$, and the affine difference $h_i-h_j$ vanishes at\n\\[\n c=\\frac{\\|z_i-A\\|^2-\\|z_j-A\\|^2}\n          {2\\langle z_i-z_j,d\\rangle}.\n\\]\nOn either side of $c$ the maximum agrees with one quadratic, whose\nminimum on a closed subinterval occurs at its stationary point or an\nendpoint. Thus it suffices to take the least value of\n$\\max\\{h_i(x),h_j(x)\\}$ over $x\\in\\{0,1,a_i,a_j\\}$ and, if\n$0\\le c\\le1$, also $x=c$. This gives a constant-size list even when\ncandidates coincide.\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "codex",
+      "gpt-6.3-astra",
+      "low"
+    ],
+    "started_utc": "2026-12-11 20:46:45 UTC",
+    "executable": "codex",
+    "runner_seconds": 19.76
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The feasibility proof follows immediately from the interval inequalities. Interpolation toward the reversed minimizers finds a diagonal point by convexity, and one affine crossing partitions the envelope into at most two quadratics. This covers endpoint minima and ties in a directly usable proof."
+}

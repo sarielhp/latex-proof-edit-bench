@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The peak and smaller-neighbor profile are constructed by two monotone update sequences from the same left state. The minimum-relative merge explicitly shows that truncated bins stay valid under signed shifts. This yields a compact exact sweep."
+}

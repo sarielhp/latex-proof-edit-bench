@@ -1,0 +1,30 @@
+\begin{proof}
+Fix $c\in\mathcal C$ with $h=|K_c|\ge k$. Let $A$ be an independent
+$p$-sample of $U\setminus K_c$, and obtain $B$ by retaining each element
+of $A$ independently with probability $1/2$. Then $B$ is an independent
+$p/2$-sample of $U\setminus K_c$.
+
+Whenever $A$ contains a witness, choose the first one in a fixed ordering
+of $\mathcal D_c$. Conditional on $A$, this witness survives in $B$ with
+probability at least $2^{-b}$. Thus
+\[
+\Pr(B\text{ contains a witness})\ge
+2^{-b}\Pr(A\text{ contains a witness}).
+\]
+Containment of at least one witness is a single event for the cell, so
+its weight is counted only once even when several witnesses are present.
+
+Let $V_q(c)$ denote the probability that $c$ is visible in a $q$-sample.
+Avoiding $K_c$ is independent of the sample on $U\setminus K_c$ and has
+probability $(1-q)^h$. Hence
+\[
+V_p(c)\le
+2^b\left(\frac{1-p}{1-p/2}\right)^h V_{p/2}(c)
+\le
+2^b\left(\frac{1-p}{1-p/2}\right)^k V_{p/2}(c),
+\]
+since the ratio is less than one. Multiplying by $w_c$ and summing
+over $|K_c|\ge k$, then extending the sum on the right to all of
+$\mathcal C$ using nonnegativity, gives the claim by linearity of
+expectation.
+\end{proof}

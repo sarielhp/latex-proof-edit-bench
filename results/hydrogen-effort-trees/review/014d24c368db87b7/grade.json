@@ -1,0 +1,6 @@
+{
+  "math": 2,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "The proof asserts the level-tree characterization from Kruskal without proving necessity for an arbitrary optimum. The signed elimination is derived, and its uniqueness argument for idempotence is sound, but the full law still lacks its support proof."
+}

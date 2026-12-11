@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Correct and complete. The certificate gives c(T)−b = Σ s_e + Σ y_S(entries−1), so the minimum trees are exactly the zero-slack trees that enter each certified set once. The decisive inference is F_C(x)=F_R(x)τ_R. The definition of F_C uses the condition 1_{x∉S}, and a single-entry path argument shows each nonroot child is rooted at the head of its entering arc. The entrance count is inherited in both directions, so the original equality is reproduced. Because the weights are w_AD = Σ a_e F_D(v), impossible entries get zero weight and parallel arcs are summed. A restricted global optimum gives some τ_D>0, so L has corank one and adj L = 1τ^T. The bordered matrix B = L + 11^T has det B = qΣτ > 0, and τ^T = (det B/q)1^T B^{-1} gives all cofactors, including zero ones, in O(q^3). Using pivots held fixed near the given activities justifies reverse differentiation, and Pr(e∈T) = a_e ∂Z/∂a_e / Z gives every arc marginal. The accounting of O(nm + n^2 + Σq^3) is explicit. The proof is ready to paste, with notation introduced where it is used."
+}

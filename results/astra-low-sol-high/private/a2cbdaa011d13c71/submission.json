@@ -1,0 +1,13 @@
+{
+  "text": "\\begin{proof}\nFix \\(c\\in\\mathcal C\\), and let \\(A\\) be an independent \\(p\\)-sample of\n\\(U\\setminus K_c\\). Retain each element of \\(A\\) independently with\nprobability \\(1/2\\) to obtain an independent \\(p/2\\)-sample \\(B\\) of\n\\(U\\setminus K_c\\). Whenever \\(A\\) contains a witness, choose the first\nsuch witness \\(D\\) in a fixed ordering of \\(\\mathcal D_c\\). Conditional\non \\(A\\), this witness survives in \\(B\\) with probability\n\\(2^{-|D|}\\ge 2^{-b}\\). Thus\n\\[\n \\Pr(B\\text{ contains a witness})\n \\ge 2^{-b}\\Pr(A\\text{ contains a witness}).\n\\]\nThis argument uses one witness per realization of \\(A\\), and the event\non each side counts the configuration once regardless of how many\nwitnesses are present.\n\nLet \\(P_q(c)\\) be the probability that \\(c\\) is visible in a \\(q\\)-sample\nof \\(U\\). Avoiding the \\(h=|K_c|\\) conflicts is independent of containing\na witness and has probability \\((1-q)^h\\). The preceding inequality gives\n\\[\n P_p(c)\\le 2^b\\left(\\frac{1-p}{1-p/2}\\right)^h P_{p/2}(c).\n\\]\nFor \\(h\\ge k\\), the ratio lies in \\((0,1)\\), so the factor is at most\n\\(2^b((1-p)/(1-p/2))^k\\). Multiplying by \\(w_c\\) and summing over\nconfigurations with \\(h\\ge k\\) gives the result by linearity of\nexpectation and nonnegativity of the weights.\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "codex",
+      "gpt-6.2-sol",
+      "high"
+    ],
+    "started_utc": "2026-12-11 18:20:56 UTC",
+    "executable": "codex",
+    "runner_seconds": 12.31
+  }
+}

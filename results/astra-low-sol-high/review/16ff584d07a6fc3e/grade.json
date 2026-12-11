@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 2,
+  "reason": "The prefix construction and interpolation are direct. Projecting the first vertex onto the feasible parameter interval proves diagonal sufficiency. The five-candidate evaluation is exact, though restricting first to the bracket between clipped minima would eliminate extra candidates and the constant-difference discussion."
+}

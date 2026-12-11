@@ -1,0 +1,49 @@
+\begin{proof}
+Let $[n]=\{1,\dots,n\}$ be the fixed label set. From the report we read off every diagonal entry $K_{ii}=p(\{i\})$ ($i\in[n]$) and, for every pair $i\neq j$, recover the off-diagonal magnitude
+\[
+|K_{ij}|=\sqrt{p(\{i\})p(\{j\})-p(\{i,j\})}
+\]
+without division, which handles zero diagonal and off-diagonal entries uniformly. Whenever $|K_{ij}|=0$ we have $K_{ij}=0$ with no sign ambiguity. Thus the report alone determines the simple support graph $G=([n],E)$, where $E=\{\{i,j\}:1\le i<j\le n,\,|K_{ij}|>0\}$, even when $G$ has missing edges, isolated vertices, or multiple connected components.
+
+Let $\mathcal C(G)\subseteq\mathbb F_2^E$ be the cycle space of $G$ over $\mathbb F_2$ (all edge subsets of even degree at every vertex), of dimension $b$, and let $\mathcal T(G)\subseteq\mathcal C(G)$ be the subspace spanned by the edge sets of triangles in $G$, of dimension $d$. Define $\chi:\mathcal C(G)\to\{\pm1\}$ by $\chi(\gamma)=\prod_{e\in\gamma}\operatorname{sgn}(K_e)$ (with $\chi(\emptyset)=1$); because $\operatorname{sgn}(K_e)^2=1$, we have $\chi(\gamma_1\triangle\gamma_2)=\chi(\gamma_1)\chi(\gamma_2)$, so $\chi$ is determined by its values on any $\mathbb F_2$-basis of $\mathcal C(G)$. Every $\gamma\in\mathcal C(G)$ decomposes into edge-disjoint simple cycles (each within one connected component of $G$), and any simple cycle $C$ having a chord $e\in E\setminus E(C)$ splits as $E(C)=E(C_1)\triangle E(C_2)$ into two strictly shorter simple cycles $C_1,C_2$ in $G$. By induction on cycle length, the induced (chordless) cycles of $G$ span $\mathcal C(G)$. Extending an $\mathbb F_2$-basis of $\mathcal T(G)$ to a basis of $\mathcal C(G)$ from this spanning set yields $b-d$ induced cycles $C_1,\dots,C_{b-d}$ of $G$, each of length at least $4$ since all $3$-cycles lie in $\mathcal T(G)$.
+
+For every triangle $T=\{i,j,k\}$ in $G$, expanding $p(T)=\det K_{TT}$ gives
+\[
+2K_{ij}K_{jk}K_{ki}=p(T)-K_{ii}K_{jj}K_{kk}+K_{ii}K_{jk}^2+K_{jj}K_{ik}^2+K_{kk}K_{ij}^2,
+\]
+and since $|K_{ij}K_{jk}K_{ki}|>0$, the report determines $\chi(E(T))$ and hence $\chi$ on $\mathcal T(G)$. Next, for each $m\in\{1,\dots,b-d\}$, order $C_m=(v_1,\dots,v_L)$ cyclically ($L\ge4$) and probe $p(V(C_m))=\det A$, where $A=K_{V(C_m),V(C_m)}$. Because $C_m$ is induced in $G$, we have $A_{rs}=0$ whenever $r\neq s$ and $r-s\not\equiv\pm1\pmod L$. In the Leibniz sum $\det A=\sum_{\pi\in S_L}\operatorname{sgn}(\pi)\prod_{r=1}^L A_{r,\pi(r)}$, any cycle of $\pi$ of length $k\ge3$ with nonzero weight traces a simple $k$-cycle in $C_m$, forcing $k=L$ and leaving only the two directed $L$-cycles $(1\ 2\ \dots\ L)$ and $(1\ L\ \dots\ 2)$, each of sign $(-1)^{L-1}$ and weight $\prod_{e\in E(C_m)}K_e$. Every other nonzero permutation decomposes into fixed points and disjoint transpositions along a matching $M\subseteq E(C_m)$, so
+\[
+p(V(C_m))=\sum_{M\in\mathcal M(C_m)}(-1)^{|M|}\Bigl(\prod_{e\in M}K_e^2\Bigr)\Bigl(\prod_{v\in V(C_m)\setminus V(M)}K_{vv}\Bigr)+2(-1)^{L-1}\prod_{e\in E(C_m)}K_e,
+\]
+where $\mathcal M(C_m)$ is the set of matchings of $C_m$. The matching sum is known from the report and $\prod_{e\in E(C_m)}|K_e|>0$, so this single probe determines $\chi(E(C_m))$. Thus $b-d$ probes suffice to determine $\chi$ on all of $\mathcal C(G)$.
+
+To reconstruct the law directly without sign-table enumeration, choose a spanning forest $F\subseteq E$ of $G$ (one spanning tree per connected component). Define $\widetilde K\in\mathbb R^{n\times n}$ by $\widetilde K_{ii}=K_{ii}$ for $i\in[n]$, $\widetilde K_{ij}=0$ for $i\neq j$ with $\{i,j\}\notin E$, $\widetilde K_{ij}=|K_{ij}|$ for $\{i,j\}\in F$, and $\widetilde K_{ij}=\chi(\gamma_e)|K_{ij}|$ for each $e=\{i,j\}\in E\setminus F$, where $\gamma_e\subseteq F\cup\{e\}$ is the unique fundamental cycle of $e$. Pick a root $r_q$ in each connected component $G_q$ of $G$, let $P_v\subseteq F$ be the unique forest path from $r_q$ to $v\in V(G_q)$, and put $d_v=\prod_{f\in P_v}\operatorname{sgn}(K_f)\in\{\pm1\}$ and $D=\operatorname{diag}(d_1,\dots,d_n)$. For all $u,v\in[n]$: equality $d_uK_{uv}d_v=\widetilde K_{uv}$ is immediate when $u=v$ or $\{u,v\}\notin E$; if $e=\{u,v\}\in F$, then $P_u\triangle P_v=\{e\}$ gives $d_ud_v=\operatorname{sgn}(K_e)$ and $d_uK_{uv}d_v=|K_{uv}|=\widetilde K_{uv}$; if $e=\{u,v\}\in E\setminus F$, then $u,v$ lie in the same component with $P_u\triangle P_v=\gamma_e\setminus\{e\}$, giving $d_uK_{uv}d_v=\chi(\gamma_e)|K_{uv}|=\widetilde K_{uv}$. Hence $\widetilde K=DKD$ (itself a real symmetric orthogonal projection), so for every $S\subseteq[n]$ we obtain $p(S)=\det K_{SS}=(\det D_{SS})^2\det K_{SS}=\det\widetilde K_{SS}$ (with $p(\emptyset)=1$), and inclusion--exclusion recovers the entire labeled law via $\Pr(T=A)=\sum_{A\subseteq S\subseteq[n]}(-1)^{|S\setminus A|}\det\widetilde K_{SS}$ for all $A\subseteq[n]$.
+
+Finally, we audit the draft's stronger claim that the report alone always suffices. The draft's fan-triangulation of a cycle fails when the added chords lie outside $E$, because $K$ vanishes on missing chords and the corresponding $3\times3$ minors have zero triangle product, enforcing no sign relation. Nevertheless, $K^2=K$ makes triples suffice for all $n\le7$, while triples fail starting at the exact minimum $n=8$. Indeed, suppose $K$ and $K'$ are $n\times n$ real symmetric orthogonal projections agreeing on all principal minors of size at most $3$ yet disagreeing on some principal minor. Then $K$ and $K'$ share the same diagonal, off-diagonal magnitudes, support graph $G=([n],E)$, and triangle signs. Putting $\sigma(e)=\operatorname{sgn}(K_e)\operatorname{sgn}(K'_e)\in\{\pm1\}$ for $e\in E$ and $\sigma(\gamma)=\prod_{e\in\gamma}\sigma(e)$, some simple cycle $C$ must satisfy $\sigma(C)=-1$ (otherwise the spanning-forest argument gives $K'=DKD$ and identical principal minors). Choose a simple cycle $C=(u_1,\dots,u_L)$ of minimum length $L$ with $\sigma(C)=-1$. Then $L\ge4$ (as $\sigma=1$ on triangles) and $C$ is induced in $G$ (any chord splits $C$ into two shorter cycles). For any non-adjacent pair $x\neq y$ ($\{x,y\}\notin E$), symmetry and $K^2=K$ yield
+\[
+0=K_{xy}=\sum_{k=1}^n K_{xk}K_{ky}=\sum_{w\in N_G(x)\cap N_G(y)}K_{xw}K_{wy},
+\]
+since the $k=x,y$ terms vanish. If $L\ge5$, applying this to $\{u_1,u_3\}\notin E$ (which already has $u_2\in N_G(u_1)\cap N_G(u_3)$) gives a second common neighbor $w\neq u_2$; because $C$ is induced and $L\ge5$, we have $N_G(u_1)\cap N_G(u_3)\cap V(C)=\{u_2\}$, so $w\notin V(C)$. Then $C_1=(u_1,u_2,u_3,w)$ and $C_2=(u_1,w,u_3,u_4,\dots,u_L)$ are simple cycles of lengths $4<L$ and $L-1<L$ with $E(C)=E(C_1)\triangle E(C_2)$, contradicting minimality of $L$. Thus $L=4$. Set $X=N_G(u_1)\cap N_G(u_3)\supseteq\{u_2,u_4\}$ and $Y=N_G(u_2)\cap N_G(u_4)\supseteq\{u_1,u_3\}$. Writing $t_x=K_{u_1x}K_{xu_3}$ and $t'_x=K'_{u_1x}K'_{xu_3}$ for $x\in X$, we have $|t_x|=|t'_x|>0$ and $\sum_{x\in X}t_x=\sum_{x\in X}t'_x=0$. If $|X|=2$, then $t_{u_2}t_{u_4}=-t_{u_2}^2=t'_{u_2}t'_{u_4}$; if $|X|=3$, say $X=\{u_2,u_4,x\}$, then $t_{u_2}t_{u_4}=\frac12(t_x^2-t_{u_2}^2-t_{u_4}^2)=t'_{u_2}t'_{u_4}$. Either case forces $\sigma(C)=1$, so $|X|\ge4$, and symmetrically $|Y|\ge4$. Moreover, $X\cap Y=\emptyset$: since $G$ has no loops, any $w\in X\cap Y$ lies outside $V(C)$ and is adjacent to $u_1,u_2,u_3,u_4$, expressing $E(C)$ as the symmetric difference of the four triangles $(w,u_1,u_2),(w,u_2,u_3),(w,u_3,u_4),(w,u_4,u_1)$ and forcing $\sigma(C)=1$. Hence $n\ge|X|+|Y|\ge8$.
+
+This bound $n=8$ is attained on the fixed labels $\{1,\dots,8\}$ by the two explicit rational symmetric orthogonal projections
+\[
+K=\frac12\begin{pmatrix}I_4&Q\\ Q^{\mathsf T}&I_4\end{pmatrix},\qquad
+K'=\frac12\begin{pmatrix}I_4&Q'\\ (Q')^{\mathsf T}&I_4\end{pmatrix},
+\]
+where
+\[
+Q=\frac12\begin{pmatrix}
+1&1&1&1\\
+1&1&-1&-1\\
+1&-1&1&-1\\
+1&-1&-1&1
+\end{pmatrix},\qquad
+Q'=\frac12\begin{pmatrix}
+1&1&1&1\\
+1&-1&1&-1\\
+1&1&-1&-1\\
+1&-1&-1&1
+\end{pmatrix}.
+\]
+Because the rows of $2Q$ are pairwise orthogonal vectors in $\{\pm1\}^4$ and $Q'$ swaps rows $2$ and $3$ of $Q$, we have $QQ^{\mathsf T}=Q'(Q')^{\mathsf T}=I_4$, so $K^2=K$ and $(K')^2=K'$ (both of rank $4$). Both matrices have diagonal entries $\frac12$ and bipartite triangle-free support $G=K_{4,4}$ on $\{1,2,3,4\}\times\{5,6,7,8\}$ with $|K_{ij}|=|K'_{ij}|=\frac14$ across the bipartition, so every principal minor of size $|S|\le3$ agrees ($p(S)=\frac12$ for $|S|=1$; $p(S)\in\{\frac14,\frac3{16}\}$ for $|S|=2$; $p(S)\in\{\frac18,\frac1{16}\}$ for $|S|=3$). However, on $S=\{1,2,5,6\}$ they disagree: $K_{SS}(1,1,-1,-1)^{\mathsf T}=0$ gives $p_K(\{1,2,5,6\})=\det K_{SS}=0$, whereas $Q'_{\{1,2\},\{1,2\}}(Q'_{\{1,2\},\{1,2\}})^{\mathsf T}=\frac12 I_2$ gives $p_{K'}(\{1,2,5,6\})=\det K'_{SS}=2^{-4}\det(I_2-\frac12 I_2)=\frac1{64}$.
+\end{proof}

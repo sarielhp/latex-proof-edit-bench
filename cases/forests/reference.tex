@@ -1,0 +1,17 @@
+\begin{proof}
+In any minimum tree $T$, its edges of weight at most $t$ span each
+component of $G_{\le t}$. Otherwise an edge of weight at most $t$
+joins two components of $T_{\le t}$; its tree path contains a heavier
+edge, and exchanging them improves $T$. The same argument holds with
+strict thresholds. Contracting the lighter tree components therefore
+shows that the weight-$t$ edges of $T$ form a spanning forest of $H_t$.
+
+Conversely, order each prescribed forest first at its weight in
+Kruskal's algorithm. At the start of each class its components are
+exactly the contracted vertices; the algorithm accepts the forest
+and skips the rest. This realizes all choices simultaneously.
+In a multigraph a loop is in no spanning forest and a bridge is in
+every one. Any other edge can be extended to a spanning forest,
+and deleting it leaves its component connected, giving a forest
+that omits it.
+\end{proof}

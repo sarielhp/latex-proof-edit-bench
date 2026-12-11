@@ -1,0 +1,317 @@
+\begin{proof}
+\emph{Conventions.}
+For a finite set $X$, $\mathbf 1_X$ is the identity matrix indexed by $X$.
+For a matrix $N$, $N_{XY}$ is the submatrix with rows $X$ and columns $Y$,
+and $N_{\bullet Y}$, $N_{X\bullet}$ keep all rows, respectively all columns.
+The matrix $K$ and every matrix derived from it are labelled by original
+edges and are never renumbered. A principal minor does not depend on the
+order in which its index set is listed, so block matrices below list
+their index sets in any convenient order. If $E=\varnothing$ then
+$|V|=1$, $r=0$, $T=\varnothing$, all matrices are empty and every
+statement below is trivial; so let $E\neq\varnothing$.
+
+\smallskip\noindent\emph{Step 1: a concrete matrix $M$.}
+Let $c_1<\dots<c_m$ be the distinct edge costs, $E_k=\{e\in E:w_e=c_k\}$
+and $E_{\le k}=E_1\cup\dots\cup E_k$, with $E_{\le 0}=\varnothing$. Let
+$V_k$ be the set of connected components of $(V,E_{\le k-1})$, regarded
+as subsets of $V$, and let $\kappa_k$ be the number of components of
+$(V,E_{\le k})$; thus $|V_k|=\kappa_{k-1}$, $\kappa_0=|V|$ and
+$\kappa_m=1$. The \emph{level graph} $G_k$ has vertex set $V_k$ and edge
+set $E_k$, an edge joining the two classes that contain its ends. Edges
+of equal cost lie in the same level graph, parallel edges stay distinct
+edges, and $e\in E_k$ is a loop of $G_k$ exactly when its ends are joined
+by strictly cheaper edges; this includes every loop of $G$ and every
+edge having a strictly cheaper parallel edge. Two vertices of $G$ are
+joined in $(V,E_{\le k})$ if and only if their classes are joined in
+$G_k$. Hence the unions of the vertex sets of the components of $G_k$
+are exactly the components of $(V,E_{\le k})$, and $G_k$ has $\kappa_k$
+components.
+
+Orient every edge arbitrarily, choose a root in every component of every
+$G_k$, and let $\mathcal N$ be the set of pairs $(k,x)$ with $x\in V_k$
+not a root. Then
+\[
+  |\mathcal N|=\sum_{k=1}^{m}(\kappa_{k-1}-\kappa_k)=|V|-1=r .
+\]
+Let $M\in\mathbb R^{\mathcal N\times E}$ be the matrix whose column at
+an edge $e\in E_k$, directed from the class $x$ to the class $y$, is
+\[
+  M_{\bullet e}=\sqrt{a_e}\,\bigl(\delta_{(k,y)}-\delta_{(k,x)}\bigr),
+\]
+where $\delta_{(k,z)}$ is the unit vector of $\mathbb R^{\mathcal N}$ at
+$(k,z)$, read as $0$ when $z$ is a root. Loops of the level graphs give
+zero columns, and parallel edges of equal cost give proportional
+columns. For a component $C$ of a level graph put $p_C=|V(C)|-1$, and
+let $M^C$ be the submatrix of $M$ on the $p_C$ non-root vertices and on
+the edges $E(C)$ of $C$. All other entries of $M$ in these rows or in
+these columns vanish, so $M$ is the direct sum of the blocks $M^C$, some
+of which may have no rows.
+
+We use the following standard fact.
+\begin{quote}
+$(\ast)$ If $F\subseteq E(C)$ and $|F|=p_C$, then
+$\det M^C_{\bullet F}=\pm\prod_{e\in F}\sqrt{a_e}$ when $F$ is a spanning
+tree of $C$, and $\det M^C_{\bullet F}=0$ otherwise.
+\end{quote}
+Indeed, if $F$ contains a cycle of $C$ (a loop, or two parallel edges,
+is a cycle), then the columns $M_{\bullet e}/\sqrt{a_e}$ along the cycle,
+signed by the direction of traversal, sum to zero. Otherwise $F$ is a
+forest with $|V(C)|-1$ edges on $V(C)$, that is, a spanning tree, and it
+suffices to see that the signed incidence matrix of any rooted tree
+$\Gamma$, with the root row deleted, has determinant $\pm1$. This holds
+by induction on the number of vertices: a tree with one vertex gives the
+empty determinant, and otherwise $\Gamma$ has a leaf $x$ other than the
+root, the row of $x$ has a single nonzero entry $\pm1$, at the edge at
+$x$, and expanding along this row leaves the matrix of the rooted tree
+$\Gamma-x$.
+
+\smallskip\noindent\emph{Step 2: the maximal minors of $M$.}
+We claim that for every $S\subseteq E$ with $|S|=r$,
+\[
+  \det(M_{\bullet S})^2=
+  \begin{cases}
+    \prod_{e\in S}a_e & \text{if $S$ is a minimum-cost spanning tree,}\\
+    0 & \text{otherwise.}
+  \end{cases}
+  \tag{1}
+\]
+The matrix $M_{\bullet S}$ is the direct sum of the blocks
+$M^C_{\bullet,\,S\cap E(C)}$, and
+$\sum_C|S\cap E(C)|=r=\sum_C p_C$. If $|S\cap E(C)|>p_C$ for some $C$,
+then the corresponding columns of $M_{\bullet S}$ are supported on $p_C$
+rows, hence are dependent, and $\det M_{\bullet S}=0$. Otherwise all
+blocks are square and $\det M_{\bullet S}$ is, up to sign, the product of
+their determinants. By $(\ast)$, the left side of (1) equals
+$\prod_{e\in S}a_e$ if
+\begin{quote}
+(Lv) for every $k$ and every component $C$ of $G_k$, the set
+$S\cap E(C)$ is a spanning tree of $C$
+\end{quote}
+holds, and equals $0$ otherwise. It remains to show that an $r$-subset
+$S$ satisfies (Lv) if and only if it is a minimum-cost spanning tree.
+
+\emph{Kruskal's theorem in the form used.} Let $S$ be a spanning tree
+and $n_k=|S\cap E_{\le k}|$, so $n_0=0$ and $n_m=r$. The forest
+$(V,S\cap E_{\le k})$ has $|V|-n_k$ components, each contained in a
+component of $(V,E_{\le k})$. Hence $n_k\le|V|-\kappa_k$, with equality
+if and only if the two graphs have the same components. Summation by
+parts gives
+\[
+  \sum_{e\in S}w_e=\sum_{k=1}^{m}c_k(n_k-n_{k-1})
+  =c_m r-\sum_{k=1}^{m-1}(c_{k+1}-c_k)\,n_k
+  \;\ge\; c_m r-\sum_{k=1}^{m-1}(c_{k+1}-c_k)\,(|V|-\kappa_k),
+\]
+with equality if and only if $n_k=|V|-\kappa_k$ for all $k$ (for $k=m$
+this is automatic). Kruskal's greedy tree attains the bound, because
+after scanning $E_{\le k}$ it holds a maximal forest of $(V,E_{\le k})$.
+Therefore:
+\begin{quote}
+(Kr) a spanning tree $S$ has minimum cost if and only if, for every $k$,
+the graphs $(V,S\cap E_{\le k})$ and $(V,E_{\le k})$ have the same
+components; in that case $|S\cap E_k|=\kappa_{k-1}-\kappa_k$ for
+every $k$.
+\end{quote}
+
+\emph{(Lv) implies minimality.} Let $|S|=r$ and assume (Lv). We show by
+induction on $k$ that $(V,S\cap E_{\le k})$ and $(V,E_{\le k})$ have the
+same components; this is clear for $k=0$. If it holds for $k-1$, then
+the components of $(V,S\cap E_{\le k-1})$ are the elements of $V_k$, so
+the components of $(V,S\cap E_{\le k})$ are the unions of the vertex
+sets of the components of the graph $(V_k,S\cap E_k)$. By (Lv) this
+graph has the same components as $G_k$, and their unions are the
+components of $(V,E_{\le k})$. For $k=m$ we get that $(V,S)$ is
+connected; as $|S|=|V|-1$, $S$ is a spanning tree, and it is minimum
+by (Kr).
+
+\emph{Minimality implies (Lv).} Let $S$ be a minimum-cost spanning tree
+and $C$ a component of $G_k$. The union of $V(C)$ is a component of
+$(V,E_{\le k})$, so by (Kr) any two of its vertices are joined by a path
+in $S\cap E_{\le k}$. Replacing every vertex of this path by its class
+in $V_k$ gives a walk in $C$ that uses only edges of $S\cap E_k$, the
+cheaper edges becoming stationary steps. Hence $(V(C),S\cap E(C))$ is
+connected and $|S\cap E(C)|\ge p_C$. Summing over the components of
+$G_k$ and using (Kr),
+\[
+  \kappa_{k-1}-\kappa_k=|S\cap E_k|=\sum_{C}|S\cap E(C)|
+  \ge\sum_{C}p_C=\kappa_{k-1}-\kappa_k .
+\]
+So $|S\cap E(C)|=p_C$ for every $C$, and a connected graph on $V(C)$
+with $p_C$ edges is a spanning tree. This proves (1).
+
+\smallskip\noindent\emph{Step 3: the kernel $K$.}
+By Cauchy--Binet and (1),
+\[
+  \det(MM^{\mathsf T})=\sum_{|S|=r}\det(M_{\bullet S})^2
+  =\sum_{S\ \text{minimum tree}}\ \prod_{e\in S}a_e>0,
+\]
+since the connected graph $G$ has a minimum-cost spanning tree. Thus
+$MM^{\mathsf T}$ is invertible and, by (1) again,
+\[
+  \Pr(T=S)=\frac{\det(M_{\bullet S})^2}{\det(MM^{\mathsf T})}
+  \qquad\text{for every } S\subseteq E \text{ with } |S|=r .
+  \tag{2}
+\]
+Define
+\[
+  K=M^{\mathsf T}(MM^{\mathsf T})^{-1}M\in\mathbb R^{E\times E}.
+\]
+Then $K^{\mathsf T}=K$, $K^2=K$ and
+$\operatorname{tr}K=\operatorname{tr}\bigl((MM^{\mathsf T})^{-1}MM^{\mathsf T}\bigr)=r$.
+A real symmetric idempotent matrix is an orthogonal projection, with
+eigenvalues in $\{0,1\}$, so its rank equals its trace. Hence $K$ is the
+orthogonal projection onto the row space of $M$ and has rank $r$. It is
+computed from $G$ alone: $MM^{\mathsf T}$ is the direct sum of the
+matrices $M^C(M^C)^{\mathsf T}$, and $K$ is the direct sum of the blocks
+$(M^C)^{\mathsf T}\bigl(M^C(M^C)^{\mathsf T}\bigr)^{-1}M^C$, with a zero
+row and column at every loop of a level graph. If $r=0$, then $M$ has no
+rows and $K=0$.
+
+\smallskip\noindent\emph{Step 4: the signed determinant of a mixed event.}
+Let $\Lambda=\operatorname{diag}(\lambda_e)_{e\in E}$ be real. By (2) and
+Cauchy--Binet applied to $(M\Lambda)M^{\mathsf T}$,
+\[
+  \mathbb E\prod_{e\in T}\lambda_e
+  =\sum_{|S|=r}\frac{\det(M_{\bullet S})^2\prod_{e\in S}\lambda_e}{\det(MM^{\mathsf T})}
+  =\frac{\det(M\Lambda M^{\mathsf T})}{\det(MM^{\mathsf T})}
+  =\det(\mathbf 1_{\mathcal N}+XY),
+\]
+where $X=(MM^{\mathsf T})^{-1}M$ and
+$Y=(\Lambda-\mathbf 1_E)M^{\mathsf T}$, because
+$M\Lambda M^{\mathsf T}=MM^{\mathsf T}+M(\Lambda-\mathbf 1_E)M^{\mathsf T}$.
+Evaluating the determinant of
+$\begin{pmatrix}\mathbf 1_{\mathcal N}&-X\\ Y&\mathbf 1_E\end{pmatrix}$
+by each of its two Schur complements gives
+$\det(\mathbf 1_{\mathcal N}+XY)=\det(\mathbf 1_E+YX)$, and
+$YX=(\Lambda-\mathbf 1_E)K$. Hence
+\[
+  \mathbb E\prod_{e\in T}\lambda_e
+  =\det\bigl(\mathbf 1_E+(\Lambda-\mathbf 1_E)K\bigr)
+  \qquad\text{for all real } (\lambda_e)_{e\in E}.
+  \tag{3}
+\]
+Writing $\varepsilon_e$ for the unit row vector of $\mathbb R^E$ at $e$,
+the row at $e$ of the matrix in (3) is
+$\varepsilon_e+(\lambda_e-1)K_{e\bullet}$.
+
+Fix disjoint $I,J\subseteq E$ and put $U=I\cup J$. In (3) set
+$\lambda_e=1$ for $e\in R$ and $\lambda_e=0$ for $e\in J$, and keep
+$\lambda_i$, $i\in I$, free. Both sides are polynomials in
+$(\lambda_i)_{i\in I}$ that agree at all real points, so their
+coefficients agree. On the left we have
+$\sum_{S\cap J=\varnothing}\Pr(T=S)\prod_{i\in S\cap I}\lambda_i$, in
+which the coefficient of $\prod_{i\in I}\lambda_i$ is $\Pr(A_{I,J})$. On
+the right the rows are $\varepsilon_e$ for $e\in R$,
+$\varepsilon_j-K_{j\bullet}$ for $j\in J$, and
+$(\varepsilon_i-K_{i\bullet})+\lambda_iK_{i\bullet}$ for $i\in I$. Since
+a determinant is additive in each row, the coefficient of
+$\prod_{i\in I}\lambda_i$ is the determinant of the matrix with rows
+$K_{i\bullet}$ ($i\in I$), $\varepsilon_j-K_{j\bullet}$ ($j\in J$) and
+$\varepsilon_e$ ($e\in R$). Expanding along the unit rows indexed by $R$
+leaves its $U\times U$ minor. Therefore
+\[
+  \Pr(A_{I,J})
+  =\det\begin{pmatrix}K_{II}&K_{IJ}\\ -K_{JI}&\mathbf 1_J-K_{JJ}\end{pmatrix}
+  =(-1)^{|J|}\det H_{I,J},
+  \qquad H_{I,J}=K_{UU}-D_J,
+  \tag{4}
+\]
+where $D_J$ is the diagonal matrix indexed by $U$ with entry $1$ at each
+$j\in J$ and $0$ at each $i\in I$; the second equality changes the sign
+of the rows in $J$. This is one determinant of order $|I|+|J|$, with no
+expansion over subsets of $J$, and $H_{I,J}$ is symmetric. For
+$J=\varnothing$ and $I=S$, (4) reads $\Pr(S\subseteq T)=\det K_{SS}$,
+which is the lemma; for $U=\varnothing$ both sides are $1$. Edges of
+equal cost need no special treatment. A loop of a level graph has a zero
+row and column in $K$: placed in $I$ it produces a zero row in (4),
+placed in $J$ it produces the row $\varepsilon_j$ and is harmless.
+Parallel edges keep their own rows and columns of $K$: a costlier one
+has a zero row and column, and two of equal cost have proportional rows,
+so that $\det K_{SS}=0$ whenever $S$ contains both.
+
+\smallskip\noindent\emph{Step 5: one block elimination.}
+Fix disjoint $I,J$ and write $H=H_{I,J}$. By (4), $H$ is invertible if
+and only if $\Pr(A_{I,J})>0$. This is exactly when the elimination is
+legitimate: if $\Pr(A_{I,J})>0$ we define
+\[
+  K^{I,J}=K_{RR}-K_{RU}\,H^{-1}K_{UR}\in\mathbb R^{R\times R},
+  \tag{5}
+\]
+the Schur complement of the block $H$ in
+$\begin{pmatrix}H&K_{UR}\\ K_{RU}&K_{RR}\end{pmatrix}$, that is, in $K$
+with $1$ subtracted from the diagonal entries at $J$. If
+$\Pr(A_{I,J})=0$, then $H$ is singular, (5) is undefined, and there is
+no conditional law either. The matrix $K^{I,J}$ is obtained from the
+entries of $K$ by eliminating the queried rows and columns $U$ once, it
+is indexed by the original edges in $R$, and $K^{\varnothing,\varnothing}=K$.
+
+Let $I',J'\subseteq R$ be disjoint and $U'=I'\cup J'$. Since
+$D_{J\cup J'}$ is the direct sum of $D_J$ and $D_{J'}$,
+\[
+  H_{I\cup I',\,J\cup J'}=
+  \begin{pmatrix}H&K_{UU'}\\ K_{U'U}&K_{U'U'}-D_{J'}\end{pmatrix},
+\]
+and the Schur complement of $H$ in this matrix is
+$K_{U'U'}-D_{J'}-K_{U'U}H^{-1}K_{UU'}=K^{I,J}_{U'U'}-D_{J'}$. By the
+Schur determinant formula and (4), applied to both events,
+\[
+  \Pr(A_{I\cup I',\,J\cup J'})
+  =\Pr(A_{I,J})\cdot(-1)^{|J'|}\det\bigl(K^{I,J}_{U'U'}-D_{J'}\bigr).
+  \tag{6}
+\]
+Dividing by $\Pr(A_{I,J})$ shows that, conditionally on $A_{I,J}$, the
+set $T\cap R$ satisfies (4) with $K^{I,J}$ in place of $K$. In
+particular, for $J'=\varnothing$ and $I'=S$,
+\[
+  \Pr\bigl(S\subseteq T\mid A_{I,J}\bigr)=\det K^{I,J}_{SS}
+  \qquad\text{for all } S\subseteq R .
+\]
+
+\smallskip\noindent\emph{Step 6: $K^{I,J}$ is an orthogonal projection of
+rank $r-|I|$.}
+Abbreviate $P=K^{I,J}$, $D=D_J$ and $Z=K_{UR}$, so that
+$K_{RU}=Z^{\mathsf T}$, $K_{UU}=H+D$, $D^2=D$ and
+$P=K_{RR}-Z^{\mathsf T}H^{-1}Z$. Since $K$ and $H$ are symmetric, so is
+$P$. The blocks of $K^2=K$ give
+\[
+  ZZ^{\mathsf T}=K_{UU}-K_{UU}^2,\qquad
+  ZK_{RR}=(\mathbf 1_U-K_{UU})Z,\qquad
+  K_{RR}^2=K_{RR}-Z^{\mathsf T}Z .
+\]
+Expanding $P^2$ and substituting these three relations, together with
+the transpose of the second, we get $P^2=K_{RR}-Z^{\mathsf T}WZ$ with
+\[
+  W=\mathbf 1_U+(\mathbf 1_U-K_{UU})H^{-1}+H^{-1}(\mathbf 1_U-K_{UU})
+    -H^{-1}(K_{UU}-K_{UU}^2)H^{-1}.
+\]
+Using $K_{UU}=H+D$ and $D^2=D$,
+\[
+  HWH=H^2+H(\mathbf 1_U-D-H)+(\mathbf 1_U-D-H)H-(H+D)+(H+D)^2=H,
+\]
+so $W=H^{-1}$ and $P^2=P$. Thus $P$ is an orthogonal projection on
+$\mathbb R^R$, and its rank is its trace. Now
+$ZZ^{\mathsf T}=(H+D)-(H+D)^2=H-H^2-HD-DH$, hence
+\[
+  \operatorname{tr}\bigl(Z^{\mathsf T}H^{-1}Z\bigr)
+  =\operatorname{tr}\bigl(H^{-1}ZZ^{\mathsf T}\bigr)
+  =\operatorname{tr}\bigl(\mathbf 1_U-H-D-H^{-1}DH\bigr)
+  =|U|-\bigl(\operatorname{tr}K_{UU}-|J|\bigr)-2|J|
+  =|I|-\operatorname{tr}K_{UU},
+\]
+and therefore
+\[
+  \operatorname{rank}K^{I,J}=\operatorname{tr}P
+  =\operatorname{tr}K_{RR}+\operatorname{tr}K_{UU}-|I|=r-|I| .
+\]
+Nothing in this computation requires $R\neq\varnothing$. If
+$R=\varnothing$, then $K^{I,J}$ is the empty matrix, the projection of
+rank $0$ on $\mathbb R^{\varnothing}=\{0\}$, its only principal minor is
+the empty one, and the trace identity reads $0=r-|I|$, in agreement with
+the fact that $A_{I,J}$ then forces $T=I$.
+
+Finally, Steps 5 and 6 used only the identity (4) for the law of $T$
+and the facts that $K$ is symmetric and idempotent with trace $r$. By
+(6) and the present step, the conditional law of $T\cap R$ and the
+matrix $K^{I,J}$, with $r-|I|$ in place of $r$, have the same
+properties. So the same arguments apply with $K^{I,J}$ as the current
+kernel, and the routine never returns to the graph.
+\end{proof}

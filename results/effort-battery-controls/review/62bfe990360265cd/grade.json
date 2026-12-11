@@ -1,0 +1,6 @@
+{
+  "math": 2,
+  "structure": 0,
+  "clarity": 1,
+  "reason": "The list and marked-arc rescans do not establish the single-evaluation complexity or handle impossible entry cofactors."
+}

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The determinant on an induced cycle isolates its sign product, and the basis extension and forest gauge reconstruct the law. The complement handles small corank and the Hadamard fixtures give 1/64 and zero. The root-to-vertex path algebra and enumeration of every small-minor value can be compressed."
+}

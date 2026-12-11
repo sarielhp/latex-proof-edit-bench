@@ -1,0 +1,10 @@
+{
+  "requested": [
+    "control",
+    "reference"
+  ],
+  "started_utc": "2026-12-11 18:01:04 UTC",
+  "runner_seconds": 0.0,
+  "gate": "ok",
+  "length_ratio": 2.248407643312102
+}

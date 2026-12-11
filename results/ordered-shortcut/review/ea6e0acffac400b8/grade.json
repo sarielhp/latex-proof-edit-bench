@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The prefix maxima and linear interpolation establish feasibility. The reversed-pair argument explicitly finds a common parameter and correctly clamps the affine crossing to the projection interval. The multi-branch construction of that common parameter and the final restatement as another candidate set obscure an otherwise direct algorithm."
+}

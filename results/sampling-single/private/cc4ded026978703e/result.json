@@ -1,0 +1,11 @@
+{
+  "requested": [
+    "opencode",
+    "litellm/lumen/nemotron-3-super-120b-a12b"
+  ],
+  "started_utc": "2026-12-11 17:35:19 UTC",
+  "executable": "opencode",
+  "runner_seconds": 100.66,
+  "gate": "ok",
+  "length_ratio": 0.3825503355704698
+}

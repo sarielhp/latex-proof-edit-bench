@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The threshold lower bound and triangle inequality recover the actual crossing minimizers even with unequal widths. The finite minimizer lattice and the endpoint bounds cover every real optimum. The last paragraph splits into largest-index, smallest-index and empty cases that could all be replaced by integrating the indicator inclusions; the initial compactness observation is also unnecessary."
+}

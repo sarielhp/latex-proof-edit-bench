@@ -1,0 +1,6 @@
+{
+  "math": 1,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "The conditional-kernel step is wrong. The Schur complement of M must be subtracted: H = K_RR - K_RU M^{-1} K_UR. The submission instead adds it, saying that 'absence switches the sign of the pivot'. But M = K_UU - diag(1_J) already carries the sign change, so adding the term counts it twice. Check with unit parallel edges e, f and J = {e}: here K_ff = 1/2 and M = -1/2. The correct H is 1/2 + 1/2 = 1, while the submitted formula gives 0, so conditional inclusion is wrong. The projection claim also fails on its own terms: symmetry plus trace r-|I| does not imply idempotence. Other gaps: (1) The minimum-tree step (every optimal tree induces spanning trees in each level component, and every combination of local choices is realized) is asserted, not proved. (2) Loops created by contraction, row rank and the unimodularity of tree minors are not addressed. (3) The requirement p > 0 for M to be invertible and for the conditional law to exist is never stated. What survives is a sketch of K, the generating-polynomial idea, and the correct signed formula p = (-1)^{|J|} det M (asserted rather than derived). Structurally it does replace the enumeration with one linear-algebra outline. However, the update routine it proves is false, and terms like 'whitening' are left undefined."
+}

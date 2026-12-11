@@ -1,0 +1,88 @@
+\begin{proof}
+At each distinct cost \(c\), contract the connected components of the
+subgraph of edges of cost strictly less than \(c\). In the resulting
+graph of cost-\(c\) edges, form one block for each connected component
+\(H\). Orient its edges arbitrarily, delete one row from its incidence
+matrix, and multiply each column \(e\) by \(\sqrt{a_e}\). Assemble the
+blocks into a block diagonal matrix \(B\), indexing its columns by the
+original edges. Every loop, including one created by contraction, has
+a zero column, and parallel edges retain distinct columns. A component
+on \(h\) contracted vertices contributes \(h-1\) rows, exactly the
+decrease in the number of components when those vertices merge.
+Summing over cost levels gives \(r=|V|-1\) rows.
+
+By Kruskal's theorem, the minimum spanning trees are precisely the
+unions of one spanning tree from each block. Indeed, after each cost
+level Kruskal's forest spans every component formed so far, and any
+prescribed local trees can be realized by processing their edges first
+within each tie. In a block on \(h\) vertices, a selection of \(h-1\)
+edges that fails to span a tree contains a cycle, so its columns are
+dependent. On a tree the unweighted reduced incidence determinant is
+\(\pm1\), by successively expanding along the row of a leaf other than
+the deleted vertex. Thus \(B\) has full row rank. For \(|F|=r\), write
+\(B_F\) for its columns in \(F\). If the column count differs from the
+row count in any block, some block has too few columns and
+\(\det B_F=0\). Otherwise the determinant factors over blocks, giving
+\[
+ (\det B_F)^2=
+ \begin{cases}
+   \prod_{e\in F}a_e,& F\text{ is a minimum spanning tree},\\
+   0,&\text{otherwise}.
+ \end{cases}
+\]
+
+Set \(Q=(BB^{\mathsf T})^{-1/2}B\) and \(K=Q^{\mathsf T}Q\), using
+empty matrices when \(r=0\). Since \(QQ^{\mathsf T}=\mathrm{Id}_r\),
+\(K\) is the orthogonal projection onto the row space of \(B\) and
+has rank \(r\). Row normalization scales all maximal minors by the
+same factor, and Cauchy--Binet gives
+\(\sum_{|F|=r}(\det Q_F)^2=1\). Hence these squared minors are the
+tree probabilities. For \(Z=\operatorname{diag}(z_e:e\in E)\),
+Cauchy--Binet and Sylvester's identity now give
+\[
+ \mathbb E\prod_{e\in T}(1+z_e)
+ =\det\!\bigl(Q(\mathrm{Id}+Z)Q^{\mathsf T}\bigr)
+ =\det(\mathrm{Id}+ZK).
+\]
+Comparing coefficients of \(\prod_{e\in S}z_e\), by multilinearity
+in the rows on the right, gives \(\Pr(S\subseteq T)=\det K_{SS}\).
+
+Put \(D=I\cup J\), let \(P\) be diagonal on \(D\) with ones on \(J\)
+and zeros on \(I\), and set \(M=K_{DD}-P\). In the generating identity
+set \(z_j=-1\) for \(j\in J\) and extract the coefficient of
+\(\prod_{i\in I}z_i\), retaining the variables on \(R\).
+Each row in \(I\) then contributes its row of \(K\), and each row in
+\(J\) contributes its row of \(\mathrm{Id}-K\). Factoring a minus
+sign from each of the latter rows gives
+\[
+ \mathbb E\!\left[\mathbf 1_{A_{I,J}}
+          \prod_{e\in T\cap R}(1+z_e)\right]
+ =(-1)^{|J|}
+ \det\begin{pmatrix}
+ M & K_{DR}\\
+ Z_R K_{RD} & \mathrm{Id}_R+Z_R K_{RR}
+ \end{pmatrix}.
+\]
+Setting \(Z_R=0\) gives \(\Pr(A_{I,J})=(-1)^{|J|}\det M\).
+Thus elimination on \(M\) is legitimate exactly when the event has
+positive probability. In that case one Schur complement and division
+by the event probability give the conditional generating polynomial
+\[
+ \det(\mathrm{Id}_R+Z_R L),\qquad
+ L=K^{I,J}=K_{RR}-K_{RD}M^{-1}K_{DR}.
+\]
+Row multilinearity again shows that \(\det L_{SS}\) is the conditional
+inclusion probability for every \(S\subseteq R\).
+
+Finally \(L\) is real symmetric. Taking \(Z_R=z\,\mathrm{Id}_R\)
+and using \(|T\cap R|=r-|I|\) on the event gives
+\[
+ \prod_{\lambda\in\operatorname{spec}(L)}(1+z\lambda)
+ =(1+z)^{r-|I|},
+\]
+with eigenvalues counted with multiplicity. Every nonzero eigenvalue
+is therefore \(1\), and the degree gives exactly \(r-|I|\) such
+eigenvalues. By orthogonal diagonalization \(L\) is an orthogonal
+projection of that rank. When \(R\) is empty the same identity has
+degree zero and gives the empty projection.
+\end{proof}

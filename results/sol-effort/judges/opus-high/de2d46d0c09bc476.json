@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive step is the exact layer-cake identity J(x)=Σ_j∫_{c_{j-1}}^{c_j}H_j(A_t(x))dt. It works because the data's threshold set on slab j is exactly B_j. The identity gives the lower bound for every real x and also the almost-everywhere equality condition. Attainment uses the unaltered, independently chosen cuts. Since b=Σ_j d_j 1_{B_j}, the triangle inequality bounds J(Σ_j d_j 1_{S_j}) by Σ_j d_j H_j(S_j) even when the cuts cross and slab widths differ. Within-level submodularity is proved correctly: the vertex terms are modular, and the edge cut is written as a+b−2ab, where the count of 'contains both endpoints' cannot decrease. Together with finiteness, this gives least and greatest minimizers I_j and U_j. For any real optimum y, the equality condition puts almost every threshold set of y between I_j and U_j. Integrating gives the coordinatewise bounds, and both bounding vectors attain the minimum. So both downstream uses are justified. The tables and the cross-level uncrossing are gone, and notation is introduced where it is first used."
+}

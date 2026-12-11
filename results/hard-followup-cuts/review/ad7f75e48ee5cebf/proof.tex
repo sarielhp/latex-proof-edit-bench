@@ -1,0 +1,119 @@
+\begin{proof}
+For $x\in[0,L]^V$ and $t\in[0,L]$, let $U_t(x)=\{v\in V:x_v\ge t\}$,
+so that ${\bf1}_{U_t(x)}(v)={\bf1}_{[0,x_v]}(t)$. For any
+$\alpha,\beta\in[0,L]$, we have
+$\bigl|{\bf1}_{[0,\alpha]}(t)-{\bf1}_{[0,\beta]}(t)\bigr|
+ ={\bf1}_{(\min(\alpha,\beta),\max(\alpha,\beta)]}(t)$
+for all $t\in[0,L]$, and therefore
+\[
+ |\alpha-\beta|
+ =\int_0^L \bigl|{\bf1}_{[0,\alpha]}(t)-{\bf1}_{[0,\beta]}(t)\bigr|\,dt.
+\]
+Fix $x\in[0,L]^V$ and set $X=\{x_v:v\in V\}$. For each
+$j\in\{1,\ldots,m\}$ and every $t\in(c_{j-1},c_j)$, the hypothesis
+$b_v\in\{c_0,\ldots,c_m\}$ implies $b_v\ge t$ if and only if
+$b_v\ge c_j$, so ${\bf1}_{[0,b_v]}(t)={\bf1}_{B_j}(v)$. Moreover,
+since $X$ is finite, $t\mapsto U_t(x)$ is constant on each open
+subinterval of $(c_{j-1},c_j)\setminus X$, so $t\mapsto H_j(U_t(x))$
+is piecewise constant on $(c_{j-1},c_j)$. Applying the integral
+identity to each term of $J(x)$ and splitting $[0,L]$ at
+$c_0,c_1,\ldots,c_m$ gives
+\[
+ J(x)=\sum_{j=1}^m \int_{c_{j-1}}^{c_j} H_j(U_t(x))\,dt.
+\]
+Writing $h_j=\min_{S\subseteq V} H_j(S)$, we have
+$H_j(U_t(x))\ge h_j$ for all $t\in(c_{j-1},c_j)$, and integrating
+over $(c_{j-1},c_j)$ yields the lower bound
+$J(x)\ge\sum_{j=1}^m d_j h_j$.
+
+For the matching upper bound, let $S_1,\ldots,S_m\subseteq V$ be any
+independently chosen minimizers of $H_1,\ldots,H_m$, respectively
+(not necessarily nested), and set
+$x_v=\sum_{j=1}^m d_j{\bf1}_{S_j}(v)$ for $v\in V$. Because $d_j>0$
+and $\sum_{j=1}^m d_j=c_m-c_0=L$, we have $x\in[0,L]^V$. Likewise,
+since $b_v\in\{c_0,\ldots,c_m\}$ and $c_0=0$, if $b_v=c_k$ then
+$\sum_{j=1}^m d_j{\bf1}_{B_j}(v)=\sum_{j=1}^k(c_j-c_{j-1})=c_k-c_0=b_v$.
+By the triangle inequality and $d_j>0$,
+\[
+ |x_u-x_v|
+ =\left|\sum_{j=1}^m d_j\bigl({\bf1}_{S_j}(u)-{\bf1}_{S_j}(v)\bigr)\right|
+ \le\sum_{j=1}^m d_j\bigl|{\bf1}_{S_j}(u)-{\bf1}_{S_j}(v)\bigr|
+\]
+for every $uv\in F$, and
+\[
+ |x_v-b_v|
+ =\left|\sum_{j=1}^m d_j\bigl({\bf1}_{S_j}(v)-{\bf1}_{B_j}(v)\bigr)\right|
+ \le\sum_{j=1}^m d_j\bigl|{\bf1}_{S_j}(v)-{\bf1}_{B_j}(v)\bigr|
+\]
+for every $v\in V$. Multiplying by $w_{uv}\ge0$ and $a_v\ge0$ and
+summing gives
+\[
+ J(x)\le\sum_{j=1}^m d_j H_j(S_j)=\sum_{j=1}^m d_j h_j.
+\]
+Combined with the lower bound, this proves that
+$\min_{x\in[0,L]^V} J(x)=\sum_{j=1}^m d_j h_j$ and that
+$x_v=\sum_{j=1}^m d_j{\bf1}_{S_j}(v)$ minimizes $J$ for any choice
+of optimizing sets $S_1,\ldots,S_m$, regardless of nesting or the
+slab widths $d_j$.
+
+Finally, fix $j\in\{1,\ldots,m\}$ and let
+$\mathcal{M}_j=\{S\subseteq V:H_j(S)=h_j\}$. We check that $H_j$ is
+submodular, i.e.,
+$H_j(S\cup T)+H_j(S\cap T)\le H_j(S)+H_j(T)$ for all
+$S,T\subseteq V$. For each $v\in V$, the unordered pairs
+$\{{\bf1}_{S\cup T}(v),{\bf1}_{S\cap T}(v)\}$ and
+$\{{\bf1}_S(v),{\bf1}_T(v)\}$ coincide, so the vertex terms satisfy
+equality. For each $uv\in F$, write $p={\bf1}_S(u)$, $q={\bf1}_S(v)$,
+$r={\bf1}_T(u)$, and $s={\bf1}_T(v)$ in $\{0,1\}$, so that
+${\bf1}_{S\cup T}(u)=\max(p,r)$, ${\bf1}_{S\cap T}(u)=\min(p,r)$,
+and analogously at $v$. If $p=r$, then $\max(p,r)=\min(p,r)=p=r$ and
+$\{\max(q,s),\min(q,s)\}=\{q,s\}$, whence
+\[
+ |\max(p,r)-\max(q,s)|+|\min(p,r)-\min(q,s)|=|p-q|+|r-s|;
+\]
+the case $q=s$ is symmetric. Otherwise $p\ne r$ and $q\ne s$, so
+$\max(p,r)=\max(q,s)=1$ and $\min(p,r)=\min(q,s)=0$, making the
+left-hand side $0\le|p-q|+|r-s|$. Weighting by $w_{uv}\ge0$ and
+$a_v\ge0$ and summing establishes submodularity of $H_j$. Thus, for
+any $S,T\in\mathcal{M}_j$,
+\[
+ 2h_j\le H_j(S\cup T)+H_j(S\cap T)\le H_j(S)+H_j(T)=2h_j,
+\]
+so $S\cup T,S\cap T\in\mathcal{M}_j$. Since $V$ is finite,
+$\mathcal{M}_j$ is finite and nonempty, and induction shows that
+$S_j^-=\bigcap_{S\in\mathcal{M}_j} S$ and
+$S_j^+=\bigcup_{S\in\mathcal{M}_j} S$ both lie in $\mathcal{M}_j$.
+By the preceding paragraph, the vectors
+$x^-_v=\sum_{j=1}^m d_j{\bf1}_{S_j^-}(v)$ and
+$x^+_v=\sum_{j=1}^m d_j{\bf1}_{S_j^+}(v)$ are minimizers of $J$ in
+$[0,L]^V$.
+
+Now let $x\in[0,L]^V$ be any real minimizer of $J$, and set
+$X=\{x_v:v\in V\}$. From the integral representation we have
+\[
+ \sum_{j=1}^m\int_{c_{j-1}}^{c_j}\bigl(H_j(U_t(x))-h_j\bigr)\,dt
+ =J(x)-\sum_{j=1}^m d_j h_j=0.
+\]
+For each $j\in\{1,\ldots,m\}$, the integrand is nonnegative and is
+constant on each open subinterval of $(c_{j-1},c_j)\setminus X$; it
+must therefore vanish on every such subinterval, so
+$U_t(x)\in\mathcal{M}_j$ for all $t\in(c_{j-1},c_j)\setminus X$.
+Hence $S_j^-\subseteq U_t(x)\subseteq S_j^+$, which gives
+${\bf1}_{S_j^-}(v)\le{\bf1}_{U_t(x)}(v)\le{\bf1}_{S_j^+}(v)$ for
+every $v\in V$ and every $t\in(c_{j-1},c_j)\setminus X$. Integrating
+over $t\in(c_{j-1},c_j)$ (the finitely many excluded points in $X$
+do not change the integral) and summing over $j=1,\ldots,m$ yields
+\[
+ x^-_v
+ =\sum_{j=1}^m d_j{\bf1}_{S_j^-}(v)
+ \le\sum_{j=1}^m\int_{c_{j-1}}^{c_j}{\bf1}_{U_t(x)}(v)\,dt
+ \le\sum_{j=1}^m d_j{\bf1}_{S_j^+}(v)
+ =x^+_v
+\]
+for every $v\in V$. Since
+$\sum_{j=1}^m\int_{c_{j-1}}^{c_j}{\bf1}_{U_t(x)}(v)\,dt
+ =\int_0^L{\bf1}_{[0,x_v]}(t)\,dt=x_v$,
+we conclude that $x^-_v\le x_v\le x^+_v$ for all $v\in V$, so $x^-$
+and $x^+$ are the coordinatewise least and greatest among all real
+minimizers of $J$.
+\end{proof}

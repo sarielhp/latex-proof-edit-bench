@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "Positive cost gaps and an attaining greedy forest identify every optimum; the level minors, signed event, and projection follow. The additional kernel-nullspace characterization is proved using positivity but interrupts the derivation of the requested update and could be cut."
+}

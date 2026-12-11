@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is the thinning comparison, and it is handled correctly. When S_p contains a witness, the proof fixes one witness (the first in a set order) before thinning. Given S_p, that witness survives with probability 2^{-|D|} >= 2^{-b}, and averaging over S_p gives g_c(p/2) >= 2^{-b} g_c(p). The proof never adds up probabilities over separate witnesses, so many singleton witnesses cause no trouble. An empty family gives g = 0, and an empty witness gives a factor of 1, so nothing divides by zero. Witnesses lie outside K_c, so the two events depend on disjoint elements and the visibility probability factors exactly as (1-q)^h g_c(q). The ratio (1-p)/(1-p/2) is less than 1, so h >= k gives the inequality in the correct direction. Nonnegative weights justify both the sum and dropping the |K_c| >= k restriction on the right. Structurally, the subset tables are replaced by one coupling argument. Both sources of loss remain (the 2^b witness-survival factor and the conflict ratio), and the brief's point about charging a cell only once is addressed explicitly. Notation is introduced where it is first used, and the order of inference is easy to follow."
+}

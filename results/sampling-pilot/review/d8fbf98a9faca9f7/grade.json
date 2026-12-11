@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The conflict ratio and exponent direction are correct. Calling thinning standard skips the decisive inference requested in the brief: conditional on a successful first sample, choose one of its witnesses before thinning; the probability that it survives is at least 2^{-b}. Without that step the proof does not explain why multiplicity incurs no cost."
+}

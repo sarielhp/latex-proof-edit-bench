@@ -1,0 +1,60 @@
+Edit the marked proof for the paper's mathematical audience. Use only the supplied context and standard facts at this level.
+Replace the dynamic-program discussion by a direct construction. Complete the implementation argument after the lemma: derive an exact constant-size evaluation of each pair cost, without binary search or a call to an optimization routine. Cover point segments, ties, and endpoints.
+Return just one LaTeX proof environment to replace the marked block. Use the existing preamble.
+Work from this text alone, without tools, external files, or searches.
+
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+
+\begin{document}
+Let $z_0,\ldots,z_n\in\mathbb R^2$, $n\ge1$, be the successive
+vertices of a polygonal chain. Write $q(t)=A+t(B-A)$ for $0\le t\le1$
+and $h_i(t)=\|z_i-q(t)\|^2$. The squared cost $E$ is the least
+possible maximum squared distance between corresponding points when the
+chain and the directed segment are traversed continuously from start to
+finish, in order, with pauses allowed. Set
+\[
+ M_{ij}=\min_{0\le s\le t\le1}\max\{h_i(s),h_j(t)\}.
+\]
+\begin{lemma}\label{lem:shortcut}
+We have $E=\max\bigl(\{h_0(0),h_n(1)\}\cup
+ \{M_{ij}:0\le i\le j\le n\}\bigr)$.
+\end{lemma}
+% BEGIN EDIT
+\begin{proof}
+Fix a squared threshold $u$. Any traversal induces times at which the
+chain visits its successive vertices. Reading the corresponding segment
+parameters gives one feasible ordered pair in the defining triangle
+for each $M_{ij}$, and the endpoints must be matched as stated.
+
+For the converse, define $S_i=\{t\in[0,1]:h_i(t)\le u\}$.
+These are closed intervals by convexity, and they are nonempty if
+$M_{ii}\le u$. A dynamic program stores the set of possible parameters
+at each vertex. At vertex zero only parameter zero is available,
+assuming the endpoint test passes. If the set stored at the preceding
+vertex has minimum $r$, the set at the next interior vertex is its
+interval $S_i$ intersected with $[r,1]$. Indeed every such parameter
+can be reached by moving linearly on the chain edge and linearly between
+the two assigned segment parameters: the difference vectors interpolate
+linearly, and the squared norm is convex. Conversely parameters smaller
+than $r$ cannot follow any preceding choice.
+
+For an interior vertex, writing $\ell_i$ and $u_i$ for the ends of
+$S_i$, the successive minima are thus obtained by starting at zero
+and taking maxima with $\ell_i$. If the first empty state occurs at
+vertex $j$, its upper endpoint $u_j$ is below an earlier minimum.
+That minimum was zero or was attained by some $\ell_i$ with $i<j$.
+The zero case is impossible; the other case excludes any ordered pair
+from $S_i,S_j$, contradicting $M_{ij}\le u$. At the final vertex
+parameter one is available by its endpoint test. This gives a traversal
+of cost at most $u$ and hence the formula.
+\end{proof}
+% END EDIT
+The implementation needs a constant-size list of explicitly computable
+candidate values for each $M_{ij}$. The projections may coincide or
+fall outside the segment, and the two vertices can be at different
+distances from the supporting line.
+
+\end{document}
+

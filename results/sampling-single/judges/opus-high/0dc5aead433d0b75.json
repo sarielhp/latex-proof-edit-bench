@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 2,
+  "reason": "The decisive step is the closed form P_q = q^d(1-q)^h. It holds because D and K are disjoint and the remaining |U|-d-h elements are unconstrained. Dividing at p and p/2 then gives the exact ratio 2^d((1-p)/(1-p/2))^h. The proof explains both exponent replacements correctly: base 2 > 1 with d ≤ b, and base (1-p)/(1-p/2) in (0,1) with h ≥ k, which reverses the inequality. Empty D or K causes no problem, so the math is complete under the stated hypotheses. On structure, the proof drops the two-list comparison but still justifies the product with a binomial sum over the unconstrained elements. This is a leftover of the enumeration the brief asked to avoid; independence alone gives the product directly, so the brief's structural change is only mostly carried out. The text is clear and ready to paste."
+}

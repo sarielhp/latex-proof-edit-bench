@@ -1,0 +1,110 @@
+\begin{proof}
+Let $w_1 < \dots < w_m$ be the distinct edge costs in $E$ (with $m=0$ if $E=\varnothing$). For each $k \in \{1,\dots,m\}$, define $E_{<k}=\{e\in E : w_e < w_k\}$, $E_{\le k}=\{e\in E : w_e \le w_k\}$, and $E_k = E_{\le k} \setminus E_{<k}$. Let $\mathcal C_k$ be the partition of $V$ into the vertex sets of the connected components of $(V,E_{<k})$, and put $\mathcal C_{m+1}=\{V\}$ since $G$ is connected; thus $|\mathcal C_1|=|V|$ and $|\mathcal C_{m+1}|=1$. Let $G_k$ be the multigraph on vertex set $\mathcal C_k$ with edge set $E_k$ obtained by contracting each $C\in\mathcal C_k$ to a single vertex while preserving original edge identities $e\in E_k$ (an edge with both endpoints in the same $C\in\mathcal C_k$, including any loop of $G$, becomes a loop at $C$ in $G_k$, and parallel edges retain their distinct identities). Two vertices of $V$ lie in the same connected component of $(V,E_{\le k})$ if and only if their parts in $\mathcal C_k$ lie in the same connected component of $G_k$, so $G_k$ has $|\mathcal C_{k+1}|$ connected components. Summing over the connected components $H$ of $G_k$ gives $\sum_H (|V(H)|-1) = |\mathcal C_k| - |\mathcal C_{k+1}|$, which telescopes over $k=1,\dots,m$ to
+\[
+\sum_{k=1}^m \sum_H \bigl(|V(H)|-1\bigr) = |V|-1 = r.
+\]
+
+We claim that $F\subseteq E$ is a minimum-cost spanning tree of $G$ if and only if $F\cap E(H)$ is a spanning tree of $H$ for every $k\in\{1,\dots,m\}$ and every connected component $H$ of $G_k$. Indeed, if $F\cap E(H)$ is a spanning tree of every $H$, induction on $k=0,\dots,m$ shows that $F\cap E_{\le k}$ is acyclic in $(V,E_{\le k})$ with connected-component partition $\mathcal C_{k+1}$: contracting $\mathcal C_k$ turns $F\cap E_k$ into a spanning forest of $G_k$, merging $\mathcal C_k$ into $\mathcal C_{k+1}$ without cycles (any cycle in $F\cap E_{\le k}$ not contained in a single $C\in\mathcal C_k$ would project to a cycle or loop in $F\cap E_k$). Hence $F=F\cap E_{\le m}$ is a spanning tree satisfying $|F\cap E_{\le k}| = |V|-|\mathcal C_{k+1}|$ for all $k$. Conversely, for any spanning tree $F$ of $G$ (when $m\ge 1$), $F\cap E_{\le k}$ is a forest in $(V,E_{\le k})$, so $|F\cap E_{\le k}| \le |V|-|\mathcal C_{k+1}|$ for $1\le k\le m$, with equality at $k=m$ since $|F|=r$ and $|\mathcal C_{m+1}|=1$. Summation by parts gives
+\[
+\sum_{e\in F} w_e
+= w_m r - \sum_{k=1}^{m-1} (w_{k+1}-w_k)|F\cap E_{\le k}|
+\ge w_m r - \sum_{k=1}^{m-1} (w_{k+1}-w_k)\bigl(|V|-|\mathcal C_{k+1}|\bigr).
+\]
+By Kruskal's theorem (or by comparison with the spanning trees constructed above), $F$ has minimum cost if and only if equality holds for every $k$, i.e., $|F\cap E_{\le k}| = |V|-|\mathcal C_{k+1}|$ for $1\le k\le m$. Under equality, $F\cap E_{\le k}$ is a forest of maximal size in $(V,E_{\le k})$ and thus has component partition $\mathcal C_{k+1}$ (while $F\cap E_{<k}$ has partition $\mathcal C_k$); contracting $\mathcal C_k$ therefore sends $F\cap E_k$ to an acyclic spanning subgraph of $G_k$ (if $F\cap E_k$ contained a cycle or loop in $G_k$, routing through the trees of $F\cap E_{<k}$ inside visited parts of $\mathcal C_k$ would close a cycle in $F\cap E_{\le k}$), so $F\cap E(H)$ is a spanning tree of every $H$. When $m=0$, $|V|=1$, $r=0$, and $F=\varnothing$ is the unique spanning tree.
+
+For each level $k$ and each component $H$ of $G_k$ with $|V(H)|\ge 2$, orient every $e\in E(H)$ arbitrarily and form $\tilde B_H \in \mathbb R^{V(H)\times E(H)}$ by putting column $e$ to $0$ if $e$ is a loop in $H$, and otherwise setting $(\tilde B_H)_{u,e}=-\sqrt{a_e}$, $(\tilde B_H)_{v,e}=+\sqrt{a_e}$, and all other entries of column $e$ to $0$ when $e$ is oriented from $u$ to $v$. Choose $x_H\in V(H)$ and delete row $x_H$ from $\tilde B_H$ to obtain $B_H$ of size $(|V(H)|-1)\times |E(H)|$. For any $F\subseteq E(H)$ with $|F|=|V(H)|-1$:
+\begin{itemize}
+\item If $F$ is not a spanning tree of $H$, then $F$ contains a cycle of $H$. A loop gives a zero column; for a cycle of length $p\ge 2$ on vertices $u_0,u_1,\dots,u_p=u_0$ with distinct edges $e_1,\dots,e_p\in F$ ($e_i$ between $u_{i-1}$ and $u_i$), let $s_i=+1$ if $e_i$ is oriented from $u_{i-1}$ to $u_i$ and $s_i=-1$ otherwise. Then $\sum_{i=1}^p s_i a_{e_i}^{-1/2}(\tilde B_H)_{:,e_i} = 0$, so the columns of $(B_H)_{:,F}$ are linearly dependent and $\det(B_H)_{:,F}=0$.
+\item If $F$ is a spanning tree of $H$, root $F$ at $x_H$ and order $V(H)\setminus\{x_H\}$ in nonincreasing distance from $x_H$ in $F$, pairing each $u\neq x_H$ with its unique tree edge $e_u\in F$ toward $x_H$. Under this row and column ordering, $(B_H)_{:,F}$ is lower triangular with diagonal entries $\pm\sqrt{a_{e_u}}$, so $\bigl(\det(B_H)_{:,F}\bigr)^2 = \prod_{e\in F} a_e$.
+\end{itemize}
+Assemble the matrices $B_H$ (over all $k$ and all components $H$ of $G_k$ with $|V(H)|\ge 2$) as disjoint diagonal blocks of $B\in\mathbb R^{r\times E}$, with zero columns for all edges in one-vertex components of the graphs $G_k$ (when $r=0$, $B$ is the $0\times |E|$ matrix). For any $F\subseteq E$ with $|F|=r$, if $F$ meets a zero column or if $|F\cap E(H)|\neq |V(H)|-1$ for some block $H$, then since $\sum_H (|V(H)|-1)=r=|F|$, some block $H$ has $|F\cap E(H)| < |V(H)|-1$; its $|V(H)|-1$ rows in $B_{:,F}$ have nonzero entries in strictly fewer than $|V(H)|-1$ columns and are linearly dependent, giving $\det B_{:,F}=0$. Otherwise, grouping columns of $F$ by blocks leaves $(\det B_{:,F})^2$ unchanged and makes $B_{:,F}$ block-diagonal, so
+\[
+(\det B_{:,F})^2 = \prod_H \bigl(\det(B_H)_{:,F\cap E(H)}\bigr)^2 =
+\begin{cases}
+\displaystyle\prod_{e\in F} a_e & \text{if } F\in\mathcal T_{\min},\\[8pt]
+0 & \text{otherwise},
+\end{cases}
+\]
+where $\mathcal T_{\min}$ is the set of minimum-cost spanning trees of $G$ (this also holds for $r=0$, where $F=\varnothing$ is the unique spanning tree and $(\det B_{:,\varnothing})^2 = 1$). Since every $H$ has a spanning tree and $a_e>0$, $\mathcal T_{\min}$ is nonempty and Cauchy--Binet applied to $BB^{\mathsf T}$ yields
+\[
+\det(BB^{\mathsf T}) = \sum_{\substack{F\subseteq E\\ |F|=r}} (\det B_{:,F})^2 = \sum_{F\in\mathcal T_{\min}} \prod_{e\in F} a_e =: Z > 0.
+\]
+Thus $BB^{\mathsf T}$ is symmetric and invertible, and $\operatorname{rank}(BB^{\mathsf T})=r$. Define
+\[
+K := B^{\mathsf T}(BB^{\mathsf T})^{-1}B \in \mathbb R^{E\times E}
+\]
+(interpreted as $0_{E\times E}$ when $r=0$, and empty $0\times 0$ if $E=\varnothing$). Then $K^{\mathsf T}=K$ and $K^2 = B^{\mathsf T}(BB^{\mathsf T})^{-1}(BB^{\mathsf T})(BB^{\mathsf T})^{-1}B = K$, so $K$ is a real symmetric orthogonal projection. Since $BK=B$, we have $r = \operatorname{rank}(BB^{\mathsf T}) \le \operatorname{rank}(B) = \operatorname{rank}(BK) \le \operatorname{rank}(K) \le \operatorname{rank}(B) \le r$, giving $\operatorname{rank}(K)=r$ (which also holds for $r=0$).
+
+Because $\Pr(T=F)=(\det B_{:,F})^2/Z$ for every $F\subseteq E$ of size $r$, for any $U\subseteq E$ and any $x\in\mathbb R^E$ supported on $U$ ($x_e=0$ for $e\notin U$), setting $D(x)=\mathrm{Id}_E + \operatorname{diag}(x)$ gives $(BD(x))_{:,F} = B_{:,F}\operatorname{diag}(1+x_e : e\in F)$ and hence, by Cauchy--Binet,
+\[
+\mathbb E\!\left[\prod_{e\in T}(1+x_e)\right]
+= \sum_{\substack{F\subseteq E\\ |F|=r}} \frac{(\det B_{:,F})^2}{Z} \prod_{e\in F}(1+x_e)
+= \frac{\det\bigl((BD(x))B^{\mathsf T}\bigr)}{\det(BB^{\mathsf T})}.
+\]
+Since $BD(x)B^{\mathsf T} = BB^{\mathsf T} + B_{:,U}\operatorname{diag}(x_U)B_{:,U}^{\mathsf T}$, factoring out $BB^{\mathsf T}$ on the left and applying Sylvester's determinant identity ($\det(\mathrm{Id}_r + XY) = \det(\mathrm{Id}_U + YX)$ with $X=(BB^{\mathsf T})^{-1}B_{:,U}$ and $Y=\operatorname{diag}(x_U)B_{:,U}^{\mathsf T}$) yields
+\[
+\mathbb E\!\left[\prod_{e\in T}(1+x_e)\right]
+= \det\bigl(\mathrm{Id}_r + (BB^{\mathsf T})^{-1}B_{:,U}\operatorname{diag}(x_U)B_{:,U}^{\mathsf T}\bigr)
+= \det\bigl(\mathrm{Id}_U + \operatorname{diag}(x_U)K_{UU}\bigr).
+\]
+
+Now let $I,J\subseteq E$ be disjoint and set $U=I\cup J$ (ordering $U=I\sqcup J$ with $I$ before $J$, which only conjugates $\mathrm{Id}_U+\operatorname{diag}(x_U)K_{UU}$ by a permutation matrix). Choose $x_e=\lambda\in\mathbb R$ for $e\in I$, $x_e=-1$ for $e\in J$, and $x_e=0$ for $e\in R$. Then $\prod_{e\in T}(1+x_e)$ vanishes whenever $T\cap J\neq\varnothing$ and equals $(1+\lambda)^{|T\cap I|}$ when $T\cap J=\varnothing$, so
+\[
+\sum_{\substack{F\subseteq E\setminus J\\ |F|=r}} \Pr(T=F)\,(1+\lambda)^{|F\cap I|}
+= \det\begin{pmatrix}
+\mathrm{Id}_I + \lambda K_{II} & \lambda K_{IJ}\\
+-K_{JI} & \mathrm{Id}_J - K_{JJ}
+\end{pmatrix}.
+\]
+Both sides are polynomials in $\lambda$ of degree at most $|I|$. On the left-hand side, $(1+\lambda)^{|F\cap I|}$ has $\lambda^{|I|}$-coefficient $1$ if $I\subseteq F$ and $0$ otherwise, so the coefficient of $\lambda^{|I|}$ is $\Pr(A_{I,J})$. On the right-hand side, $\lambda$ appears only in the $|I|$ rows of the $I$-block, so multilinearity in those rows gives the signed mixed-event determinant
+\[
+\Pr(A_{I,J})
+= \det\begin{pmatrix}
+K_{II} & K_{IJ}\\
+-K_{JI} & \mathrm{Id}_J - K_{JJ}
+\end{pmatrix}
+= (-1)^{|J|} \det\begin{pmatrix}
+K_{II} & K_{IJ}\\
+K_{JI} & K_{JJ} - \mathrm{Id}_J
+\end{pmatrix},
+\]
+where the second equality negates the $|J|$ rows of the $J$-block. In particular, setting $I=S$ and $J=\varnothing$ gives $\Pr(S\subseteq T)=\det K_{SS}$ for all $S\subseteq E$, proving the lemma.
+
+To establish the update routine, set
+\[
+N := \begin{pmatrix}
+K_{II} & K_{IJ}\\
+K_{JI} & K_{JJ} - \mathrm{Id}_J
+\end{pmatrix}\in\mathbb R^{U\times U},
+\qquad
+K_{RU} := \begin{pmatrix} K_{RI} & K_{RJ} \end{pmatrix},
+\qquad
+K_{UR} := \begin{pmatrix} K_{IR}\\ K_{JR} \end{pmatrix} = K_{RU}^{\mathsf T}.
+\]
+Because $\Pr(A_{I,J}) = (-1)^{|J|}\det N$, the pivot block $N$ is invertible---so block elimination on $U$ is legitimate---if and only if $\Pr(A_{I,J})>0$ (equivalently, since $a_e>0$ for all $e$, there exists a minimum-cost spanning tree containing $I$ and disjoint from $J$). Assume $\Pr(A_{I,J})>0$, and define the conditional kernel on $R$ by the single Schur complement
+\[
+K^{I,J} := K_{RR} - K_{RU} N^{-1} K_{UR} \in \mathbb R^{R\times R}
+\]
+(which is the empty $0\times 0$ matrix when $R=\varnothing$, and $K$ when $U=\varnothing$). For any $S\subseteq R$, $I\cup S$ and $J$ are disjoint; permuting the $S$- and $J$-blocks simultaneously in both rows and columns preserves the determinant, so applying the mixed-event formula to $(I\cup S,J)$ and the Schur complement identity gives
+\[
+\Pr(A_{I\cup S,J})
+= (-1)^{|J|}\det\begin{pmatrix}
+K_{II} & K_{IJ} & K_{IS}\\
+K_{JI} & K_{JJ}-\mathrm{Id}_J & K_{JS}\\
+K_{SI} & K_{SJ} & K_{SS}
+\end{pmatrix}
+= (-1)^{|J|}(\det N)\det\bigl(K_{SS} - K_{SU} N^{-1} K_{US}\bigr)
+= \Pr(A_{I,J})\det\bigl((K^{I,J})_{SS}\bigr).
+\]
+Dividing by $\Pr(A_{I,J})>0$ yields $\Pr(S\subseteq T \mid A_{I,J}) = \det\bigl((K^{I,J})_{SS}\bigr)$ for all $S\subseteq R$ (including $S=\varnothing$, where both sides equal $1$).
+
+Finally, we verify that $K^{I,J}$ is an orthogonal projection of rank $r-|I|$ on $R$. When $R=\varnothing$, $K^{I,J}$ is the $0\times 0$ orthogonal projection of rank $0$, while $\Pr(A_{I,J})>0$ implies there exists $T\in A_{I,J}$, forcing $I\subseteq T\subseteq E\setminus J = I$ and hence $r-|I| = |T|-|I| = 0$. Suppose now $R\neq\varnothing$. Symmetry of $K$ and $N$ gives $(K^{I,J})^{\mathsf T} = K^{I,J}$. Given $\xi\in\mathbb R^R$, put $y=(y_I,y_J)^{\mathsf T} := -N^{-1}K_{UR}\xi \in \mathbb R^U$, $\hat y := (y_I,y_J,\xi)^{\mathsf T}\in\mathbb R^E$ (ordered as $I\sqcup J\sqcup R$), and $z := K\hat y$. The relation $Ny + K_{UR}\xi = 0$ gives $z_I = 0$ and $z_J = y_J$, while $z_R = K_{RR}\xi + K_{RU}y = K^{I,J}\xi =: \eta$, so $z = (0,y_J,\eta)^{\mathsf T}$. Since $K^2=K$, we have $Kz = K^2\hat y = K\hat y = z$. The $I$- and $J$-blocks of $Kz=z$ read $N(0,y_J)^{\mathsf T} = -K_{UR}\eta$, whence $(0,y_J)^{\mathsf T} = -N^{-1}K_{UR}\eta$; substituting into the $R$-block of $Kz=z$ gives $K^{I,J}\eta = K_{RR}\eta + K_{RU}(0,y_J)^{\mathsf T} = \eta$. Thus $(K^{I,J})^2 = K^{I,J}$, so $K^{I,J}$ is an orthogonal projection on $\mathbb R^R$. Because a real symmetric idempotent matrix has eigenvalues in $\{0,1\}$, its rank equals its trace; using $(K^{I,J})_{ee} = \Pr(e\in T\mid A_{I,J})$ for $e\in R$ and $|T\cap R| = |T|-|I| = r-|I|$ everywhere on $A_{I,J}$, we obtain
+\[
+\operatorname{rank}(K^{I,J})
+= \operatorname{tr}(K^{I,J})
+= \sum_{e\in R} (K^{I,J})_{ee}
+= \sum_{e\in R} \Pr(e\in T \mid A_{I,J})
+= \mathbb E\bigl[|T\cap R| \mid A_{I,J}\bigr]
+= r - |I|. \qedhere
+\]
+\end{proof}

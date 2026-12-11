@@ -1,0 +1,113 @@
+\begin{proof}
+For each distinct cost $\lambda$, contract the components of the graph
+formed by all edges of cost strictly less than $\lambda$, and retain
+the edges of cost $\lambda$ with their original identities. In each
+connected component of this level graph, orient the nonloop edges,
+delete one row from the incidence matrix, and multiply the column of
+edge $e$ by $\sqrt{a_e}$. Use zero columns for loops, including edges
+that become loops after contraction. Assemble the resulting matrices
+on disjoint row and column blocks into a matrix $B$ indexed by $E$
+in its columns.
+
+To see which selections this construction represents, let
+$\lambda_1<\cdots<\lambda_m$ be the distinct costs, let $c_i$ be the
+number of components formed by the edges of cost at most $\lambda_i$,
+and put $c_0=|V|$. For a spanning tree $U$, let $p_i(U)$ count its
+edges of cost at most $\lambda_i$. Then
+$p_i(U)\le |V|-c_i$, and Kruskal's algorithm attains all these bounds
+simultaneously. Since, for $m\ge 1$,
+\[
+  \sum_{e\in U}w_e
+  =\lambda_m r-\sum_{i=1}^{m-1}
+       (\lambda_{i+1}-\lambda_i)p_i(U),
+\]
+every minimum tree attains all the bounds, including the last one,
+which holds for every spanning tree. At each threshold its prefix
+therefore spans each component of the threshold graph. Contracting
+the preceding prefix shows that its edges at the current level form
+a spanning tree in each component of the level graph. Conversely,
+any such local choices can be combined. In increasing cost order,
+each local tree joins the preceding components without a cycle and
+spans the corresponding new component, so the combined tree attains
+all the prefix bounds. This allows arbitrary ties and keeps parallel
+edges distinct. When there are no edges, connectedness gives the
+empty tree and the construction has no blocks.
+
+The blocks at level $\lambda_i$ have $c_{i-1}-c_i$ rows altogether,
+so $B$ has $r$ rows. In a reduced incidence block, a square selection
+of the required number of columns has determinant zero if it
+contains a cycle, by column dependence, or is disconnected, by
+summing the rows of a component that avoids the deleted row. For a
+tree the unweighted determinant is $\pm1$, by expanding successively
+at leaves other than the deleted vertex. A maximal minor of $B$
+can be nonzero only if it takes the required number of columns from
+each block. Consequently, for $|U|=r$, $\det(B_U)^2$ equals
+$\prod_{e\in U}a_e$ on minimum trees and is zero otherwise.
+In particular, $B$ has full row rank. Set
+\[
+  Q=(BB^{\mathsf T})^{-1/2}B,\qquad
+  K=Q^{\mathsf T}Q=B^{\mathsf T}(BB^{\mathsf T})^{-1}B,
+\]
+with the empty-row convention when $r=0$. Since
+$QQ^{\mathsf T}=\mathrm{Id}_r$, $K$ is a real symmetric projection
+of rank $r$. Cauchy--Binet gives $\sum_{|U|=r}\det(Q_U)^2=1$,
+and row normalization multiplies all squared maximal minors by
+the same factor. Thus $\Pr(T=U)=\det(Q_U)^2$ for $|U|=r$.
+
+For $Z=\operatorname{diag}(z_e:e\in E)$, Cauchy--Binet and
+Sylvester's identity give
+\[
+  \mathbb E\prod_{e\in T}(1+z_e)
+  =\det\bigl(Q(\mathrm{Id}_E+Z)Q^{\mathsf T}\bigr)
+  =\det(\mathrm{Id}_E+KZ).
+\]
+By multilinearity in the columns, the coefficient of
+$\prod_{e\in S}z_e$ on the right is $\det K_{SS}$. On the left it
+is $\Pr(S\subseteq T)$.
+
+Now put $D=I\cup J$, and let $P_J$ be the diagonal matrix on $D$
+with ones on $J$ and zeros on $I$. Write $M=K_{DD}-P_J$.
+In the generating identity set $z_j=-1$ for $j\in J$, take the
+coefficient of $\prod_{i\in I}z_i$, and leave $z_e$ free on $R$.
+On the determinant side this selects the $K$ column at each
+$i\in I$. At each $j\in J$ the column is the identity column
+minus the $K$ column. Pulling out its minus sign and ordering rows
+and columns as $D,R$ gives
+\[
+  \mathbb E\left[\mathbf 1_{A_{I,J}}
+             \prod_{e\in T\cap R}(1+z_e)\right]
+  =(-1)^{|J|}
+    \det\begin{pmatrix}
+      M & K_{DR}Z_R\\
+      K_{RD} & \mathrm{Id}_R+K_{RR}Z_R
+    \end{pmatrix},
+  \qquad Z_R=\operatorname{diag}(z_e:e\in R).
+\]
+Setting $Z_R=0$ yields the signed mixed-event determinant
+$\Pr(A_{I,J})=(-1)^{|J|}\det M$. Thus elimination with pivot
+block $M$ is legitimate exactly when the event has positive
+probability, equivalently when $M$ is invertible. For $D=\varnothing$
+the elimination is vacuous. In the positive-probability case, a
+single Schur complement followed by division by the event
+probability gives
+\[
+  \mathbb E\left[\prod_{e\in T\cap R}(1+z_e)
+                    \,\middle|\, A_{I,J}\right]
+   =\det(\mathrm{Id}_R+K^{I,J}Z_R),\qquad
+  K^{I,J}=K_{RR}-K_{RD}M^{-1}K_{DR}.
+\]
+Taking coefficients gives every conditional inclusion probability
+as the corresponding principal minor.
+
+The conditional kernel is symmetric because $M$ is symmetric.
+Given $A_{I,J}$, exactly $r-|I|$ edges of $T$ lie in $R$.
+Setting every $z_e$ on $R$ equal to $t$ therefore gives
+\[
+  \det(\mathrm{Id}_R+tK^{I,J})=(1+t)^{r-|I|}.
+\]
+By the spectral theorem the determinant on the left is the product
+of $1+t\mu$ over the eigenvalues $\mu$ of $K^{I,J}$. Its nonzero
+eigenvalues are consequently all $1$, with multiplicity $r-|I|$.
+Hence $K^{I,J}$ is an orthogonal projection of rank $r-|I|$,
+including rank zero when $R$ is empty.
+\end{proof}

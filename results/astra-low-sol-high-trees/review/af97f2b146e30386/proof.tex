@@ -1,0 +1,121 @@
+\begin{proof}
+Let \(c_1<\cdots<c_m\) be the distinct costs, let \(E_\ell\) be the
+set of edges of cost at most \(c_\ell\), and put \(E_0=\varnothing\).
+Write \(b_\ell\) for the number of components of \((V,E_\ell)\).
+Every spanning tree \(T\) satisfies
+\[
+ |T\cap E_\ell|\le |V|-b_\ell.
+\]
+Kruskal's algorithm attains equality at every level, since the edges
+it has accepted by that level form a spanning forest of
+\((V,E_\ell)\). For \(m\ge 1\),
+\[
+ \sum_{e\in T}w_e
+ =c_m r-\sum_{\ell=1}^{m-1}
+       (c_{\ell+1}-c_\ell)|T\cap E_\ell|.
+\]
+All the coefficients in the sum are positive, and the bound at the
+last level is attained by every spanning tree. Thus a tree is minimum
+exactly when its edges span each component at every cost prefix. If
+\(m=0\), the prefix condition is vacuous and the empty tree is the
+unique spanning tree.
+
+At level \(\ell\), contract the components of \((V,E_{\ell-1})\)
+and retain every edge of cost \(c_\ell\) with its original identity.
+A minimum tree induces a spanning tree in each connected component
+of this level graph. Indeed, its cheaper edges already form a tree
+in each contracted component, and contraction preserves the forest
+property and the connectivity at the current prefix. Conversely,
+choosing a spanning tree in each level component joins the cheaper
+trees into a spanning forest of \((V,E_\ell)\). Induction over the
+levels gives a spanning tree satisfying all the prefix conditions.
+
+For every level component, orient its edges, delete one row from its
+incidence matrix, and multiply each edge column by \(\sqrt{a_e}\).
+Assemble the resulting matrices into a block matrix \(B\) with
+disjoint row and column blocks, indexed in its columns by \(E\).
+Loops, including those created by contraction, have zero columns.
+The unweighted reduced incidence minor of a spanning tree has
+determinant \(\pm1\), by successively expanding along a leaf row
+other than the deleted row. A selection of the same size that fails
+to be a tree contains a cycle, whose columns are dependent. This
+includes a loop and a cycle of two parallel edges. A square minor
+using all rows of \(B\) can be nonzero only when each block supplies
+as many columns as it has rows. Thus \(B\) has
+\(\sum_{\ell=1}^m(b_{\ell-1}-b_\ell)=r\) rows, and its maximal
+minors have squares \(\prod_{e\in T}a_e\) on minimum trees and zero
+on all other \(r\)-edge sets. In particular, \(B\) has full row rank.
+
+Set
+\[
+ Q=(BB^{\mathsf T})^{-1/2}B,\qquad
+ K=Q^{\mathsf T}Q=B^{\mathsf T}(BB^{\mathsf T})^{-1}B,
+\]
+with the inverse understood on the zero-dimensional row space when
+\(r=0\). Since \(QQ^{\mathsf T}=\mathrm{Id}_r\), \(K\) is a real
+symmetric projection of rank \(r\). Row normalization multiplies
+all maximal minors by the same factor. Cauchy--Binet gives
+\(\sum_{|S|=r}\det(Q_S)^2=1\), where \(Q_S\) denotes the columns
+indexed by \(S\). Hence \(\Pr(T=S)=\det(Q_S)^2\) for \(|S|=r\).
+
+For \(D=\operatorname{diag}(t_e:e\in E)\), Cauchy--Binet and
+Sylvester's determinant identity now give
+\[
+ \mathbb E\prod_{e\in T}(1+t_e)
+ =\det\bigl(Q(\mathrm{Id}_E+D)Q^{\mathsf T}\bigr)
+ =\det(\mathrm{Id}_E+KD).
+\]
+The coefficient of \(\prod_{e\in S}t_e\) on the left is
+\(\Pr(S\subseteq T)\). On the right, column multilinearity selects
+the columns of \(K\) on \(S\) and identity columns elsewhere, so
+the coefficient is \(\det K_{SS}\).
+
+For a mixed query, put \(F=I\cup J\) and let \(P_J\) be the
+diagonal projection on the coordinates \(J\) within \(F\). Set
+\(M=K_{FF}-P_J\) and \(D_R=\operatorname{diag}(t_e:e\in R)\).
+In the generating identity set \(t_j=-1\) for \(j\in J\) and take
+the coefficient of \(\prod_{i\in I}t_i\) in the variables on \(I\).
+On the left this gives
+\(\mathbb E[\mathbf{1}_{A_{I,J}}\prod_{e\in T\cap R}(1+t_e)]\).
+On the right it selects the columns of \(K\) on \(I\) and the
+columns of \(\mathrm{Id}_E-K\) on \(J\). Negating the latter
+columns and ordering rows and columns by \(F,R\) yields
+\[
+ \mathbb E\!\left[\mathbf{1}_{A_{I,J}}
+                  \prod_{e\in T\cap R}(1+t_e)\right]
+ =(-1)^{|J|}
+  \det\begin{pmatrix}
+      M & K_{FR}D_R\\
+      K_{RF} & \mathrm{Id}_R+K_{RR}D_R
+  \end{pmatrix}.
+\]
+Setting \(D_R=0\) gives the signed mixed-event determinant
+\[
+ \Pr(A_{I,J})=(-1)^{|J|}\det M.
+\]
+Elimination of the block \(M\) is legitimate exactly when \(M\) is
+invertible, equivalently when \(\Pr(A_{I,J})>0\). For such an
+event, taking the Schur complement and dividing by the event
+probability gives
+\[
+ \mathbb E\!\left[\prod_{e\in T\cap R}(1+t_e)\,\middle|\,A_{I,J}\right]
+ =\det(\mathrm{Id}_R+K^{I,J}D_R),
+ \qquad
+ K^{I,J}=K_{RR}-K_{RF}M^{-1}K_{FR}.
+\]
+Comparing coefficients gives each conditional inclusion probability
+\(\Pr(S\subseteq T\mid A_{I,J})=\det K^{I,J}_{SS}\) for \(S\subseteq R\).
+
+The Schur complement \(K^{I,J}\) is real symmetric. On the
+conditioning event, \(|T\cap R|=r-|I|\), so setting every remaining
+variable equal to \(t\) gives
+\[
+ \det(\mathrm{Id}_R+tK^{I,J})=(1+t)^{r-|I|}.
+\]
+By the spectral theorem, each nonzero eigenvalue contributes a
+linear factor to the left-hand side. The identity forces all those
+eigenvalues to be \(1\) and their number to be \(r-|I|\).
+Thus \(K^{I,J}\) is an orthogonal projection of that rank. When
+\(R=\varnothing\), a positive-probability event forces \(|I|=r\),
+and the empty kernel has rank zero.
+\end{proof}

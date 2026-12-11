@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Splitting by the sign of the net change gives the intersection from old and new threshold lengths, while the insert-before-remove peak supplies the closed section. Minimum-relative bins and lazy shifts prove the signed-update and complexity claims."
+}

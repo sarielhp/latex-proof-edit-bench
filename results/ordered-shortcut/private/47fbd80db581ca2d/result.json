@@ -1,0 +1,12 @@
+{
+  "requested": [
+    "opencode",
+    "opencode-go/muse-ember-1.1-free",
+    "max"
+  ],
+  "started_utc": "2026-12-11 17:19:24 UTC",
+  "executable": "opencode",
+  "runner_seconds": 96.41,
+  "gate": "ok",
+  "length_ratio": 2.77734375
+}

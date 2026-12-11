@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The matching expansion isolates a chordless cycle's sign. A triangle-basis extension and forest switching recover the full law in b-d probes. The singleton trace and complement probabilities rule out n<8; the eight-label projections have identical reports but opposite cycle signs and the displayed 1/64 versus zero minor."
+}

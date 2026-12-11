@@ -1,0 +1,105 @@
+\begin{proof}
+Let $c_1<\cdots<c_m$ be the distinct edge costs and let $E_i$ be
+the set of edges of cost at most $c_i$, with $E_0=\varnothing$.
+Write $n_i$ for the number of components of $(V,E_i)$. For any
+spanning tree $U$, the forest $U\cap E_i$ has at most $|V|-n_i$
+edges. A tree $U_*$ produced by Kruskal attains all these bounds,
+since after processing $E_i$ its forest spans every component of
+$(V,E_i)$. Summation by parts gives
+\[
+\sum_{e\in U}w_e-\sum_{e\in U_*}w_e
+=\sum_{i=1}^{m-1}(c_{i+1}-c_i)
+ \bigl(|U_*\cap E_i|-|U\cap E_i|\bigr).
+\]
+Thus $U$ is minimum exactly when it attains all the bounds, including
+the final bound, which every spanning tree attains.
+
+At level $i$, contract the components of $(V,E_{i-1})$ and consider
+the edges of cost $c_i$. Discard loops in this graph and retain each
+parallel edge with its original identity. For a minimum tree, the
+cheaper edges span the contracted components, so its edges at level
+$i$ form a forest in the contracted graph. Equality at level $i$
+makes this forest a spanning tree in each component of the level
+graph. Conversely, any choice of these local trees extends the forest
+from the previous level to a forest spanning the components of
+$(V,E_i)$. Induction gives a spanning tree attaining all the bounds.
+
+In each component of each level graph, orient the edges arbitrarily,
+delete one row from the incidence matrix, and multiply column $e$ by
+$\sqrt{a_e}$. Assemble the resulting matrices in disjoint row and
+column blocks of a matrix $B$ indexed by the original edges, with zero
+columns for discarded loops. Level $i$ contributes $n_{i-1}-n_i$ rows,
+so $B$ has $r$ rows. For a set $U$ of $r$ columns, the determinant
+vanishes if a zero column is selected or a block receives fewer
+columns than rows. Otherwise each block receives exactly as many
+columns as rows. A cyclic selection has dependent incidence columns,
+and a tree has reduced incidence determinant $\pm1$ before scaling,
+by expanding successively along leaf rows other than the deleted row.
+Consequently
+\[
+(\det B_{:,U})^2=
+\begin{cases}
+\displaystyle\prod_{e\in U}a_e,& U\text{ is a minimum spanning tree},\\
+0,&\text{otherwise}.
+\end{cases}
+\]
+In particular, $B$ has full row rank. Put
+$Q=(BB^{\mathsf T})^{-1/2}B$ and $K=Q^{\mathsf T}Q$, using the
+zero-row matrix $Q$ when $r=0$. Since $QQ^{\mathsf T}=\operatorname{Id}_r$,
+$K$ is a real symmetric projection of rank $r$. Row normalization
+multiplies all squared maximal minors by the same factor, and
+Cauchy--Binet makes their sum one. Thus
+$\Pr(T=U)=(\det Q_{:,U})^2$ for $|U|=r$.
+
+By Cauchy--Binet and Sylvester's determinant identity,
+\[
+F(z):=\mathbb E\prod_{e\in T}z_e
+=\det\bigl(Q\operatorname{diag}(z)Q^{\mathsf T}\bigr)
+=\det\bigl(\operatorname{Id}_E+\operatorname{diag}(z-1)K\bigr).
+\]
+In $F(1+t)$ the coefficient of $\prod_{e\in S}t_e$ is
+$\Pr(S\subseteq T)$. In the determinant this coefficient uses the rows
+of $K$ on $S$ and identity rows elsewhere, so it is $\det K_{SS}$.
+
+For the mixed query put $D=I\cup J$, let $P_J$ be diagonal on $D$ with
+entries one on $J$ and zero on $I$, and set $M=K_{DD}-P_J$. Set
+$z_e=0$ on $J$ and extract the coefficient of $\prod_{e\in I}z_e$
+from $F(z)$. By row multilinearity this takes the rows of $K$ on $I$
+and the rows of $\operatorname{Id}_E-K$ on $J$. Factoring out a minus
+sign from each row on $J$ and ordering rows and columns as $D,R$ gives,
+with $Z=\operatorname{diag}(z_e-1:e\in R)$,
+\[
+\mathbb E\!\left[\mathbf 1_{A_{I,J}}\prod_{e\in T\cap R}z_e\right]
+=(-1)^{|J|}
+\det\begin{pmatrix}
+M & K_{DR}\\
+ZK_{RD} & \operatorname{Id}_R+ZK_{RR}
+\end{pmatrix}.
+\]
+Setting $Z=0$ gives $\Pr(A_{I,J})=(-1)^{|J|}\det M$. Elimination
+with the block $M$ is therefore legitimate exactly when
+$\Pr(A_{I,J})>0$, with the empty block understood as invertible.
+For such an event, taking the Schur complement of $M$ and dividing
+by the event probability gives
+\[
+\mathbb E\!\left[\prod_{e\in T\cap R}z_e\ \middle|\ A_{I,J}\right]
+=\det\bigl(\operatorname{Id}_R+ZK^{I,J}\bigr),
+\qquad
+K^{I,J}=K_{RR}-K_{RD}M^{-1}K_{DR}.
+\]
+The same coefficient comparison gives
+$\Pr(S\subseteq T\mid A_{I,J})=\det K^{I,J}_{SS}$ for every
+$S\subseteq R$.
+
+The matrix $K^{I,J}$ is symmetric since $M$ and $K$ are symmetric.
+On $A_{I,J}$ the set $T\cap R$ has exactly $r-|I|$ edges. Taking
+$z_e=1+t$ for all $e\in R$ gives
+\[
+\det\bigl(\operatorname{Id}_R+tK^{I,J}\bigr)=(1+t)^{r-|I|}.
+\]
+Each nonzero eigenvalue $\lambda$ contributes a factor $1+t\lambda$,
+so every nonzero eigenvalue is one and there are exactly $r-|I|$ of
+them. Thus $K^{I,J}$ is an orthogonal projection of the required rank.
+If $R=\varnothing$, positivity forces $r=|I|$, and the empty matrix is
+the rank-zero projection.
+\end{proof}

@@ -1,0 +1,241 @@
+\begin{proof}
+Write $n=|V|$, so $r=n-1$. For a matrix $M$ indexed by edges and for
+$X,Y\subseteq E$, $M_{XY}$ is the submatrix with rows $X$ and columns $Y$.
+For the $r\times E$ matrix $N$ below, $N_X$ is its submatrix on the
+columns $X$. Every index is an original edge, so parallel edges are
+different indices. Principal minors do not depend on how $E$ is ordered.
+For $X\subseteq E$, $\Delta_X$ is the diagonal $E\times E$ matrix with
+$(\Delta_X)_{ee}=1$ for $e\in X$ and $0$ otherwise. Put
+$\alpha(S)=\prod_{e\in S}a_e$. A set of edges is \emph{acyclic} if it
+contains no cycle; a loop and a pair of parallel edges count as cycles.
+Let $\mathcal T$ be the set of minimum-cost spanning trees. It is
+nonempty because $G$ is finite and connected, so
+$Z=\sum_{S\in\mathcal T}\alpha(S)>0$ and
+$\Pr(T=S)=\alpha(S)\,\mathbf 1[S\in\mathcal T]/Z$ for every $S\subseteq E$.
+
+\smallskip\noindent\emph{Step 1: cost levels and minimum trees.}
+Let $c_1<\dots<c_m$ be the distinct values of $w$. Put
+$E_k=\{e:w_e=c_k\}$, $F_k=E_1\cup\dots\cup E_k$ and $F_0=\varnothing$.
+Let $\mathcal P_k$ be the partition of $V$ into the vertex sets of the
+components of $(V,F_k)$, and put $\kappa_k=|\mathcal P_k|$,
+$\rho_k=n-\kappa_k$ and $r_k=\kappa_{k-1}-\kappa_k=\rho_k-\rho_{k-1}$.
+Then $\kappa_0=n$, $\kappa_m=1$ and $\sum_k r_k=r$. (If $E=\varnothing$,
+then $m=0$, $n=1$, $r=0$, every matrix below is empty and every claim is
+trivial.) We use the standard facts about forests: if $X\subseteq F$ is
+acyclic, then $|X|=n-c(V,X)\le n-c(V,F)$, where $c$ counts components.
+Equality holds iff $(V,X)$ and $(V,F)$ have the same components, and
+every acyclic subset of $F$ extends to an acyclic subset of $F$ with
+equality.
+
+(a) Let $T'$ be a spanning tree and put $s_k=|T'\cap F_k|$. Then
+$s_0=0$, $s_m=r$ and $s_k\le\rho_k$. Summation by parts gives
+\[
+  w(T')=\sum_{k=1}^m c_k(s_k-s_{k-1})
+  =c_m r-\sum_{k=1}^{m-1}(c_{k+1}-c_k)\,s_k
+  \;\ge\; c_m r-\sum_{k=1}^{m-1}(c_{k+1}-c_k)\,\rho_k .
+\]
+Every $c_{k+1}-c_k$ is positive, so equality holds iff $s_k=\rho_k$ for
+all $k$. Equality is attained (this is Kruskal's theorem). Take
+$X_1\subseteq\dots\subseteq X_m$, where $X_k$ is an acyclic subset of
+$F_k$ with $\rho_k$ edges obtained by extending $X_{k-1}$. Then $X_m$ is
+a spanning tree because $\kappa_m=1$, and $|X_m\cap F_k|=\rho_k$.
+Hence
+\[
+  T'\in\mathcal T \iff |T'\cap F_k|=\rho_k\ \text{for all }k .
+\]
+In particular $|T'\cap E_k|=r_k$ for $T'\in\mathcal T$, and
+$T'\cap F_k$ then has the same components as $F_k$.
+
+(b) The \emph{level graph} $G_k$ has vertex set $\mathcal P_{k-1}$ and
+edge set $E_k$. An edge $e\in E_k$ with endpoints $u,v$ joins the
+classes of $u$ and of $v$, and it keeps its identity $e$. It is a loop
+of $G_k$ iff $u$ and $v$ lie in the same class of $\mathcal P_{k-1}$.
+This covers both original loops and edges that close a cycle with
+strictly cheaper edges. Parallel edges stay distinct. Two vertices of $V$
+are joined in $(V,F_k)$ iff their classes are joined in $G_k$, because
+edges of $F_{k-1}$ never leave a class. Hence $G_k$ has $\kappa_{k-1}$
+vertices and $\kappa_k$ components.
+
+\emph{Claim 1.} $S\in\mathcal T$ iff, for every $k$, $|S\cap E_k|=r_k$
+and $S\cap E_k$ is acyclic in $G_k$.
+
+($\Leftarrow$) We have $|S|=\sum_k r_k=r$ and
+$|S\cap F_k|=\rho_k$. Suppose $S$ contains a cycle $C$, and let $k$ be
+the largest level with $C\cap E_k\ne\varnothing$. Then $C\subseteq F_k$.
+Map each vertex of $C$ to its class in $\mathcal P_{k-1}$. Edges of
+$C\cap F_{k-1}$ stay inside a class, so the edges of $C\cap E_k$, taken
+in cyclic order, form a nonempty closed trail in $G_k$. Its edge set has
+only even degrees (a loop counts twice), so it is not a forest. This
+contradicts the acyclicity of $S\cap E_k$ in $G_k$. So $S$ is acyclic
+with $n-1$ edges, hence a spanning tree, and $S\in\mathcal T$ by (a).
+
+($\Rightarrow$) By (a), $|S\cap E_k|=r_k$, and $S\cap F_{k-1}$ connects
+every class of $\mathcal P_{k-1}$. Suppose $S\cap E_k$ contains a cycle
+of $G_k$. Such a cycle consists of distinct classes $P_1,\dots,P_p$
+($p\ge1$) and distinct edges $f_1,\dots,f_p\in S\cap E_k$, where $f_i$
+joins $y_i\in P_i$ to $x_{i+1}\in P_{i+1}$ and $P_{p+1}=P_1$. Join $x_i$
+to $y_i$ by a path $\pi_i$ in $S\cap F_{k-1}$. The closed walk
+$\pi_1f_1\pi_2f_2\cdots\pi_pf_p$ lies in $S$ and uses $f_1$ exactly
+once. So the endpoints of $f_1$ are joined in $S\setminus\{f_1\}$, and
+$S$ contains a cycle, which is impossible.
+
+\smallskip\noindent\emph{Step 2: the kernel.}
+In $G_k$, orient every non-loop edge $e$ from a tail $u_e$ to a head
+$v_e$. In each component of $G_k$ choose one \emph{root} class, and let
+$\mathcal Q_k\subseteq\mathcal P_{k-1}$ be the set of non-root classes,
+so $|\mathcal Q_k|=r_k$. The reduced incidence matrix $M_k$ has rows
+$\mathcal Q_k$ and columns $E_k$, with
+$(M_k)_{P,e}=\mathbf 1[v_e\in P]-\mathbf 1[u_e\in P]$ for non-loops and
+a zero column for every loop of $G_k$. We use the standard fact behind
+the matrix-tree theorem:
+
+$(\star)$ for $X\subseteq E_k$ with $|X|=r_k$,
+$\det (M_k)_{\mathcal Q_k X}=\pm1$ if $X$ is acyclic in $G_k$, and $0$
+otherwise.
+
+Proof of $(\star)$. Suppose $X$ contains a cycle. A loop gives a zero
+column. Otherwise, sum the columns of a closed path, each with sign $+1$
+or $-1$ according to the direction of traversal. This sum vanishes
+already in the full incidence matrix, so the columns are dependent.
+Now suppose $X$ is acyclic. It has $r_k$ edges, so its components
+coincide with those of $G_k$, and each contains exactly one root. If
+$X\ne\varnothing$, some tree of $X$ has a leaf $\ell$ that is not a
+root. Its row has the single nonzero entry $\pm1$, in the column of its
+pendant edge $g$. Expanding along this row leaves the same situation for
+$X\setminus\{g\}$ on the classes other than $\ell$. Induction ends at the
+empty determinant.
+
+Define the $r\times E$ matrix $N$ with rows
+$\{(k,P):1\le k\le m,\ P\in\mathcal Q_k\}$ by
+\[
+  N_{(k,P),e}=\sqrt{a_e}\,(M_k)_{P,e}\quad(e\in E_k),\qquad
+  N_{(k,P),e}=0\quad(e\notin E_k),
+\]
+and set
+\[
+  K=N^{\mathsf T}(NN^{\mathsf T})^{-1}N .
+\]
+We justify the inverse below. Any choice of orientations and roots
+works. The column of $e$ in $N$ is zero exactly when $e$ is a loop of
+its level graph.
+
+Let $|S|=r$. The $r_k$ rows of level $k$ vanish outside $E_k$. If
+$|S\cap E_k|<r_k$ for some $k$, these rows of $N_S$ are dependent and
+$\det N_S=0$. Otherwise $|S\cap E_k|=r_k$ for all $k$, because the
+totals agree. Ordering $S$ level by level, $N_S$ is then block diagonal
+with blocks $(M_k)_{\mathcal Q_k,S\cap E_k}\operatorname{diag}(\sqrt{a_e})$.
+By $(\star)$ and Claim 1,
+\begin{equation}\label{eq:minors}
+  (\det N_S)^2=\alpha(S)\,\mathbf 1[S\in\mathcal T]\qquad(|S|=r).
+\end{equation}
+For a diagonal $E\times E$ matrix $D=\operatorname{diag}(d_e)$,
+Cauchy--Binet applied to $(ND)N^{\mathsf T}$ together with
+\eqref{eq:minors} gives
+\begin{equation}\label{eq:CB}
+  \det(NDN^{\mathsf T})
+  =\sum_{|S|=r}(\det N_S)^2\prod_{e\in S}d_e
+  =\sum_{S\in\mathcal T}\alpha(S)\prod_{e\in S}d_e .
+\end{equation}
+With $D=\mathrm{Id}$ this gives $\det(NN^{\mathsf T})=Z>0$. So
+$\Pi=(NN^{\mathsf T})^{-1}$ exists and $K$ is well defined. $K$ is real
+symmetric, and
+$K^2=N^{\mathsf T}\Pi(NN^{\mathsf T})\Pi N=K$, so $K$ is an orthogonal
+projection. Its rank is
+$\operatorname{tr}K=\operatorname{tr}(\Pi NN^{\mathsf T})=r$. Its range
+is the row space of $N$, because $KN^{\mathsf T}=N^{\mathsf T}$.
+Equivalently, $K=Q^{\mathsf T}Q$ where
+$Q=(NN^{\mathsf T})^{-1/2}N$ has orthonormal rows.
+
+\smallskip\noindent\emph{Step 3: the signed mixed-event determinant.}
+Let $I,J\subseteq E$ be disjoint and $U=I\cup J$. We show
+\begin{equation}\label{eq:query}
+  \Pr(A_{I,J})=(-1)^{|J|}\det\bigl(K_{UU}-(\Delta_J)_{UU}\bigr)
+  =\det\bigl[\,K_{eU}\ (e\in I);\ \ \mathbf 1_e-K_{eU}\ (e\in J)\,\bigr].
+\end{equation}
+In the last matrix, row $e$ is $K_{eU}$ for $e\in I$ and
+$\mathbf 1_e-K_{eU}$ for $e\in J$. The two forms differ by negating the
+$|J|$ rows indexed by $J$.
+
+Fix $t\in\mathbb R$ and let $D_t$ be diagonal with $d_e=t$ on $I$,
+$d_e=0$ on $J$ and $d_e=1$ on $R$. Then
+$ND_tN^{\mathsf T}=NN^{\mathsf T}+N_U\widetilde E_tN_U^{\mathsf T}$,
+where $\widetilde E_t$ is diagonal on $U$ with entries $t-1$ on $I$ and
+$-1$ on $J$. Sylvester's identity
+$\det(\mathrm{Id}_r+AB)=\det(\mathrm{Id}_U+BA)$, applied with
+$A=\Pi N_U$ and $B=\widetilde E_tN_U^{\mathsf T}$, gives
+\[
+  \det(ND_tN^{\mathsf T})
+  =Z\det\bigl(\mathrm{Id}_U+\widetilde E_t\,N_U^{\mathsf T}\Pi N_U\bigr)
+  =Z\det\bigl(\mathrm{Id}_U+\widetilde E_tK_{UU}\bigr).
+\]
+By \eqref{eq:CB}, the left side equals
+$Z\sum_{S\in\mathcal T,\,S\cap J=\varnothing}\Pr(T=S)\,t^{|S\cap I|}$.
+This is a polynomial of degree at most $|I|$, and its coefficient of
+$t^{|I|}$ is $Z\Pr(A_{I,J})$. On the right, row $e\in J$ is
+$\mathbf 1_e-K_{eU}$, and row $e\in I$ is
+$(\mathbf 1_e-K_{eU})+tK_{eU}$. By multilinearity in the rows, the
+coefficient of $t^{|I|}$ is the last determinant in \eqref{eq:query}.
+Two polynomials that agree for all real $t$ have equal coefficients,
+which proves \eqref{eq:query}.
+
+The case $J=\varnothing$, $I=S$ gives $\Pr(S\subseteq T)=\det K_{SS}$
+for every $S\subseteq E$. This proves the lemma, and the minor vanishes
+when $|S|>r$. The query $\Pr(A_{I,J})$ costs one determinant of order
+$|I|+|J|$.
+
+\smallskip\noindent\emph{Step 4: the conditional kernel and the update
+identities.}
+Put $B=K_{UU}-(\Delta_J)_{UU}$. By \eqref{eq:query},
+$\det B=(-1)^{|J|}\Pr(A_{I,J})$. Block elimination of $U$ is therefore
+legitimate (that is, $B$ is invertible) \emph{exactly when}
+$\Pr(A_{I,J})>0$. This always holds for $U=\varnothing$, and then
+$B$ is empty. In that case define
+\[
+  K^{I,J}=K_{RR}-K_{RU}\,B^{-1}K_{UR}.
+\]
+This is the Schur complement of the block on $U$ in $K-\Delta_J$, since
+$\Delta_J$ vanishes off $U\times U$. If $R=\varnothing$, $K^{I,J}$ is the
+empty matrix. $K^{I,J}$ is real symmetric, because $K$ and $B$ are.
+
+Let $I',J'\subseteq R$ be disjoint and $U'=I'\cup J'$. Take the
+principal block $C$ of $K-\Delta_{J\cup J'}$ on $U\cup U'$, with $U$
+first. Its blocks are $B$, $K_{UU'}$, $K_{U'U}$ and
+$K_{U'U'}-(\Delta_{J'})_{U'U'}$. The Schur determinant formula gives
+$\det C=\det B\cdot\det\bigl(K^{I,J}_{U'U'}-(\Delta_{J'})_{U'U'}\bigr)$.
+Now apply \eqref{eq:query} to $(I\cup I',J\cup J')$ and to $(I,J)$, use
+$A_{I\cup I',J\cup J'}=A_{I,J}\cap A_{I',J'}$, and divide:
+\begin{equation}\label{eq:update}
+  \Pr(A_{I',J'}\mid A_{I,J})
+  =(-1)^{|J'|}\det\bigl(K^{I,J}_{U'U'}-(\Delta_{J'})_{U'U'}\bigr),
+  \qquad
+  \Pr(S\subseteq T\mid A_{I,J})=\det K^{I,J}_{SS}\ \ (S\subseteq R).
+\end{equation}
+Suppose also $\Pr(A_{I\cup I',J\cup J'})>0$. Then by
+\eqref{eq:update} the pivot block for eliminating $U'$ from
+$K^{I,J}-(\Delta_{J'})_{RR}$ is invertible. The quotient formula for
+Schur complements, applied to $K-\Delta_{J\cup J'}$, then gives
+$(K^{I,J})^{I',J'}=K^{I\cup I',J\cup J'}$. This works because the
+complement of $U$ in $K-\Delta_{J\cup J'}$ is
+$K^{I,J}-(\Delta_{J'})_{RR}$. All of this uses only entries of $K$; the
+graph is never rebuilt.
+
+Finally, $L=K^{I,J}$ is an orthogonal projection of rank $r-|I|$ on
+$R$. On $A_{I,J}$, $T=I\cup(T\cap R)$ and
+$|T\cap R|=r-|I|=:k$. Expanding the characteristic polynomial into
+principal minors and using \eqref{eq:update} gives
+\[
+  \det(x\,\mathrm{Id}_R+L)
+  =\sum_{S\subseteq R}x^{|R|-|S|}\det L_{SS}
+  =\mathbb E\Bigl[\sum_{S\subseteq T\cap R}x^{|R|-|S|}\Bigm|A_{I,J}\Bigr]
+  =x^{|R|-k}(1+x)^{k}.
+\]
+So the real symmetric matrix $L$ has eigenvalue $1$ with multiplicity
+$k$ and eigenvalue $0$ with multiplicity $|R|-k$. By the spectral
+theorem, $L^2=L$ and $\operatorname{rank}L=\operatorname{tr}L=r-|I|$.
+If $R=\varnothing$, the event forces $T=I$, so $|I|=r$, and the empty
+matrix is the projection of rank $0=r-|I|$.
+
+Ties are handled through the levels $E_k$. Loops of $G$, and edges that
+become loops of their level graph, give zero columns of $N$ and so
+probability $0$. Parallel edges stay separate indices throughout.
+\end{proof}

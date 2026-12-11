@@ -1,0 +1,36 @@
+\begin{proof}
+Fix $c\in\mathcal C$ with $h=|K_c|\ge k$. Couple a $p$-sample $S$
+with a $(p/2)$-sample $T$ by retaining each element of $S$ independently
+with probability $1/2$.
+
+Whenever $c$ is visible in $S$, choose one witness $D\subseteq S$
+according to a fixed ordering of $\mathcal D_c$. Conditional on $S$,
+the probability that every element of $D$ survives in $T$ is
+$2^{-|D|}\ge 2^{-b}$. Since $T\subseteq S$, the conflict set remains
+avoided. Thus
+\[
+ \Pr(c\text{ visible in }T\mid S)
+ \ge 2^{-b}
+\]
+whenever $c$ is visible in $S$. Only one witness is chosen for each
+visible configuration, regardless of how many witnesses it has.
+
+The conflict and witness events involve disjoint sets, so the coupling
+also gives
+\[
+ \Pr(c\text{ visible in }T)
+ \ge 2^{-b}
+ \left(\frac{1-p/2}{1-p}\right)^h
+ \Pr(c\text{ visible in }S).
+\]
+Consequently,
+\[
+ \Pr(c\text{ visible in }S)
+ \le 2^b
+ \left(\frac{1-p}{1-p/2}\right)^k
+ \Pr(c\text{ visible in }T),
+\]
+because $h\ge k$ and the ratio is at most $1$. Multiplying by $w_c$
+and summing over all $c$ with $|K_c|\ge k$, then including the remaining
+nonnegative terms on the right, proves the lemma.
+\end{proof}

@@ -1,0 +1,128 @@
+\begin{proof}
+Parametrize the chain by $P\colon[0,n]\to\mathbb R^2$, where
+$P(\sigma)=z_{k-1}+(\sigma-k+1)(z_k-z_{k-1})$ for
+$\sigma\in[k-1,k]$. A traversal is a pair of continuous, nondecreasing
+surjections $\alpha\colon[0,1]\to[0,n]$ and $\beta\colon[0,1]\to[0,1]$.
+Its cost is $\max_{\tau\in[0,1]}\|P(\alpha(\tau))-q(\beta(\tau))\|^2$,
+and $E$ is the infimum of these costs. Let $u$ denote the right-hand
+side of the claimed formula. Each $h_i$ is continuous and convex,
+because it is the squared norm of an affine function of $t$. Hence
+\begin{equation}\label{eq:between}
+ h_i(y)\le\max\{h_i(a),h_i(b)\}\qquad\text{whenever $y$ lies between $a$ and $b$.}
+\end{equation}
+Since $q$ is affine, $q((1-\lambda)a+\lambda b)=(1-\lambda)q(a)+\lambda q(b)$.
+Each minimum defining $M_{ij}$ is attained, because the function is
+continuous on a compact triangle.
+
+\emph{Lower bound.} Fix a traversal of cost $c$. Since $\alpha$ and $\beta$
+are nondecreasing surjections, we have $\alpha(0)=0$, $\alpha(1)=n$,
+$\beta(0)=0$ and $\beta(1)=1$. Put $\tau_0=0$ and $\tau_n=1$. For $0<i<n$
+let $\tau_i=\min\alpha^{-1}(i)$; this set is nonempty and closed. If
+$0<i<j<n$ and $\tau_j<\tau_i$, then $j=\alpha(\tau_j)\le\alpha(\tau_i)=i$,
+which is impossible. Hence $\tau_0\le\tau_1\le\dots\le\tau_n$. The
+parameters $s_i=\beta(\tau_i)$ satisfy $0=s_0\le s_1\le\dots\le s_n=1$, and
+$h_i(s_i)=\|P(\alpha(\tau_i))-q(\beta(\tau_i))\|^2\le c$. Thus
+$h_0(0)\le c$ and $h_n(1)\le c$. For $i\le j$ the pair $(s_i,s_j)$ is
+feasible for $M_{ij}$, so $M_{ij}\le c$. Therefore $u\le c$, and so $u\le E$.
+
+\emph{Upper bound.} Let $S_i=\{t\in[0,1]:h_i(t)\le u\}$. By continuity and
+convexity, $S_i$ is a closed interval (possibly empty). Let $1\le i\le n-1$.
+A minimizing pair $s\le t$ for $M_{ii}\le u$ satisfies $h_i(s)\le u$, so
+$S_i\neq\emptyset$; write $S_i=[\ell_i,r_i]$. Define
+\[
+ t_0=0,\qquad t_i=\max\{\ell_1,\dots,\ell_i\}\quad(1\le i\le n-1),\qquad t_n=1 .
+\]
+Clearly $0=t_0\le t_1\le\dots\le t_{n-1}\le t_n=1$. We claim $h_i(t_i)\le u$
+for every $i$. For $i=0$ and $i=n$ this is $h_0(0)\le u$ and
+$h_n(1)\le u$. For $1\le i\le n-1$ we have $t_i=\ell_k$ for some
+$1\le k\le i$. Choose $s\le t$ attaining $M_{ki}\le u$. Then $s\in S_k$ and
+$t\in S_i$, so $\ell_k\le s\le t\le r_i$. Together with $\ell_i\le t_i$
+this gives $t_i\in S_i$.
+
+Now let $\alpha(\tau)=n\tau$. Let $\beta$ be piecewise linear with
+$\beta(k/n)=t_k$; it is continuous and nondecreasing, with $\beta(0)=0$
+and $\beta(1)=1$. Take $\tau\in[(k-1)/n,k/n]$ and set
+$\lambda=n\tau-k+1\in[0,1]$. Then
+\[
+ P(\alpha(\tau))-q(\beta(\tau))
+ =(1-\lambda)\bigl(z_{k-1}-q(t_{k-1})\bigr)+\lambda\bigl(z_k-q(t_k)\bigr).
+\]
+By convexity of the squared norm, its squared length is at most
+$\max\{h_{k-1}(t_{k-1}),h_k(t_k)\}\le u$. So this traversal has cost at
+most $u$, and $E\le u$. Hence $E=u$, and the infimum is attained.
+
+\emph{Evaluating $M_{ij}$.} Suppose first that $A=B$, so the segment is a
+point. Then every $h_i$ is the constant $\|z_i-A\|^2$, and directly
+$M_{ij}=\max\{\|z_i-A\|^2,\|z_j-A\|^2\}$.
+
+Now let $A\neq B$. Put $d=B-A$ and $L=\|d\|^2>0$. Then
+\[
+ h_i(t)=\|z_i-A\|^2-2t\langle z_i-A,d\rangle+t^2L .
+\]
+This is a parabola with vertex at $p_i=\langle z_i-A,d\rangle/L$. Let
+$c_i=\min\{1,\max\{0,p_i\}\}$. This is the point of $[0,1]$ closest to
+$p_i$, so $c_i$ minimizes $h_i$ on $[0,1]$; put $m_i=h_i(c_i)$. Taking
+$b=c_i$ in \eqref{eq:between} gives
+\begin{equation}\label{eq:towardmin}
+ h_i(y)\le h_i(a)\qquad\text{whenever $y$ lies between $a$ and $c_i$.}
+\end{equation}
+
+\emph{Case $c_i\le c_j$.} We have $\max\{h_i(s),h_j(t)\}\ge\max\{m_i,m_j\}$
+for every feasible pair, and the pair $(c_i,c_j)$ is feasible and gives
+equality. Hence $M_{ij}=\max\{m_i,m_j\}$. In particular $M_{ii}=m_i$.
+
+\emph{Case $c_j<c_i$.} Clamping to $[0,1]$ is nondecreasing, so $p_j<p_i$.
+Hence $w=\langle z_i-z_j,d\rangle=L(p_i-p_j)>0$. Define
+\[
+ x^*=\frac{\|z_i-A\|^2-\|z_j-A\|^2}{2w},\qquad
+ \bar x=\min\bigl\{c_i,\max\{c_j,x^*\}\bigr\}.
+\]
+We claim that $M_{ij}=\max\{h_i(\bar x),h_j(\bar x)\}$.
+
+First, the minimum may be taken over $s=t\in[c_j,c_i]$. Given feasible
+$s\le t$, let $x=\min\{c_i,\max\{c_j,s\}\}\in[c_j,c_i]$. This $x$ is the
+point of $[c_j,c_i]$ nearest to $s$, so it lies between $s$ and $c_i$.
+By \eqref{eq:towardmin}, $h_i(x)\le h_i(s)$. If $x>c_j$, then
+$x=\min\{c_i,s\}\le s\le t$, so $x\in[c_j,t]$. This also holds trivially
+if $x=c_j$. So by \eqref{eq:towardmin}, $h_j(x)\le h_j(t)$. Therefore
+$M_{ij}=\min_{x\in[c_j,c_i]}g(x)$, where $g=\max\{h_i,h_j\}$.
+
+Second, let $c_j\le x\le y\le c_i$. Then $y$ lies between $x$ and $c_i$,
+and $x$ lies between $y$ and $c_j$. By \eqref{eq:towardmin}, $h_i$ is
+nonincreasing and $h_j$ is nondecreasing on $[c_j,c_i]$. The quadratic
+terms cancel in the difference:
+\[
+ h_i(x)-h_j(x)=\|z_i-A\|^2-\|z_j-A\|^2-2xw=2w(x^*-x).
+\]
+So $h_i\ge h_j$ for $x\le x^*$ and $h_i\le h_j$ for $x\ge x^*$. Now let
+$x\in[c_j,c_i]$.
+\begin{itemize}
+\item If $x<\bar x$, then $\bar x>c_j$, so $\bar x\le x^*$. Hence
+ $g(\bar x)=h_i(\bar x)\le h_i(x)\le g(x)$.
+\item If $x>\bar x$, then $\bar x<c_i$, so $\bar x\ge x^*$. Hence
+ $g(\bar x)=h_j(\bar x)\le h_j(x)\le g(x)$.
+\end{itemize}
+Thus $M_{ij}=g(\bar x)$, as claimed. Geometrically, $q(x^*)$ is the
+point of the supporting line that is equidistant from $z_i$ and $z_j$.
+The formula does not assume that $z_i$ and $z_j$ are at equal distance
+from that line. If they are not, $x^*$ differs from $(p_i+p_j)/2$.
+
+\emph{Degenerate configurations.} The formulas cover them as follows.
+\begin{itemize}
+\item Coincident vertices or equal projections give $c_i=c_j$ and fall
+ under the first case.
+\item So do two projections clamped to the same end of the segment.
+\item The division by $w$ happens only when $w>0$.
+\item If $x^*$ lies at or beyond an end of $[c_j,c_i]$, the clamp gives
+ $\bar x=c_i$ or $\bar x=c_j$. The value is then $m_i$ or $m_j$,
+ respectively, by the sign of $h_i-h_j$ there. This covers ties
+ $h_i(\bar x)=h_j(\bar x)$, which the argument uses only through
+ non-strict inequalities.
+\item The endpoint terms $h_0(0)$ and $h_n(1)$ are direct evaluations.
+\end{itemize}
+
+Each $M_{ij}$ therefore takes a constant number of comparisons,
+inner products and divisions. No square roots, search or optimization
+routine are needed, and the result is exact in rational arithmetic.
+By the formula just proved, $E$ follows in $O(n^2)$ such evaluations.
+\end{proof}

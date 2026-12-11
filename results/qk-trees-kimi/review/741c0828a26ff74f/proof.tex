@@ -1,0 +1,134 @@
+\begin{proof}
+For each edge cost \(c\), contract the connected components formed by all
+edges of cost strictly less than \(c\).  Let \(G_c\) be the graph whose
+edges are the original edges of cost \(c\) joining distinct contracted
+components.  In each connected component \(\Gamma\) of \(G_c\), orient the
+edges arbitrarily, delete one row of its oriented incidence matrix, and
+multiply the column indexed by \(e\) by \(\sqrt{a_e}\).  Let \(B\) be the
+direct sum of these matrices, with disjoint row and column blocks; edges
+not occurring in any such component, including all loops, receive zero
+columns.  Different parallel edges retain different columns.  Each reduced
+incidence matrix has full row rank, so \(BB^{\mathsf T}\) is positive
+definite.  Put
+\[
+Q=(BB^{\mathsf T})^{-1/2}B,\qquad
+K=Q^{\mathsf T}Q=B^{\mathsf T}(BB^{\mathsf T})^{-1}B .
+\]
+The choices of orientations and deleted rows do not affect \(K\).
+Kruskal's theorem shows that \(B\) has \(r\) rows: precisely, the minimum
+spanning trees are obtained by choosing, independently at every cost
+level, a spanning tree of every component \(\Gamma\).  This also treats
+all edges tied at a cost simultaneously.  Consequently
+\(QQ^{\mathsf T}=I_r\), and \(K\) is an orthogonal projection of rank \(r\).
+
+For \(F\subseteq E\) with \(|F|=r\), a full minor of \(B\) vanishes unless
+\(F\) chooses a spanning tree in every component \(\Gamma\).  On such a
+selection, each reduced incidence minor has absolute value \(1\), and hence
+\[
+(\det B_{\cdot F})^2=
+\begin{cases}
+\prod_{e\in F}a_e,&F\text{ is a minimum spanning tree},\\
+0,&\text{otherwise}.
+\end{cases}
+\]
+Thus Cauchy--Binet gives
+\[
+Z:=\det(BB^{\mathsf T})
+=\sum_{F\text{ minimum spanning tree}}\ \prod_{e\in F}a_e,
+\qquad
+(\det Q_{\cdot F})^2=\frac{(\det B_{\cdot F})^2}{Z}.
+\]
+In particular, \(\Pr(T=F)=(\det Q_{\cdot F})^2\).  Since \(QQ^{\mathsf
+T}=I_r\), Cauchy--Binet together with Laplace expansion yields, for every
+\(S\) with \(|S|\le r\),
+\[
+\det K_{SS}
+=\sum_{\substack{|F|=r\\S\subseteq F}}(\det Q_{\cdot F})^2
+=\Pr(S\subseteq T).
+\]
+Both sides vanish when \(|S|>r\), proving the containment formula.
+
+Now fix disjoint \(I,J\), put \(W=I\cup J\), and define
+\[
+H_{I,J}=
+\begin{pmatrix}
+K_{II}&K_{IJ}\\
+K_{JI}&K_{JJ}-I_J
+\end{pmatrix}.
+\]
+Expanding this determinant by multilinearity and using inclusion--exclusion
+over the edges of \(J\) gives
+\[
+\begin{aligned}
+(-1)^{|J|}\det H_{I,J}
+&=\sum_{L\subseteq J}(-1)^{|L|}
+       \det K_{I\cup L,\,I\cup L}  \\
+&=\sum_{L\subseteq J}(-1)^{|L|}\Pr(I\cup L\subseteq T)
+=\Pr(A_{I,J}).
+\end{aligned}
+\]
+Equivalently, the signed mixed-event determinant is
+\[
+\Pr(A_{I,J})=
+\det\begin{pmatrix}
+K_{II}&K_{IJ}\\
+-K_{JI}&I_J-K_{JJ}
+\end{pmatrix}.
+\]
+Because this probability is nonnegative, \(H_{I,J}\) is invertible exactly
+when \(\Pr(A_{I,J})>0\); this is precisely the condition under which the
+following block elimination is legitimate.
+
+Assume therefore that \(p:=\Pr(A_{I,J})>0\), and define on \(R\)
+\[
+K^{I,J}:=K_{RR}-K_{RW}H_{I,J}^{-1}K_{WR}.
+\]
+This matrix is symmetric because \(H_{I,J}\) is symmetric.  To derive its
+minors, take \(S\subseteq R\).  Ordering \(I\cup S\cup J\) as \(W,S\), we
+have
+\[
+H_{I\cup S,J}=
+\begin{pmatrix}
+H_{I,J}&K_{WS}\\
+K_{SW}&K_{SS}
+\end{pmatrix}.
+\]
+Applying the mixed-event formula to \(I\cup S,J\), followed by the Schur
+determinant identity, gives
+\[
+\begin{aligned}
+\Pr(A_{I,J},\ S\subseteq T)
+&=(-1)^{|J|}\det H_{I\cup S,J}\\
+&=(-1)^{|J|}\det H_{I,J}\,
+ \det\!\left(K_{SS}-K_{SW}H_{I,J}^{-1}K_{WS}\right)
+=p\,\det K^{I,J}_{SS}.
+\end{aligned}
+\]
+Hence
+\[
+\boxed{\ \Pr(S\subseteq T\mid A_{I,J})=\det K^{I,J}_{SS}\ }
+\qquad(S\subseteq R).
+\]
+
+It remains to identify \(K^{I,J}\).  Its principal minors are probabilities,
+so they are nonnegative, and therefore \(K^{I,J}\succeq0\).  Furthermore,
+inclusion--exclusion and the displayed identity give
+\[
+\det(I_R-K^{I,J})_{SS}
+=\sum_{U\subseteq S}(-1)^{|U|}\det K^{I,J}_{UU}
+=\Pr(T\cap S=\varnothing\mid A_{I,J}),
+\]
+so \(I_R-K^{I,J}\succeq0\) as well.  Thus every eigenvalue of \(K^{I,J}\)
+lies in \([0,1]\).  Conditional on \(A_{I,J}\), exactly \(r-|I|\) tree edges
+lie in \(R\), whence
+\[
+\operatorname{tr}K^{I,J}
+=\sum_{e\in R}\Pr(e\in T\mid A_{I,J})=r-|I|.
+\]
+All principal minors of order greater than \(r-|I|\) vanish, so the rank is
+at most \(r-|I|\).  Since the trace of a symmetric matrix with eigenvalues
+in \([0,1]\) is at most its rank, the rank equals \(r-|I|\), and all nonzero
+eigenvalues equal \(1\).  Therefore \(K^{I,J}\) is an orthogonal projection
+of rank \(r-|I|\).  The empty-matrix conventions cover \(R=\varnothing\),
+in which case this is the rank-zero projection.
+\end{proof}

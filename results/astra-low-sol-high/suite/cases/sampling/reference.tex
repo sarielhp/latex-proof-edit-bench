@@ -1,0 +1,14 @@
+\begin{proof}
+Fix $c$ and let $a_q$ be the probability of containing a witness in a
+$q$-sample of $U\setminus K_c$. Thin a $p$-sample by independently
+keeping each element with probability $1/2$. Whenever the original
+sample contains any witness, choose one before thinning. Conditional on
+that sample, the chosen witness survives with probability at least
+$2^{-b}$. The thinned sample has rate $p/2$, so $a_{p/2}\ge2^{-b}a_p$.
+
+Independence on $K_c$ gives visibility probability $(1-q)^{|K_c|}a_q$.
+Thus for $|K_c|\ge k$ the visibility probability at $p$ is at most
+$2^b((1-p)/(1-p/2))^k$ times that at $p/2$, since the ratio in
+parentheses is below one. Sum with the nonnegative weights and drop
+the conflict threshold on the right.
+\end{proof}

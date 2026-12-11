@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Both Schur corrections are expanded to the necessary orders on separated complements. The resulting count includes dimensions of all earlier branches, and the two-sided probe bounds give the cubic little-o conclusion."
+}

@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The row-coefficient mixed determinant, Schur complement and projection proof meet the downstream requirements. The spanning-tree argument considers every possible Kruskal output but does not start from an arbitrary optimum or prove it can arise from such a tie order. A cheaper-prefix exchange supplies the missing inclusion of supports."
+}

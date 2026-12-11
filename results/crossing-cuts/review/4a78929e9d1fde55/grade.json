@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Layer integration gives the lower bound for every real vector. The matching triangle-inequality upper bound applies to the actual weighted sum of the chosen cuts, even when they cross. Within-level submodularity and integration of the almost-everywhere inclusions prove that both bounding vectors are attained and extremal."
+}

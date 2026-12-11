@@ -1,0 +1,63 @@
+\begin{proof}
+For $t\in(0,L]$, let $X_t=\{v:x_v\ge t\}$. The identities
+\[
+ |x_u-x_v|=\int_0^L
+ \bigl|{\bf1}_{X_t}(u)-{\bf1}_{X_t}(v)\bigr|\,dt,
+ \qquad
+ |x_v-b_v|=\int_0^L
+ \bigl|{\bf1}_{X_t}(v)-{\bf1}_{\{b_v\ge t\}}\bigr|\,dt
+\]
+give, since $\{v:b_v\ge t\}=B_j$ for
+$t\in(c_{j-1},c_j]$,
+\[
+ J(x)=\sum_{j=1}^m\int_{c_{j-1}}^{c_j}H_j(X_t)\,dt
+ \ge \sum_{j=1}^m d_j\min_{S\subseteq V}H_j(S).
+\]
+
+Conversely, choose an arbitrary minimizer $S_j$ of $H_j$ for each
+$j$, independently, and put
+\[
+ x_v=\sum_{j=1}^m d_j{\bf1}_{S_j}(v).
+\]
+Since $b_v=\sum_j d_j{\bf1}_{B_j}(v)$, the triangle inequality gives
+\[
+ \begin{aligned}
+ J(x)
+ &\le \sum_{j=1}^m d_j
+ \left(
+ \sum_{uv\in F}w_{uv}
+ \bigl|{\bf1}_{S_j}(u)-{\bf1}_{S_j}(v)\bigr|
+ +\sum_{v\in V}a_v
+ \bigl|{\bf1}_{S_j}(v)-{\bf1}_{B_j}(v)\bigr|
+ \right)\\
+ &=\sum_{j=1}^m d_j\min_{S\subseteq V}H_j(S).
+ \end{aligned}
+\]
+Together with the lower bound, this proves the lemma and shows that
+the stated recovery works for any independently chosen optimizing
+sets, with their given slab widths.
+
+For the extremal claim, the edge cut function is submodular, while
+the vertex term of $H_j$ is modular. Thus
+\[
+ H_j(A\cap C)+H_j(A\cup C)\le H_j(A)+H_j(C)
+ \qquad(A,C\subseteq V).
+\]
+It follows that the intersection $S_j^-$ and union $S_j^+$ of all
+minimizers of $H_j$ are themselves minimizers. The vectors
+\[
+ x_v^-=\sum_{j=1}^m d_j{\bf1}_{S_j^-}(v),
+ \qquad
+ x_v^+=\sum_{j=1}^m d_j{\bf1}_{S_j^+}(v)
+\]
+therefore minimize $J$ by the preceding argument.
+
+Now let $x$ be any real minimizer of $J$. Equality in the integral
+lower bound implies that, for each $j$, the set $X_t$ minimizes
+$H_j$ for almost every $t\in(c_{j-1},c_j]$. Hence
+$S_j^-\subseteq X_t\subseteq S_j^+$ for almost every such $t$.
+Integrating the corresponding indicator inequalities yields
+$x_v^-\le x_v\le x_v^+$ for every $v$. Thus $x^-$ and $x^+$ are
+respectively the coordinatewise least and greatest among all real
+minimizers of $J$.
+\end{proof}

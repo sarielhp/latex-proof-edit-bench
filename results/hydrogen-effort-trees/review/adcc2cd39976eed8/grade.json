@@ -1,0 +1,6 @@
+{
+  "math": 2,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "The incidence blocks encode local forests, but the assertion that every global optimum induces them is attributed to Kruskal without the required converse. A long bordered-matrix calculation proves the query identity, and the rank argument is algebraically justified."
+}

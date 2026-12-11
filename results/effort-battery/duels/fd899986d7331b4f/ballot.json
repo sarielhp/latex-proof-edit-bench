@@ -1,0 +1,4 @@
+{
+  "winner": "B",
+  "reason": "B constructs the pointwise minimum in the tree, so both desired lengths are root queries. This saves the reader a separate range-query procedure and a split between query times."
+}

@@ -1,0 +1,35 @@
+\begin{proof}
+Away from the finitely many crossing coordinates, depth is constant
+along a small vertical interval on the event line and on each side.
+Closedness gives $L\cup R\subseteq C$. A point of $C$ is interior
+there exactly when both neighboring sections cover it; otherwise it
+is boundary, even if both neighbors miss. This gives $|C|-|L\cap R|$.
+All boundary lies on side lines, and their crossing points have zero
+length. Apply the same argument with exchanged axes.
+
+At one vertical event, sort endpoints of entering and leaving intervals
+and sweep them in $y$, producing $O(m)$ disjoint open intervals for
+$m$ incident sides. On each interval let $s,e$ be the constant entering
+and leaving counts and $b$ the old depth, which can vary with $y$.
+The three depths are $b,b+s,b+s-e$. Let $a=\min(b,b+s-e)$.
+The middle exceeds $a$ by $h=\max(s,e)$, so the desired length is
+where $\max(0,k-h)\le a<k$. If $s\ge e$, query old depths before
+adding $s-e$; otherwise add $s-e$ first and query new depths. The
+intervals of the event are disjoint, so these operations do not
+interfere. Retain intervals with $s=e>0$: net change zero can still
+create boundary.
+
+Build a balanced tree on the open gaps of all $y$ endpoints.
+At a node store the minimum depth and lengths at offsets
+$0,\ldots,k-1$ above that minimum (zero if absent).
+A full range shift adds to the minimum and its lazy tag only. Push
+tags for partial ranges; merge children by taking their smaller
+minimum and shifting and adding their bins, discarding offsets
+$\ge k$. No discarded child bin can enter a parent's first $k$ bins.
+All depths before and after an update are nonnegative; thus every
+absolute depth requested below $k$ is represented at a covered node
+if it occurs. A query or update costs $O(k\log(2n))$, with $O(kn)$
+space. Endpoint sorting over all events costs $O(n\log(2n))$ and
+there are $O(n)$ event intervals in total. The transposed sweep gives
+the same bounds for the whole boundary.
+\end{proof}

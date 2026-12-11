@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive inference is the direct construction t_j = max{0, ℓ_1, …, ℓ_j}. Each M_ij ≤ u gives a feasible pair s ≤ t, so ℓ_i ≤ r_j. That puts every t_j in S_j and makes the sequence nondecreasing. Since 0 ∈ S_0, ℓ_0 = 0, so leaving it out loses nothing. The endpoint tests fix t_0 = 0 and t_n = 1. Linear interpolation on each whole edge stays within u by convexity, and nonemptiness comes from M_ii ≤ u. The dynamic program is gone. For the pair cost, A = B is handled separately, so there is no division by zero. Projections are clamped, and every listed candidate satisfies s ≤ t, so the minimum over the list is at least M_ij. In the reversed case p_i > p_j, moving s toward p_i and t toward p_j can only lower F. The two targets cross, so the move must end on the boundary. The diagonal is handled by checking endpoints, both minimizers and the affine crossing x*, which is used only when it lies in [0,1]. This covers ties and identical functions (b = 0). It also handles the rubric example: x* = 5 is excluded and (1,1) gives 9. The proof never says outright that the move cannot finish at an interior point because the targets cross. That step is easy and causes no error. The edge candidates (p_i,1) and (0,p_j) are redundant but harmless. There is no binary search or call to an optimization routine."
+}

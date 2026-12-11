@@ -1,0 +1,11 @@
+{
+  "requested": [
+    "agy",
+    "gemini-4-carbon-medium"
+  ],
+  "started_utc": "2026-12-11 19:04:35 UTC",
+  "executable": "agy",
+  "runner_seconds": 379.52,
+  "gate": "ok",
+  "length_ratio": 3.801324503311258
+}

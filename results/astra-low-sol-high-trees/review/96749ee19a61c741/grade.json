@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The exchange argument proves that every optimal tree spans each cost prefix. The two-variable diagonal generating identity handles inclusions and exclusions together, with a justified Schur complement and spectral rank proof."
+}

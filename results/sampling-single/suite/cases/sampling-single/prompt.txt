@@ -1,0 +1,49 @@
+Edit the marked proof for the paper's mathematical audience. Use only the supplied context and standard facts at this level.
+Give a short direct proof that avoids enumerating the possible samples. Explain why the exponent bounds have the indicated directions.
+Return just one LaTeX proof environment to replace the marked block. Use the existing preamble.
+Work from this text alone, without tools, external files, or searches.
+
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+
+\begin{document}
+Let $U$ be finite. An independent $q$-sample $R_q$ includes each element
+of $U$ with probability $q$. A cell has a single defining set $D$ and a
+conflict set $K$, disjoint subsets of $U$. The cell appears precisely
+when $D\subseteq R_q$ and $K\cap R_q=\varnothing$. Write $P_q$ for its
+probability of appearing.
+\begin{lemma}\label{lem:single}
+If $0<p<1$, $|D|\le b$ and $|K|\ge k$, then
+\[
+ P_p\le 2^b\left(\frac{1-p}{1-p/2}\right)^k P_{p/2}.
+\]
+\end{lemma}
+% BEGIN EDIT
+\begin{proof}
+Set $d=|D|$, $h=|K|$ and $r=|U|-d-h$. For the first experiment,
+list all samples that contain every defining element and omit every
+conflicting element. To prepare the list, choose a number $j$ of
+elements from the remaining $r$. Every choice of these $j$ elements
+produces one admissible sample, and all admissible samples occur in
+this manner. The sum of the probabilities of the listed samples is
+\[
+ P_p=\sum_{j=0}^r {r\choose j}p^{d+j}(1-p)^{h+r-j}.
+\]
+Taking the common factors outside leaves a binomial expansion equal
+to $(p+1-p)^r=1$. For the second experiment one can use the same
+list, but the probability of each row must be computed at the new
+sampling rate. This gives the second sum
+\[
+ P_{p/2}=\sum_{j=0}^r{r\choose j}(p/2)^{d+j}(1-p/2)^{h+r-j}.
+\]
+Now the binomial expansion gives $(p/2+1-p/2)^r=1$. After cancelling
+these factors, the ratio of the two probabilities is
+$2^d((1-p)/(1-p/2))^h$. Increasing $d$ to $b$ and decreasing $h$ to
+$k$ cannot decrease this expression, as required.
+\end{proof}
+% END EDIT
+Lemma~\ref{lem:single} is used for cells without alternative defining sets.
+
+\end{document}
+

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Connected child restrictions give the bijection and account for the entry-head factor exactly once. A column replacement yields every cofactor with one nonsingular solve, then a reverse pass differentiates each labeled input within the evaluation bound."
+}

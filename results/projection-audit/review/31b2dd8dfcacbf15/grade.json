@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The proof reconstructs a switched representative even with isolated vertices. Its integer-scaled Hadamard blocks give the stated minors and the final rank argument disposes of every smaller instance."
+}

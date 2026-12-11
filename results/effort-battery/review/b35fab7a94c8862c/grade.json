@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The entry-vertex recurrence gives an explicit contraction and reconstruction, and the rank-one Laplacian update is invertible even at impossible roots. The hierarchy construction and the single reverse pass account for the full cost and parallel-arc marginals."
+}

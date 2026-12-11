@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "Prefix ranks characterize every optimum, row multilinearity gives the signed mixed determinant, and the complementary restricted subspaces establish the projection rank. For the edgeless singleton the last-cost expression is unnecessary and the empty blocks give the stated rank-zero result. The extended scalar-pivot detour, second mixed-event update, and separate orthogonal-complement construction leave a substantial simplification of the proof unfinished."
+}

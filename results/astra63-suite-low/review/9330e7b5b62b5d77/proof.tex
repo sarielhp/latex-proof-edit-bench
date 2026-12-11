@@ -1,0 +1,91 @@
+\begin{proof}
+The report determines $K_{ii}=p(\{i\})$ and
+\[
+ K_{ij}^2=K_{ii}K_{jj}-p(\{i,j\}),
+\]
+so it determines the support graph $G$ and all entry magnitudes.
+For each cycle $C$ of $G$, write
+\[
+ \sigma(C)=\prod_{ij\in E(C)}\operatorname{sgn}K_{ij}.
+\]
+Products of edge signs multiply under symmetric difference, since
+each repeated edge contributes a square. Thus the values of $\sigma$
+on a cycle-space basis determine its value on every cycle.
+
+For a chordless cycle $C$ of length $k\ge3$, the determinant expansion
+gives
+\[
+ p(V(C))=
+ \sum_{M}(-1)^{|M|}
+ \prod_{ij\in M}K_{ij}^{2}
+ \prod_{i\in V(C)\setminus V(M)}K_{ii}
+ +2(-1)^{k-1}\sigma(C)\prod_{ij\in E(C)}|K_{ij}|,
+\]
+where $M$ ranges over the matchings of $C$ and $V(M)$ denotes their
+covered vertices. Indeed, the only nonzero terms that can contain
+a permutation cycle of length at least three are the two orientations
+of $C$. The coefficient of $\sigma(C)$ is nonzero, so one inclusion
+probability determines its sign product. In particular, the report
+supplies all triangle products.
+
+Every cycle with a chord is the symmetric difference of the two
+shorter cycles cut out by that chord. Hence chordless cycles span
+the cycle space. Choose a basis of the triangle span from the
+triangles and extend it to a cycle-space basis using chordless
+cycles. Probing the vertex sets of the $b-d$ added cycles gives
+all remaining basis products.
+
+Choose a spanning forest of $G$. Conjugating $K$ by a diagonal
+matrix with entries in $\{1,-1\}$ preserves every principal minor
+and makes all forest entries positive, by choosing vertex signs
+successively from a root in each component. In this normalization
+each edge outside the forest has the sign product of its fundamental
+cycle. This reconstructs the normalized matrix, with all missing
+edges left zero, even when $G$ is disconnected. Its principal minors
+give all inclusion probabilities, and inclusion--exclusion gives
+the labeled law.
+
+The report alone need not suffice, since a missing chord can prevent
+the proposed triangulation. The smallest counterexample has $n=8$.
+Indeed, the report determines $r=\operatorname{tr}K$, and $|T|=r$
+almost surely. If $r\le3$, then $\Pr(T=S)=p(S)$ for every $r$-set
+$S$. If $n-r\le3$, then for every $(n-r)$-set $A$,
+\[
+ \Pr(T^c=A)=\Pr(T\cap A=\varnothing)
+ =\sum_{B\subseteq A}(-1)^{|B|}p(B).
+\]
+These cases cover every $n\le7$.
+
+On labels $1,\ldots,8$, let
+\[
+ H=\begin{pmatrix}
+ 1&1&1&1\\
+ 1&-1&1&-1\\
+ 1&1&-1&-1\\
+ 1&-1&-1&1
+ \end{pmatrix},
+ \qquad
+ H'=\begin{pmatrix}
+ 1&1&1&1\\
+ 1&1&-1&-1\\
+ 1&-1&1&-1\\
+ 1&-1&-1&1
+ \end{pmatrix},
+ \qquad
+ K_X=\frac14\begin{pmatrix}2I_4&X\\X^{\mathsf T}&2I_4\end{pmatrix}
+ \quad(X=H,H').
+\]
+Both matrices $K_X$ are rational symmetric projections, since
+$XX^{\mathsf T}=X^{\mathsf T}X=4I_4$. They have identical diagonals
+and entry magnitudes, and their common support graph is bipartite,
+so all principal minors of order at most three agree. On the fixed
+set $S=\{1,2,5,6\}$, the upper left $2\times2$ blocks of $H$ and
+$H'$ give opposite cycle products, respectively $-1$ and $1$.
+The chordless-cycle formula yields
+\[
+ \det (K_H)_{SS}=\frac1{64},
+ \qquad
+ \det (K_{H'})_{SS}=0.
+\]
+Thus the two labeled laws differ.
+\end{proof}

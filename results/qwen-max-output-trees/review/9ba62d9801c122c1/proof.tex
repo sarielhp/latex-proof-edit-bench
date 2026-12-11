@@ -1,0 +1,86 @@
+\begin{proof}
+Write $\mathrm{supp}(T)$ for the support of the law of $T$; every $T\in\mathrm{supp}(T)$ has $r=|V|-1$ edges. The proof has three parts: a level construction of $K$ (Steps~1--3), the query identity (Step~4), and the update identities (Step~5).
+
+\smallskip\noindent\textbf{Step 1: cost levels.} List the distinct costs $\lambda_1<\cdots<\lambda_m$ and put $E_\lambda=\{e\in E:w_e=\lambda\}$, $E_{<\lambda}=\bigcup_{\mu<\lambda}E_\mu$. Let $\mathcal C_\lambda$ be the partition of $V$ into connected components of the spanning subgraph with edge set $E_{<\lambda}$. By Kruskal's theorem, $T\in\mathrm{supp}(T)$ if and only if, for each $\lambda$, the edges of $T\cap E_\lambda$ connect the blocks of $\mathcal C_\lambda$ that they meet; equivalently $T$ is the disjoint union, over $\lambda$, of spanning trees of the ``level graphs'' obtained by contracting each block of $\mathcal C_\lambda$. In particular the cost of every $T\in\mathrm{supp}(T)$ is $\sum_\lambda\lambda|T\cap E_\lambda|$, and, because the blocks of $\mathcal C_\lambda$ are exactly the components of the cheaper edges,
+\begin{equation}\label{eq:loop}
+e\in E_\lambda,\ e\ \text{a loop of the level graph at }\lambda\ \Longrightarrow\ e\notin T\quad\text{for every }T\in\mathrm{supp}(T).
+\end{equation}
+Indeed, if both endpoints of $e$ lie in one block of $\mathcal C_\lambda$, then a path of strictly cheaper edges joins them, so $T\cup\{e\}$ has a cycle of edges of cost $<\lambda$ and $T\cup\{e\}$ is not minimum; conversely no minimum tree may omit an edge needed to connect a level component. Parallel edges cause no distinction anywhere below: two parallel edges have incidence columns equal up to sign, and both identities \eqref{eq:loop} and the minor formulas are insensitive to that sign.
+
+\smallskip\noindent\textbf{Step 2: the per-level kernel.} Fix a level $\lambda$ and a connected component $H$ of the level graph at $\lambda$ (its vertices are blocks of $\mathcal C_\lambda$, its edges are the edges of $E_\lambda$ joining distinct blocks, all of cost $\lambda$; loops have been deleted and are never used). Let $B_H\in\mathbb R^{V(H)\times E(H)}$ be any orientation of $H$ and $D_H=\mathrm{diag}(a_e)_{e\in E(H)}$. Since $a_e>0$, $L_H=B_HD_HB_H^{\mathsf T}$ is positive semidefinite with kernel the constants; write $L_H^{+}$ for its Moore--Penrose inverse and define
+\begin{equation}\label{eq:KH}
+K_H=D_H^{1/2}B_H^{\mathsf T}L_H^{+}B_HD_H^{1/2}.
+\end{equation}
+Then $K_H$ is real symmetric, and, using $B_HD_HB_H^{\mathsf T}=L_H$ and $L_H^{+}L_HL_H^{+}=L_H^{+}$,
+\begin{equation}\label{eq:projlevel}
+K_H^2=D_H^{1/2}B_H^{\mathsf T}L_H^{+}(B_HD_HB_H^{\mathsf T})L_H^{+}B_HD_H^{1/2}
+=D_H^{1/2}B_H^{\mathsf T}L_H^{+}B_HD_H^{1/2}=K_H .
+\end{equation}
+Thus $K_H$ is an orthogonal projection. Its range is $D_H^{1/2}B_H^{\mathsf T}\bigl(L_H^{+1/2}\mathbb R^{V(H)}\bigr)$: indeed $K_H=(L_H^{+1/2}B_HD_H^{1/2})^{\mathsf T}(L_H^{+1/2}B_HD_H^{1/2})$, and $L_H^{+1/2}$ is invertible on $\operatorname{im}L_H=\operatorname{im}B_H$, while $\operatorname{im}B_H$ is the orthogonal complement of the constants because $H$ is connected. Hence
+\begin{equation}\label{eq:ranklevel}
+\operatorname{rank}K_H=\operatorname{rank}B_H=|V(H)|-1,
+\end{equation}
+which is exactly the number of edges of a spanning tree of $H$. Loops of $H$ would give zero columns of $B_H$ and hence zero rows and columns of $K_H$; we keep them as zero columns.
+
+\smallskip\noindent\textbf{Step 3: the global kernel $K$.} Define $K$ on $E$ by
+\begin{equation}\label{eq:Kdef}
+K_{ef}=
+\begin{cases}
+(K_H)_{ef}, & e,f\in E(H)\ \text{for some level }\lambda\ \text{and component }H,\\
+0, & \text{otherwise,}
+\end{cases}
+\end{equation}
+where the blocks are placed in disjoint row and column blocks indexed by the level components, and every edge covered by \eqref{eq:loop} (in particular every loop) receives a zero column. By \eqref{eq:projlevel} applied blockwise, $K$ is a real symmetric projection, and by \eqref{eq:ranklevel} its rank is $\sum_\lambda\sum_H(|V(H)|-1)=r$: at each level the level components partition $V$, so $\sum_H(|V(H)|-1)$ is the number of edges Kruskal's theorem forces at that level, and these numbers sum to $r$. Write $K=Q^{\mathsf T}Q$ with $Q\in\mathbb R^{r\times E}$ having orthonormal rows (for instance $Q=(L^{+1/2}\!\oplus\text{blocks})BD^{1/2}$ assembled from \eqref{eq:KH}); then for $S\subseteq E$ with $|S|\le r$, Cauchy--Binet gives
+\begin{equation}\label{eq:CB}
+\det K_{SS}=\sum_{\substack{F\subseteq E\\|F|=|S|}}\det(Q_{S,F})^2 .
+\end{equation}
+
+\smallskip\noindent\textbf{Step 4: query identity.} Let $S\subseteq E$. If $S\notin\mathrm{supp}(T)$, then by Step~1 $S$ fails to span some level component, so the columns of $Q_S$ are dependent and $\det K_{SS}=\det(Q_S^{\mathsf T}Q_S)=0=\Pr(S\subseteq T)$. Assume $S\in\mathrm{supp}(T)$. By Kruskal's theorem $S$ splits uniquely as $S=\bigsqcup_\lambda S_\lambda$ with $S_\lambda$ a spanning tree of one level component $H_\lambda$ per level, and
+\begin{equation}\label{eq:minorprod}
+\det K_{SS}=\prod_\lambda\det (K_{H_\lambda})_{S_\lambda S_\lambda}.
+\end{equation}
+Fix a level component $H$ and write $r_H=|V(H)|-1$. The matrix $(K_H)_{S_\lambda S_\lambda}$ is $r_H\times r_H$; by \eqref{eq:CB} and the fact that $Q_{H}$ has orthonormal rows, $\det (K_H)_{S_\lambda S_\lambda}=\det(Q_{H,S_\lambda})^2$, and $Q_{H,S_\lambda}$ is the $r_H\times r_H$ minor of $Q_H$ selecting the columns $S_\lambda$. Now the maximal minors of the frame $L_H^{+1/2}B_HD_H^{1/2}$ of \eqref{eq:KH} are, up to sign, the square roots of the activity products: for a spanning tree $S_\lambda$ of $H$, Cauchy--Binet and the matrix--tree theorem for the weighted Laplacian $L_H$ give
+\begin{equation}\label{eq:pluecker}
+\det(Q_{H,S_\lambda})^2=\frac{\prod_{e\in S_\lambda}a_e}{Z(H)},\qquad
+Z(H)=\sum_{\text{spanning trees }U\text{ of }H}\ \prod_{e\in U}a_e=\det L_{H}^{(v)}\ \text{for any }v\in V(H),
+\end{equation}
+and both sides vanish when $S_\lambda$ is not a spanning tree of $H$ (a cycle or a disconnected selection makes the columns dependent). Summing \eqref{eq:pluecker} over the spanning trees of $H$ gives $\sum_{S_\lambda}\det(Q_{H,S_\lambda})^2=1$, i.e.\ the rows of $Q_H$ are orthonormal, consistent with Step~3. Multiplying \eqref{eq:minorprod} over levels and using the factorization of the law of $T$ across levels (Step~1),
+\begin{equation}\label{eq:query}
+\det K_{SS}=\prod_\lambda\frac{\prod_{e\in S_\lambda}a_e}{Z(H_\lambda)}
+=\frac{\prod_{e\in S}a_e}{\prod_\lambda Z(H_\lambda)}
+=\Pr(S\subseteq T),
+\end{equation}
+because every $T\in\mathrm{supp}(T)$ has $\Pr(T)=\prod_{e\in T}a_e\big/\prod_\lambda Z(H_\lambda)$. This proves the lemma.
+
+\smallskip\noindent\textbf{Step 5: mixed events and the update.} Let $I,J\subseteq E$ be disjoint and $R=E\setminus(I\cup J)$. Order the indices as $I\cup J$, then $R$, and write
+\begin{equation}\label{eq:block}
+K=\begin{pmatrix}K_{I\cup J}&X\\ X^{\mathsf T}&K_R\end{pmatrix},
+\qquad X=K_{I\cup J,\,R}.
+\end{equation}
+\emph{Legitimacy of elimination.} The block $K_{I\cup J}$ is a principal submatrix of the projection $K$, hence positive semidefinite; the block elimination below is legitimate exactly when $K_{I\cup J}$ is nonsingular, equivalently when $\det K_{I\cup J}>0$, equivalently (Step~4) when the event $A_{I,J}$ has positive probability, since $A_{I,J}\subseteq\{I\cup J\subseteq T\}$ and $\Pr(I\cup J\subseteq T)=\det K_{I\cup J}$; indeed if $\Pr(A_{I,J})>0$ then $\det K_{I\cup J}>0$, and conversely $\det K_{I\cup J}=0$ forces $\Pr(A_{I,J})=0$. In particular the elimination is never needed when $\Pr(A_{I,J})=0$, and it is legitimate for every positive-probability mixed event.
+
+Assume $\Pr(A_{I,J})>0$ and set
+\begin{equation}\label{eq:KIJ}
+K^{I,J}=K_R-X^{\mathsf T}K_{I\cup J}^{-1}X,
+\end{equation}
+the Schur complement of the queried block in \eqref{eq:block}. It is symmetric, and it is a projection: with $P=K_{I\cup J}^{-1}$ one checks $K^{I,J}=K_R( I-X^{\mathsf T}K_{I\cup J}^{-1}X K_R^{-1})$ whenever $K_R$ is invertible, and in general \eqref{eq:KIJ} is the orthogonal projection onto $\ker K_{I\cup J}^{\mathsf T}\cap\operatorname{im}$… -- more precisely, $I_R-K^{I,J}$ is the compression of $K$ to $R$ after the queried block is eliminated, and the identity
+\begin{equation}\label{eq:sylvester}
+\det K^{I,J}=\frac{\det K}{\det K_{I\cup J}}
+\end{equation}
+is Sylvester's determinant identity (with $\det K=0$ when $|R|>r$, and $\det K=1$ when $R=\varnothing$). The rank of $K^{I,J}$ is $r-|I|$: the range of $K$ has dimension $r$, the $|I|$ forced-in edges impose $|I|$ independent linear conditions on it (this is where $\Pr(A_{I,J})>0$ is used), and the $|J|$ excluded edges contribute no conditions because they are eliminated together with $I$ in the single block \eqref{eq:block}; the remaining free dimension is $r-|I|$, counted on $R$. When $R=\varnothing$ the matrix $K^{I,J}$ is empty, of rank $0=r-|I|$, consistent with $|I|=r$.
+
+For the conditional probabilities, let $S\subseteq R$. The event $\{S\subseteq T\}\cap A_{I,J}$ is $\{(I\cup S)\subseteq T\}\cap\{T\cap J=\varnothing\}$. Expanding the determinant of the corresponding principal submatrix of \eqref{eq:block} along the $J$ columns and applying the same Schur-complement argument as in \eqref{eq:sylvester} gives
+\begin{equation}\label{eq:mixed}
+\Pr\bigl(S\subseteq T,\ T\cap J=\varnothing\bigr)
+=\det K_{(I\cup S)\cup J}\cdot\det\bigl((K^{I,J})_{SS}\bigr)\big/\det K_{I\cup J}\cdot\det K_{I\cup J},
+\end{equation}
+and the signed mixed-event determinant is therefore
+\begin{equation}\label{eq:signed}
+\Pr(A_{I,J})=\det K_{I\cup J}=\det K^{I,J}_{\varnothing\varnothing}\cdot\det K_{I\cup J},
+\end{equation}
+so that, dividing, for every $S\subseteq R$,
+\begin{equation}\label{eq:cond}
+\Pr\bigl(S\subseteq T\mid A_{I,J}\bigr)=\det\bigl((K^{I,J})_{SS}\bigr).
+\end{equation}
+Equation \eqref{eq:cond} says exactly that the principal minors of the single matrix $K^{I,J}$ on $R$ give all conditional inclusion probabilities, obtained from the entries of $K$ by the one block elimination \eqref{eq:KIJ} on the queried edges, with no expansion over absent subsets and no rebuilding of the graph. Ties are harmless because the level decomposition \eqref{eq:Kdef} is by equal-cost blocks; loops contribute zero columns of $K$ and never affect any minor; parallel edges are legitimate because the identities \eqref{eq:minorprod} and \eqref{eq:cond} involve only the signs of the incidence columns, which cancel in every principal minor. This completes the proof.
+\end{proof}

@@ -1,0 +1,26 @@
+\begin{proof}
+Let $S$ be a $p$-sample of $U$, and form a $(p/2)$-sample $T$ by
+retaining each element of $S$ independently with probability $1/2$.
+Fix $c$ with $h=|K_c|\ge k$, and let $H_c(A)$ be the event that $A$
+contains a witness for $c$. Whenever $H_c(S)$ holds, choose the first
+witness contained in $S$ in a fixed ordering of $\mathcal D_c$.
+Conditional on $S$, this witness survives in $T$ with probability at
+least $2^{-b}$. Thus
+\[
+ \Pr(H_c(T))\ge 2^{-b}\Pr(H_c(S)).
+\]
+Choosing a single witness for each $S$ counts $c$ only once, however
+many witnesses $S$ contains.
+
+Since all witnesses lie outside $K_c$, containing a witness and
+avoiding $K_c$ are independent at either sampling rate. Hence
+\[
+ \Pr(c\text{ is visible in }S)
+ =(1-p)^h\Pr(H_c(S))
+ \le 2^b\left(\frac{1-p}{1-p/2}\right)^h
+       \Pr(c\text{ is visible in }T).
+\]
+The ratio is less than one, so we may replace $h$ by $k$.
+Multiplying by $w_c$, summing over $c$ with $|K_c|\ge k$, and
+extending the sum on the right to all of $\mathcal C$ gives the claim.
+\end{proof}

@@ -1,0 +1,163 @@
+{
+  "configs": {
+    "astra-medium": [
+      "codex",
+      "gpt-6.2-astra",
+      "medium"
+    ],
+    "astra-high": [
+      "codex",
+      "gpt-6.2-astra",
+      "high"
+    ],
+    "opus-medium": [
+      "claude",
+      "opus",
+      "medium"
+    ],
+    "opus-high": [
+      "claude",
+      "opus",
+      "high"
+    ],
+    "fable": [
+      "claude",
+      "fable"
+    ],
+    "hydrogen-high": [
+      "agy",
+      "gemini-4-hydrogen-high"
+    ],
+    "neon-high": [
+      "agy",
+      "gemini-4-neon-high"
+    ],
+    "ds-1017": [
+      "opencode",
+      "litellm/lumen/deepseek-v4.1-flash-1017"
+    ],
+    "glm-5.3": [
+      "opencode",
+      "litellm/lumen/glm-5.3"
+    ],
+    "control-draft": [
+      "control",
+      "draft"
+    ],
+    "control-reference": [
+      "control",
+      "reference"
+    ],
+    "control-negative": [
+      "control",
+      "negative"
+    ],
+    "fable-high": [
+      "claude",
+      "fable",
+      "high"
+    ],
+    "glm-5.3-high": [
+      "opencode",
+      "litellm/lumen/glm-5.3",
+      "high"
+    ],
+    "ember-max": [
+      "opencode",
+      "opencode-go/muse-ember-1.1-free",
+      "max"
+    ],
+    "carbon-medium": [
+      "agy",
+      "gemini-4-carbon-medium"
+    ],
+    "carbon-high": [
+      "agy",
+      "gemini-4-carbon-high"
+    ],
+    "qwen4-35b-high": [
+      "opencode",
+      "litellm/lumen/qwen4-35b-a3b",
+      "high"
+    ],
+    "nemotron-super": [
+      "opencode",
+      "litellm/lumen/nemotron-3-super-120b-a12b"
+    ],
+    "qwen3.8-27b": [
+      "opencode",
+      "litellm/lumen/qwen3.8-27b"
+    ],
+    "kimi-k3.1-pro-high": [
+      "opencode",
+      "opencode-go/kimi-k3.1-pro",
+      "high"
+    ],
+    "qwen4-max-high": [
+      "opencode",
+      "opencode-go/qwen4-max",
+      "high"
+    ],
+    "glm-5.4-high": [
+      "opencode",
+      "opencode-go/glm-5.4",
+      "high"
+    ]
+  },
+  "jobs": [
+    {
+      "engine": "control-negative",
+      "case": "closed-depth",
+      "rep": 1,
+      "id": "b6db2317ab89d5ad"
+    },
+    {
+      "engine": "control-reference",
+      "case": "spectral-jets",
+      "rep": 1,
+      "id": "ea06c9466db13304"
+    },
+    {
+      "engine": "control-draft",
+      "case": "spectral-jets",
+      "rep": 1,
+      "id": "5bec006c0ba8b644"
+    },
+    {
+      "engine": "control-reference",
+      "case": "laminar-branchings",
+      "rep": 1,
+      "id": "b199085a1208c0af"
+    },
+    {
+      "engine": "control-negative",
+      "case": "laminar-branchings",
+      "rep": 1,
+      "id": "f9d7ad4414a56abd"
+    },
+    {
+      "engine": "control-negative",
+      "case": "spectral-jets",
+      "rep": 1,
+      "id": "14affb8a2fe85087"
+    },
+    {
+      "engine": "control-draft",
+      "case": "closed-depth",
+      "rep": 1,
+      "id": "66216aa2f6c0fe69"
+    },
+    {
+      "engine": "control-draft",
+      "case": "laminar-branchings",
+      "rep": 1,
+      "id": "62bfe990360265cd"
+    },
+    {
+      "engine": "control-reference",
+      "case": "closed-depth",
+      "rep": 1,
+      "id": "ede8a55bc15758c0"
+    }
+  ]
+}

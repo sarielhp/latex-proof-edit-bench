@@ -1,0 +1,12 @@
+{
+  "text": "\n\n\\begin{proof}\nWrite $d=|D|$ and $h=|K|$. The appearances of the elements of $D\\cup K$ in a $q$-sample are independent, they carry every condition for the cell to appear, and the remaining $|U|-d-h$ elements are unrestricted, contributing total probability one. Hence\n\\[\n P_q=q^d(1-q)^h,\n\\]\nand in particular\n\\[\n P_p=p^d(1-p)^h\n =2^d\\left(\\frac{1-p}{1-p/2}\\right)^h(p/2)^d(1-p/2)^h\n =2^d\\left(\\frac{1-p}{1-p/2}\\right)^h P_{p/2}.\n\\]\nThe directions of the exponent bounds come from the two bases. Since $d\\le b$ and the base $2$ exceeds $1$, one has $2^d\\le 2^b$. Since $0<p<1$, the base $(1-p)/(1-p/2)$ lies in $(0,1)$: it is positive, and it is smaller than $1$ because $p>0$ gives $1-p<1-p/2$. A power of a base in $(0,1)$ decreases as the exponent grows, so $h\\ge k$ gives\n\\[\n \\left(\\frac{1-p}{1-p/2}\\right)^h\n \\le \\left(\\frac{1-p}{1-p/2}\\right)^k.\n\\]\nSubstituting these two inequalities into the identity for $P_p$ yields\n\\[\n P_p\\le 2^b\\left(\\frac{1-p}{1-p/2}\\right)^k P_{p/2}.\n\\]\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "opencode",
+      "litellm/lumen/qwen3.8-27b"
+    ],
+    "started_utc": "2026-12-11 17:37:07 UTC",
+    "executable": "opencode",
+    "runner_seconds": 23.19
+  }
+}

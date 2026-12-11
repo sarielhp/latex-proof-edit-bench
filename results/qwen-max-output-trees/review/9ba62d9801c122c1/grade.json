@@ -1,0 +1,6 @@
+{
+  "math": 1,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "The blockwise weighted incidence projection is a useful start. Step 4 treats an edge subset that is not itself a spanning tree as having inclusion probability zero. On a three-vertex path each single edge is present with probability one. Step 5 uses K on I union J as the pivot, treating exclusions as inclusions. With one mandatory edge and J containing that edge, the displayed event probability is one while the true probability is zero. With two parallel unit edges, excluding one makes the other certain, while the displayed Schur complement gives zero. These errors invalidate the query, update, and claimed rank."
+}

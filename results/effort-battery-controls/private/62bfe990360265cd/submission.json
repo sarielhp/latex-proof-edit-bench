@@ -1,0 +1,11 @@
+{
+  "text": "\\begin{proof}\nFor a small instance prepare a separate list at each possible\nentry vertex of each hierarchy node. At a vertex with no children,\nput one empty record in its list. At a nonsingleton, take the\nCartesian product of records in its children, trying each possible\nentry vertex in each child list. For each such tuple try every set\nof crossing arcs between the children. Cross out tuples in which the\nhead of a crossing arc does not agree with the putative child entry.\nCheck connectivity and the indegree condition. Multiply the weights\nof the child records and the crossing arcs. Add the surviving weights\nin the appropriate list. At the top keep the records with root $r$\nand minimal cost. To count occurrences of an arc, run the whole\nprocedure again after marking that arc, or delete it and subtract\nthe new partition function. The latter argument still requires a\nseparate computation for each arc.\n\\end{proof}\n",
+  "metadata": {
+    "requested": [
+      "control",
+      "draft"
+    ],
+    "started_utc": "2026-12-11 18:01:04 UTC",
+    "runner_seconds": 0.0
+  }
+}

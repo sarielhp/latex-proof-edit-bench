@@ -1,0 +1,6 @@
+{
+  "math": 1,
+  "structure": 1,
+  "clarity": 1,
+  "reason": "Correct parts: singletons and pairs give the diagonal and the entry magnitudes, and switching vertex signs to make a spanning forest positive is a valid normalization. The first gap is the step that uses 'virtual chords where an entry is zero'. A triangle that includes a zero edge has a determinant that does not depend on the signs of its edges, so it gives no sign constraint. The claim that 'zero terms cancel in pairs' is unsupported and false. As a result, the sign product of a chordless cycle of length at least 4 cannot be recovered from triples. The proof needs an extra probe for each such cycle, using the determinant of the induced cycle, where the two cycle orientations contribute 2(-1)^{k-1} times the product of the edge entries. The submission therefore asserts the false stronger claim that triples always suffice and denies that any regression fixture is needed. It omits the b-d probe budget, the lower bound that rules out failure for n<8 (rank via trace, and the cases r<=3 or n-r<=3), and the rational projection pair at n=8 with a disagreeing set such as {1,2,5,6}. The outline is short and readable, but 'virtual chords' is never defined and the main conclusion is wrong."
+}

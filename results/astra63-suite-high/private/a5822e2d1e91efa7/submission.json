@@ -1,0 +1,13 @@
+{
+  "text": "\\begin{proof}\nLet $S$ be a $p$-sample of $U$, and form a $(p/2)$-sample $T$ by\nretaining each element of $S$ independently with probability $1/2$.\nFix $c$ with $h=|K_c|\\ge k$, and let $H_c(A)$ be the event that $A$\ncontains a witness for $c$. Whenever $H_c(S)$ holds, choose the first\nwitness contained in $S$ in a fixed ordering of $\\mathcal D_c$.\nConditional on $S$, this witness survives in $T$ with probability at\nleast $2^{-b}$. Thus\n\\[\n \\Pr(H_c(T))\\ge 2^{-b}\\Pr(H_c(S)).\n\\]\nChoosing a single witness for each $S$ counts $c$ only once, however\nmany witnesses $S$ contains.\n\nSince all witnesses lie outside $K_c$, containing a witness and\navoiding $K_c$ are independent at either sampling rate. Hence\n\\[\n \\Pr(c\\text{ is visible in }S)\n =(1-p)^h\\Pr(H_c(S))\n \\le 2^b\\left(\\frac{1-p}{1-p/2}\\right)^h\n       \\Pr(c\\text{ is visible in }T).\n\\]\nThe ratio is less than one, so we may replace $h$ by $k$.\nMultiplying by $w_c$, summing over $c$ with $|K_c|\\ge k$, and\nextending the sum on the right to all of $\\mathcal C$ gives the claim.\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "codex",
+      "gpt-6.3-astra",
+      "high"
+    ],
+    "started_utc": "2026-12-11 20:47:02 UTC",
+    "executable": "codex",
+    "runner_seconds": 10.5
+  }
+}

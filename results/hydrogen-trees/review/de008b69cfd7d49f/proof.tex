@@ -1,0 +1,109 @@
+\begin{proof}
+Let $c_1 < \dots < c_m$ be the distinct edge costs in $G$ (with $m=0$ and $|V|=1$ if $E=\varnothing$). For each $k \in \{1,\dots,m\}$, put $E_k := \{e \in E : w_e = c_k\}$ and $E_{<k} := \{e \in E : w_e < c_k\}$, let $\mathcal C_k$ be the set of connected components of $(V,E_{<k})$, and let $H_k$ be the multigraph on vertex set $\mathcal C_k$ obtained from $(V,E_k)$ by contracting each component in $\mathcal C_k$ to a vertex while preserving original edge identities $e \in E_k$ (edges with both endpoints in the same component of $\mathcal C_k$ become loops in $H_k$, and distinct edges between the same pair of components remain distinct parallel edges). Let $\{H_\alpha : \alpha \in \mathcal A\}$ be the connected components of $H_1,\dots,H_m$ having at least two vertices, with vertex sets $U_\alpha$, edge sets $E_\alpha \subseteq E$, and $r_\alpha := |U_\alpha|-1 \ge 1$. Let $E_0 := E \setminus \bigsqcup_{\alpha \in \mathcal A} E_\alpha$ be the edges in single-vertex components of the $H_k$ (all loops in their level graphs). Writing $\mathcal C_{m+1}=\{V\}$ for the connected components of $(V,E)$ and noting that $H_k$ merges $\mathcal C_k$ into $\mathcal C_{k+1}$, we have
+\[
+\sum_{\alpha \in \mathcal A} r_\alpha = \sum_{k=1}^m \bigl(|\mathcal C_k| - |\mathcal C_{k+1}|\bigr) = |V| - 1 = r,
+\]
+including when $r=0$ (where $\mathcal A=\varnothing$). By Kruskal's theorem, a subset $T \subseteq E$ is a minimum-cost spanning tree of $G$ if and only if $T \cap E_0 = \varnothing$ and $T_\alpha := T \cap E_\alpha$ is a spanning tree of $H_\alpha$ for every $\alpha \in \mathcal A$. (Indeed, any greedy pass of Kruskal's algorithm through $E_k$ connects $\mathcal C_k$ into $\mathcal C_{k+1}$ using a spanning forest of $H_k$; conversely, if a minimum-cost spanning tree $T$ failed to span $\mathcal C_{k+1}$ within $E_{\le k} := E_{<k}\cup E_k$, an edge of $E_{\le k}$ joining two components of $(V,T\cap E_{\le k})$ could replace a strictly costlier edge on its fundamental cycle in $T$, while $T\cap E_{<k}$ already spans $\mathcal C_k$ so $T\cap E_k$ cannot contain a cycle in $H_k$.) Writing $\mathcal T(H_\alpha)$ for the set of spanning trees of $H_\alpha$, the total weight of minimum-cost spanning trees therefore factors as
+\[
+Z := \sum_{T_0 \text{ MST}} \prod_{e \in T_0} a_e = \prod_{\alpha \in \mathcal A} Z_\alpha, \qquad Z_\alpha := \sum_{T_\alpha \in \mathcal T(H_\alpha)} \prod_{e \in T_\alpha} a_e > 0.
+\]
+
+For each $\alpha \in \mathcal A$, orient every non-loop edge $e \in E_\alpha$ arbitrarily from tail $u_e$ to head $v_e$, choose a root $u_\alpha \in U_\alpha$, and form the reduced weighted incidence matrix $B_\alpha \in \mathbb R^{r_\alpha \times E_\alpha}$ by deleting row $u_\alpha$ from the $U_\alpha \times E_\alpha$ matrix whose $e$-column has $-\sqrt{a_e}$ at $u_e$ and $+\sqrt{a_e}$ at $v_e$ for non-loops and is zero for loops of $H_\alpha$. Take any $S \subseteq E_\alpha$ with $|S|=r_\alpha$. If $S$ contains a loop of $H_\alpha$, $(B_\alpha)_{\cdot,S}$ has a zero column; if $S$ contains a cycle $C$ (including parallel edges), choosing a cyclic orientation of $C$ and setting $\sigma_e = \pm 1$ according to agreement with the chosen orientation of $e$ gives $\sum_{e\in C} \sigma_e a_e^{-1/2}(B_\alpha)_{\cdot,e} = 0$. In both cases $\det (B_\alpha)_{\cdot,S} = 0$. Otherwise $S$ is a spanning tree of $H_\alpha$, and induction on $r_\alpha \ge 1$ shows $(\det (B_\alpha)_{\cdot,S})^2 = \prod_{e\in S} a_e$: for $r_\alpha=1$ the sole entry of $(B_\alpha)_{\cdot,S}$ is $\pm \sqrt{a_e}$, and for $r_\alpha \ge 2$ the tree $S$ has a leaf $v \neq u_\alpha$ whose row in $(B_\alpha)_{\cdot,S}$ has a single nonzero entry $\pm \sqrt{a_e}$ in column $e$, so expanding along row $v$ reduces to the spanning tree $S\setminus\{e\}$ on $U_\alpha\setminus\{v\}$ with root $u_\alpha$. By Cauchy--Binet,
+\[
+\det(B_\alpha B_\alpha^{\mathsf T}) = \sum_{\substack{S \subseteq E_\alpha \\ |S|=r_\alpha}} \bigl(\det (B_\alpha)_{\cdot,S}\bigr)^2 = Z_\alpha > 0,
+\]
+so $B_\alpha B_\alpha^{\mathsf T}$ is symmetric positive definite. Set $Q_\alpha := (B_\alpha B_\alpha^{\mathsf T})^{-1/2} B_\alpha \in \mathbb R^{r_\alpha \times E_\alpha}$, let $Q \in \mathbb R^{r \times E}$ be the block-diagonal matrix $\bigoplus_{\alpha \in \mathcal A} Q_\alpha$ extended by zero columns on $E_0$ (the empty $0\times E$ matrix when $r=0$), and define
+\[
+K := Q^{\mathsf T} Q = \bigoplus_{\alpha \in \mathcal A} B_\alpha^{\mathsf T} (B_\alpha B_\alpha^{\mathsf T})^{-1} B_\alpha \;\oplus\; 0_{E_0 \times E_0},
+\]
+taking $K = 0_{E\times E}$ when $r=0$. Since $Q_\alpha Q_\alpha^{\mathsf T} = \mathrm{Id}_{r_\alpha}$ and the blocks $Q_\alpha$ occupy disjoint row and column sets, we have $Q Q^{\mathsf T} = \mathrm{Id}_r$. Thus $K$ is real symmetric, $K^2 = Q^{\mathsf T}(Q Q^{\mathsf T})Q = K$ (so $K$ is an orthogonal projection), and $\operatorname{rank}(K) = \operatorname{tr}(K) = \operatorname{tr}(Q^{\mathsf T} Q) = \operatorname{tr}(Q Q^{\mathsf T}) = \operatorname{tr}(\mathrm{Id}_r) = r$.
+
+For any $T_0 \subseteq E$ with $|T_0|=r$, if $T_0$ is a minimum-cost spanning tree, then $T_0 = \bigsqcup_{\alpha \in \mathcal A} T_\alpha$ with $T_\alpha \in \mathcal T(H_\alpha)$, so $Q_{\cdot,T_0}$ is block-diagonal with blocks $(Q_\alpha)_{\cdot,T_\alpha}$ and
+\[
+(\det Q_{\cdot,T_0})^2 = \prod_{\alpha \in \mathcal A} \frac{\bigl(\det (B_\alpha)_{\cdot,T_\alpha}\bigr)^2}{\det(B_\alpha B_\alpha^{\mathsf T})} = \prod_{\alpha \in \mathcal A} \frac{\prod_{e\in T_\alpha} a_e}{Z_\alpha} = \frac{\prod_{e\in T_0} a_e}{Z} = \Pr(T = T_0).
+\]
+If $T_0$ is not a minimum-cost spanning tree, then either $T_0 \cap E_0 \neq \varnothing$ (giving a zero column in $Q_{\cdot,T_0}$) or $|T_0 \cap E_\alpha| < r_\alpha$ for some $\alpha \in \mathcal A$ (making the $r_\alpha$ rows of block $\alpha$ linearly dependent, as they vanish outside $E_\alpha$), so $\det Q_{\cdot,T_0} = 0 = \Pr(T = T_0)$. (When $r=0$, $T_0=\varnothing$ gives $(\det Q_{\cdot,\varnothing})^2 = 1 = \Pr(T=\varnothing)$.)
+
+Next, for any finite set $E'$ and any matrix $Q' \in \mathbb R^{r' \times E'}$ with $Q' (Q')^{\mathsf T} = \mathrm{Id}_{r'}$ and $K' := (Q')^{\mathsf T} Q'$, we have for all $S \subseteq E'$:
+\begin{equation}\label{eq:minor-sum}
+\det K'_{SS} = \sum_{\substack{T_0 \subseteq E',\, |T_0|=r' \\ S \subseteq T_0}} (\det Q'_{\cdot,T_0})^2.
+\end{equation}
+Indeed, if $\operatorname{rank}(Q'_{\cdot,S}) < |S|$ (in particular if $|S| > r'$), then $\operatorname{rank}(K'_{SS}) \le \operatorname{rank}(Q'_{\cdot,S}) < |S|$, so $\det K'_{SS} = 0$, while every $T_0 \supseteq S$ with $|T_0|=r'$ has linearly dependent columns in $Q'_{\cdot,T_0}$, making the right-hand side zero. Otherwise $|S|=s \le r'$ and $Q'_{\cdot,S}$ has full column rank $s$. Choose an orthogonal matrix $U = [U_1 \mid U_2] \in \mathbb R^{r'\times r'}$ whose first $s$ columns form an orthonormal basis of $\operatorname{col}(Q'_{\cdot,S})$. Setting $\widetilde Q' := U^{\mathsf T} Q'$ and $W := E' \setminus S$, we obtain
+\[
+\widetilde Q'_{\cdot,S} = \begin{pmatrix} C \\ 0 \end{pmatrix}, \qquad
+\widetilde Q'_{\cdot,W} = \begin{pmatrix} A_W \\ D_W \end{pmatrix},
+\]
+with $C \in \mathbb R^{s\times s}$ invertible and $D_W \in \mathbb R^{(r'-s)\times W}$. From $\widetilde Q'(\widetilde Q')^{\mathsf T} = \mathrm{Id}_{r'}$ we get $D_W D_W^{\mathsf T} = \mathrm{Id}_{r'-s}$ (in particular $|W| \ge r'-s$), and $K'_{SS} = (\widetilde Q'_{\cdot,S})^{\mathsf T}\widetilde Q'_{\cdot,S} = C^{\mathsf T} C$ gives $\det K'_{SS} = (\det C)^2$. Any $T_0 \supseteq S$ of size $r'$ has the form $T_0 = S \sqcup V$ with $V \subseteq W$ and $|V|=r'-s$; since $\widetilde Q'_{\cdot,T_0} = \begin{pmatrix} C & (A_W)_{\cdot,V} \\ 0 & (D_W)_{\cdot,V} \end{pmatrix}$ is block upper-triangular, $(\det Q'_{\cdot,T_0})^2 = (\det \widetilde Q'_{\cdot,T_0})^2 = (\det C)^2 (\det (D_W)_{\cdot,V})^2$. Summing over $V$ and applying Cauchy--Binet to $D_W D_W^{\mathsf T} = \mathrm{Id}_{r'-s}$ yields
+\[
+\sum_{\substack{T_0 \subseteq E',\, |T_0|=r' \\ S \subseteq T_0}} (\det Q'_{\cdot,T_0})^2
+= (\det C)^2 \sum_{|V|=r'-s} \bigl(\det (D_W)_{\cdot,V}\bigr)^2
+= (\det C)^2 \det(D_W D_W^{\mathsf T}) = (\det C)^2 = \det K'_{SS},
+\]
+establishing~\eqref{eq:minor-sum}. Applying~\eqref{eq:minor-sum} to $Q'=Q$ yields $\Pr(S \subseteq T) = \sum_{T_0 \supseteq S,\, |T_0|=r} \Pr(T=T_0) = \det K_{SS}$ for every $S \subseteq E$, proving the lemma.
+
+To establish the mixed-event probability and update routine, let $I,J \subseteq E$ be disjoint, $R = E\setminus(I\cup J)$, and $s := |I|$. Define the matrices of order $|I|+|J|$,
+\[
+M_{I,J} := \begin{pmatrix} K_{II} & K_{IJ} \\ -K_{JI} & \mathrm{Id}_J - K_{JJ} \end{pmatrix}, \qquad
+S_{I,J} := \begin{pmatrix} K_{II} & K_{IJ} \\ K_{JI} & K_{JJ} - \mathrm{Id}_J \end{pmatrix} = \begin{pmatrix} \mathrm{Id}_I & 0 \\ 0 & -\mathrm{Id}_J \end{pmatrix} M_{I,J}.
+\]
+We claim that
+\begin{equation}\label{eq:mixed-det}
+\Pr(A_{I,J}) = \det M_{I,J} = (-1)^{|J|} \det S_{I,J}.
+\end{equation}
+If $\operatorname{rank}(Q_{\cdot,I}) < s$ (in particular if $s > r$), then $\Pr(A_{I,J}) \le \Pr(I \subseteq T) = \det K_{II} = 0$, while the top $s$ rows of $M_{I,J}$ are $Q_{\cdot,I}^{\mathsf T} Q_{\cdot,I\cup J}$, which have rank at most $\operatorname{rank}(Q_{\cdot,I}) < s$, so $\det M_{I,J} = 0$. Otherwise $s \le r$ and $Q_{\cdot,I}$ has full column rank $s$. Choose an orthogonal matrix $U = [U_1 \mid U_2] \in \mathbb R^{r\times r}$ with $U_1 \in \mathbb R^{r\times s}$ an orthonormal basis of $\operatorname{col}(Q_{\cdot,I})$, and partition $\widetilde Q := U^{\mathsf T} Q$ across $I,J,R$ as
+\[
+\widetilde Q = \begin{pmatrix} C & A_J & A_R \\ 0 & D_J & D_R \end{pmatrix},
+\]
+where $C \in \mathbb R^{s\times s}$ is invertible. From $K = \widetilde Q^{\mathsf T} \widetilde Q$ we read off
+\[
+K_{II}=C^{\mathsf T} C,\quad K_{IJ}=C^{\mathsf T} A_J,\quad K_{IR}=C^{\mathsf T} A_R,\quad K_{JJ}=A_J^{\mathsf T} A_J + D_J^{\mathsf T} D_J,\quad K_{JR}=A_J^{\mathsf T} A_R + D_J^{\mathsf T} D_R,\quad K_{RR}=A_R^{\mathsf T} A_R + D_R^{\mathsf T} D_R,
+\]
+and $\widetilde Q \widetilde Q^{\mathsf T} = \mathrm{Id}_r$ gives $D_J D_J^{\mathsf T} + D_R D_R^{\mathsf T} = \mathrm{Id}_{r-s}$. Because $K_{II} = C^{\mathsf T} C$ is invertible, the Schur complement of $K_{II}$ in $M_{I,J}$ is
+\[
+(\mathrm{Id}_J - A_J^{\mathsf T} A_J - D_J^{\mathsf T} D_J) - (-A_J^{\mathsf T} C)(C^{\mathsf T} C)^{-1}(C^{\mathsf T} A_J) = \mathrm{Id}_J - D_J^{\mathsf T} D_J.
+\]
+By the Schur complement determinant formula, Sylvester's determinant identity, and $D_J D_J^{\mathsf T} + D_R D_R^{\mathsf T} = \mathrm{Id}_{r-s}$,
+\[
+\det M_{I,J} = \det(C^{\mathsf T} C)\det(\mathrm{Id}_J - D_J^{\mathsf T} D_J)
+= (\det C)^2 \det(\mathrm{Id}_{r-s} - D_J D_J^{\mathsf T})
+= (\det C)^2 \det(D_R D_R^{\mathsf T}).
+\]
+If $|R| < r-s$, then $\operatorname{rank}(D_R) < r-s$, so both $\det(D_R D_R^{\mathsf T})=0$ and $\Pr(A_{I,J})=0$ (as no $T_0 \subseteq I\cup R$ has size $r$). Otherwise, Cauchy--Binet on $D_R D_R^{\mathsf T}$ and the block upper-triangularity of $\widetilde Q_{\cdot,I\sqcup V}$ for $V \subseteq R$ of size $r-s$ yield
+\[
+\det M_{I,J}
+= (\det C)^2 \sum_{\substack{V \subseteq R \\ |V|=r-s}} \bigl(\det (D_R)_{\cdot,V}\bigr)^2
+= \sum_{\substack{V \subseteq R \\ |V|=r-s}} (\det Q_{\cdot,I\sqcup V})^2
+= \sum_{T_0 \in A_{I,J}} \Pr(T = T_0) = \Pr(A_{I,J}),
+\]
+proving~\eqref{eq:mixed-det}.
+
+By~\eqref{eq:mixed-det}, $S_{I,J}$ (equivalently $M_{I,J}$) is invertible if and only if $\Pr(A_{I,J}) > 0$; thus block elimination on the queried edges $I \cup J$ is legitimate precisely when $\Pr(A_{I,J}) > 0$. (In that event $\det K_{II} = \Pr(I \subseteq T) \ge \Pr(A_{I,J}) > 0$ and $\det(\mathrm{Id}_J - D_J^{\mathsf T} D_J) = \Pr(A_{I,J})/\det K_{II} > 0$, so both $K_{II}$ and its Schur complement $F := (K_{JJ}-\mathrm{Id}_J) - K_{JI} K_{II}^{-1} K_{IJ} = -(\mathrm{Id}_J - D_J^{\mathsf T} D_J)$ in $S_{I,J}$ are invertible as well.)
+
+Assume now that $\Pr(A_{I,J}) > 0$, and define $K^{I,J}$ on $R$ by one block elimination of $I\cup J$ (the Schur complement of $S_{I,J}$ in $\begin{pmatrix} S_{I,J} & K_{I\cup J,R} \\ K_{R,I\cup J} & K_{RR} \end{pmatrix}$):
+\[
+K^{I,J} := K_{RR} - K_{R,I\cup J} S_{I,J}^{-1} K_{I\cup J,R}
+= K_{RR} - \begin{pmatrix} K_{RI} & K_{RJ} \end{pmatrix} M_{I,J}^{-1} \begin{pmatrix} K_{IR} \\ -K_{JR} \end{pmatrix}.
+\]
+Factoring $S_{I,J} = \begin{pmatrix} \mathrm{Id}_I & 0 \\ K_{JI} K_{II}^{-1} & \mathrm{Id}_J \end{pmatrix} \begin{pmatrix} K_{II} & 0 \\ 0 & F \end{pmatrix} \begin{pmatrix} \mathrm{Id}_I & K_{II}^{-1} K_{IJ} \\ 0 & \mathrm{Id}_J \end{pmatrix}$ and inverting gives
+\[
+K^{I,J} = (K_{RR} - K_{RI} K_{II}^{-1} K_{IR}) - (K_{RJ} - K_{RI} K_{II}^{-1} K_{IJ}) F^{-1} (K_{JR} - K_{JI} K_{II}^{-1} K_{IR}).
+\]
+Substituting $K_{RR} - K_{RI} K_{II}^{-1} K_{IR} = D_R^{\mathsf T} D_R$, $K_{RJ} - K_{RI} K_{II}^{-1} K_{IJ} = D_R^{\mathsf T} D_J$, and $F^{-1} = -(\mathrm{Id}_J - D_J^{\mathsf T} D_J)^{-1}$ yields
+\[
+K^{I,J} = D_R^{\mathsf T} D_R + D_R^{\mathsf T} D_J (\mathrm{Id}_J - D_J^{\mathsf T} D_J)^{-1} D_J^{\mathsf T} D_R
+= D_R^{\mathsf T} \bigl(\mathrm{Id}_{r-s} + D_J (\mathrm{Id}_J - D_J^{\mathsf T} D_J)^{-1} D_J^{\mathsf T}\bigr) D_R.
+\]
+Since $(\mathrm{Id}_{r-s}-D_J D_J^{\mathsf T})\bigl(\mathrm{Id}_{r-s} + D_J (\mathrm{Id}_J - D_J^{\mathsf T} D_J)^{-1} D_J^{\mathsf T}\bigr) = \mathrm{Id}_{r-s} - D_J D_J^{\mathsf T} + D_J(\mathrm{Id}_J - D_J^{\mathsf T} D_J)(\mathrm{Id}_J - D_J^{\mathsf T} D_J)^{-1} D_J^{\mathsf T} = \mathrm{Id}_{r-s}$, the bracketed factor equals $(\mathrm{Id}_{r-s}-D_J D_J^{\mathsf T})^{-1} = (D_R D_R^{\mathsf T})^{-1}$. Defining $Q^{I,J} := (D_R D_R^{\mathsf T})^{-1/2} D_R \in \mathbb R^{(r-s)\times R}$ (noting that if $R=\varnothing$, then $\Pr(A_{I,J})>0$ forces an MST $T \subseteq I\cup R = I$, so $r-s=0$), we obtain
+\[
+K^{I,J} = D_R^{\mathsf T} (D_R D_R^{\mathsf T})^{-1} D_R = (Q^{I,J})^{\mathsf T} Q^{I,J},
+\]
+with $Q^{I,J}(Q^{I,J})^{\mathsf T} = \mathrm{Id}_{r-s}$. Consequently $K^{I,J}$ is a real symmetric orthogonal projection of rank $r - s = r - |I|$ on $R$ (including rank $0$ when $R=\varnothing$). Finally, applying~\eqref{eq:minor-sum} to $Q' = Q^{I,J}$ shows that for every $S \subseteq R$,
+\[
+\det (K^{I,J})_{SS}
+= \sum_{\substack{V \subseteq R,\, |V|=r-s \\ S \subseteq V}} \bigl(\det (Q^{I,J})_{\cdot,V}\bigr)^2
+= \frac{\sum_{V \subseteq R,\, |V|=r-s,\, S \subseteq V} (\det C)^2 \bigl(\det (D_R)_{\cdot,V}\bigr)^2}{(\det C)^2 \det(D_R D_R^{\mathsf T})}
+= \frac{\Pr(A_{I\cup S,J})}{\Pr(A_{I,J})}
+= \Pr(S \subseteq T \mid A_{I,J}),
+\]
+which also holds for the sole subset $S=\varnothing$ when $R=\varnothing$ ($\det (K^{I,J})_{\varnothing\varnothing} = 1$).
+\end{proof}

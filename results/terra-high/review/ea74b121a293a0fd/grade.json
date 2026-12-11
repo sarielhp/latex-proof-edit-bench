@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The argument integrates threshold costs for a lower bound, uses the triangle inequality on the original cuts, and applies within-level submodularity and equality in the integral to obtain the extremal vectors."
+}

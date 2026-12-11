@@ -1,0 +1,11 @@
+{
+  "text": "\\begin{proof}\nUse the spectral projection $P$ of $A_0$ at $\\lambda$ and the reduced\ninverse $L$ of $A_0-\\lambda$ on its complement. The slope is an\neigenvalue of $PA_1P$. On its eigenspace the quadratic coefficient\nis an eigenvalue of the compression of $C=A_2-A_1LA_1$. On a joint\ntie space the cubic coefficient is the compression of\n$A_3-A_2LA_1-A_1LA_2+A_1L(A_1-\\alpha)L A_1$.\nSorting the entries with multiplicity gives the count at every probe:\nthe remaining rotations are within earlier ties and do not change\ntheir eigenvalues.\n\\end{proof}\n",
+  "metadata": {
+    "requested": [
+      "control",
+      "negative"
+    ],
+    "started_utc": "2026-12-11 18:01:04 UTC",
+    "runner_seconds": 0.0
+  }
+}

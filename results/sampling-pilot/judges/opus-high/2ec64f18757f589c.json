@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive inference is the coupling on the event W(A). When the p-sample contains a witness, the proof fixes the first one before thinning. Conditional on A, that witness survives with probability 2^{-|D|} ≥ 2^{-b}, which gives Pr(W(B)) ≥ 2^{-b} Pr(W(A)). The proof compares the event of having at least one witness, not a sum over witnesses, so a cell with many descriptions is charged only once, as the brief asks. Empty witnesses give 2^0 = 1, and an empty witness family makes both sides zero, so no division by zero occurs. Witnesses lie in U minus K_c, so the conflict part is independent of the witness part. This gives the exact factors (1-p)^h and (1-p/2)^h. The ratio is below one, and h ≥ k, so replacing h by k keeps the bound valid. Nonnegative weights justify summing and extending the right-hand side to all configurations. Two small steps are left implicit but standard: the visibility probability at p/2 factors as (1-p/2)^h Pr(W(B)), and Pr(W(B)) is at least the probability that the chosen witness survives. The subset tables are gone, and both sources of loss (2^b and the conflict ratio) are kept. The proof is ready to paste."
+}

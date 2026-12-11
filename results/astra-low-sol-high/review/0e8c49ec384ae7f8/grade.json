@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The threshold identity and triangle inequalities handle arbitrary unequal slabs. The exact submodularity deficit replaces edge cases, and almost-everywhere threshold optimality gives both extrema."
+}

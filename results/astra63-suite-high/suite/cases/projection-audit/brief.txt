@@ -1,0 +1,1 @@
+Replace sign-table enumeration with a direct proof, audit the draft's stronger claim, and supply the exact minimal regression fixture or justify why none is needed. Prove the probe budget and handle zero entries and disconnected support. The labels are fixed, and both fixtures must be projections rather than arbitrary positive contractions.

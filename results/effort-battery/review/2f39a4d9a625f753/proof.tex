@@ -1,0 +1,71 @@
+\begin{proof}
+Fix an eigenvalue $\lambda$ of $A_0$. Let $P$ be its spectral projection,
+$Q=I-P$, and let $R$ be the inverse of $A_0-\lambda I$ on
+$\operatorname{ran}Q$, extended by zero on $\operatorname{ran}P$.
+On $\operatorname{ran}P$ form the operators
+\[
+ H=PA_1P,\qquad B=P(A_2-A_1RA_1)P.
+\]
+For each eigenvalue $\alpha$ of $H$, let $E$ be its spectral projection
+and let $S$ be the inverse of $H-\alpha I$ on
+$\operatorname{ran}(P-E)$, extended by zero on $\operatorname{ran}E$.
+On $\operatorname{ran}P$ put
+\[
+ C_\alpha=P\bigl(A_3-A_2RA_1-A_1RA_2
+                  +A_1R(A_1-\alpha I)RA_1\bigr)P.
+\]
+Take $\beta$ from the spectrum of $EBE$ on $\operatorname{ran}E$.
+For each distinct $\beta$, let $F$ be its spectral projection there.
+The cubic coefficients for $(\lambda,\alpha,\beta)$ are the
+eigenvalues, with multiplicity, of
+\[
+ G=F(C_\alpha-BSB)F\quad\text{on }\operatorname{ran}F.
+\]
+Applying this rule to all groups and sorting the resulting records
+lexicographically gives one record per dimension, since at each stage
+the spectral subspaces decompose their parent space.
+
+To verify the rule, fix a real $c\notin\sigma(G)$ and set
+$h=\lambda+t\alpha+t^2\beta+t^3c$. Write $n_-(M)$ for the number of
+strictly negative eigenvalues of $M$. Eliminating an invertible
+diagonal block by Schur complementation is a congruence, so its
+negative count adds to that of the Schur complement. In $A(t)-hI$
+the $Q$ block tends to the invertible restriction of $A_0-\lambda I$,
+and its inverse on that space expands as
+\[
+ R-tR(A_1-\alpha I)R+O(t^2).
+\]
+Multiplying out the Schur complement and dividing by $t>0$ gives,
+on $\operatorname{ran}P$,
+\[
+ H-\alpha I+t(B-\beta I)+t^2(C_\alpha-cI)+o(t^2).
+\]
+The $(P-E)$ block now has inverse $S+O(t)$ on its space, and its
+off-diagonal block into $\operatorname{ran}E$ is
+$tEB(P-E)+O(t^2)$. Eliminating it and dividing by $t$ gives
+\[
+ EBE-\beta I+tE(C_\alpha-BSB-cI)E+o(t)
+ \quad\text{on }\operatorname{ran}E.
+\]
+Here the $(E-F)$ block has bounded inverse and the off-diagonal block
+is $O(t)$, so the final Schur correction is $O(t^2)$. After division
+by $t$ the remaining block is $G-cI+o(1)$ on $\operatorname{ran}F$.
+All remainders are in operator norm.
+
+Each eliminated block and the final block have invertible limits,
+so their negative counts agree with those of their limits for all
+sufficiently small $t$. These counts give, successively, the number
+of records first differing from $(\lambda,\alpha,\beta,c)$ by a
+smaller entry in positions one through four. Thus $n_-(A(t)-hI)$,
+the number of eigenvalues strictly below $h$, equals the number of
+records lexicographically below $(\lambda,\alpha,\beta,c)$.
+
+For the $j$th record $(\lambda,\alpha,\beta,\gamma)$, choose arbitrarily
+small $\varepsilon>0$ such that $[\gamma-\varepsilon,\gamma+\varepsilon]$
+contains no eigenvalue of $G$ other than $\gamma$. The strict counts
+at the two trial heights are respectively less than $j$ and at least
+$j$, including when $\gamma$ is repeated. Hence for all sufficiently
+small $t$ the $j$th eigenvalue differs from
+$\lambda+t\alpha+t^2\beta+t^3\gamma$ by at most $\varepsilon t^3$.
+This proves the asserted $o(t^3)$ remainder.
+\end{proof}

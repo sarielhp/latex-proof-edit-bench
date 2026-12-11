@@ -1,0 +1,77 @@
+\begin{proof}
+Process the distinct costs in increasing order. At each level contract the
+components of the subgraph of all strictly cheaper edges and form the
+multigraph of edges at the current cost, retaining their original indices.
+By Kruskal's theorem the minimum trees are exactly the unions obtained by
+choosing a spanning tree in each connected component of each level graph.
+Indeed, Kruskal's algorithm chooses such a tree in every component, and
+any prescribed local trees can be realized by processing their edges first
+within each tie. After the level is processed, the resulting components
+are independent of these choices.
+
+In each level component on \(h\) vertices, orient the edges, take the
+incidence matrix with one row deleted, and multiply column \(e\) by
+\(\sqrt{a_e}\). A loop, including one created by contraction, has zero
+column, and parallel edges have distinct columns indexed by their
+identities. Assemble the matrices in disjoint row and column blocks to
+form \(B\). Each block contributes \(h-1\) rows, the decrease in the
+number of components when its vertices merge. Thus \(B\) has \(r\) rows.
+In an unscaled block a tree minor has determinant \(\pm1\), by successive
+expansion at leaves other than the deleted vertex. Every other selection
+of \(h-1\) edges contains a cycle and hence has dependent columns.
+Consequently \(B\) has full row rank and, for \(|F|=r\),
+\(\det(B_{:,F})^2=\prod_{e\in F}a_e\) if \(F\) is a minimum tree, and
+is zero otherwise. Indeed, a nonsingular selection must take exactly as
+many columns from each block as it has rows.
+
+Set \(Q=(BB^{\mathsf T})^{-1/2}B\) and \(K=Q^{\mathsf T}Q\).
+Since \(QQ^{\mathsf T}=\mathrm{Id}_r\), \(K\) is the orthogonal
+projection onto the row space of \(B\), of rank \(r\).
+Row normalization multiplies all squared maximal minors by the same
+factor, and Cauchy--Binet gives their new sum as
+\(\det(QQ^{\mathsf T})=1\). Thus they are the tree probabilities.
+For \(X=\operatorname{diag}(x_e:e\in E)\), Cauchy--Binet and
+Sylvester's identity now give
+\[
+ \mathbb E\prod_{e\in T}(1+x_e)
+ =\det\!\bigl(Q(\mathrm{Id}+X)Q^{\mathsf T}\bigr)
+ =\det(\mathrm{Id}+XK).
+\]
+Taking the coefficient of \(\prod_{e\in S}x_e\) by row multilinearity
+gives \(\Pr(S\subseteq T)=\det K_{SS}\).
+
+Order \(D=I\cup J\) as \(I,J\), and put
+\(P=\operatorname{diag}(0_I,\mathrm{Id}_J)\) and \(M=K_{DD}-P\).
+In the same polynomial set \(x_j=-1\) for \(j\in J\), and take the
+coefficient of \(\prod_{i\in I}x_i\), retaining the variables on \(R\).
+On the determinant side this selects the rows of \(K\) on \(I\);
+factoring \(-1\) from each row on \(J\) gives
+\[
+ \mathbb E\!\left[\mathbf 1_{A_{I,J}}\prod_{e\in T\cap R}(1+x_e)\right]
+ =(-1)^{|J|}\det
+ \begin{pmatrix}
+ M & K_{DR}\\
+ X_R K_{RD} & \mathrm{Id}_R+X_R K_{RR}
+ \end{pmatrix},
+ \qquad X_R=X_{RR}.
+\]
+At \(X_R=0\) this yields \(\Pr(A_{I,J})=(-1)^{|J|}\det M\).
+Hence elimination with pivot block \(M\) is legitimate exactly when the
+event has positive probability. In that case its Schur complement,
+after division of the determinant identity by the event probability,
+gives the conditional generating polynomial
+\[
+ \det(\mathrm{Id}_R+X_R H),\qquad
+ H=K^{I,J}=K_{RR}-K_{RD}M^{-1}K_{DR}.
+\]
+Coefficient extraction gives \(\Pr(S\subseteq T\mid A_{I,J})=\det H_{SS}\)
+for every \(S\subseteq R\).
+
+Finally \(H\) is real symmetric. Setting every remaining variable equal
+to \(t\) gives \(\det(\mathrm{Id}_R+tH)=(1+t)^{r-|I|}\), since every
+tree in the event has exactly \(r-|I|\) edges in \(R\). Each nonzero
+eigenvalue \(\lambda\) contributes a root \(-1/\lambda\), so all nonzero
+eigenvalues are \(1\), and their number is the degree \(r-|I|\).
+Thus \(H\) is an orthogonal projection of the asserted rank, also when
+\(R\) is empty.
+\end{proof}

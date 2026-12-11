@@ -1,0 +1,13 @@
+{
+  "text": "\\begin{proof}\nWrite \\(h_j=\\min_{S\\subseteq V}H_j(S)\\). For \\(x\\in[0,L]^V\\), let\n\\(U_t=\\{v:x_v\\ge t\\}\\). For \\(p,q\\in[0,L]\\),\n\\[\n |p-q|=\\int_0^L\n \\bigl|{\\bf1}_{\\{p\\ge t\\}}-{\\bf1}_{\\{q\\ge t\\}}\\bigr|\\,dt.\n\\]\nSince \\(\\{v:b_v\\ge t\\}=B_j\\) for \\(c_{j-1}<t<c_j\\), applying this\nidentity to each term of \\(J\\) gives\n\\[\n J(x)=\\sum_{j=1}^m\\int_{c_{j-1}}^{c_j}H_j(U_t)\\,dt\n \\ge \\sum_{j=1}^m d_jh_j.\n\\]\n\nFor any independently chosen minimizers \\(S_j\\) of \\(H_j\\), set\n\\(x_v=\\sum_j d_j{\\bf1}_{S_j}(v)\\). This vector lies in \\([0,L]^V\\),\nand \\(b_v=\\sum_j d_j{\\bf1}_{B_j}(v)\\). The triangle inequality gives\n\\[\n \\begin{aligned}\n |x_u-x_v|\n &\\le \\sum_j d_j\\bigl|{\\bf1}_{S_j}(u)-{\\bf1}_{S_j}(v)\\bigr|,\\\\\n |x_v-b_v|\n &\\le \\sum_j d_j\\bigl|{\\bf1}_{S_j}(v)-{\\bf1}_{B_j}(v)\\bigr|.\n \\end{aligned}\n\\]\nMultiplying by the respective nonnegative weights and summing yields\n\\(J(x)\\le\\sum_j d_j H_j(S_j)=\\sum_j d_jh_j\\). Thus the vector\nformed from the chosen cuts attains the lower bound.\n\nFor each \\(j\\), let \\(S_j^-\\) and \\(S_j^+\\) be the intersection and\nunion, respectively, of all minimizers of \\(H_j\\). Both are\nminimizers. Indeed, for any \\(A,C\\subseteq V\\),\n\\[\n H_j(A)+H_j(C)-H_j(A\\cap C)-H_j(A\\cup C)\\ge 0.\n\\]\nThe vertex terms cancel, and the edge terms give twice the total\nweight of edges between \\(A\\setminus C\\) and \\(C\\setminus A\\).\nIf \\(A\\) and \\(C\\) are minimizers, then \\(A\\cap C\\) and \\(A\\cup C\\)\neach have cost at least \\(h_j\\), so the inequality forces both to\nhave cost \\(h_j\\). Finiteness gives the claim. By the preceding\nconstruction, the vectors \\(x_v^\\pm=\\sum_j d_j{\\bf1}_{S_j^\\pm}(v)\\)\nminimize \\(J\\).\n\nNow let \\(y\\in[0,L]^V\\) be any minimizer. Equality in the integral\nlower bound implies that \\(\\{v:y_v\\ge t\\}\\) minimizes \\(H_j\\) for\nalmost every \\(t\\in(c_{j-1},c_j)\\). Hence for almost every such \\(t\\)\nand each \\(v\\),\n\\[\n {\\bf1}_{S_j^-}(v)\\le {\\bf1}_{\\{y_v\\ge t\\}}\\le {\\bf1}_{S_j^+}(v).\n\\]\nIntegrating over the slabs and summing gives \\(x_v^-\\le y_v\\le x_v^+\\)\nfor every \\(v\\), proving the asserted coordinatewise extremality.\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "codex",
+      "gpt-6.2-sol",
+      "high"
+    ],
+    "started_utc": "2026-12-11 18:21:07 UTC",
+    "executable": "codex",
+    "runner_seconds": 28.96
+  }
+}

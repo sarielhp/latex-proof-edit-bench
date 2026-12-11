@@ -1,0 +1,37 @@
+\begin{proof}
+Every tree enters each \(S\in\mathcal L\) at least once. Summing the certificate over a tree \(T\) gives
+\[
+ c(T)-b=\sum_{e\in T}s_e+
+ \sum_{S\in\mathcal L}y_S\bigl(|\delta^-_T(S)|-1\bigr),
+\]
+where \(\delta^-_T(S)\) is the set of tree arcs entering \(S\). Since some tree attains \(b\) and every \(y_S\) is positive, the minimum trees are exactly those that use only tight arcs (\(s_e=0\)) and enter each \(S\) once. The latter condition is equivalent to connectivity of \(T[S]\): this induced forest has \(|S|-|\delta^-_T(S)|\) arcs, by summing indegrees in \(S\).
+
+For \(x\in C\), let \(F_C(x)\) be the total activity of tight out-arborescences on \(C\) rooted at \(x\) whose restriction to every descendant node is connected. Set \(F_{\{x\}}(x)=1\). At a nonsingleton \(C\), index the children by \(i,j\) and write \(D_i\) for child \(i\). For distinct children form the weights
+\[
+ w_{ij}=\sum_{\substack{e=(u,v)\ \mathrm{tight}\\u\in D_i,\ v\in D_j}}
+              a_e F_{D_j}(v).
+\]
+Let \(\tau_i\) be the total weight of out-arborescences on the children rooted at \(i\), with arc weights \(w_{ij}\). Then
+\[
+ F_C(x)=F_{D_i}(x)\,\tau_i\qquad(x\in D_i).
+\]
+Indeed, contracting the connected child restrictions gives an out-arborescence rooted at \(i\). Its arc entering a child \(j\) selects a labeled crossing arc \(e=(u,v)\), and the tree inside \(D_j\) must be rooted at \(v\). Inside \(D_i\) the root is \(x\). Conversely, these choices reconstruct the tree uniquely: each child root reaches every vertex of its child, including the tails of all selected arcs leaving it. Thus the choices for an entering arc and its child tree contribute exactly \(w_{ij}\) when summed. At the top, the required partition function is \(Z=F_V(r)>0\).
+
+To compute all \(\tau_i\) together, put \(q=q_C\) and form the row-sum-zero Laplacian \(L\) with \(L_{ji}=-w_{ij}\) for \(i\ne j\) and \(L_{jj}=\sum_{i\ne j}w_{ij}\). Its principal cofactor at \(i\) is \(\tau_i\) by the directed matrix-tree formula. A tree attaining \(b\) restricts to a connected out-arborescence on every node. Contracting its children at \(C\) therefore gives a quotient tree of positive weight for at least one root. Hence \(L\) has rank \(q-1\), and its right kernel is spanned by the all-ones vector \(\mathbf 1\). Each column of \(\operatorname{adj}(L)\) lies in this kernel, so its diagonal determines it:
+\[
+ \operatorname{adj}(L)=\mathbf 1(\tau_1,\ldots,\tau_q).
+\]
+Replace the last column of \(L\) by \(\mathbf 1\) to obtain \(M\). The cofactors in that column are unchanged, so \(\det M=\sum_i\tau_i>0\). Consequently all rooted weights are given by the single solve
+\[
+ M^{\mathsf T}(\tau_1,\ldots,\tau_q)^{\mathsf T}=(\det M)e_q,
+\]
+where \(e_q\) is the last coordinate vector. Pivoted elimination computes the determinant and solution in \(O(q^3)\) operations, including zero entries of the solution for impossible roots.
+
+There are \(O(n)\) hierarchy nodes since each internal node has at least two children. In \(O(n^2)\) time one can order the nodes by size and list, for each vertex, its containing nodes in that order. Consecutive nodes on each list give the child containing the vertex at each ancestor. Scanning the nodes in size order for each tight nonloop arc locates the smallest node containing both ends, the unique node where the arc contributes to a crossing weight. This costs \(O(nm)\). The bottom-up sums and products then take \(O(m+n^2)\) operations apart from the \(O(\sum_C q_C^3)\) matrix computations.
+
+Finally, \(Z\) is the sum of the activity monomials of the minimum trees, so each labeled arc has inclusion probability
+\[
+ \Pr(e\in T)=\frac{a_e}{Z}\frac{\partial Z}{\partial a_e}.
+\]
+Reverse differentiation of the single bottom-up evaluation gives all these derivatives within its arithmetic bound. The elimination pivots chosen at the given activities remain nonzero in a neighborhood, so those pivot choices may be held fixed during differentiation. Each labeled arc contributes separately to its sum \(w_{ij}\), and unused inputs, including loops and nontight arcs, have derivative zero. The total cost is \(O(nm+n^2+\sum_C q_C^3)\).
+\end{proof}

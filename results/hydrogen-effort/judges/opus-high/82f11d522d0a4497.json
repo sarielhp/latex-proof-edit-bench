@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is the layer-cake identity. Because the data b only take label values, {b ≥ t} = B_j everywhere inside slab j, which gives J(x) = Σ_j ∫ H_j(U_t(x)) dt. This proves the lower bound for every real x. For the upper bound, the submission uses b = Σ d_j 1_{B_j} and a weighted triangle inequality. This shows that the returned vector Σ d_j 1_{S_j}, built from the actual cuts chosen independently, is optimal even when those cuts cross and the slab widths differ. It does this without sorting or replacing the cuts. Extremality is also proved. Each H_j is submodular, and V is finite, so each level has a least and a greatest minimizer. Equality in the integral forces almost every threshold set of any real optimum to be a minimizer at its level. Integrating the resulting set inclusions bounds x coordinatewise. The only unstated detail is minor: the synthesized vector lies in [0, L], which holds because Σ d_j = L. The submission removes all of the table and uncrossing machinery, matching the reference structure. It is ready to paste."
+}

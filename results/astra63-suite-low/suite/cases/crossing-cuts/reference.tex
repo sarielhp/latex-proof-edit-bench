@@ -1,0 +1,28 @@
+\begin{proof}
+For $0<t<L$ let $X_t=\{v:x_v\ge t\}$. The thresholds separating
+two numbers in $[0,L]$ have measure equal to their absolute difference.
+Applying this identity to every term gives
+\[
+ J(x)=\sum_j\int_{c_{j-1}}^{c_j} H_j(X_t)\,dt
+ \ \ge\ \sum_j d_j h_j,\qquad h_j=\min_S H_j(S).
+\]
+Conversely, choose any minimizers $S_j$ and put
+$x=\sum_j d_j{\bf1}_{S_j}$, with indicators regarded as vectors.
+Since $b=\sum_j d_j{\bf1}_{B_j}$, each edge difference and each
+data residual of $x$ is the weighted sum of its binary residuals.
+The triangle inequality and nonnegative costs give
+$J(x)\le\sum_j d_j H_j(S_j)=\sum_j d_j h_j$.
+This proves the formula and validates the returned vector for any choices.
+
+Each $H_j$ is submodular: an undirected cut indicator is submodular
+(the union and intersection together separate an edge no more often
+than the two input sets), and the vertex terms are modular. Thus
+the union and intersection of two minimizers again minimize $H_j$.
+Finiteness gives a least and a greatest minimizing set, $I_j,U_j$.
+For any real minimizer $y$, equality in the integral bound forces
+$H_j(Y_t)=h_j$ almost everywhere on slab $j$. There
+$I_j\subseteq Y_t\subseteq U_j$. Integrating these indicators and
+using $y_v=\int_0^L {\bf1}_{Y_t}(v)\,dt$ bounds $y$ coordinatewise
+between $\sum_j d_j{\bf1}_{I_j}$ and $\sum_j d_j{\bf1}_{U_j}$.
+Both bounds attain the minimum by the arbitrary-choice construction.
+\end{proof}

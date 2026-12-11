@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The tight tree decomposition preserves the entry head. A nonsingular rank-one update returns all cofactors in cubic time and reverse differentiation gives arc marginals."
+}

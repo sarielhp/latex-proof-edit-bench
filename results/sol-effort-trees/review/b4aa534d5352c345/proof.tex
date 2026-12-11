@@ -1,0 +1,52 @@
+\begin{proof}
+For each distinct cost, contract the components formed by all strictly cheaper edges and retain the edges of that cost, with their original identities. In each connected component of the resulting multigraph, orient the edges, delete one row of the incidence matrix, and multiply the column of edge \(e\) by \(\sqrt{a_e}\). A loop has a zero column, including when its endpoints become identified by contraction. Assemble the resulting matrices into a block diagonal matrix \(B\) with columns indexed by \(E\).
+
+If the components formed by the cheaper edges number \(c_-\) and those formed after adding the current level number \(c_+\), the blocks at that level contribute \(c_--c_+\) rows. Thus \(B\) has \(r\) rows. In a component on \(h\) vertices, a selection of \(h-1\) columns has zero determinant if it contains a cycle, by incidence-column dependence, or if it is disconnected, by summing the rows of a selected-edge component that avoids the deleted row. For a tree the unscaled determinant is \(\pm1\), by successive expansion along rows of leaves other than the vertex whose row was deleted. Consequently a maximal minor of \(B\) is nonzero exactly when the selection is a spanning tree in each block, and its square is then \(\prod_{e\in T}a_e\). Indeed, a nonzero maximal minor must select as many columns as rows in every block.
+
+These blockwise choices are exactly the minimum spanning trees. Kruskal's theorem gives a tree attaining the maximum possible number of edges in every cost prefix. Every minimum tree must attain each of these maxima: for distinct costs \(c_1<\cdots<c_m\), its cost is
+\[
+c_m r-\sum_{i=1}^{m-1}(c_{i+1}-c_i)
+       \bigl|\{e\in T:w_e\le c_i\}\bigr|.
+\]
+A forest attaining the prefix maximum spans each component of that prefix. After contracting the preceding prefix components, the newly selected edges therefore form a tree in each level component. Conversely, blockwise tree choices can be joined in increasing cost order, giving a spanning forest of each prefix and hence a minimum spanning tree. This construction treats each tied level together and retains distinct columns for parallel edges. If there are no cost levels, the connected graph has one vertex and the construction has zero rows.
+
+Since each block has a spanning tree, \(B\) has full row rank. Set
+\[
+Q=(BB^{\mathsf T})^{-1/2}B,\qquad
+K=Q^{\mathsf T}Q,
+\]
+with the zero-row interpretation when \(r=0\). The rows of \(Q\) are orthonormal, so \(K\) is symmetric, \(K^2=K\), and \(\operatorname{rank}K=r\). By Cauchy--Binet, the squared maximal minors of \(Q\) sum to one. Row normalization multiplies the squared maximal minors of \(B\) by a common factor, so these are precisely the tree probabilities. For the diagonal matrix \(Z=\operatorname{diag}(z_e:e\in E)\), Cauchy--Binet and Sylvester's identity give
+\[
+\mathbb E\prod_{e\in T}z_e
+=\det(QZQ^{\mathsf T})
+=\det\bigl(\mathrm{Id}_E+(Z-\mathrm{Id}_E)K\bigr),
+\]
+where \(\mathrm{Id}_U\) denotes the identity on an index set \(U\). Setting \(z_e=1+x_e\) and taking the coefficient of \(\prod_{e\in S}x_e\) gives \(\Pr(S\subseteq T)=\det K_{SS}\): by row multilinearity the coefficient uses the rows of \(K\) on \(S\) and the identity rows elsewhere.
+
+Write \(H=I\cup J\), and let \(D_J\) be the diagonal matrix on \(H\) with ones on \(J\) and zeros on \(I\). To obtain the mixed event, set \(z_j=0\) for \(j\in J\), set \(z_e=1+x_e\) for \(e\in R\), and extract the coefficient of \(\prod_{i\in I}z_i\). The determinant then uses rows of \(K\) on \(I\) and rows of \(\mathrm{Id}_E-K\) on \(J\). Factoring out a minus sign from each row on \(J\) and putting \(H\) first in both rows and columns gives, with \(M=K_{HH}-D_J\) and \(X=\operatorname{diag}(x_e:e\in R)\),
+\[
+\mathbb E\left[\mathbf 1_{A_{I,J}}\prod_{e\in T\cap R}(1+x_e)\right]
+=(-1)^{|J|}\det
+\begin{pmatrix}
+M & K_{HR}\\
+XK_{RH} & \mathrm{Id}_R+XK_{RR}
+\end{pmatrix}.
+\]
+In particular, at \(X=0\) the signed mixed-event determinant is
+\[
+\Pr(A_{I,J})=(-1)^{|J|}\det M.
+\]
+The elimination on \(H\) is legitimate exactly when \(M\) is invertible, equivalently when \(\Pr(A_{I,J})>0\), with empty elimination allowed for \(H=\varnothing\). In that case the Schur complement and division by the event probability give
+\[
+\mathbb E\left[\prod_{e\in T\cap R}(1+x_e)\mid A_{I,J}\right]
+=\det(\mathrm{Id}_R+XK^{I,J}),\qquad
+K^{I,J}=K_{RR}-K_{RH}M^{-1}K_{HR}.
+\]
+Taking coefficients as before gives every conditional inclusion probability as a principal minor of \(K^{I,J}\).
+
+The Schur complement \(K^{I,J}\) is real symmetric. On the event, \(T\cap R\) has exactly \(r-|I|\) elements, so setting every \(x_e=t\) yields
+\[
+\det(\mathrm{Id}_R+tK^{I,J})=(1+t)^{r-|I|}.
+\]
+By the spectral theorem the left side is the product of \(1+t\lambda\) over the eigenvalues \(\lambda\) of \(K^{I,J}\). Every nonzero eigenvalue is therefore \(1\), with multiplicity \(r-|I|\). Thus \(K^{I,J}\) is an orthogonal projection of that rank. When \(R\) is empty, positivity forces \(r=|I|\), and the empty matrix gives the rank-zero projection.
+\end{proof}

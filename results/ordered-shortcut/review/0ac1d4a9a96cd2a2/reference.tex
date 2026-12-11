@@ -1,0 +1,23 @@
+\begin{proof}
+A traversal supplies ordered parameters for every pair and matches the
+endpoints, giving the lower bound. Take $u$ equal to the proposed
+maximum. The sets $\{t\in[0,1]:h_i(t)\le u\}=[l_i,r_i]$ are
+nonempty intervals by the diagonal tests and convexity. The pair
+tests give $l_i\le r_j$ whenever $i\le j$. Thus
+$t_j=\max_{i\le j}l_i$ lies in the $j$th interval and is nondecreasing.
+The endpoint tests give $t_0=0$ and allow replacing $t_n$ by $1$.
+On each chain edge interpolate both positions linearly. Convexity of
+the squared norm keeps the entire traversal within threshold.
+
+If $A=B$, the $h_i$ are constant. Otherwise let $p_i$ be the
+projection parameter $(z_i-A)\cdot(B-A)/\|B-A\|^2$ clipped to $[0,1]$.
+If $p_i\le p_j$, their individual minima are simultaneously attainable.
+If $p_i>p_j$, clip any feasible pair $(s,t)$ to $[p_j,p_i]$;
+this preserves order and can only decrease the respective costs.
+Moving the first parameter up to the second can only decrease $h_i$.
+Hence minimize $\max(h_i(v),h_j(v))$ on $[p_j,p_i]$.
+There $h_i$ decreases and $h_j$ increases. Test both endpoints and
+the zero of the affine difference $h_i-h_j$ if it has a unique zero
+in the interval, taking the least tested maximum. The difference is
+affine because the quadratic coefficients coincide.
+\end{proof}

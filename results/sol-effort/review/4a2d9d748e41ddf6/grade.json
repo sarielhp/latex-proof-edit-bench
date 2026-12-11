@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Layer integration and its equality condition bound every real optimum. The independent cuts attain the bound by a triangle inequality and the lattice of binary minimizers gives the two extremal vectors."
+}

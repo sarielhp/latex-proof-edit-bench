@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The mixed determinant expansion and conditional size polynomial are correct. Realizing every prescribed local tree proves sufficiency. The claim that this exhausts all optima still requires the maximal-prefix converse under the frozen rubric."
+}

@@ -1,0 +1,116 @@
+\begin{proof}
+Fix an arbitrary linear order on $E$ to orient submatrices when taking minors, while indexing all edge rows and columns by the original edge identities in $E$. Write $\operatorname{Id}_X$ (respectively $\operatorname{Id}_n$) for the identity matrix on an index set $X$ (respectively of order $n$). Note first that any real symmetric idempotent matrix $P\in\mathbb R^{X\times X}$ ($P^{\mathsf T}=P$, $P^2=P$) is an orthogonal projection of rank $\operatorname{tr}(P)$: indeed, $P^2=P$ decomposes $\mathbb R^X=\operatorname{im}(P)\oplus\ker(P)$ with $P|_{\operatorname{im}(P)}=\operatorname{id}$ and $P|_{\ker(P)}=0$, so $\operatorname{rank}(P)=\dim\operatorname{im}(P)=\operatorname{tr}(P)$, while symmetry gives $(Pu)^{\mathsf T}(\operatorname{Id}_X-P)v=u^{\mathsf T}(P-P^2)v=0$, so $\operatorname{im}(P)\perp\ker(P)$ (all of which holds vacuously when $X=\varnothing$, with rank and trace $0$).
+
+Let $c_1<\dots<c_m$ ($m\ge 0$) be the distinct values in $\{w_e:e\in E\}$. For $1\le k\le m$, set $E_{<k}=\{e\in E:w_e<c_k\}$ and $E_k=\{e\in E:w_e=c_k\}$; also set $E_{<1}=\varnothing$ and $E_{<m+1}=E$. Let $V_k$ be the set of connected components of $(V,E_{<k})$, with component map $\pi_k:V\to V_k$, so $|V_1|=|V|$ and $|V_{m+1}|=1$ since $G$ is connected. Form the multigraph $G_k=(V_k,E_k)$ in which each edge $e\in E_k$ retains its identity in $E$ and connects $\pi_k(u)$ and $\pi_k(v)$ for its $G$-endpoints $u,v$; thus loops of $G$ and edges joining vertices already in the same $E_{<k}$-component become loops of $G_k$, while distinct parallel edges remain distinct. Let $G_{k,1},\dots,G_{k,p_k}$ be the connected components of $G_k$, with $G_{k,j}=(V_{k,j},E_{k,j})$ and $r_{k,j}=|V_{k,j}|-1$. Every edge $e\in E_k$ has its endpoints in a single component of $G_k$, so the sets $E_{k,j}$ partition $E$ (some $E_{k,j}$ may be empty when $r_{k,j}=0$). Moreover, $p_k=|V_{k+1}|$ and $\sum_{j=1}^{p_k}|V_{k,j}|=|V_k|$, whence
+\[
+\sum_{k=1}^m\sum_{j=1}^{p_k} r_{k,j}
+=\sum_{k=1}^m\bigl(|V_k|-|V_{k+1}|\bigr)
+=|V_1|-|V_{m+1}|=|V|-1=r.
+\]
+
+Let $\mathcal M$ be the set of minimum-cost spanning trees of $G$, and let $\mathcal T(G_{k,j})$ be the set of spanning trees of $G_{k,j}$. We claim that $F\in\mathcal M$ if and only if $F_{k,j}:=F\cap E_{k,j}\in\mathcal T(G_{k,j})$ for every $(k,j)$. For $m=0$ we have $E=\varnothing$, $|V|=1$, and $\mathcal M=\{\varnothing\}$ trivially. Assume $m\ge 1$. By Kruskal's theorem, greedy selection in nondecreasing order of cost yields a tree $T^*\in\mathcal M$; before level $c_k$ it scans precisely $E_{<k}$, so $T^*\cap E_{<k}$ is a maximal forest in $(V,E_{<k})$ of size $|V|-|V_k|$, giving minimum cost
+\[
+w_{\min}=w(T^*)=\sum_{k=1}^m c_k\bigl(|V_k|-|V_{k+1}|\bigr)
+=c_m r-\sum_{k=2}^m(c_k-c_{k-1})\bigl(|V|-|V_k|\bigr).
+\]
+For any spanning tree $T$ of $G$, acyclicity of $T\cap E_{<k}$ in $(V,E_{<k})$ implies $|T\cap E_{<k}|\le |V|-|V_k|$, while $|T\cap E_{<m+1}|=|T|=r$. Summation by parts gives
+\[
+w(T)=\sum_{k=1}^m c_k\bigl(|T\cap E_{<k+1}|-|T\cap E_{<k}|\bigr)
+=c_m r-\sum_{k=2}^m(c_k-c_{k-1})|T\cap E_{<k}|\ge w_{\min},
+\]
+and since $c_k-c_{k-1}>0$, equality $T\in\mathcal M$ holds if and only if $|T\cap E_{<k}|=|V|-|V_k|$ for all $1\le k\le m+1$. If $T\in\mathcal M$, then $T\cap E_{<k}$ induces a spanning tree on each component in $V_k$; hence $T\cap E_k$ cannot contain a loop or cycle in $G_k$, or lifting its vertices through $T\cap E_{<k}$ would create a cycle in $T$. Thus each $T_{k,j}=T\cap E_{k,j}$ is acyclic in $G_{k,j}$, so $|T_{k,j}|\le r_{k,j}$, and $\sum_{j=1}^{p_k}|T_{k,j}|=|T\cap E_k|=|V_k|-|V_{k+1}|=\sum_{j=1}^{p_k}r_{k,j}$ forces $|T_{k,j}|=r_{k,j}$, i.e., $T_{k,j}\in\mathcal T(G_{k,j})$. Conversely, if $F\subseteq E$ satisfies $F_{k,j}\in\mathcal T(G_{k,j})$ for all $(k,j)$, induction on $k=1,\dots,m+1$ shows that $(V,F\cap E_{<k})$ is a forest with connected components $V_k$: the base $k=1$ is immediate, and given the claim for $k$, each set in $V_{k+1}$ is connected by $(F\cap E_{<k})\cup(F\cap E_k)$, so $(V,F\cap E_{<k+1})$ has $c'\le |V_{k+1}|$ components and $(|V|-|V_k|)+\sum_{j=1}^{p_k}r_{k,j}=|V|-|V_{k+1}|\le |V|-c'$ edges, forcing $c'=|V_{k+1}|$ and acyclicity. At $k=m+1$ this shows that $F$ is a spanning tree of $G$ with $|F\cap E_{<k}|=|V|-|V_k|$ for all $k$, so $F\in\mathcal M$.
+
+To construct $K$, orient each edge of $E$ arbitrarily and delete one root vertex $v_{k,j}\in V_{k,j}$ from each component $G_{k,j}$ to obtain its reduced signed incidence matrix $D_{k,j}\in\mathbb R^{r_{k,j}\times E_{k,j}}$: for $e\in E_{k,j}$ oriented from $x$ to $y$ in $V_{k,j}$, column $e$ has $-1$ in row $x$ (if $x\neq v_{k,j}$), $+1$ in row $y$ (if $y\neq v_{k,j}$), and $0$ elsewhere; in particular, every loop column in $G_{k,j}$ is zero. For $F'\subseteq E_{k,j}$ with $|F'|=r_{k,j}$, we check that $\det(D_{k,j})_{*,F'}\in\{\pm 1\}$ if $F'\in\mathcal T(G_{k,j})$ and $0$ otherwise. Indeed, if $F'\notin\mathcal T(G_{k,j})$, then $(V_{k,j},F')$ cannot be connected (removing an edge from any loop or cycle of a connected graph on $|V_{k,j}|$ vertices with $r_{k,j}$ edges would leave a connected graph with $|V_{k,j}|-2$ edges, impossible); summing the rows of $(D_{k,j})_{*,F'}$ over a connected component $U\subseteq V_{k,j}\setminus\{v_{k,j}\}$ of $(V_{k,j},F')$ gives the zero row because every edge of $F'$ has either both endpoints or neither endpoint in $U$, so $\det(D_{k,j})_{*,F'}=0$. If instead $F'\in\mathcal T(G_{k,j})$, induction on $r_{k,j}$ gives $\det(D_{k,j})_{*,F'}\in\{\pm 1\}$: the case $r_{k,j}=0$ has empty determinant $1$, and for $r_{k,j}\ge 1$ some leaf $u\neq v_{k,j}$ of $F'$ contributes a row with a single nonzero entry $\pm 1$ in its unique incident tree edge $e'$, so cofactor expansion along row $u$ leaves the reduced incidence matrix of $F'\setminus\{e'\}$ on $V_{k,j}\setminus\{u\}$.
+
+Assemble $D\in\mathbb R^{r\times E}$ by stacking row blocks of sizes $r_{k,j}$, placing $D_{k,j}$ on columns $E_{k,j}$ of block $(k,j)$ and zeros outside $E_{k,j}$. Put $A=\operatorname{diag}(a_e)_{e\in E}$, $B=D A^{1/2}\in\mathbb R^{r\times E}$, and $L=B B^{\mathsf T}=D A D^{\mathsf T}\in\mathbb R^{r\times r}$ (block-diagonal with blocks $D_{k,j}A_{E_{k,j}}D_{k,j}^{\mathsf T}$ since the supports $E_{k,j}$ are disjoint). Let $F\subseteq E$ have $|F|=r$, and set $F_{k,j}=F\cap E_{k,j}$. If $|F_{k,j}|\neq r_{k,j}$ for some $(k,j)$, then $|F_{k',j'}|<r_{k',j'}$ for some $(k',j')$, so those $r_{k',j'}$ rows of $B_{*,F}$ are supported in fewer than $r_{k',j'}$ columns and $\det B_{*,F}=0$. If $|F_{k,j}|=r_{k,j}$ for all $(k,j)$, grouping columns by $F_{k,j}$ makes $B_{*,F}$ block-diagonal up to column sign, so
+\[
+(\det B_{*,F})^2
+=\prod_{k,j}\bigl(\det(D_{k,j})_{*,F_{k,j}}\bigr)^2\prod_{e\in F_{k,j}}a_e
+=\begin{cases}
+\displaystyle\prod_{e\in F}a_e & \text{if }F\in\mathcal M,\\[1ex]
+0 & \text{if }F\notin\mathcal M,
+\end{cases}
+\]
+by our characterization of $\mathcal M$. By Cauchy--Binet,
+\[
+\det L=\det(B B^{\mathsf T})=\sum_{\substack{F\subseteq E\\ |F|=r}}(\det B_{*,F})^2=\sum_{F\in\mathcal M}\prod_{e\in F}a_e=:Z>0,
+\]
+since $\mathcal M\neq\varnothing$ and $a_e>0$. Hence $L$ is invertible, and for $x\in\mathbb R^r\setminus\{0\}$ we have $B^{\mathsf T}x\neq 0$ (else $Lx=0$), so $x^{\mathsf T}Lx=\|B^{\mathsf T}x\|_2^2>0$. Thus $L$ is symmetric positive definite and admits an invertible real factorization $L=CC^{\mathsf T}$ (e.g., via blockwise Cholesky factors; when $r=0$, $L$ and $C$ are $0\times 0$ with $\det C=1$) satisfying $(\det C)^2=\det L=Z$. Define $Q=C^{-1}B\in\mathbb R^{r\times E}$ and the concrete matrix
+\[
+K=B^{\mathsf T}L^{-1}B=A^{1/2}D^{\mathsf T}(DAD^{\mathsf T})^{-1}DA^{1/2}=Q^{\mathsf T}Q\in\mathbb R^{E\times E}
+\]
+(so $K=0_{E\times E}$ when $r=0$). Since $QQ^{\mathsf T}=C^{-1}LC^{-\mathsf T}=\operatorname{Id}_r$, we have $K^{\mathsf T}=K$, $K^2=Q^{\mathsf T}(QQ^{\mathsf T})Q=K$, and $\operatorname{rank}(K)=\operatorname{tr}(K)=\operatorname{tr}(Q^{\mathsf T}Q)=\operatorname{tr}(QQ^{\mathsf T})=\operatorname{tr}(\operatorname{Id}_r)=r$. Thus $K$ is a real symmetric orthogonal projection of rank $r$, and for every $F\subseteq E$ of size $r$,
+\[
+(\det Q_{*,F})^2=(\det C)^{-2}(\det B_{*,F})^2=Z^{-1}(\det B_{*,F})^2=\Pr(T=F).
+\]
+
+Now let $I,J\subseteq E$ be disjoint, and write $M=I\cup J$ and $R=E\setminus M$. For $t\neq 0$, let $\Delta(t)\in\mathbb R^{E\times E}$ be the diagonal matrix with entries $1$ on $I$, $0$ on $J$, and $t$ on $R$. Applying Cauchy--Binet to $(Q\Delta(t))(Q\Delta(t))^{\mathsf T}=Q\Delta(t)^2 Q^{\mathsf T}$ gives
+\[
+\det\bigl(Q\Delta(t)^2 Q^{\mathsf T}\bigr)
+=\sum_{\substack{F\subseteq E\\ |F|=r}}(\det Q_{*,F})^2\prod_{e\in F}\Delta(t)_{ee}^2
+=\sum_{\substack{F\subseteq E\setminus J\\ |F|=r}}t^{2(r-|F\cap I|)}\Pr(T=F),
+\]
+since any $F$ meeting $J$ contributes $0$ and any $F\subseteq I\cup R$ of size $r$ has $|F\cap R|=r-|F\cap I|$. On the other hand, $QQ^{\mathsf T}=\operatorname{Id}_r$ implies $Q_{*,R}Q_{*,R}^{\mathsf T}=\operatorname{Id}_r-Q_{*,I}Q_{*,I}^{\mathsf T}-Q_{*,J}Q_{*,J}^{\mathsf T}$, so with $Q_{*,M}=\begin{pmatrix}Q_{*,I}&Q_{*,J}\end{pmatrix}$ and $\Lambda(t)=\operatorname{diag}\bigl(\frac{1-t^2}{t^2}\operatorname{Id}_I,-\operatorname{Id}_J\bigr)$,
+\[
+Q\Delta(t)^2 Q^{\mathsf T}
+=Q_{*,I}Q_{*,I}^{\mathsf T}+t^2 Q_{*,R}Q_{*,R}^{\mathsf T}
+=t^2\bigl(\operatorname{Id}_r+Q_{*,M}\Lambda(t)Q_{*,M}^{\mathsf T}\bigr).
+\]
+By Sylvester's determinant identity and $Q_{*,M}^{\mathsf T}Q_{*,M}=K_{MM}$,
+\begin{align*}
+\det\bigl(Q\Delta(t)^2 Q^{\mathsf T}\bigr)
+&=t^{2r}\det\bigl(\operatorname{Id}_M+K_{MM}\Lambda(t)\bigr)\\
+&=t^{2(r-|I|)}\det\!\begin{pmatrix}
+t^2\operatorname{Id}_I+(1-t^2)K_{II} & -K_{IJ}\\
+(1-t^2)K_{JI} & \operatorname{Id}_J-K_{JJ}
+\end{pmatrix},
+\end{align*}
+where the last step multiplies the $I$-columns by $t^2$. Multiplying both expressions for $\det(Q\Delta(t)^2 Q^{\mathsf T})$ by $t^{2(|I|-r)}$ yields, for all $t\neq 0$,
+\[
+\sum_{\substack{F\subseteq E\setminus J\\ |F|=r}}t^{2(|I|-|F\cap I|)}\Pr(T=F)
+=\det\!\begin{pmatrix}
+t^2\operatorname{Id}_I+(1-t^2)K_{II} & -K_{IJ}\\
+(1-t^2)K_{JI} & \operatorname{Id}_J-K_{JJ}
+\end{pmatrix}.
+\]
+Because $|F\cap I|\le |I|$ for every $F$, both sides are polynomials in $t$, so equality persists at $t=0$. At $t=0$, $t^{2(|I|-|F\cap I|)}$ is $1$ if $I\subseteq F$ and $0$ otherwise. Setting $P=\operatorname{diag}(0_I,\operatorname{Id}_J)$ on $M$ and defining the symmetric $|M|\times |M|$ matrix
+\[
+H_{I,J}=K_{MM}-P=\begin{pmatrix}K_{II} & K_{IJ}\\ K_{JI} & K_{JJ}-\operatorname{Id}_J\end{pmatrix},
+\]
+factoring $-1$ from each $J$-column at $t=0$ gives the signed mixed-event determinant of order $|I|+|J|$:
+\[
+\Pr(A_{I,J})
+=\det\!\begin{pmatrix}K_{II} & -K_{IJ}\\ K_{JI} & \operatorname{Id}_J-K_{JJ}\end{pmatrix}
+=(-1)^{|J|}\det H_{I,J}.
+\]
+In particular, taking $I=S$ and $J=\varnothing$ gives $\Pr(S\subseteq T)=\Pr(A_{S,\varnothing})=\det K_{SS}$ for every $S\subseteq E$, proving Lemma~\ref{lem:tree-queries}.
+
+For the update routine on $M=I\cup J$ and $R=E\setminus M$, form $\begin{pmatrix}H_{I,J} & K_{MR}\\ K_{RM} & K_{RR}\end{pmatrix}$ directly from $K$ by subtracting $1$ from the diagonal entries in $J$. One block elimination on the queried block $M$ (forming the Schur complement of $H_{I,J}$, or equivalently of $H_{I,J}\operatorname{diag}(\operatorname{Id}_I,-\operatorname{Id}_J)$) is legitimate if and only if $H_{I,J}$ is nonsingular; since $\Pr(A_{I,J})=(-1)^{|J|}\det H_{I,J}\ge 0$, this holds if and only if $\Pr(A_{I,J})>0$ (moreover, when $\Pr(A_{I,J})>0$, every $I'\subseteq I$ and $J'\subseteq J$ satisfy $(-1)^{|J'|}\det H_{I',J'}=\Pr(A_{I',J'})\ge\Pr(A_{I,J})>0$, so every principal minor of $H_{I,J}$ is nonzero and sequential elimination on $M$ in any order without pivoting is also legitimate if and only if $\Pr(A_{I,J})>0$). Assume $\Pr(A_{I,J})>0$ and define the conditional kernel on $R$ by the Schur complement
+\[
+K^{I,J}=K_{RR}-K_{RM}H_{I,J}^{-1}K_{MR}\in\mathbb R^{R\times R}
+\]
+(the empty $0\times 0$ matrix when $R=\varnothing$). For any $S\subseteq R$, the sets $I\cup S$ and $J$ are disjoint and $A_{I,J}\cap\{S\subseteq T\}=A_{I\cup S,J}$. Applying the same row and column permutation to reorder $(I\cup S)\cup J$ as $S\cup M$ gives, by the Schur complement determinant identity,
+\[
+\det H_{I\cup S,J}
+=\det\!\begin{pmatrix}K_{SS} & K_{SM}\\ K_{MS} & H_{I,J}\end{pmatrix}
+=(\det H_{I,J})\det\bigl(K_{SS}-K_{SM}H_{I,J}^{-1}K_{MS}\bigr)
+=(\det H_{I,J})\det(K^{I,J})_{SS}.
+\]
+Multiplying by $(-1)^{|J|}$ and dividing by $\Pr(A_{I,J})=(-1)^{|J|}\det H_{I,J}>0$ yields
+\[
+\Pr(S\subseteq T\mid A_{I,J})=\frac{\Pr(A_{I\cup S,J})}{\Pr(A_{I,J})}=\det(K^{I,J})_{SS}
+\qquad\text{for all }S\subseteq R.
+\]
+
+Finally, $K^{I,J}$ is real symmetric because $K$ and $H_{I,J}$ are real symmetric and $K_{MR}=K_{RM}^{\mathsf T}$. Writing $H=H_{I,J}$, so $K_{MM}=H+P$ with $P^2=P$, the block equations of $K^2=K$ on $E=R\cup M$ read $K_{RR}^2-K_{RR}=-K_{RM}K_{MR}$, $K_{RR}K_{RM}=K_{RM}(\operatorname{Id}_M-H-P)$, $K_{MR}K_{RR}=(\operatorname{Id}_M-H-P)K_{MR}$, and $K_{MR}K_{RM}=(H+P)(\operatorname{Id}_M-H-P)$. Substituting these into $(K^{I,J})^2-K^{I,J}$ gives $K_{RM}H^{-1}\Phi H^{-1}K_{MR}$ with
+\[
+\Phi=(-H^2+H)-H(\operatorname{Id}_M-H-P)-(\operatorname{Id}_M-H-P)H+(H+P)(\operatorname{Id}_M-H-P).
+\]
+The first two terms sum to $HP$, while expanding the last two gives $(-H+H^2+PH)+(H-H^2-HP+P-PH-P^2)=-HP+P-P^2=-HP$. Thus $\Phi=0$ and $(K^{I,J})^2=K^{I,J}$, so $K^{I,J}$ is an orthogonal projection on $R$ (including when $R=\varnothing$). Taking $S=\{e\}$ for each $e\in R$ gives $(K^{I,J})_{ee}=\Pr(e\in T\mid A_{I,J})$. Every tree $F\in\mathcal M\cap A_{I,J}$ has $|F|=r$, contains $I$, and avoids $J$, so $|F\cap R|=r-|I|$ (forcing $|I|=r$ when $R=\varnothing$); therefore
+\[
+\operatorname{rank}(K^{I,J})=\operatorname{tr}(K^{I,J})
+=\sum_{e\in R}\Pr(e\in T\mid A_{I,J})
+=\sum_{F\in\mathcal M\cap A_{I,J}}|F\cap R|\,\Pr(T=F\mid A_{I,J})
+=r-|I|.\qedhere
+\]
+\end{proof}

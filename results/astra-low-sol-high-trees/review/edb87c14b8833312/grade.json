@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The signed generating polynomial, Schur update and spectral proof of rank are complete. The Kruskal argument shows which local choices can be produced, but gives no exchange or equivalent converse for arbitrary optimal trees."
+}

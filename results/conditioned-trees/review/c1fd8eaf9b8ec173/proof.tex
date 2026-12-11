@@ -1,0 +1,32 @@
+\begin{proof}
+List all subsets of $E$ of size $r$. From each subset discard the
+record if an edge closes a cycle, or if two vertices lie in distinct
+components when all edges have been inserted. Record the sum of the
+costs of the accepted edges on the remaining records. Cross out every
+record with sum greater than the least recorded sum. In a new column
+write the product of the selected edge activities, and sum this
+column. To answer a containment query, make another copy of the
+table, cross out records missing a prescribed edge, and divide the
+new column sum by the old one.
+
+To compress the first table, at each cost level contract the
+components formed by all strictly cheaper edges. In every connected
+component of the resulting level graph, orient its edges and delete
+one row of the incidence matrix. Give an edge column the multiplier
+$\sqrt{a_e}$. The full-size minors of this matrix vanish on cycles
+and on disconnected selections; on a spanning tree their squares
+are the products in the activity column. Concatenate these matrices
+on disjoint row and column blocks, leaving zero columns for loops.
+Kruskal's theorem allows compatible choices of local trees at all
+levels; these recover the minimum trees. Row normalization gives a
+matrix $Q$ with orthonormal rows. Its maximal minors have the same
+squared ratios as the records in the table, so $K=Q^{\mathsf T}Q$
+represents the tree law on complete trees.
+
+For a shorter query one could again enumerate all completions, adding
+the squared minors for the complete records. To handle forced absent
+edges, one could make an alternating-sum worksheet indexed by all of
+their subsets, and repeat the computation for every mixed event.
+A conditional query can be answered by dividing two such worksheet
+totals whenever the earlier event has positive probability.
+\end{proof}

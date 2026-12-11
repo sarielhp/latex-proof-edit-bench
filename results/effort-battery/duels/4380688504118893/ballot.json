@@ -1,0 +1,4 @@
+{
+  "winner": "B",
+  "reason": "B uses connectedness of each descendant restriction as its single invariant. That removes a second round of entry-count conditions during reassembly."
+}

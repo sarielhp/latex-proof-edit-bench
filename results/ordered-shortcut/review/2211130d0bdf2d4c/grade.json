@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The proof constructs the prefix schedule and clamps the earlier parameter to prove the diagonal reduction. It accounts for distinct perpendicular distances and obtains the correct crossing or endpoint. The ordered-projection paragraph lists ties individually, and the final cases formula and candidate list repeat the same algorithm."
+}

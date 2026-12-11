@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The cheaper-prefix exchange from an arbitrary optimum proves the missing converse. Generating minors and mixed signs are consistent. The norm identity proves that the symmetric Schur update is idempotent, after which its trace equals the fixed number of remaining edges."
+}

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Every optimum attains every prefix maximum by the telescoping cost identity. Block minors encode the activities, and the column-scaled generating polynomial yields the signed update and its spectral certificate."
+}

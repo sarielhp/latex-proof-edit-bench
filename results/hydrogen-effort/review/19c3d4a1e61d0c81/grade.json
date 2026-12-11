@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 2,
+  "reason": "Canonical selection before thinning and disjoint conflict variables give the correct bound throughout. The middle paragraph repeats the selection argument in several forms."
+}

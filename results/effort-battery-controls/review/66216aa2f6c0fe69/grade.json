@@ -1,0 +1,6 @@
+{
+  "math": 2,
+  "structure": 0,
+  "clarity": 1,
+  "reason": "The table accounts for boundary length but uses the full Cartesian grid and leaves the downstream sweep unproved."
+}

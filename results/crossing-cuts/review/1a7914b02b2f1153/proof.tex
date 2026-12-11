@@ -1,0 +1,28 @@
+\begin{proof}
+First split the vertical axis at every data level and at every
+coordinate of $x$. On each resulting open interval write down, for
+each edge, whether one endpoint is above the interval and the other
+below. Make a second table recording whether a vertex and its datum
+lie on opposite sides. For each row the sum of the widths marked in
+the row is precisely the absolute difference charged to the row.
+Within the $j$th data slab each column therefore costs at least its
+width times $\min_S H_j(S)$. Summing columns proves the lower bound.
+
+For the upper bound choose, among the minimizers at each level, one
+of largest cardinality, say $T_j$. For $j<k$ replace the pair
+$T_j,T_k$ by their union at level $j$ and their intersection at
+level $k$. An edge crossed in neither input costs nothing after the
+replacement. An edge crossed once is crossed at most once afterwards,
+and an edge crossed twice cannot cost more. For the vertex terms,
+only vertices in $T_k\setminus T_j$ change their memberships. A
+datum below both levels or above both levels contributes the same
+total; a datum between the levels contributes less. Hence the sum
+of the two costs does not increase. Since both inputs attain their
+separate lower bounds, the union and intersection must also attain
+them. Maximal cardinality at $j$ now implies $T_k\subseteq T_j$.
+
+For each vertex count how many initial sets $T_j$ contain it and
+assign to it the label with that index. Each vertical table column
+then has the chosen cut as its upper-level set, apart from the
+irrelevant level endpoints. The column costs sum to the lower bound.
+\end{proof}

@@ -1,0 +1,5 @@
+# Hard-edit follow-up
+
+Fill the graph-cut and conditioned-tree coverage gaps for Opus high, Neon high, Carbon medium and Carbon high. Use the earlier suite snapshots and the same 600-second limit per editor call. Score all four once on graph cuts and three times on conditioned trees. Give these four, Sol low and Hydrogen xhigh one independent projection-audit edit each. This last manuscript was previously used for Astra and is new to the six follow-up settings. Use the existing correctness, structure and clarity thresholds. Grade shuffled proofs and obtain independent Opus high grades. Report pass counts by grader, format failures and unavailable calls separately. Compare times as observed CLI latency.
+
+Three initial Carbon editor calls reached the 600-second limit without returning a proof. Each received one retry with the same prompt and limit. If both calls for a slot time out, allow one supplemental call with a 1,200-second limit to obtain a proof for content grading. Report deadline misses separately and identify any proof from the longer run.

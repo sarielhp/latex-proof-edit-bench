@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 1,
+  "reason": "The key step is that a weighted sum of separately chosen minimizers is itself optimal. The submission writes b_v = Σ d_j 1_{B_j}(v) and applies the triangle inequality to get J(Σ d_j 1_{S_j}) ≤ Σ d_j H_j(S_j). This covers the actual unchanged cuts, even when they cross and the slab widths differ. Writing J as an integral of H_i over threshold sets gives the lower bound for every real x. Extremality is also proved correctly. Submodularity and finiteness make the intersection and union of all minimizers again minimizers. Equality in the integral forces almost every threshold set of a real minimizer y into M_i. This gives y_v ≥ c_i when v ∈ T_i^∩ and y_v ≤ c_{i-1} when v ∉ T_i^∪. Comparing with c_J and c_{i-1} correctly bounds y between x^∩ and x^∪. Both downstream uses are therefore justified. The tables and the uncrossing step are replaced by one argument (the threshold integral plus the triangle inequality). Clarity needs a local edit. m_j clashes with m, the number of labels. In x^∩_v = Σ_{j: v∈T_j^∩} d_j ≤ c_j, j is both the summation index and the chosen largest index. i(s) is used without being defined. The compactness remark is unnecessary."
+}

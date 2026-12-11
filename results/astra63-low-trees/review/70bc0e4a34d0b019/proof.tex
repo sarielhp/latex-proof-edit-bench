@@ -1,0 +1,99 @@
+\begin{proof}
+At each distinct cost $c$, contract the components of the graph on $V$
+formed by all edges of cost strictly less than $c$, and retain the
+edges of cost $c$ with their original identities. In each connected
+component of this level graph, orient the edges arbitrarily, delete
+one row of the incidence matrix, and multiply each column $e$ by
+$\sqrt{a_e}$. Loops have zero columns, and parallel edges have
+separate columns. Assemble these matrices into a block diagonal
+matrix $B$ with columns indexed by $E$.
+
+A level component on $q$ vertices contributes $q-1$ rows, equal to
+the decrease in the number of components caused by joining its
+vertices. Summing over the levels gives $|V|-1=r$ rows. In each
+block, a selection of $q-1$ edges containing a cycle has dependent
+columns, and every other such selection is a spanning tree. On a
+tree the unscaled reduced incidence determinant is $\pm1$, by
+successively expanding along the row of a leaf other than the
+vertex whose row was deleted. Thus each block has full row rank.
+A nonzero maximal minor of $B$ must select as many columns from
+each block as it has rows, and hence selects a tree in each block.
+
+These selections are precisely the minimum-cost spanning trees.
+Indeed, after each level Kruskal's forest spans every component
+formed by the edges processed so far, independently of the order
+within ties. Any prescribed local trees can therefore be realized
+by processing their edges first within each level. Conversely, in
+a minimum-cost tree the edges of cost at most $c$ must span every
+component formed by all edges of cost at most $c$. Otherwise an
+edge of cost at most $c$ joining two components of the restricted
+tree could replace a more expensive edge on its tree path.
+Applying this observation before and after each level gives a tree
+in each contracted component. Consequently, for $|F|=r$,
+$\det(B_{:,F})^2$ equals $\prod_{e\in F}a_e$ on minimum-cost trees
+and vanishes otherwise.
+
+Set
+\[
+ Q=(BB^{\mathsf T})^{-1/2}B,\qquad
+ K=Q^{\mathsf T}Q=B^{\mathsf T}(BB^{\mathsf T})^{-1}B.
+\]
+Since $QQ^{\mathsf T}=\mathrm{Id}_r$, $K$ is a symmetric projection
+of rank $r$. For $X=\operatorname{diag}(x_e:e\in E)$, Cauchy--Binet
+applied to the numerator and denominator, followed by Sylvester's
+identity, gives
+\[
+ \mathbb E\prod_{e\in T}(1+x_e)
+ =\frac{\det(B(\mathrm{Id}_E+X)B^{\mathsf T})}
+        {\det(BB^{\mathsf T})}
+ =\det(\mathrm{Id}_r+QXQ^{\mathsf T})
+ =\det(\mathrm{Id}_E+XK).
+\]
+By row multilinearity the coefficient of $\prod_{e\in S}x_e$
+on the right is $\det K_{SS}$, proving the inclusion formula.
+
+Order $D=I\cup J$ as $(I,J)$ and put
+\[
+ P=\operatorname{diag}(0_I,\mathrm{Id}_J),\qquad
+ M=K_{DD}-P
+ =\begin{pmatrix}
+ K_{II}&K_{IJ}\\ K_{JI}&K_{JJ}-\mathrm{Id}_J
+ \end{pmatrix}.
+\]
+In the generating identity set $x_e=-1$ for $e\in J$ and extract
+the coefficient of $\prod_{e\in I}x_e$, leaving the variables on
+$R$ free. This selects the rows of $K$ on $I$ and the rows of
+$\mathrm{Id}_E-K$ on $J$. Factoring $-1$ from each latter row gives
+\[
+ \mathbb E\left[\mathbf 1_{A_{I,J}}
+                  \prod_{e\in T\cap R}(1+x_e)\right]
+ =(-1)^{|J|}\det
+ \begin{pmatrix}
+ M&K_{DR}\\
+ X_RK_{RD}&\mathrm{Id}_R+X_RK_{RR}
+ \end{pmatrix},
+ \qquad X_R=X_{RR}.
+\]
+At $X_R=0$ this yields
+$\Pr(A_{I,J})=(-1)^{|J|}\det M$. Thus elimination of the whole
+block $M$ is legitimate exactly when the event has positive
+probability. In that case taking its Schur complement and dividing
+by the event probability gives
+\[
+ \mathbb E\left[\prod_{e\in T\cap R}(1+x_e)\,\middle|\,A_{I,J}\right]
+ =\det(\mathrm{Id}_R+X_RK^{I,J}),\qquad
+ K^{I,J}=K_{RR}-K_{RD}M^{-1}K_{DR}.
+\]
+Coefficient comparison gives all conditional inclusion probabilities.
+
+Finally, $K^{I,J}$ is real symmetric. Setting every remaining
+$x_e=t$ gives
+\[
+ \det(\mathrm{Id}_R+tK^{I,J})=(1+t)^{r-|I|},
+\]
+since exactly $r-|I|$ tree edges remain. Factoring the determinant
+over the eigenvalues shows that every nonzero eigenvalue is $1$
+and that there are $r-|I|$ such eigenvalues. Hence $K^{I,J}$ is
+an orthogonal projection of the asserted rank, also when $R$ is
+empty.
+\end{proof}

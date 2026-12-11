@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Successive Schur complements yield both cubic corrections on their proper separated subspaces. Operator-norm remainders propagate through each scaling, and strict inertia counts bracket every ranked eigenvalue, including a repeated final record."
+}

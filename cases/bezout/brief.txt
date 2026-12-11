@@ -1,0 +1,1 @@
+Replace the case analysis with a direct certificate of primitivity.

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive inference is the threshold identity |p-q| = ∫|1_{p>t} - 1_{q>t}| dt. With 1_{b_v>t} = 1_{B_j}(v) on each slab, it gives J(x) = Σ_j ∫ H_j(S_t(x)) dt, which proves the lower bound for every real x. For recovery, the submission expands b_v = Σ d_j 1_{B_j}(v) and applies the weighted triangle inequality. This gives J(x^S) ≤ Σ d_j H_j(S_j) for arbitrary, possibly crossing sets and unequal widths, so the algorithm's actual unmodified cuts are justified. Submodularity of H_j is proved correctly: vertex terms are modular, and an edge whose endpoint sets are incomparable contributes zero to the right-hand side. Together with finiteness, this shows that the intersection and union of all minimizers are themselves minimizers. For extremality, equality in the integral bound and a piecewise-constant nonnegative integrand force S_t(y) to be a minimizer for all but finitely many t in each slab. Integrating the inclusions then bounds every real minimizer between x^∧ and x^∨. The tables and the cross-level uncrossing are gone, and there is no gap. The order of inference is clear and the text is ready to paste."
+}

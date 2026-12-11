@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive step is the layer-cake identity with strict superlevel sets U_t(x)={x_v>t}. Because b_v is a label, {b_v>t}=B_j on the open slab (c_{j-1},c_j). This gives J(x)=Σ_j∫H_j(U_t(x))dt ≥ Σ d_j h_j for every real x in [0,L]^V. Attainment comes from writing b=Σ d_j 1_{B_j} and applying the triangle inequality to z=Σ d_j 1_{S_j}, which bounds J(z) by Σ d_j H_j(S_j). This holds for any independently chosen minimizers S_j, crossing or not and with unequal widths, so the algorithm's actual output is justified without altering its cuts. For extremality, submodularity of H_j (cut term submodular, unary term modular) makes the intersection and union of all minimizers minimizers too; finiteness is used implicitly. Equality in the integral bound forces almost every U_t(y) to minimize H_j on its slab. Integrating the inclusions with y_v=∫1_{y_v>t}dt gives the coordinatewise bounds against every real optimum. All required claims and both downstream uses are proved. The tables and cross-level uncrossing are replaced by a single unifying argument. Notation is introduced where it is used, and the text is ready to paste."
+}

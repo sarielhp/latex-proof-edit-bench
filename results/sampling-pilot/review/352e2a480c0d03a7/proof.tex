@@ -1,0 +1,49 @@
+\begin{proof}
+Let $S\subseteq U$ be an independent $p$-sample of $U$, and let
+$H\subseteq U$ be an independent $(1/2)$-sample of $U$ chosen
+independently of $S$. Then $T=S\cap H$ retains each element of $U$
+independently with probability $p/2$, so $T$ is an independent
+$(p/2)$-sample of $U$.
+
+Fix $c\in\mathcal C$ with $|K_c|\ge k$, and for $R\in\{S,T\}$ let
+$W_c(R)$ be the event that $R$ contains some witness in $\mathcal D_c$.
+Because $\mathcal D_c\subseteq 2^{U\setminus K_c}$, the event $W_c(R)$
+depends only on $R\setminus K_c$ and is independent of
+$\{R\cap K_c=\emptyset\}$, so
+\[
+ \Pr[c\text{ visible in }R]=(1-q)^{|K_c|}\Pr[W_c(R)]
+ \qquad\bigl((R,q)\in\{(S,p),(T,p/2)\}\bigr).
+\]
+Fix a linear order on $\mathcal D_c$, and for each $D\in\mathcal D_c$
+let $E_D$ be the event that $D$ is the first witness in $\mathcal D_c$
+contained in $S$. Even when $S$ contains many witnesses, it has a unique
+first one, so the events $\{E_D\}_{D\in\mathcal D_c}$ partition
+$W_c(S)$. Since $E_D$ implies $D\subseteq S$ and $T=S\cap H$, we have
+$E_D\cap\{D\subseteq T\}=E_D\cap\{D\subseteq H\}$; as $E_D$ depends only
+on $S$ and $\{D\subseteq H\}$ only on $H$, independence gives
+$\Pr[E_D\cap\{D\subseteq T\}]=\Pr[E_D]\Pr[D\subseteq H]=2^{-|D|}\Pr[E_D]$.
+Crucially, disjointness of $\{E_D\}_{D\in\mathcal D_c}$ makes the
+subevents $E_D\cap\{D\subseteq T\}\subseteq W_c(T)$ pairwise disjoint:
+at most one can occur even when $T$ contains many witnesses, so
+summing over $D\in\mathcal D_c$ charges $c$ only once in $W_c(T)$ rather
+than once per witness. Using $|D|\le b$, we obtain
+\[
+ \Pr[W_c(T)]
+ \ge \sum_{D\in\mathcal D_c}\Pr[E_D\cap\{D\subseteq T\}]
+ = \sum_{D\in\mathcal D_c}2^{-|D|}\Pr[E_D]
+ \ge 2^{-b}\Pr[W_c(S)].
+\]
+
+Combining this bound with the factored visibility probabilities, and
+using $0<\frac{1-p}{1-p/2}<1$ (since $0<p<1$) together with
+$|K_c|\ge k\ge0$, we obtain
+\begin{align*}
+ \Pr[c\text{ visible in }S]
+ &\le 2^b\left(\frac{1-p}{1-p/2}\right)^{|K_c|}\Pr[c\text{ visible in }T] \\
+ &\le 2^b\left(\frac{1-p}{1-p/2}\right)^k\Pr[c\text{ visible in }T].
+\end{align*}
+Multiplying by $w_c\ge0$, summing over all $c\in\mathcal C$ with
+$|K_c|\ge k$, and extending the right-hand sum to all $c\in\mathcal C$
+(each satisfying $|K_c|\ge0$) yields the lemma by linearity of
+expectation.
+\end{proof}

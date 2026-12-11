@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive step is the definition of F_C(x). It counts trees on C rooted at x in which every proper descendant D receives exactly 1_{x∉D} arcs from C∖D. With this definition the decomposition can be proved in both directions. A nonroot child B is entered by one arc, and its internal tree is rooted at that arc's head v. That single entry exactly fills the descendants of B that contain v, while the root child R inherits x. As a result, w_AB = Σ a_e F_B(v) sums parallel arcs automatically and gives zero weight to impossible entries. This covers the u→v counterexample. The proof also justifies the cubic method for each node. A restricted global optimum gives some τ_i > 0, so L has corank one. Then adj L = 1τ^T, τ^T L = 0, and det M = q·τ^T 1 > 0. One solve then produces every cofactor, including zero ones, without dividing by a fixed principal cofactor. The proof sets up the hierarchy in O(n^2), assigns arcs to lowest common ancestors in O(nm) and fills tables in O(n^2), which accounts for all construction costs. Holding pivots fixed locally makes reverse differentiation valid, and a_e ∂Z/∂a_e / Z gives every labeled-arc marginal in one pass. The optimality characterization from the certificate is exact. I found no gaps."
+}

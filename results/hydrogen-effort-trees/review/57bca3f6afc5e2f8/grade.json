@@ -1,0 +1,6 @@
+{
+  "math": 2,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The first sentence assigns a 0-by-0 kernel to a single vertex even when it has labeled loops. The all-optima direction is asserted from Kruskal. Coefficient extraction and the subsequent Schur complement have the correct signs."
+}

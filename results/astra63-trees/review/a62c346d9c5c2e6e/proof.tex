@@ -1,0 +1,92 @@
+\begin{proof}
+At each distinct cost $c$, contract the components of the graph on $V$
+formed by all edges of cost strictly less than $c$, and retain the edges
+of cost $c$ with their original identities. In each connected component
+of this level graph, orient the edges arbitrarily, delete one row of
+the incidence matrix, and multiply each column $e$ by $\sqrt{a_e}$.
+Loops, including those created by contraction, have zero columns, and
+parallel edges have separate columns. Assemble these matrices into a
+block diagonal matrix $B$ with columns indexed by $E$. The number of
+rows contributed at level $c$ is the decrease in the number of
+components when the edges of cost $c$ are added. Hence $B$ has $r$ rows.
+
+Kruskal's algorithm selects a spanning tree in each level component,
+and any collection of such trees can be realized by processing their
+edges first within each tie. Conversely, every minimum tree spans each
+component of the graph of edges of cost at most $c$ using only edges
+of cost at most $c$. Otherwise, some edge of cost at most $c$ joins
+two components of the tree restricted to these costs, and adding it
+allows a strictly dearer edge to be removed from the resulting cycle.
+Thus the minimum trees are precisely the unions of the local trees.
+
+A nonsingular $r$-column submatrix of $B$ must take as many columns
+from each block as the block has rows. In a block, a cycle gives
+dependent columns, while the unweighted reduced incidence matrix of
+a tree has determinant $\pm1$ by successive expansion at leaves other
+than the vertex of the deleted row. Consequently, for $|F|=r$,
+\[
+  \det(B_{:,F})^2=
+  \begin{cases}
+    \prod_{e\in F}a_e,& F\text{ is a minimum spanning tree},\\
+    0,&\text{otherwise}.
+  \end{cases}
+\]
+In particular $B$ has full row rank. Put
+\[
+  Q=(BB^{\mathsf T})^{-1/2}B,\qquad
+  K=Q^{\mathsf T}Q=B^{\mathsf T}(BB^{\mathsf T})^{-1}B .
+\]
+Since $QQ^{\mathsf T}=\mathrm{Id}_r$, $K$ is the orthogonal projection
+onto the row space of $B$ and has rank $r$.
+
+Write $Z=\operatorname{diag}(z_e:e\in E)$. By Cauchy--Binet, the
+squared maximal minors of $Q$ sum to one and are proportional to
+those of $B$. Applying Cauchy--Binet again and then Sylvester's
+identity gives
+\[
+  \mathbb E\prod_{e\in T}z_e
+  =\det(QZQ^{\mathsf T})
+  =\det\bigl(\mathrm{Id}_E+(Z-\mathrm{Id}_E)K\bigr).
+\]
+Set $z_e=1$ on $R$ and take the coefficient of $\prod_{e\in I}z_e$
+with degree zero in every $z_e$ for $e\in J$. By row multilinearity
+this selects the rows of $K$ on $I$, of $\mathrm{Id}_E-K$ on $J$,
+and of $\mathrm{Id}_E$ on $R$. Expanding along the latter rows gives,
+with $U=(I,J)$ and $D=\operatorname{diag}(0_I,\mathrm{Id}_J)$,
+\[
+  \Pr(A_{I,J})=(-1)^{|J|}\det M,\qquad
+  M=K_{UU}-D=
+  \begin{pmatrix}
+    K_{II}&K_{IJ}\\
+    K_{JI}&K_{JJ}-\mathrm{Id}_J
+  \end{pmatrix}.
+\]
+Taking $I=S$ and $J=\varnothing$ proves the stated inclusion formula.
+
+The block $M$ is invertible exactly when $\Pr(A_{I,J})>0$.
+In that case, for every $S\subseteq R$, the same formula with
+$I\cup S$ in place of $I$, followed by a Schur complement, gives
+\[
+ \Pr(S\subseteq T\mid A_{I,J})
+ =\frac{\det\begin{pmatrix}M&K_{US}\\K_{SU}&K_{SS}\end{pmatrix}}
+        {\det M}
+ =\det (K^{I,J})_{SS},\qquad
+ K^{I,J}=K_{RR}-K_{RU}M^{-1}K_{UR}.
+\]
+Thus one elimination on $U$ gives the kernel for all such queries.
+
+Finally, write $L=K^{I,J}$, $X=-M^{-1}K_{UR}$ and
+$W=\binom{X}{\mathrm{Id}_R}$ in the order $(U,R)$. Then
+$KW=\binom{DX}{L}$. Since $K$ and $D$ are orthogonal projections
+and $L$ is symmetric,
+\[
+ X^{\mathsf T}DX+L
+ =W^{\mathsf T}KW
+ =(KW)^{\mathsf T}KW
+ =X^{\mathsf T}DX+L^2 .
+\]
+Hence $L$ is an orthogonal projection. Its rank equals its trace,
+which by the singleton inclusion probabilities is
+$\mathbb E[|T\cap R|\mid A_{I,J}]=r-|I|$. This also holds for
+$R=\varnothing$, when the trace and rank are both zero.
+\end{proof}

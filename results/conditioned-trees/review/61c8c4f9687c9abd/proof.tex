@@ -1,0 +1,85 @@
+\begin{proof}
+Process the distinct costs in increasing order. At each cost, contract the
+components formed by all strictly cheaper edges and retain every edge of
+the current cost with its original identity. In each connected component
+of this level graph, orient the edges, form the incidence matrix (a loop
+has zero column), and delete one vertex row. Multiply column \(e\) by
+\(\sqrt{a_e}\). Assemble the resulting matrices on disjoint row and column
+blocks into a matrix \(B\) indexed by the original edges. A level
+component on \(k\) contracted vertices contributes \(k-1\) rows, exactly
+the decrease in the number of components when its edges are added.
+Thus \(B\) has \(|V|-1=r\) rows.
+
+By Kruskal's theorem, the minimum trees are precisely the unions of one
+spanning tree from each level component. Indeed, after each cost level
+Kruskal's forest spans the components of all edges processed so far, and
+any prescribed local trees can be selected by processing their edges
+first within each tie. For \(|F|=r\), write \(B_F\) for the columns in
+\(F\). Its determinant vanishes unless each block receives as many
+columns as it has rows, since otherwise some block has deficient row
+rank. Within a square block a cycle gives dependent incidence columns,
+and an acyclic selection of \(k-1\) edges on \(k\) vertices is a tree.
+On a tree the unweighted reduced incidence determinant is \(\pm1\), by
+successively expanding at a leaf other than the deleted vertex. Hence
+\(\det(B_F)^2=\prod_{e\in F}a_e\) for a minimum tree and is zero
+otherwise. This argument includes loops and keeps parallel columns
+separately indexed.
+
+Since a minimum tree exists, \(B\) has full row rank. Put
+\[
+ Q=(BB^{\mathsf T})^{-1/2}B,\qquad K=Q^{\mathsf T}Q .
+\]
+As \(QQ^{\mathsf T}=I_r\), \(K\) is the orthogonal projection onto the
+row space of \(B\), of rank \(r\). The squared maximal minors of \(Q\)
+are those of \(B\) divided by \(\det(BB^{\mathsf T})\), and sum to one
+by Cauchy--Binet. They therefore give the probabilities of the trees.
+For \(D=\operatorname{diag}(t_e:e\in E)\), Cauchy--Binet followed by
+Sylvester's identity gives
+\[
+ \mathbb E\prod_{e\in T}(1+t_e)
+ =\det\!\bigl(Q(\mathrm{Id}+D)Q^{\mathsf T}\bigr)
+ =\det(\mathrm{Id}+KD).
+\]
+The coefficient of \(\prod_{e\in S}t_e\) on the left is
+\(\Pr(S\subseteq T)\). On the right, multilinearity selects the columns
+of \(K\) in \(S\) and identity columns elsewhere, giving \(\det K_{SS}\).
+
+Order \(U=I\cup J\) as \(I,J\), and set
+\(M=K_{UU}-\operatorname{diag}(0_I,\mathrm{Id}_J)\).
+For any \(S\subseteq R\), set \(t_j=-1\) on \(J\), set \(t_e=0\) outside
+\(U\cup S\), and take the coefficient of \(\prod_{e\in I\cup S}t_e\)
+in the same identity. The left side gives \(\Pr(A_{I,J},\,S\subseteq T)\).
+On the right this selects columns of \(K\) on \(I\cup S\) and columns of
+\(\mathrm{Id}-K\) on \(J\). Expanding along the remaining identity
+columns and extracting a minus sign from each column in \(J\) gives
+\[
+ \Pr(A_{I,J},\,S\subseteq T)
+ =(-1)^{|J|}\det
+ \begin{pmatrix}
+ M & K_{US}\\
+ K_{SU} & K_{SS}
+ \end{pmatrix}.
+\]
+Taking \(S=\varnothing\) yields \(\Pr(A_{I,J})=(-1)^{|J|}\det M\).
+Thus elimination on \(U\) is legitimate exactly when the event has
+positive probability. In that case form the single symmetric matrix
+\[
+ H=K^{I,J}=K_{RR}-K_{RU}M^{-1}K_{UR}.
+\]
+Taking the Schur complement of \(M\) in the displayed determinant and
+dividing by \(\Pr(A_{I,J})\) gives
+\(\Pr(S\subseteq T\mid A_{I,J})=\det H_{SS}\) for every \(S\subseteq R\).
+
+Finally, expanding by principal minors and using the fixed number of
+remaining tree edges gives
+\[
+ \det(\mathrm{Id}_R+tH)
+ =\sum_{S\subseteq R}t^{|S|}\det H_{SS}
+ =\mathbb E\bigl[(1+t)^{|T\cap R|}\mid A_{I,J}\bigr]
+ =(1+t)^{r-|I|}.
+\]
+Since \(H\) is real symmetric, the left side is the product of
+\(1+t\lambda\) over its eigenvalues. Every nonzero eigenvalue is
+therefore one, with total multiplicity \(r-|I|\). Thus \(H\) is an
+orthogonal projection of that rank, also when \(R\) is empty.
+\end{proof}

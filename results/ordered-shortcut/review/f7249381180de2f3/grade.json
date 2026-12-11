@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "The prefix construction works and minimizing the earlier cost for fixed t gives a valid three-point candidate list. The implementation still divides the envelope into several nested cases, including an indirect treatment of ordered projections where the independent minima already suffice. The interpolation also changes the domain of beta mid-proof: the actual time map is obtained by composing the displayed interpolation with sigma(tau)."
+}

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The threshold integral proves the lower bound and the weighted triangle inequalities recover the actual nonnested choices. Integrating optimal threshold sets proves extremality for all real minimizers. The long final paragraph rederives edge-cut submodularity case by case and expands almost-everywhere equality interval by interval. Both are correct, but the detour obscures the extremal argument."
+}

@@ -1,0 +1,43 @@
+\begin{proof}
+For any $y,z\in[0,L]$, using $|y-z|=\int_0^L |{\bf1}_{\{y\ge t\}}-{\bf1}_{\{z\ge t\}}|\,dt$ and splitting $(0,L]$ into $(c_{j-1},c_j]$ for $1\le j\le m$, we obtain for every $x\in[0,L]^V$
+\[
+J(x)
+=\sum_{j=1}^m \int_{c_{j-1}}^{c_j}\Biggl(
+  \sum_{uv\in F} w_{uv}|{\bf1}_{S_t}(u)-{\bf1}_{S_t}(v)|
+ +\sum_{v\in V} a_v|{\bf1}_{S_t}(v)-{\bf1}_{\{b_v\ge t\}}|
+\Biggr)\,dt,
+\]
+where $S_t=\{v\in V:x_v\ge t\}$. Since $b_v\in\{c_0,\ldots,c_m\}$, for every $t\in(c_{j-1},c_j]$ we have $b_v\ge t$ if and only if $b_v\ge c_j$, that is, $v\in B_j$. Thus the integrand on $(c_{j-1},c_j]$ is $H_j(S_t)$, which is piecewise constant in $t$ (changing only at points of $\{x_v:v\in V\}$) and satisfies $H_j(S_t)\ge \min_S H_j(S)$. Since $c_j-c_{j-1}=d_j$, it follows that
+\[
+J(x)=\sum_{j=1}^m \int_{c_{j-1}}^{c_j} H_j(S_t)\,dt \ge \sum_{j=1}^m d_j\min_S H_j(S)
+\]
+for all $x\in[0,L]^V$.
+
+For the matching upper bound, let $S_1,\ldots,S_m\subseteq V$ be any independently chosen minimizers, so $H_j(S_j)=\min_S H_j(S)$ for each $j$ (the sets $S_j$ need not be nested), and set $x_v=\sum_{j=1}^m d_j{\bf1}_{S_j}(v)$. Because $d_j>0$ and $\sum_{j=1}^m d_j=L$, we have $x\in[0,L]^V$. Moreover, each $b_v\in\{c_0,\ldots,c_m\}$ satisfies $b_v=\sum_{j=1}^m d_j{\bf1}_{B_j}(v)$: if $b_v=c_k$, then $v\in B_j$ if and only if $j\le k$, so the sum equals $\sum_{j=1}^k d_j=c_k$. By the triangle inequality,
+\[
+|x_u-x_v|\le \sum_{j=1}^m d_j|{\bf1}_{S_j}(u)-{\bf1}_{S_j}(v)|
+\quad\text{and}\quad
+|x_v-b_v|\le \sum_{j=1}^m d_j|{\bf1}_{S_j}(v)-{\bf1}_{B_j}(v)|.
+\]
+Multiplying by the nonnegative weights $w_{uv}$ and $a_v$ and summing over $uv\in F$ and $v\in V$ yields
+\[
+J(x)\le \sum_{j=1}^m d_j H_j(S_j)=\sum_{j=1}^m d_j\min_S H_j(S).
+\]
+Combined with the lower bound, this proves that the minimum of $J$ is $\sum_{j=1}^m d_j\min_S H_j(S)$, and shows that $x_v=\sum_{j=1}^m d_j{\bf1}_{S_j}(v)$ attains this minimum for any choice of optimizing sets $S_1,\ldots,S_m$, regardless of nestedness or unequal slab widths $d_j$.
+
+Finally, fix $j\in\{1,\ldots,m\}$ and let $\mathcal{M}_j=\{S\subseteq V:H_j(S)=\min_T H_j(T)\}$. For any $S,T\subseteq V$, each vertex $v\in V$ satisfies
+\[
+|{\bf1}_{S\cap T}(v)-{\bf1}_{B_j}(v)|+|{\bf1}_{S\cup T}(v)-{\bf1}_{B_j}(v)|
+=|{\bf1}_S(v)-{\bf1}_{B_j}(v)|+|{\bf1}_T(v)-{\bf1}_{B_j}(v)|
+\]
+because $\{{\bf1}_{S\cap T}(v),{\bf1}_{S\cup T}(v)\}=\{{\bf1}_S(v),{\bf1}_T(v)\}$ as multisets. For each edge $uv\in F$, if $S\cap\{u,v\}$ and $T\cap\{u,v\}$ are comparable under inclusion, then $\{(S\cap T)\cap\{u,v\},(S\cup T)\cap\{u,v\}\}=\{S\cap\{u,v\},T\cap\{u,v\}\}$ and the edge contributes equally to $H_j(S\cap T)+H_j(S\cup T)$ and $H_j(S)+H_j(T)$; otherwise, one endpoint lies in $S\setminus T$ and the other in $T\setminus S$, so $|{\bf1}_{S\cap T}(u)-{\bf1}_{S\cap T}(v)|=|{\bf1}_{S\cup T}(u)-{\bf1}_{S\cup T}(v)|=0$ while $|{\bf1}_S(u)-{\bf1}_S(v)|=|{\bf1}_T(u)-{\bf1}_T(v)|=1$. Since $w_{uv},a_v\ge0$, we obtain $H_j(S\cap T)+H_j(S\cup T)\le H_j(S)+H_j(T)$. Hence $S,T\in\mathcal{M}_j$ implies $S\cap T,S\cup T\in\mathcal{M}_j$. Because $V$ is finite, $\mathcal{M}_j$ is finite and nonempty, so $S_j^-=\bigcap_{S\in\mathcal{M}_j}S$ and $S_j^+=\bigcup_{S\in\mathcal{M}_j}S$ both belong to $\mathcal{M}_j$. By the preceding paragraph, the vectors $x^-,x^+\in[0,L]^V$ defined by $x_v^-=\sum_{j=1}^m d_j{\bf1}_{S_j^-}(v)$ and $x_v^+=\sum_{j=1}^m d_j{\bf1}_{S_j^+}(v)$ are minimizers of $J$. Conversely, if $x\in[0,L]^V$ is any real minimizer of $J$, then equality in the integral lower bound forces $\int_{c_{j-1}}^{c_j}(H_j(S_t)-\min_S H_j(S))\,dt=0$ for every $j$, where $S_t=\{v\in V:x_v\ge t\}$. On each connected component of $(c_{j-1},c_j)\setminus\{x_u:u\in V\}$ (an open interval of positive length), $S_t$ is constant, so the nonnegative integrand must vanish at every $t\in(c_{j-1},c_j)\setminus\{x_u:u\in V\}$. Thus $S_t\in\mathcal{M}_j$, and hence $S_j^-\subseteq S_t\subseteq S_j^+$, for all such $t$. Because $\{x_u:u\in V\}$ is finite, integrating ${\bf1}_{S_j^-}(v)\le {\bf1}_{S_t}(v)\le {\bf1}_{S_j^+}(v)$ over $t\in(c_{j-1},c_j]$ and summing over $j$ gives
+\[
+x_v^-=\sum_{j=1}^m d_j{\bf1}_{S_j^-}(v)
+\le \sum_{j=1}^m\int_{c_{j-1}}^{c_j}{\bf1}_{S_t}(v)\,dt
+=\int_0^L {\bf1}_{\{x_v\ge t\}}\,dt
+=x_v
+\le \sum_{j=1}^m d_j{\bf1}_{S_j^+}(v)
+=x_v^+
+\]
+for every $v\in V$, proving that $x^-$ and $x^+$ are the coordinatewise least and greatest among all real minimizers of $J$.
+\end{proof}

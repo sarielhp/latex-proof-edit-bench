@@ -1,0 +1,11 @@
+{
+  "requested": [
+    "opencode",
+    "litellm/lumen/deepseek-v4.1-flash-1017"
+  ],
+  "started_utc": "2026-12-11 17:07:27 UTC",
+  "executable": "opencode",
+  "runner_seconds": 7.53,
+  "gate": "ok",
+  "length_ratio": 0.7449664429530202
+}

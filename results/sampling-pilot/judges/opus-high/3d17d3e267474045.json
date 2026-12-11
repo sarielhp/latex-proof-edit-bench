@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive step is the coupling: R' is formed by thinning a p-sample R with keep-probability 1/2, so R' is a (p/2)-sample. On the event E_c(R), the proof fixes a single witness D(R), the first in a fixed order. Conditioned on R, that witness survives with probability 2^{-|D(R)|} >= 2^{-b}. This compares the probabilities of the event 'contains some witness' directly and never sums over individual witnesses, so a cell with many descriptions is charged only once, as the brief asks. An empty witness family gives probability 0 on both sides, and an empty witness gives 2^0 = 1, so no division by zero arises. The witnesses are disjoint from K_c, so independence gives the exact conflict factors (1-p)^h and (1-p/2)^h, and their ratio is rho^h. Since 0 < rho < 1, h >= k gives rho^h <= rho^k. Linearity of expectation and nonnegative weights then justify summing and dropping the threshold on the right. The proof keeps the exact decay factor and both sources of loss (2^b and rho^k), and it removes the subset tables entirely. It is ready to paste: notation is introduced where it is used, and the steps follow in a readable order."
+}

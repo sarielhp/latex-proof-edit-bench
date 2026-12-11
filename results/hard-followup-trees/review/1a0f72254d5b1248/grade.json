@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "A greedy realization plus the strict prefix cost bound proves the local-tree characterization. The global block count and each local cycle test give the correct support. The signed pivot and the block calculation prove the update and rank, with some redundant notation and boundary discussion."
+}

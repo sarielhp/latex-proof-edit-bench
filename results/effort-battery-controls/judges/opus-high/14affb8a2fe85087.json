@@ -1,0 +1,6 @@
+{
+  "math": 1,
+  "structure": 1,
+  "clarity": 1,
+  "reason": "The submission gives the first-order step correctly: λ is taken from A0 and α is an eigenvalue of PA1P. It also gives the second-order step, using the compression of A2 - A1 L A1 on the α-eigenspace. Its cubic coefficient, though, is only the compression of A3 - A2LA1 - A1LA2 + A1L(A1-α)LA1. That formula does include the spectral-parameter shift in the first resolvent. It leaves out the coupling through the other first-order slopes in the same zeroth-order eigenspace, the term -UCV(V(B-α)V)^{-1}VCU. The rubric example shows the error: take A0=0, A1=diag(0,2), and A2 with off-diagonal entries 1. Then L is empty and the formula gives a cubic coefficient of 0 for the lower eigenvalue, but the correct value is -1/2. So the cubic rule is wrong whenever slopes are separated inside a zeroth-order eigenspace. The submission also never proves the strict counting certificate. It asserts that sorting the entries gives the count but uses no inertia or Schur-complement argument, and it never controls multiplicities. It does not prove the o(t^3) remainder either. What remains is a list of formulas without a proof. On clarity, α is used before it is defined, the cubic operator has no name, and the phrase 'joint tie space' is never defined."
+}

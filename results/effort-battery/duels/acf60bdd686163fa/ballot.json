@@ -1,0 +1,4 @@
+{
+  "winner": "A",
+  "reason": "A ties the single-entry property to the induced forest edge count immediately. Its one-column Laplacian replacement computes the entire cofactor vector with minimal additional notation."
+}

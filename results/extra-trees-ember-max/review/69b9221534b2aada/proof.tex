@@ -1,0 +1,196 @@
+\begin{proof}
+Let $\gamma_1<\dots<\gamma_\ell$ be the distinct edge costs. For a cost
+$\gamma$, let $\mathcal P_{<\gamma}$ be the partition of $V$ into the
+connected components of $(V,E_{<\gamma})$, where
+$E_{<\gamma}=\{e:w_e<\gamma\}$, and let $\mathcal P_{\le\gamma}$ be
+defined similarly from $E_{\le\gamma}$. Contract the blocks of
+$\mathcal P_{<\gamma}$. The active edges at level $\gamma$ are
+\[
+E_\gamma^{\mathrm{act}}
+ =\{e:w_e=\gamma:\text{the endpoints of }e\text{ lie in distinct blocks}\}.
+\]
+Let $H_\gamma$ be the contracted multigraph with these edges, retaining
+original edge identities, so parallel edges remain distinct. For a
+connected component $h$ of $H_\gamma$, write $n_h$ for its number of
+contracted vertices and $E_h$ for its set of original edge identities;
+$E_h$ is empty when $n_h=1$. An edge in no $E_h$ is inactive: it is a
+loop of $G$ or becomes a loop after contracting strictly cheaper edges.
+
+Kruskal's theorem, applied to whole tie classes in increasing order,
+gives the level structure. Inductively, the cheaper edges chosen form a
+spanning forest of each block of $\mathcal P_{<\gamma}$. At level
+$\gamma$ Kruskal then chooses a maximal acyclic set of active edges in
+the contracted graph, hence a spanning tree in every component $h$.
+Conversely, such local choices have, after each level, a spanning forest
+of each block of $\mathcal P_{\le\gamma}$, and finally, since
+$\mathcal P_{\le\gamma_\ell}=\{V\}$ by connectedness, a spanning tree;
+Kruskal's theorem identifies these precisely with the minimum-cost
+spanning trees. Thus a minimum tree is an independent choice of a
+spanning tree in every $h$, contains no inactive edge, and its weight
+factorises:
+\[
+\prod_{e\in T}a_e=\prod_h\prod_{e\in T\cap E_h}a_e .
+\]
+Hence the local choices are independent, with local probability
+proportional to $\prod_{e\in T_h}a_e$.
+
+Fix $h$ with $n=n_h>1$ and $m=|E_h|$. Orient its edges arbitrarily,
+delete one vertex row, and let $u_e\in\mathbb R^{n-1}$ be the resulting
+columns. Let $B^h$ have columns $\sqrt{a_e}\,u_e$. Then
+$B^h(B^h)^{\mathsf T}=\sum_{e\in E_h}a_eu_eu_e^{\mathsf T}$ is positive
+definite, since for $x$ extended by $0$ at the deleted vertex,
+$x^{\mathsf T}B^h(B^h)^{\mathsf T}x
+ =\sum_e a_e(x_{\text{tail}}-x_{\text{head}})^2$, which vanishes only
+for $x$ constant on the connected graph $h$, hence only for $x=0$.
+Put
+\[
+Q^h=\big(B^h(B^h)^{\mathsf T}\big)^{-1/2}B^h,\qquad
+K^h=(Q^h)^{\mathsf T}Q^h
+ =(B^h)^{\mathsf T}\big(B^h(B^h)^{\mathsf T}\big)^{-1}B^h .
+\]
+Stacking the $Q^h$ gives $Q$ with orthonormal rows and disjoint block
+supports, with zero columns for inactive edges, and $K=Q^{\mathsf T}Q$,
+indexed by the original edges. Explicitly, $K_{ef}=0$ unless $e,f$ lie
+in a common $E_h$, in which case
+$K_{ef}=\sqrt{a_ea_f}\,u_e^{\mathsf T}
+(\sum_{g\in E_h}a_gu_gu_g^{\mathsf T})^{-1}u_f$.
+Thus $K$ is symmetric and idempotent. Its rank is
+$\sum_h(n_h-1)$. At level $\gamma$,
+$\sum_{h\text{ in }H_\gamma}(n_h-1)
+ =|\mathcal P_{<\gamma}|-|\mathcal P_{\le\gamma}|$, since the components
+of $H_\gamma$ correspond to the blocks of $\mathcal P_{\le\gamma}$;
+summing over $\gamma$ telescopes to $|V|-1=r$. So $K$ is a symmetric
+projection of rank $r$.
+
+For $|U|=n-1$,
+$(\det B^h_U)^2=(\prod_{e\in U}a_e)\mathbf 1_{\{U\text{ is a spanning
+tree of }h\}}$: a cycle, including a parallel pair, gives a signed
+dependence of incidence columns, while for a tree leaf induction after
+deleting a leaf $\ne$ the root gives the product. By Cauchy--Binet,
+$Z_h:=\sum_U\prod_{e\in U}a_e=\det(B^h(B^h)^{\mathsf T})$, and
+$(\det Q^h_U)^2=\det(B^h_U)^2/Z_h=\Pr(T_h=U)$.
+
+For general $S\subseteq E_h$, extend $Q^h$ to an orthogonal matrix
+$O=\binom{Q^h}{Q^{h,\perp}}$ (the second block being absent if
+$m=n-1$). Jacobi's complementary-minor identity for $O^{-1}=O^{\mathsf T}$
+gives $(\det Q^h_U)^2=(\det (Q^{h,\perp})_{U^c})^2$ for $|U|=n-1$.
+Hence, writing $Q=Q^h$ and $r_h=n-1$ and using Cauchy--Binet, row and
+column orthonormality of $O$, and Sylvester's identity
+$\det(I-AA^{\mathsf T})=\det(I-A^{\mathsf T}A)$,
+\[
+\begin{aligned}
+\sum_{U\supseteq S}(\det Q_U)^2
+&=\sum_{V\subseteq S^c,\,|V|=m-r_h}
+   \big(\det (Q^\perp)_V\big)^2\\
+&=\det\big((Q^\perp)_{S^c}(Q^\perp)_{S^c}{}^{\mathsf T}\big)
+ =\det\big(I-(Q^\perp)_S(Q^\perp)_S{}^{\mathsf T}\big)\\
+&=\det\big(I_{|S|}-(Q^\perp)_S{}^{\mathsf T}(Q^\perp)_S\big)
+ =\det(Q_S^{\mathsf T}Q_S)=\det K^h_{SS}.
+\end{aligned}
+\]
+Empty sums and determinants are read by the stated convention; this
+also gives $0$ when $|S|>r_h$. Therefore
+$\det K^h_{SS}=\Pr(S\subseteq T_h)$. Globally $K_{SS}$ is block diagonal
+by the sets $E_h$ (with a zero block if $S$ meets an inactive edge), so
+$\det K_{SS}$ is the product of the local determinants, i.e.
+$\Pr(S\subseteq T)$, for every $S\subseteq E$.
+
+Now let $I,J$ be disjoint, $D=I\cup J$, and $R=E\setminus D$. In the
+order $I,J$ define the signed matrix
+\[
+M^{I,J}=
+\begin{pmatrix}
+K_{II}&K_{IJ}\\
+-K_{JI}&\mathrm{Id}_J-K_{JJ}
+\end{pmatrix}.
+\]
+Since
+$\mathbf 1_{A_{I,J}}
+ =\mathbf 1_{I\subseteq T}\prod_{j\in J}(1-\mathbf 1_{j\in T})
+ =\sum_{L\subseteq J}(-1)^{|L|}\mathbf 1_{I\cup L\subseteq T}$,
+inclusion--exclusion and the proved principal minors give
+$\Pr(A_{I,J})=\sum_{L\subseteq J}(-1)^{|L|}\det K_{I\cup L,I\cup L}$.
+But the $j$-th row of $M^{I,J}$, for $j\in J$, is
+$e_j^{\mathsf T}-K_{j,D}$. Expanding $\det M^{I,J}$ multilinearly in
+these rows, the term with $-K$ rows exactly on $L\subseteq J$ and
+$e_j^{\mathsf T}$ rows on $J\setminus L$ reduces, by successively
+expanding the $e_j^{\mathsf T}$ rows (row and column $j$ have the same
+position, so the sign is $+$), to
+$(-1)^{|L|}\det K_{I\cup L,I\cup L}$. Hence
+\[
+\Pr(A_{I,J})=\det M^{I,J},
+\]
+one determinant of order $|I|+|J|$.
+
+Assume $p:=\Pr(A_{I,J})>0$. Then $\det M^{I,J}=p>0$, so $M^{I,J}$ is
+invertible; if $p=0$ it is singular, the elimination below is
+illegitimate, and conditioning is undefined. With
+$\Sigma_D=\operatorname{diag}(1_I,-1_J)$, define on $R$
+\[
+K^{I,J}
+ =K_{RR}-K_{RD}(M^{I,J})^{-1}\Sigma_DK_{DR},
+ \qquad
+ \Sigma_DK_{DR}=\begin{pmatrix}K_{IR}\\-K_{JR}\end{pmatrix}.
+\]
+For $S\subseteq R$, applying the signed determinant to $I\cup S,J$ and
+simultaneously permuting indices to $(D,S)=(I,J,S)$ gives the matrix
+$\bigl(\begin{smallmatrix}M^{I,J}&\Sigma_DK_{DS}\\
+K_{SD}&K_{SS}\end{smallmatrix}\bigr)$, with unchanged determinant.
+Block elimination, legitimate exactly because $M^{I,J}$ is invertible,
+factors its determinant as
+$\det M^{I,J}\det\!\big(K_{SS}-K_{SD}(M^{I,J})^{-1}\Sigma_DK_{DS}\big)
+ =\det M^{I,J}\det (K^{I,J})_{SS}$.
+Dividing by $p$ yields
+$\Pr(S\subseteq T\mid A_{I,J})=\det (K^{I,J})_{SS}$ for all $S\subseteq R$.
+
+Finally, $K^{I,J}$ is a projection of rank $r-|I|$. Use the following
+Schur fact twice: if $C$ is a symmetric projection on a finite set $X$
+and $C_{AA}$ is invertible for $A\subseteq X$, then its Schur complement
+$C_{X\setminus A}-C_{X\setminus A,A}C_{AA}^{-1}C_{A,X\setminus A}$ is a
+symmetric projection of rank $\operatorname{rank}C-|A|$. Indeed write
+$C=Q^{\mathsf T}Q$ with $Q$ having $\rho=\operatorname{rank}C$
+orthonormal rows and columns $q_x$. Invertibility of $C_{AA}$ says the
+$q_a$, $a\in A$, are independent; let $W$ be their span and
+$P_W=Q_AC_{AA}^{-1}Q_A^{\mathsf T}$. If $U$ has columns an orthonormal
+basis of $W^\perp$, then $\widetilde Q=U^{\mathsf T}Q_{X\setminus A}$
+has Gram matrix $\widetilde Q^{\mathsf T}\widetilde Q$ equal to the
+Schur complement, and for $X\setminus A$ nonempty
+$\widetilde Q\widetilde Q^{\mathsf T}
+ =U^{\mathsf T}(I_\rho-Q_AQ_A^{\mathsf T})U=I_{\rho-|A|}$; if
+$X\setminus A$ is empty, invertibility forces $C=I_X$ and $\rho=|A|$.
+The cases $A$ or $\rho-|A|$ empty are included by convention.
+
+Apply this first to $\bar K=\mathrm{Id}_E-K$, a projection of rank
+$|E|-r$, with $A=J$: $\det(\mathrm{Id}_J-K_{JJ})
+ =\Pr(J\cap T=\varnothing)\ge p>0$. Its Schur complement $\bar K^J$ on
+$I\cup R$ is a projection of rank $|E|-r-|J|$, and
+$K^{\varnothing,J}:=\mathrm{Id}_{I\cup R}-\bar K^J$ is a projection of
+rank $r$, with
+$K^{\varnothing,J}
+ =K_{I\cup R,I\cup R}
+ +K_{I\cup R,J}(\mathrm{Id}_J-K_{JJ})^{-1}K_{J,I\cup R}$.
+Consider the signed full matrix on $(I,J,R)$,
+\[
+\widehat M=
+\begin{pmatrix}
+K_{II}&K_{IJ}&K_{IR}\\
+-K_{JI}&\mathrm{Id}_J-K_{JJ}&-K_{JR}\\
+K_{RI}&K_{RJ}&K_{RR}
+\end{pmatrix},
+\]
+whose Schur complement with respect to $D$ is $K^{I,J}$ by definition.
+Eliminating the $J$-block first gives exactly $K^{\varnothing,J}$ on
+$I\cup R$, since the couplings to $J$ are
+$\binom{K_{IJ}}{K_{RJ}}$ and from $J$ are
+$(-K_{JI}\ -K_{JR})$. Moreover
+$\det M^{I,J}=\det(\mathrm{Id}_J-K_{JJ})
+ \det\big((K^{\varnothing,J})_{II}\big)\ne0$, so the $I$-block of
+$K^{\varnothing,J}$ is invertible. Grouping block elimination first by
+$J$, then by $I$, is the elimination by $D$ (uniqueness of the block
+factorisation), so $K^{I,J}$ also equals the Schur complement of
+$K^{\varnothing,J}$ with respect to $I$. By the Schur fact applied to
+the rank-$r$ projection $K^{\varnothing,J}$, $K^{I,J}$ is a symmetric
+projection on $R$ of rank $r-|I|$, with the empty-matrix convention when
+$R$ is empty (in which case invertibility forces $r=|I|$). This proves
+the lemma and the required one-elimination update identities.
+\end{proof}

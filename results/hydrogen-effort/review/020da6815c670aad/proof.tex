@@ -1,0 +1,26 @@
+\begin{proof}
+Fix a squared threshold $u$. Any valid traversal assigns nondecreasing segment parameters $0=t_0\le t_1\le\cdots\le t_n=1$ at which the chain visits $z_0,\ldots,z_n$, with $h_i(t_i)\le u$ for all $i$. In particular, $h_0(0)\le u$, $h_n(1)\le u$, and for every $0\le i\le j\le n$ the pair $(t_i,t_j)$ is feasible for $M_{ij}$, so $M_{ij}\le\max\{h_i(t_i),h_j(t_j)\}\le u$. Taking the infimum over all traversals yields $E\ge\max\bigl(\{h_0(0),h_n(1)\}\cup\{M_{ij}:0\le i\le j\le n\}\bigr)$.
+
+For the converse, set $u=\max\bigl(\{h_0(0),h_n(1)\}\cup\{M_{ij}:0\le i\le j\le n\}\bigr)$. For each $0\le i\le n$, let $S_i=\{t\in[0,1]:h_i(t)\le u\}$. Since $h_i$ is continuous and convex, $S_i$ is a closed interval $[\ell_i,r_i]\subseteq[0,1]$, which is nonempty because $M_{ii}\le u$. Define
+\[
+t_0=0,\qquad t_i=\max_{0\le k\le i}\ell_k\quad(1\le i\le n-1),\qquad t_n=1.
+\]
+Clearly $0=t_0\le t_1\le\cdots\le t_{n-1}\le 1=t_n$, with $t_0\in S_0$ and $t_n\in S_n$ since $h_0(0)\le u$ and $h_n(1)\le u$. For each $1\le i\le n-1$, we have $t_i\ge\ell_i$; moreover, if $t_i=\ell_k$ for some $0\le k\le i$, then $M_{ki}\le u$ gives a pair $(s,t)$ with $0\le s\le t\le 1$, $s\in S_k$, and $t\in S_i$, whence $t_i=\ell_k\le s\le t\le r_i$. Thus $t_i\in S_i$ for all $i$. Traversing each chain edge $z_iz_{i+1}$ and segment piece $q([t_i,t_{i+1}])$ linearly and simultaneously, convexity of $\|\cdot\|^2$ gives, for every $\lambda\in[0,1]$,
+\[
+\bigl\|(1-\lambda)z_i+\lambda z_{i+1}-q\bigl((1-\lambda)t_i+\lambda t_{i+1}\bigr)\bigr\|^2
+\le(1-\lambda)h_i(t_i)+\lambda h_{i+1}(t_{i+1})\le u.
+\]
+Hence $E\le u$, establishing the formula.
+
+To evaluate $M_{ij}$ in $O(1)$ time without search or optimization routines, consider first the degenerate case $A=B$ (a point segment): then $h_i$ and $h_j$ are constant on $[0,1]$, so $M_{ij}=\max\{\|z_i-A\|^2,\|z_j-A\|^2\}$. Otherwise $v=B-A\ne 0$, and $h_k(t)=\|v\|^2(t-p_k)^2+d_k^2$ where $p_k=\langle z_k-A,v\rangle/\|v\|^2$ and $d_k^2=\|z_k-A\|^2-p_k^2\|v\|^2$. The unique minimizer of $h_k$ on $[0,1]$ is the clamped projection $t_k^*=\min\{1,\max\{0,p_k\}\}$. If $t_i^*\le t_j^*$, then $(t_i^*,t_j^*)$ is feasible and minimizes both terms independently, so $M_{ij}=\max\{h_i(t_i^*),h_j(t_j^*)\}$.
+
+If instead $t_i^*>t_j^*$, then $h_i$ is strictly decreasing on $[0,t_i^*]$ and $h_j$ is strictly increasing on $[t_j^*,1]$. For any feasible $(s,t)$ with $0\le s\le t\le 1$, we have $\max\{h_i(r),h_j(r)\}\le\max\{h_i(s),h_j(t)\}$ for $r=t$ if $t\le t_i^*$, for $r=s$ if $s\ge t_j^*$, and for $r=t_i^*$ if $s<t_j^*<t_i^*<t$. Thus
+\[
+M_{ij}=\min_{r\in[t_j^*,t_i^*]}\max\{h_i(r),h_j(r)\}.
+\]
+Because $h_i$ strictly decreases and $h_j$ strictly increases on $[t_j^*,t_i^*]$, the minimum is $h_j(t_j^*)$ if $h_i(t_j^*)\le h_j(t_j^*)$, $h_i(t_i^*)$ if $h_j(t_i^*)\le h_i(t_i^*)$, and otherwise occurs at the unique tie $r^*\in(t_j^*,t_i^*)$ where $h_i(r^*)=h_j(r^*)$. Expanding $\|z_i-A-rv\|^2=\|z_j-A-rv\|^2$ cancels the $r^2\|v\|^2$ terms and yields
+\[
+r^*=\frac{\|z_i-A\|^2-\|z_j-A\|^2}{2\langle z_i-z_j,v\rangle},
+\]
+whose denominator is $2\|v\|^2(p_i-p_j)\ge 2\|v\|^2(t_i^*-t_j^*)>0$, giving $M_{ij}=h_i(r^*)$.
+\end{proof}

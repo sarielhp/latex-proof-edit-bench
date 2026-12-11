@@ -1,0 +1,16 @@
+{
+  "text": "\\begin{proof}\nLet $d=|D|$ and $h=|K|$. The cell appears exactly when each of the $d$ elements of $D$ is chosen and each of the $h$ elements of $K$ is not chosen. $D$ and $K$ are disjoint, so these are $d+h$ events about distinct elements, and they are independent. Elements outside $D\\cup K$ do not matter. So for every $0<q<1$,\n\\[\n P_q=q^{d}(1-q)^{h}.\n\\]\nWith $q=p$ and $q=p/2$, and using $P_{p/2}>0$, this gives\n\\[\n \\frac{P_p}{P_{p/2}}\n =\\left(\\frac{p}{p/2}\\right)^{d}\\left(\\frac{1-p}{1-p/2}\\right)^{h}\n =2^{d}\\,\\rho^{h},\n \\qquad\\text{where }\\rho=\\frac{1-p}{1-p/2}.\n\\]\nWe now replace $d$ by $b$ and $h$ by $k$. Because the base $2$ is larger than $1$, the map $x\\mapsto 2^x$ is increasing, so $d\\le b$ gives $2^d\\le 2^b$. Because $0<p<1$, we have $0<1-p<1-p/2$, so $0<\\rho<1$. The map $x\\mapsto\\rho^x$ is therefore nonincreasing, and $h\\ge k$ gives $\\rho^h\\le\\rho^k$. Both factors are positive, so\n\\[\n P_p=2^{d}\\rho^{h}P_{p/2}\\le 2^{b}\\rho^{k}P_{p/2}\n =2^b\\left(\\frac{1-p}{1-p/2}\\right)^k P_{p/2}. \\qedhere\n\\]\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "claude",
+      "opus",
+      "medium"
+    ],
+    "started_utc": "2026-12-11 17:15:59 UTC",
+    "executable": "claude",
+    "reported_models": [
+      "claude-opus-5-5"
+    ],
+    "runner_seconds": 8.41
+  }
+}

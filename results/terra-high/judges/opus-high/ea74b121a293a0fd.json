@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive step is the layer-cake identity J(x)=Σ_j∫_{c_{j-1}}^{c_j}H_j(X_t)dt. It holds because, for t in (c_{j-1},c_j], the set {b_v≥t} equals B_j, and this gives the lower bound for every real x. Attainment uses the cuts the algorithm actually chose, unchanged. Writing x and b as d_j-weighted sums of indicators and applying the triangle inequality gives J(x)≤Σd_jH_j(S_j) even when the cuts cross and the slab widths differ, so the returned vector is justified. For extremality, submodularity (cut function plus a modular vertex term) makes the intersection and union of all minimizers minimizers. Equality in the integral bound then forces S_j^-⊆X_t⊆S_j^+ for almost every t, and integrating gives x^-≤x≤x^+ against every real optimum. Two small points are left implicit, and both are routine: closure under pairwise union and intersection extends to all minimizers by finiteness, and x_v=∫1_{X_t}(v)dt is used without being stated. The tables and the uncrossing argument are gone, replaced by one unified threshold argument. The proof is ready to paste."
+}

@@ -1,0 +1,137 @@
+\begin{proof}
+Write $G=([n],E)$ for the support graph and $c$ for its number of
+components, counting isolated vertices. Let $\mathcal C\subseteq\mathbb F_2^{E}$
+be the cycle space, so $b=\dim\mathcal C=|E|-n+c$. Let
+$\Delta\subseteq\mathcal C$ be the span of the triangles, so
+$d=\dim\Delta$. For $uv\in E$ write $K_{uv}=(-1)^{s(uv)}|K_{uv}|$, and for
+$Z\in\mathbb F_2^{E}$ put $s(Z)=\sum_{e\in Z}s(e)$. Thus $s$ is linear,
+and on a cycle it records the sign of the product of the entries along
+that cycle. The lemma uses only that $K$ is real symmetric. The
+projection property is used only in the audit that follows.
+
+\emph{What the report gives.} We have $K_{ii}=p(\{i\})$ and
+$K_{ij}^2=K_{ii}K_{jj}-p(\{i,j\})$. There is no division here, so zero
+diagonal entries need no special care. Hence every entry is known up to
+sign, every vanishing off-diagonal entry is known exactly, and $G$ is
+known. For distinct $i,j,k$,
+\[
+p(\{i,j,k\})=K_{ii}K_{jj}K_{kk}-K_{ii}K_{jk}^2-K_{jj}K_{ik}^2-K_{kk}K_{ij}^2
++2K_{ij}K_{jk}K_{ki}.
+\]
+If $ijk$ is a triangle of $G$, this gives the sign of
+$K_{ij}K_{jk}K_{ki}$. If it is not a triangle, the last term is $0$ and
+the triple carries no sign information. So the report determines $s$ on
+$\Delta$ and nothing more about the signs.
+
+\emph{The probe budget.} The induced cycles of $G$ span $\mathcal C$.
+Indeed, $\mathcal C$ is spanned by cycles, and a cycle with a chord is
+the sum of the two shorter cycles that the chord creates, so induction
+on length applies. Hence we can extend a basis of $\Delta$ by induced
+cycles $C_1,\dots,C_{b-d}$ to a basis of $\mathcal C$. These cycles
+depend only on $G$, so they can be chosen from the report. Since
+$C_j\notin\Delta$, its length is $m_j\ge4$. We probe $p(V(C_j))$. Because
+$C_j$ is induced, $G[V(C_j)]=C_j$. Consider a permutation of $V(C_j)$
+whose term in the determinant is nonzero. Each of its cycles is a fixed
+point, a transposition along an edge, or all of $C_j$ traversed in one
+of two directions. Therefore
+\[
+p(V(C_j))=\sum_{M}(-1)^{|M|}\prod_{uv\in M}K_{uv}^2
+\prod_{w\notin\bigcup M}K_{ww}\;+\;2(-1)^{m_j-1}\prod_{e\in C_j}K_e ,
+\]
+where $M$ ranges over the matchings of $C_j$. The sum is known, and the
+product has known nonzero absolute value. So the probe determines
+$s(C_j)$. At this point $s$ is known on a basis of $\mathcal C$, hence on
+all of $\mathcal C$. This used exactly $b-d$ probes. No probes are needed
+when $b=d$, for example when $G$ is a forest or $n\le3$.
+
+\emph{From cycle signs to the law.} Fix a spanning forest $F$ with one
+tree and one root per component. For $e\in E\setminus F$, let $Z_e$ be
+the cycle in $F+e$. Define $\tilde K$ to agree with $K$ on the diagonal
+and on the zero entries, with $|\tilde K_{uv}|=|K_{uv}|$, sign $+$ on $F$,
+and sign $(-1)^{s(Z_e)}$ on each $e\notin F$. This matrix is computed
+from the data alone. Its sign function $\tilde s$ satisfies
+$\tilde s(Z_e)=s(Z_e)$ for all $e$. The $Z_e$ form a basis of
+$\mathcal C$, so $\tilde s-s$ vanishes on $\mathcal C$. Let $\varphi(v)$
+be the sum of $\tilde s-s$ along the forest path from the root of $v$'s
+component to $v$. Then $(\tilde s-s)(uv)=\varphi(u)+\varphi(v)$ for
+$uv\in F$ by construction. For $uv\notin F$ the same holds because
+$(\tilde s-s)(Z_{uv})=0$. Components are treated independently, so
+disconnected support needs nothing extra. Hence $\tilde K=DKD$ with
+$D=\operatorname{diag}((-1)^{\varphi(v)})$, and
+$\det\tilde K_{SS}=(\det D_{SS})^2\det K_{SS}=p(S)$ for every $S$. By
+inclusion--exclusion,
+$\Pr(T=A)=\sum_{B\supseteq A}(-1)^{|B\setminus A|}\det\tilde K_{BB}$,
+with the empty determinant equal to $1$. This reconstructs the labeled
+law and proves the lemma.
+
+\emph{Audit of the draft.} The draft fills in each cycle by a fan of
+triangles from its first vertex. The fan's chords need not be edges of
+$G$. On a missing edge the triangle product is $0$, so it carries no
+sign, as shown above. The report fixes $s$ only on $\Delta$, so the
+claim that the report alone suffices could hold only through the
+projection constraint. We show that this constraint suffices for
+$n\le7$ and fails for $n=8$.
+
+Let $K,K'$ be projections with the same report. They have the same
+support $G$, and $\delta=s'-s$ vanishes on $\Delta$. If $\delta$
+vanishes on $\mathcal C$, the argument above gives $K'=DKD$, so the laws
+agree. Otherwise, take a shortest cycle $C$ with $\delta(C)=1$, of
+length $m$. A chord would split $C$ into two shorter cycles, one of
+them with $\delta=1$. So $C$ is induced, $m\ge4$, and every cycle
+shorter than $m$ has $\delta=0$. Since $K^2=K$ and $K'^2=K'$, every
+non-adjacent pair $i\ne k$ satisfies
+\[
+\textstyle\sum_{x\in N(i)\cap N(k)}K_{ix}K_{xk}=0=
+\sum_{x\in N(i)\cap N(k)}\varepsilon_xK_{ix}K_{xk},
+\qquad \varepsilon_x=(-1)^{\delta(ix)+\delta(xk)}.\tag{$*$}
+\]
+
+\emph{Case $m=4$.} Write $C=i\,a\,k\,c$. Since $C$ is induced,
+$i\not\sim k$ and $a\not\sim c$. Here
+$\varepsilon_a\varepsilon_c=(-1)^{\delta(C)}=-1$. Adding and
+subtracting the two sums in $(*)$ shows that the terms with
+$\varepsilon_x=1$ sum to $0$, and so do the terms with
+$\varepsilon_x=-1$. Every term is nonzero, so each class has at least
+two elements. This gives $b\ne a$ in the class of $a$ and $d\ne c$ in
+the class of $c$, with $b,d\in N(i)\cap N(k)$. The same argument for
+the pair $(a,c)$ gives distinct $j,l\in N(a)\cap N(c)\setminus\{i,k\}$.
+Suppose some $y\in\{b,d\}\cap\{j,l\}$. Then $y$ is adjacent to all of
+$i,a,k,c$, and $C$ is the sum of the triangles $yia$, $yak$, $ykc$,
+$yci$. That gives $\delta(C)=0$, a contradiction. So
+$i,a,k,c,b,d,j,l$ are distinct and $n\ge8$.
+
+\emph{Case $m\ge5$.} Write $C=c_0\cdots c_{m-1}$ with indices mod $m$.
+By $(*)$ for $K$, the pair $c_t,c_{t+2}$ has a second common neighbour
+$x_t$. Because $C$ is induced and $m\ge5$, $x_t\notin C$. Let
+$A=N(x)\cap V(C)$ for an outside vertex $x$. The consecutive vertices
+of $A$ and $x$ cut $C$ into cycles of length $g+2$, one for each gap
+$g$ between consecutive vertices of $A$, and these cycles sum to $C$. So
+some such cycle has $\delta=1$, which forces $g\ge m-2$. Then $A$ lies
+in three consecutive vertices of $C$. Hence each outside vertex serves
+at most one of the $m$ distinct pairs $\{c_t,c_{t+2}\}$, and
+$n\ge2m\ge10$.
+
+Consequently, for $n\le7$ any two real projections with the same report
+have the same law. A regression fixture therefore needs $n\ge8$, and
+$n=8$ is attained as follows. Let
+\[
+H=\begin{pmatrix}1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1\end{pmatrix},\quad
+H'=\begin{pmatrix}1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1\end{pmatrix},\quad
+K=\frac14\begin{pmatrix}2I&H\\H^{\top}&2I\end{pmatrix},\quad
+K'=\frac14\begin{pmatrix}2I&H'\\H'^{\top}&2I\end{pmatrix},
+\]
+on the labels $1,\dots,8$, with rows $1$--$4$ first. Both matrices are
+rational and symmetric. Since $HH^{\top}=H'H'^{\top}=4I$, both satisfy
+$K^2=K$ and $K'^2=K'$, and both have rank $4$. The two reports agree:
+$p(\{i\})=\tfrac12$; $p(\{i,j\})=\tfrac14$ within $\{1,\dots,4\}$ or within
+$\{5,\dots,8\}$, and $\tfrac3{16}$ across. The common support is
+$K_{4,4}$, which has no triangles, so every triple equals
+$\tfrac18-\tfrac1{32}$ times the number of its cross pairs. Now take
+$S=\{1,2,5,6\}$, an induced $4$-cycle. The displayed formula gives
+$p(S)=\tfrac1{16}-\tfrac1{16}+\tfrac2{256}-2\pi=\tfrac1{128}-2\pi$, where
+$\pi=K_{15}K_{52}K_{26}K_{61}$. For $K$, $\pi=-\tfrac1{256}$, so
+$p(S)=\tfrac1{64}$. For $K'$, $\pi=+\tfrac1{256}$, so $p'(S)=0$. Thus
+triples do not suffice for real projections, and this is a fixture of
+minimum size. For it, $b=16-8+1=9$ and $d=0$, so the procedure above uses
+at most $9$ probes of induced $4$-cycles, of which $S$ is one.
+\end{proof}

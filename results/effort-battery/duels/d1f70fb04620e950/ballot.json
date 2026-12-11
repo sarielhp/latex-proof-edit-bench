@@ -1,0 +1,4 @@
+{
+  "winner": "A",
+  "reason": "Dividing by the positive parameter at each stage keeps the inverse on each separated complement bounded. That uniform rule is easier to reuse than tracking inverse powers at successive eliminations."
+}

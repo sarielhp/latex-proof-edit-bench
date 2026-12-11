@@ -1,0 +1,36 @@
+For $t\downarrow0$ let $A(t)=A_0+tA_1+t^2 A_2+t^3 A_3+o(t^3)$
+in operator norm, with real symmetric matrices of fixed finite size.
+Eigenvalues are ordered increasingly, with multiplicity. The matrices
+$A(t)$ need not vary analytically or even differentiably away from zero.
+An empty complementary block is simply omitted.
+\begin{lemma}\label{lem:jets}
+For every ordered eigenvalue there are coefficients
+$(\lambda,\alpha,\beta,\gamma)$ such that its value is
+$\lambda+t\alpha+t^2\beta+t^3\gamma+o(t^3)$.
+\end{lemma}
+% BEGIN EDIT
+\begin{proof}
+Diagonalize $A_0$ and draw a box around equal diagonal entries. A
+first worksheet lists unit vectors in the box for $\lambda$. For
+each direction, record its linear Rayleigh correction. Extremizing
+these entries gives the eigenvalues of the compression of $A_1$.
+For a simple extremizer solve the complementary equations for the
+first displacement of the eigenvector, substitute in the Rayleigh
+quotient, and continue with the next coefficient. The resulting
+fractions have denominators equal to differences of eigenvalues at
+the preceding stage. With repeated entries, first rotate inside the
+box to diagonalize the next worksheet, then repeat the substitution
+for each column. If a new tie appears, open a smaller worksheet.
+Continuing through degree three gives one record per original
+column. Breaking leftover ties by the order of the original columns
+completes the list.
+\end{proof}
+% END EDIT
+Our implementation cannot differentiate eigenvectors or choose a
+preferred basis inside a tie. It needs explicit, basis-independent
+self-adjoint operators for the second and third coefficients for
+each surviving group, using inverses only on separated complements.
+It returns the records in lexicographic order including repetitions.
+For a proposed last coefficient away from the computed spectrum it
+uses the number of eigenvalues strictly below the corresponding
+trial height to certify this ordering.

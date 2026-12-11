@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is the coupling on the event that X contains a witness. The submission fixes a first witness D(X) before thinning, so conditional on X the thinned sample Y keeps D(X) with probability 2^{-|D(X)|} ≥ 2^{-b}. This gives a_{p/2} ≥ 2^{-b} a_p without adding up the probabilities of individual witnesses, so a configuration with many witnesses is counted only once. Empty witnesses give factor 1, and empty witness families make both sides 0, so nothing divides by zero. Because the conflict part is independent, the exact factor ((1-p)/(1-p/2))^h follows. The ratio is below 1 and h ≥ k, so the drop to exponent k is justified. Configurations with h < k contribute 0 on the left, and nonnegative weights let the sum over all c give E Z_{p/2}(0). The subset tables are replaced by a thinning argument that keeps both sources of loss, the 2^b factor and the conflict ratio. One small point: 'visible on V' is never defined, but it clearly means 'contains a witness'."
+}

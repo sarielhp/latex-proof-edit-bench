@@ -1,0 +1,13 @@
+{
+  "text": "\\begin{proof}\nFix $c$ with $h=|K_c|\\ge k$. Take a $p$-sample $A$ of $U\\setminus K_c$\nand retain each element of $A$ independently with probability $1/2$ to\nobtain a $(p/2)$-sample $B$. Let $W(S)$ be the event that $S$ contains\na witness for $c$. Whenever $W(A)$ holds, choose the first witness\n$D\\subseteq A$ in a fixed ordering of $\\mathcal D_c$. Conditional on $A$,\nthis witness survives in $B$ with probability $2^{-|D|}\\ge 2^{-b}$.\nThus $\\Pr(W(B))\\ge 2^{-b}\\Pr(W(A))$. Choosing a single witness for each\n$A$ counts the configuration only once, however many witnesses $A$ contains.\n\nAt either sampling rate, avoiding $K_c$ is independent of containing a\nwitness. Hence\n\\[\n \\Pr(c\\text{ visible at }p)\n =(1-p)^h\\Pr(W(A))\n \\le 2^b\\left(\\frac{1-p}{1-p/2}\\right)^h\n       \\Pr(c\\text{ visible at }p/2).\n\\]\nThe ratio is less than one, so replacing $h$ by $k$ preserves the upper\nbound. Multiplying by $w_c$ and summing over $c$ with $|K_c|\\ge k$\ngives the claim, since all weights are nonnegative and the right-hand\nsum may be extended to all of $\\mathcal C$.\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "codex",
+      "gpt-6.2-astra",
+      "high"
+    ],
+    "started_utc": "2026-12-11 16:46:02 UTC",
+    "executable": "codex",
+    "runner_seconds": 10.32
+  }
+}

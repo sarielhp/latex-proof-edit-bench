@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The prefix cost difference is a sum of nonnegative deficits and gives the needed converse. Local minor counts exclude cyclic selections and the Schur complement and block algebra establish conditional projection and rank. The many separate empty-block calculations obscure a single determinant argument."
+}

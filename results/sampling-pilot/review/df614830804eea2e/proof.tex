@@ -1,0 +1,51 @@
+\begin{proof}
+Let $S$ be an independent $p$-sample of $U$ and, independently of $S$, let
+$R$ be an independent $(1/2)$-sample of $U$, so that $S'=S\cap R$ is an
+independent $(p/2)$-sample of $U$. Fix $c\in\mathcal C$ with $h=|K_c|\ge k$,
+and let $W_c$ and $W'_c$ be the events that $S$ and $S'$, respectively,
+contain some witness in $\mathcal D_c$. Fix a linear order on $\mathcal D_c$,
+and for each $D\in\mathcal D_c$ let $E_D$ be the event that $D$ is the first
+witness in $\mathcal D_c$ contained in $S$. The events
+$\{E_D:D\in\mathcal D_c\}$ partition $W_c$, so even when $S$ contains many
+witnesses for $c$, that outcome is assigned to a single canonical witness and
+charged only once.
+
+Since $E_D\subseteq\{D\subseteq S\}$ and $S'=S\cap R$, we have
+$E_D\cap\{D\subseteq S'\}=E_D\cap\{D\subseteq R\}$. Because $E_D$ depends
+only on $S$ while $\{D\subseteq R\}$ depends only on $R$ and $|D|\le b$,
+\[
+ {\bf P}(E_D\cap\{D\subseteq S'\})
+ = {\bf P}(E_D)\,{\bf P}(D\subseteq R)
+ = 2^{-|D|}{\bf P}(E_D)
+ \ge 2^{-b}{\bf P}(E_D).
+\]
+The events $E_D\cap\{D\subseteq S'\}$ are pairwise disjoint and each is
+contained in $W'_c$, so summing over $D\in\mathcal D_c$ gives
+\[
+ {\bf P}(W'_c)
+ \ge \sum_{D\in\mathcal D_c}{\bf P}(E_D\cap\{D\subseteq S'\})
+ \ge 2^{-b}\sum_{D\in\mathcal D_c}{\bf P}(E_D)
+ = 2^{-b}{\bf P}(W_c).
+\]
+Every witness in $\mathcal D_c$ lies in $U\setminus K_c$, so $W_c$ is
+independent of $\{S\cap K_c=\emptyset\}$ and $W'_c$ is independent of
+$\{S'\cap K_c=\emptyset\}$. Hence
+\begin{align*}
+ {\bf P}(c\text{ visible in }S)
+ &= (1-p)^h{\bf P}(W_c) \\
+ &\le 2^b\left(\frac{1-p}{1-p/2}\right)^h(1-p/2)^h{\bf P}(W'_c) \\
+ &= 2^b\left(\frac{1-p}{1-p/2}\right)^h{\bf P}(c\text{ visible in }S').
+\end{align*}
+Since $0<p<1$, we have $0<(1-p)/(1-p/2)<1$, and thus $h\ge k$ implies
+$((1-p)/(1-p/2))^h\le((1-p)/(1-p/2))^k$. Multiplying by $w_c\ge0$ and
+summing over all $c\in\mathcal C$ with $|K_c|\ge k$ yields, by linearity of
+expectation,
+\begin{align*}
+ {\bf E}Z_p(k)
+ &\le 2^b\left(\frac{1-p}{1-p/2}\right)^k
+     \sum_{\substack{c\in\mathcal C\\ |K_c|\ge k}}
+     w_c\,{\bf P}(c\text{ visible in }S') \\
+ &\le 2^b\left(\frac{1-p}{1-p/2}\right)^k{\bf E}Z_{p/2}(0),
+\end{align*}
+where the last inequality extends the nonnegative sum to all $c\in\mathcal C$.
+\end{proof}

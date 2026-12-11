@@ -1,0 +1,70 @@
+\begin{proof}
+Let $n=|E|$. Subscripts on $K$ denote principal submatrices, with original edge identities retained. Let $\lambda_1<\cdots<\lambda_m$ be the distinct costs. For $1\le k\le m$, let $\mathcal P_k$ be the partition of $V$ into components of the graph formed by edges of cost $<\lambda_k$, and let $\mathcal P_{m+1}$ be the partition formed by all edges. Contract the blocks of $\mathcal P_k$, and retain precisely those edges $e$ with $w_e=\lambda_k$ whose ends lie in distinct blocks. Let $G_k$ be the resulting multigraph. Its components with at least one edge are indexed by $b\in\mathcal B$; write $\mathcal V_b\subseteq\mathcal P_k$ for the vertex set of component $b$ and $E_b$ for its edge set. Loops are never retained, nor is an edge whose ends are already joined by strictly cheaper edges. Parallel edges remain distinct edge identities.
+
+By Kruskal's theorem applied level by level, the minimum-cost spanning trees are exactly the sets $U$ such that $U\cap E_b$ is a spanning tree of component $b$ for every $b$. Indeed, before level $k$ the cheaper chosen edges form a spanning forest of each block of $\mathcal P_k$, so loops and $\lambda_k$-edges internal to a block are rejected; on $G_k$ Kruskal chooses a spanning tree in each component. Conversely, choosing such local trees at every level and listing chosen edges before unchosen edges within each cost level makes Kruskal select precisely their union; it is acyclic after successive contractions and joins all vertices since $\mathcal P_{m+1}=\{V\}$ by connectedness.
+
+For a block $b$, choose a root in $\mathcal V_b$, orient its edges arbitrarily, delete the root row from its signed incidence matrix, and multiply column $e$ by $\sqrt{a_e}$. Call the resulting matrix $B_b$. If $U_b\subseteq E_b$ has $|\mathcal V_b|-1$ elements, then $\det (B_b)_{U_b}$ is $0$ unless $U_b$ is a spanning tree, in which case its square is $\prod_{e\in U_b}a_e$: a cycle gives linearly dependent incidence columns, while for a tree leaf induction, deleting a leaf different from the root, gives determinant $\pm\prod_{e\in U_b}\sqrt{a_e}$. Stack the $B_b$ on disjoint row blocks to form $B$, with columns indexed by $E$; loops and edges internal to their cheaper components get zero columns. Let $\Gamma_b=B_bB_b^{\mathsf T}$, positive definite since a spanning-tree minor is nonzero, and put $Q_b=\Gamma_b^{-1/2}B_b$. Stacking gives $Q$ with $QQ^{\mathsf T}=I_r$, because distinct blocks have disjoint column supports and $\sum_b(|\mathcal V_b|-1)=\sum_k(|\mathcal P_k|-|\mathcal P_{k+1}|)=|V|-1=r$. Set $K=Q^{\mathsf T}Q$. Thus $K_{ef}=0$ unless $e,f$ lie in a common $E_b$, in which case $K_{E_bE_b}=B_b^{\mathsf T}\Gamma_b^{-1}B_b$; also $K$ is symmetric, $K^2=K$, and $\operatorname{rank}K=r$.
+
+For $|U|=r$, $\det K_{UU}=(\det Q_U)^2$, where $Q_U$ uses all rows of $Q$. Since $Q=\Gamma^{-1/2}B$ for $\Gamma=BB^{\mathsf T}$, this equals $(\det B_U)^2/\det\Gamma$. By Cauchy--Binet, $\det\Gamma=\sum_{|W|=r}(\det B_W)^2$. After grouping rows and columns by blocks, $B_U$ is block diagonal; it can have nonzero determinant only when $U$ contains no zero-column edge and $|U\cap E_b|=|\mathcal V_b|-1$ for all $b$, and then $(\det B_U)^2=\prod_{e\in U}a_e$ if $U$ is a minimum-cost tree and $0$ otherwise. Hence $(\det Q_U)^2=\prod_{e\in U}a_e/\sum_{U'\text{ minimum}}\prod_{e\in U'}a_e$, the probability of the complete tree $U$.
+
+Now let $S\subseteq E$ be arbitrary. Extend the orthonormal rows of $Q$ to an orthogonal matrix $\binom{Q}{V}$. For $|U|=r$, the complementary-minor identity for orthogonal matrices gives $(\det Q_U)^2=(\det V_{U^c})^2$, up to the irrelevant sign. Therefore, by Cauchy--Binet and Sylvester's determinant identity,
+\begin{align*}
+\sum_{\substack{U\supseteq S\\ |U|=r}}(\det Q_U)^2
+&=\sum_{\substack{W\subseteq S^c\\ |W|=n-r}}(\det V_W)^2
+=\det(V_{S^c}V_{S^c}^{\mathsf T})\\
+&=\det(I_{n-r}-V_SV_S^{\mathsf T})
+=\det(I_S-V_S^{\mathsf T}V_S)
+=\det K_{SS},
+\end{align*}
+since $Q_S^{\mathsf T}Q_S+V_S^{\mathsf T}V_S=I_S$. Empty cases are included by the stated conventions. Summing the complete-tree probabilities over $U\supseteq S$ gives $\Pr(S\subseteq T)=\det K_{SS}$, proving the lemma.
+
+For the update, put $C=I\cup J$, ordered as $I$ then $J$, and define the diagonal sign and indicator matrices $\Sigma_C=\operatorname{diag}(1_I,-1_J)$ and $\Pi_J=\operatorname{diag}(0_I,1_J)$ on $C$. The signed mixed-event matrix is
+\[
+\Xi^{I,J}
+=\begin{pmatrix}K_{II}&K_{IJ}\\-K_{JI}&I_J-K_{JJ}\end{pmatrix}
+=\Sigma_C K_{CC}+\Pi_J .
+\]
+Inclusion--exclusion gives
+$\Pr(A_{I,J})=\sum_{X\subseteq J}(-1)^{|X|}\det K_{I\cup X,I\cup X}$.
+This is also $\det\Xi^{I,J}$: expanding multilinearly in the $J$-rows $e_j^{\mathsf T}-K_{j,C}$, the term choosing $-K_{j,C}$ for $j\in X$ and $e_j^{\mathsf T}$ for $j\in J\setminus X$ becomes, after the same permutation of rows and columns, block upper triangular with diagonal blocks $\operatorname{diag}(1_I,-1_X)K_{I\cup X,I\cup X}$ and $I_{J\setminus X}$, hence contributes $(-1)^{|X|}\det K_{I\cup X,I\cup X}$. Thus one determinant of order $|I|+|J|$ gives $\Pr(A_{I,J})$.
+
+Let $p=\Pr(A_{I,J})=\det\Xi^{I,J}\ge0$. Block elimination with $\Xi^{I,J}$ is legitimate exactly when $p>0$, equivalently when $\Xi^{I,J}$ is invertible; if $p=0$ it is singular and conditioning is on a null event. Assume $p>0$. Put $H=(\Xi^{I,J})^{-1}\Sigma_C$ and define on $R$
+\[
+K^{I,J}=K_{RR}-K_{RC}H K_{CR}
+=K_{RR}-K_{RC}(\Xi^{I,J})^{-1}\Sigma_C K_{CR}.
+\]
+Its entries are obtained by the single solve $\Xi^{I,J}Y=\Sigma_C K_{CR}$, i.e. $K^{I,J}=K_{RR}-K_{RC}Y$. Since $\Sigma_C\Xi^{I,J}=K_{CC}-\Pi_J=(\Xi^{I,J})^{\mathsf T}\Sigma_C$, inversion gives $H^{\mathsf T}=H$; also $H^{-1}=K_{CC}-\Pi_J$.
+
+For $S\subseteq R$, after simultaneously permuting indices to the order $C$ then $S$,
+\[
+\Xi^{I\cup S,J}\sim
+\begin{pmatrix}
+\Xi^{I,J}&\Sigma_C K_{CS}\\
+K_{SC}&K_{SS}
+\end{pmatrix}.
+\]
+The Schur complement determinant formula yields
+$\det\Xi^{I\cup S,J}
+=\det\Xi^{I,J}\det\bigl(K_{SS}-K_{SC}(\Xi^{I,J})^{-1}\Sigma_C K_{CS}\bigr)
+=p\det (K^{I,J})_{SS}$.
+Since $A_{I\cup S,J}=A_{I,J}\cap\{S\subseteq T\}$, dividing by $p$ gives
+$\det(K^{I,J})_{SS}=\Pr(S\subseteq T\mid A_{I,J})$.
+
+It remains to identify $K^{I,J}$ as a projection. Write $A=K_{CC}$, $X=K_{CR}$, $D=K_{RR}$, and $\Pi=\Pi_J$. From $K^2=K$,
+\[
+A^2+XX^{\mathsf T}=A,\quad AX+XD=X,\quad X^{\mathsf T}A+DX^{\mathsf T}=X^{\mathsf T},\quad X^{\mathsf T}X+D^2=D.
+\]
+Also $AH=I+\Pi H$ and $HA=I+H\Pi$. With $L=K^{I,J}=D-X^{\mathsf T}HX$, these relations give
+\[
+L^2=D-X^{\mathsf T}\Bigl[I+(I-A)H+H(I-A)-HA(I-A)H\Bigr]X.
+\]
+The bracket equals $H$: indeed $(I-A)H=H-I-\Pi H$, $H(I-A)=H-I-H\Pi$, and, using $\Pi^2=\Pi$,
+$HA(I-A)H=(I+H\Pi)(H-I-\Pi H)=H-I-\Pi H-H\Pi$. Hence $L^2=L$, and $L$ is symmetric because $H$ is. Finally,
+\[
+\operatorname{tr}L
+=\operatorname{tr}D-\operatorname{tr}(HXX^{\mathsf T})
+=r-\operatorname{tr}A-\operatorname{tr}(HA(I-A))
+=r-|C|-\operatorname{tr}(H\Pi)+\operatorname{tr}(H\Pi A).
+\]
+But $\operatorname{tr}(H\Pi A)=\operatorname{tr}(\Pi AH)=\operatorname{tr}(\Pi+\Pi H)=|J|+\operatorname{tr}(H\Pi)$, so $\operatorname{tr}L=r-|I|$. A symmetric idempotent has rank equal to its trace; thus $K^{I,J}$ is an orthogonal projection of rank $r-|I|$ on $R$, including the empty case $R=\varnothing$ under the empty-matrix conventions.
+\end{proof}

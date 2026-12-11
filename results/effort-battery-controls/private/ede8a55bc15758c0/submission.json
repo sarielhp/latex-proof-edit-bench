@@ -1,0 +1,11 @@
+{
+  "text": "\\begin{proof}\nAway from the finitely many crossing coordinates, depth is constant\nalong a small vertical interval on the event line and on each side.\nClosedness gives $L\\cup R\\subseteq C$. A point of $C$ is interior\nthere exactly when both neighboring sections cover it; otherwise it\nis boundary, even if both neighbors miss. This gives $|C|-|L\\cap R|$.\nAll boundary lies on side lines, and their crossing points have zero\nlength. Apply the same argument with exchanged axes.\n\nAt one vertical event, sort endpoints of entering and leaving intervals\nand sweep them in $y$, producing $O(m)$ disjoint open intervals for\n$m$ incident sides. On each interval let $s,e$ be the constant entering\nand leaving counts and $b$ the old depth, which can vary with $y$.\nThe three depths are $b,b+s,b+s-e$. Let $a=\\min(b,b+s-e)$.\nThe middle exceeds $a$ by $h=\\max(s,e)$, so the desired length is\nwhere $\\max(0,k-h)\\le a<k$. If $s\\ge e$, query old depths before\nadding $s-e$; otherwise add $s-e$ first and query new depths. The\nintervals of the event are disjoint, so these operations do not\ninterfere. Retain intervals with $s=e>0$: net change zero can still\ncreate boundary.\n\nBuild a balanced tree on the open gaps of all $y$ endpoints.\nAt a node store the minimum depth and lengths at offsets\n$0,\\ldots,k-1$ above that minimum (zero if absent).\nA full range shift adds to the minimum and its lazy tag only. Push\ntags for partial ranges; merge children by taking their smaller\nminimum and shifting and adding their bins, discarding offsets\n$\\ge k$. No discarded child bin can enter a parent's first $k$ bins.\nAll depths before and after an update are nonnegative; thus every\nabsolute depth requested below $k$ is represented at a covered node\nif it occurs. A query or update costs $O(k\\log(2n))$, with $O(kn)$\nspace. Endpoint sorting over all events costs $O(n\\log(2n))$ and\nthere are $O(n)$ event intervals in total. The transposed sweep gives\nthe same bounds for the whole boundary.\n\\end{proof}\n",
+  "metadata": {
+    "requested": [
+      "control",
+      "reference"
+    ],
+    "started_utc": "2026-12-11 18:01:05 UTC",
+    "runner_seconds": 0.0
+  }
+}

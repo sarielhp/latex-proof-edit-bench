@@ -1,0 +1,11 @@
+{
+  "requested": [
+    "agy",
+    "gemini-4-hydrogen-low"
+  ],
+  "started_utc": "2026-12-11 18:42:58 UTC",
+  "executable": "agy",
+  "runner_seconds": 38.3,
+  "gate": "ok",
+  "length_ratio": 2.562913907284768
+}

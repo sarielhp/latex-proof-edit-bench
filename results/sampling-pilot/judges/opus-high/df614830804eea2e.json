@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive inference is the disjoint first-witness partition {E_D} of W_c combined with the identity E_D∩{D⊆S'} = E_D∩{D⊆R}. Independence of S and R then gives P(E_D∩{D⊆S'}) = 2^{-|D|}P(E_D) ≥ 2^{-b}P(E_D). The disjoint events lie inside W'_c, so summing them gives P(W'_c) ≥ 2^{-b}P(W_c). The proof never sums individual witness probabilities and calls the result visibility. Each outcome is charged to one canonical witness, which is exactly the 'charged only once' point the brief asks for. Empty witness families and the empty witness need no special handling and involve no division by zero. Since witnesses lie in U∖K_c, independence gives the exact (1-p)^h and (1-p/2)^h factors. Because the ratio lies in (0,1) and h ≥ k, the exponent can be lowered to k in the right direction. Nonnegative weights then justify summing and dropping the threshold to Z_{p/2}(0). All subset tables are replaced by one coupling argument, and both losses (2^{-b} and the conflict ratio) are kept. The proof is ready to paste, with notation introduced where it is used."
+}

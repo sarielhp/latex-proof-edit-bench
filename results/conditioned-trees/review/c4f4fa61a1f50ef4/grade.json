@@ -1,0 +1,6 @@
+{
+  "math": 2,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "For two equiprobable parallel edges, conditioning on absence of the first forces the second. The proposed plus-sign update instead gives zero. Symmetry and trace alone also cannot imply idempotence."
+}

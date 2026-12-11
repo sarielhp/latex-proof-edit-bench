@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive step is the direct choice t_i = max_{k≤i} ℓ_k. The diagonal tests (M_ii = min h_i ≤ u) make each S_i nonempty. Every pair test with k ≤ i gives ℓ_k ≤ r_i, so t_i lies in S_i and the t_i are nondecreasing. The endpoint test makes t_0 = 0, and a final pause at z_n, bounded by convexity of h_n, reaches parameter 1. Linear interpolation over each whole edge stays within threshold because the squared norm is convex. The lower bound is also correct: taking the first time each vertex is reached gives ordered parameters. For pair evaluation, projections are clamped and L = 0 is sent to the case c_i ≤ c_j, so there is no division by zero. When c_i > c_j, a careful three-case argument reduces the problem to s = t on [c_j, c_i]. The difference φ = h_i − h_j is affine and nonincreasing there, so the submission checks both endpoints and computes the crossing r* only when φ changes sign inside the interval, where the denominator is provably nonzero. The test example gives φ(0) = 10 and φ(1) = 8, so M = h_i(1) = 9, which is correct. There is no bisector or binary search. The dynamic program is fully replaced by a direct construction, the notation is introduced where it is used, and the text is ready to paste."
+}

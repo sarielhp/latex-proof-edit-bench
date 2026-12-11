@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Interval endpoints furnish the monotone traversal. With reversed projections the minimizer of the later vertex distance on [s,t] also improves the earlier distance. Splitting the envelope at the genuine crossing and checking clipped stationary points and endpoints gives a closed constant-size algorithm, including point segments."
+}

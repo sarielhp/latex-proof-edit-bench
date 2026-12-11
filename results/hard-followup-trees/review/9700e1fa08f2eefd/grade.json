@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "Summation by parts proves every minimum tree saturates every prefix. A disconnected block selection has a component missing all deleted roots, so the corresponding rows are dependent. The Schur update fixes its image and its trace gives the rank. Repeated indexing and boundary cases make the presentation heavy."
+}

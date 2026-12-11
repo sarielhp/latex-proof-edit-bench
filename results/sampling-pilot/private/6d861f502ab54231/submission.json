@@ -1,0 +1,13 @@
+{
+  "text": "\\begin{proof}\nFix $c$ with $h=|K_c|\\ge k$, put $m=|U\\setminus K_c|$, and let\n\\[\n L=\\{A\\subseteq U\\setminus K_c:\\ D\\subseteq A\\text{ for some }D\\in\\mathcal D_c\\}.\n\\]\nWrite $\\Pr_q$ for the law of the independent $q$-sample, $W_c$ for the\nevent that the sample contains a witness of $c$, and $V_c$ for\nvisibility. The sample splits independently over $K_c$ and its\ncomplement, so with $a(A)=p^{|A|}(1-p)^{m-|A|}$,\n\\[\n \\Pr_p(V_c)=(1-p)^h\\Pr_p(W_c)=(1-p)^h\\sum_{A\\in L}a(A).\n\\]\nHere $L$ is a set of traces: a trace containing many witnesses is\ncounted once, so no multiplicity from $\\mathcal D_c$ enters. If\n$L=\\emptyset$ the contribution is zero and there is nothing to prove.\n\nCouple the two rates on $U\\setminus K_c$: first draw the trace $A$\nunder $\\Pr_p$, then retain each element of $A$ independently with\nprobability $1/2$. Each element survives with probability $p/2$, so the\nretained set $T$ is a $p/2$-sample. Fix an ordering of the witnesses\nand, for each $A\\in L$, let $D(A)$ be the first witness contained in\n$A$. Conditionally on the first stage returning $A$, the event\n$T\\supseteq D(A)$ has probability $2^{-|D(A)|}\\ge 2^{-b}$ and forces\n$T\\in L$. Only the single designated witness $D(A)$ is used, so a cell\nwith many witnesses still pays only the uniform factor $2^{-b}$; and\nthe conditioning events $\\{A\\}$, $A\\in L$, are disjoint, so each\nfirst-stage outcome is charged exactly once:\n\\[\n \\Pr_{p/2}(W_c)=\\Pr(T\\in L)\n \\ \\ge\\ \\sum_{A\\in L}a(A)\\,2^{-|D(A)|}\n \\ \\ge\\ 2^{-b}\\sum_{A\\in L}a(A).\n\\]\nCombining the two displays with $\\Pr_{p/2}(V_c)=(1-p/2)^h\\Pr_{p/2}(W_c)$\ngives\n\\[\n \\Pr_p(V_c)\\ \\le\\ 2^b\\left(\\frac{1-p}{1-p/2}\\right)^{h}\\Pr_{p/2}(V_c).\n\\]\nThe ratio lies in $(0,1)$ and $h\\ge k$, so replacing $h$ by $k$ only\nenlarges the bound. Multiplying by $w_c\\ge0$ and summing over $c$ with\n$|K_c|\\ge k$, then enlarging the right-hand sum to all visible\nconfigurations, yields ${\\bf E}Z_p(k)\\le\n2^b\\big(\\frac{1-p}{1-p/2}\\big)^k{\\bf E}Z_{p/2}(0)$.\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "opencode",
+      "opencode-go/qwen4-max",
+      "high"
+    ],
+    "started_utc": "2026-12-11 17:33:10 UTC",
+    "executable": "opencode",
+    "runner_seconds": 35.45
+  }
+}

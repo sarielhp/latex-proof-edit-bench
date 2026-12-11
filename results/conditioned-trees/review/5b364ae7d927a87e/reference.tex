@@ -1,0 +1,53 @@
+\begin{proof}
+At each cost level contract the components of the strictly cheaper
+edges. Minimum trees are precisely independent choices of a spanning
+tree in each connected component of each level graph, with the
+original edge labels. Indeed an optimum must span each component of
+every cost prefix: adding a prefix edge across two components of its
+prefix forest would make a cycle with a strictly dearer tree edge.
+Taking successive quotients gives the local trees. Conversely Kruskal
+realizes all prescribed local choices by taking their edges first
+within each level.
+
+Form the block diagonal matrix $B$ of reduced oriented incidence
+matrices of the local graphs, scaling column $e$ by $\sqrt{a_e}$.
+Loops have zero columns. It has full row rank $r$, since the local
+tree sizes sum to $r$. Each reduced tree minor has determinant
+$\pm1$ before scaling (expand at leaves); the other maximal
+selections give zero. Thus $Q=(BB^{\mathsf T})^{-1/2}B$ has
+orthonormal rows, and $\det(Q_T)^2$ is proportional to the activity
+product on the minimum trees and zero elsewhere. These weights sum
+to one by Cauchy--Binet. Put $K=Q^{\mathsf T}Q$, a rank-$r$
+orthogonal projection. For $Z=\operatorname{diag}(z_e)$,
+\[
+ \mathbb E\prod_{e\in T}(1+z_e)
+ =\det(Q(1+Z)Q^{\mathsf T})
+ =\det(1+ZK).
+\]
+Here and below $1$ in matrix expressions denotes the identity.
+The coefficient of $\prod_{e\in S}z_e$ is $\Pr(S\subseteq T)$
+on the left and $\det K_{SS}$ on the right.
+
+Write $U=I\cup J$, $D=\operatorname{diag}({\bf1}_J)|_U$ and
+$M=K_{UU}-D$. Expanding the columns indexed by $J$ in $\det M$
+gives, after multiplication by $(-1)^{|J|}$, the inclusion--exclusion
+sum for $A_{I,J}$. Hence $p=\Pr(A_{I,J})=(-1)^{|J|}\det M$,
+also when $M$ is singular. If $p>0$, applying the same identity to
+$I\cup S,J$ for $S\subseteq R$ and taking the Schur complement of
+$M$ yields
+\[
+ \Pr(S\subseteq T\mid A_{I,J})=\det H_{SS},\qquad
+ H=K_{RR}-K_{RU}M^{-1}K_{UR}.
+\]
+If $p=0$ there is no conditional law. Empty blocks use the same conventions.
+
+Finally $H$ is symmetric. Its principal-minor expansion gives
+\[
+ \det(1+tH)=\mathbb E[(1+t)^{|T\cap R|}\mid A_{I,J}]
+            =(1+t)^{r-|I|}.
+\]
+The eigenvalues of a real symmetric matrix are real, and this polynomial
+shows that exactly $r-|I|$ of them are one and the rest zero.
+Thus $H$ is the required orthogonal projection, without any additional
+invertibility assumption.
+\end{proof}

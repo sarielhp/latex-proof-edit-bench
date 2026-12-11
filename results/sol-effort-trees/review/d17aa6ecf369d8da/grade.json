@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The positive prefix deficits force every optimum to span each cost prefix. Row coefficient extraction and the signed Schur complement then give the conditional generating polynomial, whose roots certify projection rank."
+}

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Prefix maxima select a feasible monotone traversal at all vertices and simultaneous linear interpolation handles full edges. For reversed projections a single clamp dominates both terms. The affine crossing plus the two bracket endpoints gives at most three candidates and the strict projection order proves the denominator is positive."
+}

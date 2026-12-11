@@ -1,0 +1,6 @@
+{
+  "math": 2,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "The conditional kernel drops the exclusion block J. On two parallel unit edges, conditioning on the first being absent leaves the second with probability one; this formula returns its unconditional diagonal 1/2, which is not even idempotent. The mixed-event Schur term also has the wrong sign, and orthonormalization does not preserve each short incidence minor up to sign."
+}

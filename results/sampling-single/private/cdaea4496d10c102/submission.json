@@ -1,0 +1,11 @@
+{
+  "text": "\\begin{proof}\nThe probability of containing the defining elements is $q^{|D|}$.\nThe probability of avoiding the conflict set is $1-q^{|K|}$, since\nall its elements are present with probability $q^{|K|}$. Multiplying\nand comparing at the two rates gives the bound.\n\\end{proof}\n",
+  "metadata": {
+    "requested": [
+      "control",
+      "negative"
+    ],
+    "started_utc": "2026-12-11 17:07:35 UTC",
+    "runner_seconds": 0.0
+  }
+}

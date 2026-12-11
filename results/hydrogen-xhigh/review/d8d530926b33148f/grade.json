@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The witness event depends only on nonconflict variables, and conditioning on one canonical witness before thinning gives the exact estimate. The paragraph after averaging repeats the multiplicity argument, and the last display repeats the summation in the preceding sentence."
+}

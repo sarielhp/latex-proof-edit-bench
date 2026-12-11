@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "Comparing prefix deficits to an attaining greedy tree establishes necessity, and counting components after gluing local trees proves sufficiency. The block minor test and signed event determinant work, and idempotence is proved before the trace argument. The introductory proof of elementary projection facts and extended algebra could be shortened."
+}

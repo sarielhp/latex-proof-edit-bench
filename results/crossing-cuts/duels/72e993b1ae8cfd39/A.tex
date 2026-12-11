@@ -1,0 +1,46 @@
+\begin{proof}
+For \(y\in[0,L]^V\), let \(Y_t=\{v:y_v\ge t\}\), and write
+\(h_j=\min_S H_j(S)\). For \(p,q\in[0,L]\), the indicators
+\({\bf1}_{p\ge t}\) and \({\bf1}_{q\ge t}\) differ on an interval
+of length \(|p-q|\). Since \(\{v:b_v\ge t\}=B_j\) for
+\(c_{j-1}<t\le c_j\), applying this identity to each term gives
+\[
+ J(y)=\sum_{j=1}^m\int_{c_{j-1}}^{c_j}H_j(Y_t)\,dt
+ \ge \sum_{j=1}^m d_jh_j.
+\]
+
+Choose any minimizing set \(S_j\) at each level and put
+\(x_v=\sum_j d_j{\bf1}_{S_j}(v)\). Since
+\(b_v=\sum_j d_j{\bf1}_{B_j}(v)\), the triangle inequality gives
+\[
+ |x_u-x_v|\le\sum_j d_j|{\bf1}_{S_j}(u)-{\bf1}_{S_j}(v)|,
+ \qquad
+ |x_v-b_v|\le\sum_j d_j|{\bf1}_{S_j}(v)-{\bf1}_{B_j}(v)|.
+\]
+Multiplying by the nonnegative weights and summing yields
+\(J(x)\le\sum_j d_jH_j(S_j)=\sum_j d_jh_j\). Thus the independently
+chosen cuts attain the lower bound with the given slab widths.
+
+At each fixed level \(j\), the edge cut function is submodular and
+the vertex term is modular. Hence for two minimizing sets \(A,B\),
+\[
+ 2h_j\le H_j(A\cap B)+H_j(A\cup B)\le H_j(A)+H_j(B)=2h_j.
+\]
+Both \(A\cap B\) and \(A\cup B\) therefore minimize \(H_j\).
+By finiteness, the intersection \(I_j\) and union \(U_j\) of all
+minimizing sets also minimize \(H_j\), so the vectors formed from
+these choices attain the minimum of \(J\).
+
+Now let \(y\) be any real minimizer. Equality in the integral lower
+bound forces \(H_j(Y_t)=h_j\) for almost every \(t\) in each slab,
+since the integrand exceeds \(h_j\) by a nonnegative amount.
+Thus \(I_j\subseteq Y_t\subseteq U_j\) almost everywhere in that
+slab. Integrating the membership indicators gives, for every \(v\),
+\[
+ \sum_j d_j{\bf1}_{I_j}(v)
+ \le \int_0^L{\bf1}_{Y_t}(v)\,dt
+ = y_v
+ \le \sum_j d_j{\bf1}_{U_j}(v).
+\]
+This proves the asserted coordinatewise extremality.
+\end{proof}

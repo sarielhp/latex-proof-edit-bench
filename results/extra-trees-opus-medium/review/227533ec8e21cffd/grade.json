@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "The induction characterizes outputs of greedy runs, but the proof takes as a premise that every optimum occurs under some tie ordering. It never derives that required converse for an arbitrary optimum. The mixed-event coefficient, Schur complement and conditional size polynomial are correct. The general kernel development and iterated update are longer than the requested edit needs."
+}

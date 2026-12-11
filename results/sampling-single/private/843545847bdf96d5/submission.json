@@ -1,0 +1,13 @@
+{
+  "text": "\\begin{proof}\nWrite $d=|D|$ and $h=|K|$. Since $D$ and $K$ are disjoint, the\n$d+h$ membership events involved in the cell's appearance concern\ndistinct elements of $U$, so independence of the $q$-sample gives\n$P_q=q^d(1-q)^h$ directly. As $0<p<1$, both probabilities are positive,\nand\n\\[\n \\frac{P_p}{P_{p/2}}\n =\\frac{p^d(1-p)^h}{(p/2)^d(1-p/2)^h}\n =2^d\\left(\\frac{1-p}{1-p/2}\\right)^h.\n\\]\nFor the exponent directions, note first that $d\\le b$ gives\n$2^d\\le 2^b$, since the base $2$ exceeds $1$. Second, $1-p<1-p/2$\nshows that $t=(1-p)/(1-p/2)$ lies in $(0,1)$; a base below $1$ is\ndecreasing in its exponent, so $h\\ge k$ gives $t^h\\le t^k$.\nMultiplying the two bounds and clearing the positive denominator\nyields\n\\[\n P_p\\le 2^b\\left(\\frac{1-p}{1-p/2}\\right)^k P_{p/2},\n\\]\nas claimed.\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "opencode",
+      "opencode-go/qwen4-max",
+      "high"
+    ],
+    "started_utc": "2026-12-11 17:35:19 UTC",
+    "executable": "opencode",
+    "runner_seconds": 8.27
+  }
+}

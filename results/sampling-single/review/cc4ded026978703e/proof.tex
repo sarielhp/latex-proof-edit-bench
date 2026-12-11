@@ -1,0 +1,19 @@
+\begin{proof}
+Since the sampling is independent,
+\[
+P_q = q^{|D|}(1-q)^{|K|}.
+\]
+Hence
+\[
+\frac{P_p}{P_{p/2}} = \frac{p^{|D|}(1-p)^{|K|}}{(p/2)^{|D|}(1-p/2)^{|K|}}
+= 2^{|D|}\left(\frac{1-p}{1-p/2}\right)^{|K|}.
+\]
+Because $0<p<1$, we have $\frac{1-p}{1-p/2}<1$, so increasing the exponent
+decreases the factor; thus $|K|\ge k$ gives
+$\left(\frac{1-p}{1-p/2}\right)^{|K|}\le\left(\frac{1-p}{1-p/2}\right)^{k}$.
+Also $2^{|D|}\le 2^{b}$ because $|D|\le b$. Multiplying these inequalities yields
+\[
+\frac{P_p}{P_{p/2}}\le 2^{b}\left(\frac{1-p}{1-p/2}\right)^{k},
+\]
+which rearranges to the claimed bound.
+\end{proof}

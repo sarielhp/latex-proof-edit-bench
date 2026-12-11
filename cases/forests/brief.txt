@@ -1,0 +1,1 @@
+Reorganize this around one structural statement that also proves the simultaneous-choice assertion in the following paragraph. Justify the characterization for an arbitrary optimum and retain edge identities.

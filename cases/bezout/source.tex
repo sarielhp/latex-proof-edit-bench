@@ -1,0 +1,21 @@
+For a positive integer $n$, put $u_n=21n+4$ and $v_n=14n+3$.
+\begin{lemma}\label{lem:primitive}
+The lattice vector $(u_n,v_n)$ is primitive, that is, $\gcd(u_n,v_n)=1$.
+\end{lemma}
+% BEGIN EDIT
+\begin{proof}
+We first determine the parity of the second coordinate. Since $14n$ is
+even and $3$ is odd, $v_n$ is odd. If there were a common divisor
+larger than one, it would have a prime factor $\ell$, and this prime
+could not be two. We now distinguish whether $\ell$ divides seven.
+If it did, it would be seven, whereas $v_n$ leaves remainder three
+upon division by seven. It remains to consider an odd prime different
+from seven. Reducing the two divisibilities modulo $\ell$ gives
+$21n\equiv-4$ and $14n\equiv-3$. Doubling the first congruence
+and tripling the second produces two congruences with the same
+left-hand side, whose right-hand sides are $-8$ and $-9$.
+This would make one divisible by $\ell$. Hence the remaining case
+is also impossible. The only positive common divisor is one.
+\end{proof}
+% END EDIT
+Lemma~\ref{lem:primitive} lets us use this vector as a lattice direction.

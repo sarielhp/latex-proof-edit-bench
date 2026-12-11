@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Thinning a deterministic choice of witness per initial sample avoids overcounting. Independent exclusion supplies the exact factor before the weighted sum is extended."
+}

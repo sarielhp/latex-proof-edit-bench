@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The cycle character and spanning forest recover all labeled minors within budget. The rank/complement argument rules out seven labels, and the row swap gives 0 and 1/64 on the specified set."
+}

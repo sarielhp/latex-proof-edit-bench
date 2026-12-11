@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The proof explicitly states prefix saturation for spanning trees and explains how it implies the local forest conditions. It never proves that an arbitrary optimum saturates the prefixes, invoking Kruskal for that direction. The generating polynomial and conditional idempotence calculation work."
+}

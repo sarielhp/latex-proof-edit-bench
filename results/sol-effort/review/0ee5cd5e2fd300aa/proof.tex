@@ -1,0 +1,64 @@
+\begin{proof}
+Any traversal gives nondecreasing segment parameters at the successive
+vertices. For each $i\le j$, the parameters at vertices $i$ and $j$
+form a feasible pair for $M_{ij}$. The traversal also matches the two
+endpoints as prescribed. Thus $E$ is at least the right-hand side.
+
+Let $u$ be the right-hand side, and write
+\[
+ S_i=\{t\in[0,1]:h_i(t)\le u\}=[\ell_i,r_i].
+\]
+Each $S_i$ is a closed interval by convexity and is nonempty because
+$M_{ii}\le u$. For every $i\le j$, the minimum defining $M_{ij}$ is
+attained by compactness, so $M_{ij}\le u$ gives $s\in S_i$ and
+$t\in S_j$ with $s\le t$. In particular, $\ell_i\le r_j$.
+
+Assign $t_0=0$, $t_n=1$, and, for $1\le j<n$, set
+\[
+ t_j=\max_{0\le i\le j}\ell_i.
+\]
+These parameters are nondecreasing. For each interior $j$,
+$\ell_j\le t_j\le r_j$, and the endpoint terms in $u$ ensure
+$t_0\in S_0$ and $t_n\in S_n$. Traverse each chain edge linearly
+while moving linearly from $q(t_j)$ to $q(t_{j+1})$. On that edge
+the difference vector interpolates linearly between the two endpoint
+difference vectors, so convexity of the squared norm bounds the cost
+by $u$ throughout. This proves the formula.
+
+To evaluate a pair cost, put $d=B-A$ and $D=\|d\|^2$. If $D=0$,
+then $M_{ij}=\max\{\|z_i-A\|^2,\|z_j-A\|^2\}$. For $D>0$, write
+\[
+ h_k(t)=Dt^2-2p_k t+c_k,\qquad
+ p_k=\langle z_k-A,d\rangle,\qquad c_k=\|z_k-A\|^2,
+ \qquad
+ a_k=\min\{1,\max\{0,p_k/D\}\}.
+\]
+Here $a_k$ minimizes $h_k$ on $[0,1]$. If $a_i\le a_j$,
+including equality, the two individual minima are attained by a
+feasible pair, so $M_{ij}=\max\{h_i(a_i),h_j(a_j)\}$.
+
+Suppose $a_i>a_j$. Every feasible pair $(s,t)$ can be replaced by a
+diagonal pair $(r,r)$ without increasing either cost. If $s\ge a_j$,
+take $r=s$, since $h_j$ is nondecreasing on $[a_j,1]$. If $s<a_j$,
+take $r=\min\{t,a_j\}$. Then $s\le r\le a_j<a_i$, so
+$h_i(r)\le h_i(s)$. Also $r=t$ when $t\le a_j$, and otherwise
+$r=a_j$ minimizes $h_j$. Consequently,
+\[
+ M_{ij}=\min_{0\le r\le1}\max\{h_i(r),h_j(r)\}.
+\]
+Evaluate the maximum at $0,1,a_i,a_j$ and, if $p_i\ne p_j$, at
+\[
+ r_*=\frac{c_i-c_j}{2(p_i-p_j)}
+ \qquad\text{when }r_*\in[0,1].
+\]
+The smallest of these values is $M_{ij}$. Indeed, $h_i-h_j$ is
+affine. Between the endpoints and any crossing, the maximum equals
+one of the two quadratics. Its minimum on each resulting closed
+interval is at an interval endpoint or at the active quadratic's
+stationary point if that point lies in the interval. Such a stationary
+point is among $a_i,a_j$. When $p_i=p_j$, the difference is constant,
+so one quadratic gives the maximum throughout, with either quadratic
+serving when they coincide. A crossing at an endpoint or any duplicate
+candidate merely repeats an evaluation. Thus each pair requires at
+most five candidate evaluations.
+\end{proof}

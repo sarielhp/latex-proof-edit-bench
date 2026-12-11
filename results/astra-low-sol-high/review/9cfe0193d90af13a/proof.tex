@@ -1,0 +1,47 @@
+\begin{proof}
+Write $h_j=\min_{S\subseteq V}H_j(S)$ and $X_t=\{v:x_v\ge t\}$.
+For $p,q\in[0,L]$, the indicators ${\bf1}_{\{p\ge t\}}$ and
+${\bf1}_{\{q\ge t\}}$ differ on an interval of length $|p-q|$.
+Applying this identity to each term of $J$, and using
+$\{v:b_v\ge t\}=B_j$ for $c_{j-1}<t\le c_j$, gives
+\[
+ J(x)=\sum_{j=1}^m\int_{c_{j-1}}^{c_j}H_j(X_t)\,dt
+ \ge \sum_{j=1}^m d_j h_j .
+\]
+
+Now let $S_j$ be any independently chosen minimizer of $H_j$ and set
+$y_v=\sum_j d_j{\bf1}_{S_j}(v)$. Since
+$b_v=\sum_j d_j{\bf1}_{B_j}(v)$, the triangle inequality applied
+to each difference $y_u-y_v$ and $y_v-b_v$ gives
+\[
+ J(y)\le \sum_{j=1}^m d_j H_j(S_j)=\sum_{j=1}^m d_j h_j .
+\]
+Thus the stated minimum is attained by the algorithm's actual choices
+for arbitrary slab widths.
+
+For each $j$, let $I_j$ and $U_j$ be the intersection and union of
+all minimizers of $H_j$. Both minimize $H_j$. Indeed, for any $A,D
+\subseteq V$, an edge crossed by both $A\cup D$ and $A\cap D$ must
+be crossed by both $A$ and $D$, and an edge crossed by either output
+must be crossed by at least one input. The vertex terms have the same
+sum before and after taking union and intersection, since at each
+vertex the two membership indicators are merely reordered. Hence
+\[
+ H_j(A\cup D)+H_j(A\cap D)\le H_j(A)+H_j(D).
+\]
+If $A,D$ minimize $H_j$, both terms on the left must equal $h_j$.
+The claim follows by iteration over the finite family of minimizers.
+
+Finally, for any real minimizer $x$, equality in the integral lower
+bound forces $H_j(X_t)=h_j$ for almost every $t$ in each slab.
+Thus $I_j\subseteq X_t\subseteq U_j$ there almost everywhere.
+Integrating the membership indicators and using
+$x_v=\int_0^L{\bf1}_{X_t}(v)\,dt$ yields
+\[
+ \sum_j d_j{\bf1}_{I_j}(v)\le x_v\le
+ \sum_j d_j{\bf1}_{U_j}(v)\qquad(v\in V).
+\]
+Both bounding vectors attain the minimum by the independent-choice
+argument, so they are the coordinatewise least and greatest real
+minimizers, respectively.
+\end{proof}

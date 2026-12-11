@@ -1,0 +1,28 @@
+\begin{proof}
+Fix $c$ with $h=|K_c|\ge k$, and let $W_c(S)$ be the event that $S$
+contains some witness in $\mathcal D_c$. Form a $p$-sample $S$ of $U$
+and retain each element of $S$ independently with probability $1/2$
+to obtain a $(p/2)$-sample $T$.
+
+Whenever $W_c(S)$ holds, choose the first witness $D\subseteq S$ in a
+fixed ordering of $\mathcal D_c$. Conditional on $S$, this witness
+survives in $T$ with probability $2^{-|D|}\ge 2^{-b}$. Thus
+\[
+ \Pr(W_c(T))\ge 2^{-b}\Pr(W_c(S)).
+\]
+Choosing just one witness for each $S$ ensures that $c$ is counted
+only once, however many witnesses $S$ contains.
+
+Since all witnesses are disjoint from $K_c$, the event of containing
+a witness is independent of avoiding $K_c$ in either sample. Hence
+\[
+ \Pr(c\text{ is visible in }S)
+ =(1-p)^h\Pr(W_c(S))
+ \le 2^b\left(\frac{1-p}{1-p/2}\right)^h
+ \Pr(c\text{ is visible in }T).
+\]
+The ratio is less than one, so we may replace $h$ by $k$.
+Multiplying by $w_c$, summing over $c$ with $|K_c|\ge k$, and
+extending the sum on the right to all $c$ gives the claim by
+linearity of expectation.
+\end{proof}

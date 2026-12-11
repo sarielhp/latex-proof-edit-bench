@@ -1,0 +1,6 @@
+{
+  "math": 1,
+  "structure": 1,
+  "clarity": 0,
+  "reason": "The first gap is the claim that the sample avoids the conflict set with probability 1-q^{|K|}. That is the probability that at least one conflict element is missing, which is the complement of all of K being present. Avoiding every conflict element has probability (1-q)^{|K|}. For example, with two conflicts at q=1/2, avoiding both has probability 1/4, not 3/4. The submission also never says that D and K are disjoint or that the sampling is independent, so the product is unjustified. With the wrong factor, the ratio at p and p/2 is 2^{|D|}(1-p^{|K|})/(1-(p/2)^{|K|}), not 2^{|D|}((1-p)/(1-p/2))^{|K|}. So 'comparing at the two rates gives the bound' does not follow. The proof never writes out the ratio and never explains why raising |D| to b and lowering |K| to k can only increase it. That direction comes from 2>1 and from (1-p)/(1-p/2) lying in (0,1), and the brief asks for this explanation. The only correct fragment is the inclusion probability q^{|D|}. On structure, the submission drops both enumerations and aims for the direct product form, but it does not give a working proof. On clarity, the final step cannot be reconstructed because the stated comparison is false."
+}

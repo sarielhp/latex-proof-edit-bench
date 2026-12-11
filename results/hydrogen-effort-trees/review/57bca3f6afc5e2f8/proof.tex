@@ -1,0 +1,60 @@
+\begin{proof}
+If $|V|=1$, then $r=0$ and the empty $0\times 0$ matrix $K$ satisfies all claims. Assume $|V|\ge 2$. Let $w_1 < w_2 < \dots < w_m$ be the distinct edge costs in $G$. For each level $i\in\{1,\dots,m\}$, let $E_{<i}=\{e\in E : w_e < w_i\}$ and $E_i=\{e\in E : w_e = w_i\}$, and let $G_i$ be the multigraph on the connected components of $(V,E_{<i})$ with edge set $E_i$, retaining original edge identities, parallel edges, and loops. For each connected component $C$ of $G_i$ with $r_C = |V(C)|-1 > 0$, orient every non-loop edge of $C$ arbitrarily, form its $|V(C)|\times |E(C)|$ vertex-edge incidence matrix (with zero columns for loops), delete one row, and multiply each column $e\in E(C)$ by $\sqrt{a_e}$ to obtain an $r_C \times |E(C)|$ matrix $B_C$. (If $r_C=0$, $B_C$ has zero rows.) By the standard incidence-matrix property, an $r_C\times r_C$ submatrix $(B_C)_{\cdot,F}$ is nonsingular if and only if $F$ is a spanning tree of $C$, in which case $(\det (B_C)_{\cdot,F})^2 = \prod_{e\in F} a_e$.
+
+Let $B$ be the block-diagonal matrix with blocks $B_C$ over all components $C$ of all levels $i=1,\dots,m$; its columns are indexed by $E$. Since the number of components of $(V,E_{\le i})$ equals that of $G_i$, the row count of $B$ telescopes to
+\[
+\sum_{i=1}^m \bigl(c(V,E_{<i}) - c(V,E_{\le i})\bigr) = c(V,\varnothing) - c(V,E) = |V|-1 = r,
+\]
+where $c(V,F)$ denotes the number of connected components of $(V,F)$. By Kruskal's theorem, a subset $T\subseteq E$ of size $r$ is a minimum-cost spanning tree (MST) of $G$ if and only if $T\cap E(C)$ is a spanning tree of $C$ for every component $C$ at every level. Because $B$ is block-diagonal, $(\det B_{\cdot,T})^2 = \prod_{e\in T} a_e$ when $T$ is an MST, and $\det B_{\cdot,T}=0$ otherwise. Since $G$ is connected, it has at least one MST, so $\operatorname{rank}(B)=r$ and $BB^{\mathsf T}$ is symmetric positive definite. Set
+\[
+Q = (BB^{\mathsf T})^{-1/2}B, \qquad K = Q^{\mathsf T}Q = B^{\mathsf T}(BB^{\mathsf T})^{-1}B.
+\]
+Then $QQ^{\mathsf T}=I_r$, so $K$ is real symmetric, $K^2 = Q^{\mathsf T}(QQ^{\mathsf T})Q = K$ (an orthogonal projection), and $\operatorname{rank}(K)=\operatorname{tr}(K)=\operatorname{tr}(QQ^{\mathsf T})=r$. Moreover, by Cauchy--Binet,
+\[
+\sum_{|T|=r} (\det Q_{\cdot,T})^2 = \det(QQ^{\mathsf T}) = 1,
+\]
+while $(\det Q_{\cdot,T})^2 = \det(BB^{\mathsf T})^{-1}(\det B_{\cdot,T})^2$. Hence $\det(BB^{\mathsf T}) = \sum_{T\text{ MST}} \prod_{e\in T} a_e$, and $(\det Q_{\cdot,T})^2 = \Pr(T)$ for every $T\subseteq E$ with $|T|=r$.
+
+Next, let $I,J\subseteq E$ be disjoint and $R=E\setminus(I\cup J)$. For $t\in\mathbb{R}$, consider
+\[
+N(t) = t\,Q_{\cdot,I}Q_{\cdot,I}^{\mathsf T} + Q_{\cdot,R}Q_{\cdot,R}^{\mathsf T}
+= \begin{pmatrix} \sqrt{t}\,Q_{\cdot,I} & Q_{\cdot,R} \end{pmatrix}
+  \begin{pmatrix} \sqrt{t}\,Q_{\cdot,I}^{\mathsf T} \\ Q_{\cdot,R}^{\mathsf T} \end{pmatrix}.
+\]
+By Cauchy--Binet, $\det N(t) = \sum_{S\subseteq I\cup R,\,|S|=r} t^{|S\cap I|}(\det Q_{\cdot,S})^2$, which is a polynomial in $t$ of degree at most $|I|$ whose $t^{|I|}$ coefficient is $\Pr(A_{I,J})$. On the other hand, using $Q_{\cdot,I}Q_{\cdot,I}^{\mathsf T} + Q_{\cdot,J}Q_{\cdot,J}^{\mathsf T} + Q_{\cdot,R}Q_{\cdot,R}^{\mathsf T} = QQ^{\mathsf T} = I_r$, we have
+\[
+N(t) = I_r + \begin{pmatrix} (t-1)Q_{\cdot,I} & -Q_{\cdot,J} \end{pmatrix}
+\begin{pmatrix} Q_{\cdot,I}^{\mathsf T} \\ Q_{\cdot,J}^{\mathsf T} \end{pmatrix}.
+\]
+By Sylvester's determinant identity,
+\[
+\det N(t) = \det\begin{pmatrix} I_I + (t-1)K_{II} & -K_{IJ} \\ (t-1)K_{JI} & I_J - K_{JJ} \end{pmatrix}.
+\]
+Dividing the first $|I|$ columns by $t$ for $t\ne 0$ and letting $t\to\infty$ extracts the $t^{|I|}$ coefficient:
+\[
+\Pr(A_{I,J}) = \det\begin{pmatrix} K_{II} & -K_{IJ} \\ K_{JI} & I_J - K_{JJ} \end{pmatrix}
+= (-1)^{|J|}\det\begin{pmatrix} K_{II} & K_{IJ} \\ K_{JI} & K_{JJ} - I_J \end{pmatrix}.
+\]
+Taking $I=S$ and $J=\varnothing$ gives $\Pr(S\subseteq T)=\det K_{SS}$ for all $S\subseteq E$.
+
+Now suppose $\Pr(A_{I,J})>0$, and set $U=I\cup J$ and $M = \begin{pmatrix} K_{II} & K_{IJ} \\ K_{JI} & K_{JJ}-I_J \end{pmatrix}$. Since $\Pr(A_{I,J})=(-1)^{|J|}\det M > 0$, $M$ is invertible; this is the exact condition under which block elimination on $U$ is legitimate. Define $K^{I,J}$ on $R$ by the Schur complement
+\[
+K^{I,J} = K_{RR} - K_{RU}M^{-1}K_{UR}
+\]
+(the empty $0\times 0$ matrix if $R=\varnothing$). For any $S\subseteq R$, the Schur complement determinant identity yields
+\[
+\Pr(S\subseteq T \mid A_{I,J})
+= \frac{\Pr(A_{I\cup S,J})}{\Pr(A_{I,J})}
+= \frac{(-1)^{|J|}\det\begin{pmatrix} M & K_{US} \\ K_{SU} & K_{SS} \end{pmatrix}}{(-1)^{|J|}\det M}
+= \det(K^{I,J})_{SS}.
+\]
+Clearly $K^{I,J}$ is real symmetric. To see that $(K^{I,J})^2=K^{I,J}$ when $R\ne\varnothing$, write $D_U = \operatorname{diag}(0_I,I_J)$ so that $M=K_{UU}-D_U$ and $D_U^2=D_U$. From $K^2=K$ we have $K_{UU}^2+K_{UR}K_{RU}=K_{UU}$, $K_{UR}K_{RR}=(I_U-K_{UU})K_{UR}$, and $K_{RU}K_{UR}+K_{RR}^2=K_{RR}$. Expanding $(K^{I,J})^2 = (K_{RR}-K_{RU}M^{-1}K_{UR})^2$ and substituting these three identities gives
+\[
+(K^{I,J})^2 = K_{RR} - K_{RU} X K_{UR},
+\]
+where $X = I_U + (I_U-K_{UU})M^{-1} + M^{-1}(I_U-K_{UU}) - M^{-1}K_{UU}(I_U-K_{UU})M^{-1}$. Multiplying on both sides by $M=K_{UU}-D_U$ and using $D_U^2=D_U$ simplifies $MXM$ to $K_{UU}-D_U=M$, so $X=M^{-1}$ and $(K^{I,J})^2=K^{I,J}$. Finally, since $K^{I,J}$ is an orthogonal projection and $(K^{I,J})_{ee}=\Pr(e\in T\mid A_{I,J})$ for each $e\in R$,
+\[
+\operatorname{rank}(K^{I,J}) = \operatorname{tr}(K^{I,J}) = \sum_{e\in R}\Pr(e\in T\mid A_{I,J}) = \mathbb{E}[|T\cap R|\mid A_{I,J}] = r-|I|,
+\]
+because $I\subseteq T\subseteq I\cup R$ and $|T|=r$ on $A_{I,J}$ (including when $R=\varnothing$, where $r-|I|=0$).
+\end{proof}

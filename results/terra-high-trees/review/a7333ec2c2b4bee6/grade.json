@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The block elimination and idempotence give the conditional minors and rank. The proof identifies every nonzero block minor with a minimum tree by assertion; the converse for all optimum trees is missing."
+}

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The recurrence weights each arc by its actual child's entry. Replacing a Laplacian column by ones produces a nonsingular system for all rooted cofactors, including zero entries. Local fixed pivots and reverse differentiation recover labeled marginals within the bound."
+}

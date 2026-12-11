@@ -1,0 +1,143 @@
+\begin{proof}
+Let $\mathcal{T}$ be the set of minimum-cost spanning trees of $G$, and denote by $\mathrm{Id}_S$ (respectively, $\mathrm{Id}_r$) the identity matrix indexed by a set $S$ (respectively, of order $r$). If $r=0$ (so $|V|=1$), then every edge in $E$ is a loop, $\mathcal{T}=\{\varnothing\}$, and $K:=0_{E\times E}$ is a real symmetric projection of rank $0$ satisfying $\det K_{SS}=\Pr(S\subseteq T)$ for all $S\subseteq E$ (both sides being $1$ for $S=\varnothing$ and $0$ otherwise), as well as the generating identity \eqref{eq:gen-id} below (both sides being $1$). Assume for the construction of $K$ that $r\ge 1$.
+
+Let $w_1<\dots<w_m$ ($m\ge 1$) be the distinct edge costs occurring in $E$. For each $k\in\{1,\dots,m\}$ put $E_k=\{e\in E:w_e=w_k\}$, $E_{<k}=\{e\in E:w_e<w_k\}$, and $E_{\le k}=E_{<k}\cup E_k$, and let $c_k$ be the number of connected components of $(V,E_{<k})$; thus $c_1=|V|$ and $c_{m+1}=1$ because $G$ is connected. Let $G_k$ be the multigraph obtained from $(V,E_k)$ by contracting each connected component of $(V,E_{<k})$ to a single vertex while retaining all original edge identities in $E_k$: edges whose endpoints lie in the same component of $(V,E_{<k})$ (including loops of $G$) become loops in $G_k$, and parallel edges remain distinct. Then $G_k$ has vertex set $V_k$ of size $c_k$ and $c_{k+1}$ connected components, so every spanning forest of $G_k$ (a union of one spanning tree per component of $G_k$) has size $r_k:=c_k-c_{k+1}$, and $\sum_{k=1}^m r_k=c_1-c_{m+1}=r$. By induction on $k$, a subset $T\subseteq E$ is acyclic and satisfies that $(V,T\cap E_{\le k})$ has the same connected components as $(V,E_{\le k})$ for all $k=1,\dots,m$ if and only if $T\cap E_k$ is a spanning forest of $G_k$ for every $k$: contracting the tree components of $T\cap E_{<k}$ (which coincide with the components of $(V,E_{<k})$) maps $T\cap E_k$ to an acyclic spanning subgraph of $G_k$ precisely when $(T\cap E_{<k})\cup(T\cap E_k)$ is acyclic with the components of $(V,E_{\le k})$. Taking one spanning forest in each $G_k$ produces a spanning tree $T$ with $|T\cap E_{\le k}|=\sum_{j=1}^k r_j$ for all $k$. Conversely, for any spanning tree $T$ of $G$, setting $N_k=|T\cap E_{\le k}|$ (with $N_0=0$ and $N_m=r$), the forest $(V,T\cap E_{\le k})$ refines the components of $(V,E_{\le k})$, so $N_k\le |V|-c_{k+1}=\sum_{j=1}^k r_j$, with equality if and only if both have the same components. Summation by parts yields
+\[
+\sum_{e\in T} w_e
+=\sum_{k=1}^m w_k(N_k-N_{k-1})
+=w_m r-\sum_{k=1}^{m-1}(w_{k+1}-w_k)N_k.
+\]
+Since $w_{k+1}-w_k>0$ and the upper bounds on all $N_k$ are simultaneously attained, Kruskal's theorem gives that $T\in\mathcal{T}$ if and only if $T\cap E_k$ is a spanning forest of $G_k$ for every $k\in\{1,\dots,m\}$. In particular, $\mathcal{T}\ne\varnothing$, and this characterization respects cost ties, loops, and parallel edge identities.
+
+For each $k\in\{1,\dots,m\}$, orient each non-loop edge of $G_k$ arbitrarily and let $\tilde B^{(k)}\in\mathbb{R}^{V_k\times E_k}$ be its signed incidence matrix: column $e$ has $+1$ at its head and $-1$ at its tail if $e$ is not a loop in $G_k$, and is zero if $e$ is a loop in $G_k$. Delete one root row from each connected component of $G_k$ to obtain $B^{(k)}\in\mathbb{R}^{r_k\times E_k}$ (with $0$ rows if $r_k=0$). For any matrix $L$ whose columns are indexed by a subset of $E$ and any subset $F$ of its columns, write $L_F$ for the submatrix on columns $F$. Fix $F_k\subseteq E_k$ with $|F_k|=r_k$. If $F_k$ is not a spanning forest of $G_k$, then $(V_k,F_k)$ cannot be acyclic (an acyclic spanning subgraph of $G_k$ with $r_k=|V_k|-c_{k+1}$ edges has $c_{k+1}$ components and is therefore a spanning forest), so $F_k$ contains a cycle, possibly a loop or a pair of parallel edges; a loop gives a zero column, and traversing a cycle of length at least $2$ with signs $\pm 1$ according to edge orientation yields a nontrivial linear dependence among the columns of $\tilde B^{(k)}_{F_k}$, hence of $B^{(k)}_{F_k}$, so $\det B^{(k)}_{F_k}=0$. If $F_k$ is a spanning forest of $G_k$, then $\det B^{(k)}_{F_k}=\pm 1$: for $r_k=0$ this is the empty determinant $1$, and for $r_k\ge 1$ some tree in $F_k$ has a non-root leaf $v$, whose row in $B^{(k)}_{F_k}$ has a single nonzero entry $\pm 1$ in the column of its unique incident edge $e\in F_k$, so expanding along row $v$ and inducting on $r_k$ gives $\det B^{(k)}_{F_k}=\pm 1$.
+
+Assemble the block-diagonal matrix $B=\bigoplus_{k=1}^m B^{(k)}\in\mathbb{R}^{r\times E}$ over $E=\bigsqcup_{k=1}^m E_k$ (levels with $r_k=0$ contribute no rows and zero columns), set $D=\mathrm{diag}(\sqrt{a_e}:e\in E)$, and put $M=BD\in\mathbb{R}^{r\times E}$. For any $F\subseteq E$ with $|F|=r$, let $F_k=F\cap E_k$. If $|F_k|\ne r_k$ for some $k$, then $|F_j|<r_j$ for some $j$ (since $\sum_k |F_k|=r=\sum_k r_k$), so the $r_j$ rows of block $j$ in $B_F$ vanish outside $F_j$ and are linearly dependent, giving $\det B_F=0$. Otherwise $|F_k|=r_k$ for every $k$, and after grouping columns by level $B_F$ is block diagonal with blocks $B^{(k)}_{F_k}$, whence $|\det B_F|=\prod_{k=1}^m |\det B^{(k)}_{F_k}|$, which equals $1$ if $F\in\mathcal{T}$ and $0$ otherwise. Multiplying column $e$ by $\sqrt{a_e}$ yields
+\[
+(\det M_F)^2=
+\begin{cases}
+\prod_{e\in F} a_e & \text{if } F\in\mathcal{T},\\
+0 & \text{if } F\notin\mathcal{T}.
+\end{cases}
+\]
+By Cauchy--Binet,
+\[
+\det(MM^{\mathsf T})
+=\sum_{\substack{F\subseteq E\\ |F|=r}} (\det M_F)^2
+=\sum_{T\in\mathcal{T}}\prod_{e\in T} a_e=:Z>0,
+\]
+since $\mathcal{T}\ne\varnothing$ and $a_e>0$. Thus $MM^{\mathsf T}$ is symmetric and invertible, and we define
+\[
+K:=M^{\mathsf T}(MM^{\mathsf T})^{-1}M\in\mathbb{R}^{E\times E}.
+\]
+Then $K^{\mathsf T}=K$ and $K^2=M^{\mathsf T}(MM^{\mathsf T})^{-1}(MM^{\mathsf T})(MM^{\mathsf T})^{-1}M=K$, so $K$ is a real symmetric (orthogonal) projection. Its eigenvalues therefore lie in $\{0,1\}$, and hence
+\[
+\operatorname{rank}(K)=\operatorname{tr}(K)
+=\operatorname{tr}\!\bigl((MM^{\mathsf T})^{-1}MM^{\mathsf T}\bigr)
+=\operatorname{tr}(\mathrm{Id}_r)=r.
+\]
+
+Now let $y=(y_e)_{e\in E}$ be real indeterminates, and set $Y=\mathrm{diag}(y_e:e\in E)$ and $X=\mathrm{Id}_E+Y$. For $r\ge 1$, since $(MX)_F=M_F X_{FF}$ has determinant $\bigl(\prod_{e\in F}(1+y_e)\bigr)\det M_F$, Cauchy--Binet gives
+\[
+\det(MXM^{\mathsf T})
+=\sum_{\substack{F\subseteq E\\ |F|=r}}\det((MX)_F)\det(M_F)
+=\sum_{T\in\mathcal{T}}\prod_{e\in T} a_e(1+y_e).
+\]
+Dividing by $Z=\det(MM^{\mathsf T})$ and applying Sylvester's determinant identity $\det(\mathrm{Id}_r+UV)=\det(\mathrm{Id}_E+VU)$ with $U=(MM^{\mathsf T})^{-1}M$ and $V=YM^{\mathsf T}$ (so $UV=(MM^{\mathsf T})^{-1}MYM^{\mathsf T}$ and $VU=YK$) yields
+\begin{equation}\label{eq:gen-id}
+\mathbb{E}\!\left[\prod_{e\in T}(1+y_e)\right]
+=\det\!\bigl((MM^{\mathsf T})^{-1}M(\mathrm{Id}_E+Y)M^{\mathsf T}\bigr)
+=\det(\mathrm{Id}_r+UV)
+=\det(\mathrm{Id}_E+YK),
+\end{equation}
+which as noted above also holds when $r=0$. Expanding the left-hand side of \eqref{eq:gen-id} gives $\sum_{S\subseteq E}\Pr(S\subseteq T)\prod_{e\in S} y_e$. On the right-hand side, row $e$ of $\mathrm{Id}_E+YK$ is $\mathbf{e}_e^{\mathsf T}+y_e K_{e,\cdot}$ (with $\mathbf{e}_e$ the $e$-th standard basis vector); by multilinearity in the rows and Laplace expansion along the rows in $E\setminus S$,
+\[
+\det(\mathrm{Id}_E+YK)=\sum_{S\subseteq E}\left(\prod_{e\in S} y_e\right)\det K_{SS}.
+\]
+Comparing coefficients of $\prod_{e\in S} y_e$ yields $\Pr(S\subseteq T)=\det K_{SS}$ for all $S\subseteq E$, proving Lemma~\ref{lem:tree-queries}.
+
+We now derive the mixed-event and update identities for all $r\ge 0$. Let $I,J\subseteq E$ be disjoint, set $U:=I\cup J$ and $R:=E\setminus U$, and for $S_1,S_2\subseteq E$ write $K_{S_1S_2}$ for the submatrix of $K$ with rows $S_1$ and columns $S_2$ and $Y_{S_1}=\mathrm{diag}(y_e:e\in S_1)$. Define the real symmetric matrix of order $|I|+|J|$,
+\[
+H:=K_{UU}-P_J=
+\begin{pmatrix}
+K_{II} & K_{IJ}\\
+K_{JI} & K_{JJ}-\mathrm{Id}_J
+\end{pmatrix},
+\qquad
+P_J:=
+\begin{pmatrix}
+0 & 0\\
+0 & \mathrm{Id}_J
+\end{pmatrix}\in\mathbb{R}^{U\times U}.
+\]
+In \eqref{eq:gen-id}, set $y_e=-1$ for all $e\in J$ while keeping $(y_e)_{e\in I\cup R}$ as indeterminates. Writing $\mathbf{1}_A$ for the indicator of an event $A$, the left-hand side becomes $\mathbb{E}\bigl[\mathbf{1}_{T\cap J=\varnothing}\prod_{e\in T\cap I}(1+y_e)\prod_{e\in T\cap R}(1+y_e)\bigr]$, whose coefficient of $\prod_{e\in I} y_e$ is $\mathbb{E}\bigl[\mathbf{1}_{A_{I,J}}\prod_{e\in T\cap R}(1+y_e)\bigr]$. On the right-hand side, simultaneously reordering rows and columns as $(I,J,R)$ preserves the determinant and puts $\mathrm{Id}_E+YK\big|_{y_J=-1}$ in the block form
+\[
+\begin{pmatrix}
+\mathrm{Id}_I+Y_I K_{II} & Y_I K_{IJ} & Y_I K_{IR}\\
+-K_{JI} & \mathrm{Id}_J-K_{JJ} & -K_{JR}\\
+Y_R K_{RI} & Y_R K_{RJ} & \mathrm{Id}_R+Y_R K_{RR}
+\end{pmatrix}.
+\]
+Because each $y_e$ ($e\in I$) appears only in row $e$, multilinearity in the $I$-rows extracts the coefficient of $\prod_{e\in I} y_e$ by replacing the $I$-block row with $(K_{II}\ K_{IJ}\ K_{IR})$. Multiplying each of the $|J|$ rows in the $J$-block by $-1$ then gives
+\begin{equation}\label{eq:mixed-gen}
+\mathbb{E}\!\left[\mathbf{1}_{A_{I,J}}\prod_{e\in T\cap R}(1+y_e)\right]
+=(-1)^{|J|}\det
+\begin{pmatrix}
+H & K_{UR}\\
+Y_R K_{RU} & \mathrm{Id}_R+Y_R K_{RR}
+\end{pmatrix}.
+\end{equation}
+Setting $Y_R=0$ makes the matrix block upper triangular with diagonal blocks $H$ and $\mathrm{Id}_R$, yielding the signed mixed-event determinant of order $|I|+|J|$:
+\[
+\Pr(A_{I,J})
+=(-1)^{|J|}\det H
+=\det
+\begin{pmatrix}
+K_{II} & K_{IJ}\\
+-K_{JI} & \mathrm{Id}_J-K_{JJ}
+\end{pmatrix}.
+\]
+Since $\Pr(A_{I,J})=(-1)^{|J|}\det H\ge 0$, the pivot block $H$ is invertible---so block elimination on $U=I\cup J$ is legitimate---if and only if $\Pr(A_{I,J})>0$.
+
+Assume $\Pr(A_{I,J})>0$, so $H$ is invertible, and define the conditional kernel on $R$ by a single block elimination (the Schur complement of $H$ in $\begin{pmatrix}H & K_{UR}\\ K_{RU} & K_{RR}\end{pmatrix}$):
+\[
+K^{I,J}:=K_{RR}-K_{RU}H^{-1}K_{UR}.
+\]
+Applying the Schur complement determinant formula to \eqref{eq:mixed-gen} yields
+\[
+\mathbb{E}\!\left[\mathbf{1}_{A_{I,J}}\prod_{e\in T\cap R}(1+y_e)\right]
+=(-1)^{|J|}\det(H)\det\!\bigl(\mathrm{Id}_R+Y_R(K_{RR}-K_{RU}H^{-1}K_{UR})\bigr)
+=\Pr(A_{I,J})\det(\mathrm{Id}_R+Y_R K^{I,J}).
+\]
+Dividing by $\Pr(A_{I,J})>0$ gives $\mathbb{E}\bigl[\prod_{e\in T\cap R}(1+y_e)\mid A_{I,J}\bigr]=\det(\mathrm{Id}_R+Y_R K^{I,J})$, and expanding both sides in $\prod_{e\in S} y_e$ exactly as for \eqref{eq:gen-id} yields
+\[
+\Pr(S\subseteq T\mid A_{I,J})=\det(K^{I,J})_{SS}
+\qquad\text{for all }S\subseteq R
+\]
+(including when $R=\varnothing$, where $K^{I,J}$ is the empty $0\times 0$ matrix and the empty determinant is $1$).
+
+Finally, we verify that $K^{I,J}$ is an orthogonal projection of rank $r-|I|$ on $R$. Since $K$, $P_J$, and hence $H$ and $H^{-1}$ are real symmetric and $K_{UR}^{\mathsf T}=K_{RU}$, we have $(K^{I,J})^{\mathsf T}=K^{I,J}$. Writing $K^2=K$ in blocks on $U\sqcup R$ gives
+\[
+K_{RR}^2=K_{RR}-K_{RU}K_{UR},\quad
+K_{RR}K_{RU}=K_{RU}(\mathrm{Id}_U-K_{UU}),\quad
+K_{UR}K_{RR}=(\mathrm{Id}_U-K_{UU})K_{UR},\quad
+K_{UR}K_{RU}=K_{UU}(\mathrm{Id}_U-K_{UU}).
+\]
+Substituting these four identities into $(K^{I,J})^2=(K_{RR}-K_{RU}H^{-1}K_{UR})^2$ yields
+\[
+(K^{I,J})^2
+=K_{RR}-K_{RU}H^{-1}\Bigl[H^2+H(\mathrm{Id}_U-K_{UU})+(\mathrm{Id}_U-K_{UU})H-K_{UU}(\mathrm{Id}_U-K_{UU})\Bigr]H^{-1}K_{UR}.
+\]
+With $K_{UU}=H+P_J$ and $P_J^2=P_J$, the bracketed expression equals
+\[
+(H-HP_J)+(H-H^2-P_JH)+(-H+H^2+HP_J+P_JH)=H,
+\]
+so $(K^{I,J})^2=K_{RR}-K_{RU}H^{-1}K_{UR}=K^{I,J}$. Thus $K^{I,J}$ is a real symmetric projection on $R$; its eigenvalues lie in $\{0,1\}$, and therefore
+\[
+\operatorname{rank}(K^{I,J})
+=\operatorname{tr}(K^{I,J})
+=\sum_{e\in R}(K^{I,J})_{ee}
+=\sum_{e\in R}\Pr(e\in T\mid A_{I,J})
+=\mathbb{E}\bigl[|T\cap R|\mid A_{I,J}\bigr].
+\]
+Since $E=I\sqcup J\sqcup R$ and every $T\in\mathcal{T}$ satisfies $|T|=r$, on the positive-probability event $A_{I,J}$ we have $|T\cap R|=r-|I|$ identically, whence $\operatorname{rank}(K^{I,J})=r-|I|$. In particular, when $R=\varnothing$, any $T\in\mathcal{T}$ realizing $A_{I,J}$ equals $I$, so $r-|I|=0$ matches the rank of the empty orthogonal projection $K^{I,J}$.
+\end{proof}

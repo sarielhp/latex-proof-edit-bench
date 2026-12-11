@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+
+\begin{document}
+Let $U$ and $\mathcal C$ be finite. Each $c\in\mathcal C$ has weight
+$w_c\ge0$, a conflict set $K_c\subseteq U$, and a family of witnesses
+$\mathcal D_c\subseteq 2^{U\setminus K_c}$, each of size at most $b$.
+Call $c$ visible in $S$ if $S$ avoids $K_c$ and contains some witness.
+Let $Z_q(k)$ sum the weights of visible configurations with
+$|K_c|\ge k$ in an independent $q$-sample of $U$.
+\begin{lemma}\label{lem:decay}
+For $0<p<1$ and integers $k\ge0$,
+\[
+ {\bf E}Z_p(k)\le
+ 2^b\left(\frac{1-p}{1-p/2}\right)^k{\bf E}Z_{p/2}(0).
+\]
+\end{lemma}
+% BEGIN EDIT
+\begin{proof}
+Consider a configuration with at least $k$ conflicts. Make a list of
+all subsets $A$ of its nonconflicting elements that contain at least one
+witness. Denote this list by $L$. If the list is empty the contribution
+vanishes. Otherwise order the witnesses in advance and record, next
+to each member of the list, the first witness that it contains.
+Write $m=|U\setminus K_c|$ and $h=|K_c|$. The probability that the
+nonconflicting trace is $A$ is $a(A)=p^{|A|}(1-p)^{m-|A|}$. The
+probability of visibility in the full experiment is obtained by summing
+these entries for $A\in L$ and multiplying the sum by $(1-p)^h$.
+
+For every list entry $A$, form another table with one row for each of
+its subsets $B$. Give this row mass $a(A)2^{-|A|}$. Rows that include
+the recorded witness have total mass $a(A)2^{-|D|}$, where $D$ is the
+recorded witness for $A$. Every one of these rows has its second index
+in $L$. Gathering rows by second index and adding the rows from first
+indices outside $L$ as well gives total mass
+$(p/2)^{|B|}(1-p/2)^{m-|B|}$ at $B$: one may first keep each
+nonconflicting element with probability $p$ and then flip a fair coin
+for each retained element. Consequently the total mass at second
+indices in $L$ is at least $2^{-b}\sum_{A\in L}a(A)$.
+The independent conflict part contributes $(1-p/2)^h$ at the second rate.
+Rearranging gives the claimed factor with $h$ in the exponent.
+The ratio is at most one, so replacing $h$ by $k$ gives an upper bound.
+Multiply by the weights and sum, including all visible configurations
+on the right. This proves the estimate.
+\end{proof}
+% END EDIT
+We apply Lemma~\ref{lem:decay} to cells with many alternative witnesses.
+
+\end{document}

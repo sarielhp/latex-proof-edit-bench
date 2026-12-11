@@ -1,0 +1,40 @@
+\begin{proof}
+Singletons give the diagonal and pairs give squared edge magnitudes.
+A triangle determinant then fixes the product of its three signs.
+More generally, for an induced cycle of length $k\ge4$, permutations
+in its principal determinant consist of fixed points and disjoint
+edge transpositions, except for the two orientations of the full
+cycle. The former terms depend only on known data; the latter sum
+to $2(-1)^{k-1}$ times the nonzero product of its entries. One
+probe thus supplies its sign product. Chordless cycles span the
+binary cycle space by recursively splitting at chords. Extend a
+basis of the triangle span to a cycle basis with $b-d$ chordless
+cycles and probe them. Products of signs multiply under binary
+addition, so now every cycle product is known. Switch vertex signs
+to make a spanning forest positive; each other edge is then fixed
+by its fundamental cycle. This works componentwise, leaves zeros
+unchanged, and determines all principal minors and hence the law
+by inclusion--exclusion. The draft's fan can use nonexistent chords.
+
+Equal reports give equal trace and hence equal rank $r$. If $r\le3$,
+the reported $r$-point inclusions are the atom probabilities. If
+$n-r\le3$, the same is true for the complement: its inclusions
+through order three follow by inclusion--exclusion on the report.
+Thus failure requires $n\ge8$.
+
+At $n=8$ let
+\[
+ U=\tfrac12\begin{pmatrix}1&1&1&1\\1&-1&1&-1\\
+ 1&1&-1&-1\\1&-1&-1&1\end{pmatrix},\qquad
+ K(U)=\tfrac12\begin{pmatrix}I_4&U\\U^{\mathsf T}&I_4\end{pmatrix}.
+\]
+Use $K(U)$ and $K(U')$, where $U'$ interchanges rows two and three
+of $U$. Orthogonality of both matrices makes these rational kernels
+symmetric projections. Both have diagonal $1/2$, the same magnitudes,
+and bipartite support, so every minor through order three agrees.
+For $S=\{1,2,5,6\}$ the minor is
+$2^{-4}\det(I_2-W^{\mathsf T}W)$ with $W$ the upper left $2$-by-$2$
+block of $U$ or $U'$. In the first case $W^{\mathsf T}W=I_2/2$
+and $p(S)=1/64$. In the second case $W$ has singular value one
+and $p(S)=0$. This attains the lower bound on the same labels.
+\end{proof}

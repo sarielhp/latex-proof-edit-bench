@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The two root queries use the actual closed peak and the pointwise minimum of the adjacent depths. The proof accounts explicitly for high counts becoming low after a signed update and charges only linearly many intervals across batches."
+}

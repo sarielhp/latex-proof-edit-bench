@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The generating polynomial, signed pivot and block idempotence proof are correct. The opening characterization invokes Kruskal without proving that every optimal tree spans each prefix or justifying realizability of prescribed local choices."
+}

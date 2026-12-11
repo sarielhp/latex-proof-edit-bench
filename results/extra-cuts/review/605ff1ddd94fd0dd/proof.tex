@@ -1,0 +1,110 @@
+\begin{proof}
+Write $\mu_j=\min_S H_j(S)$. For $x\in[0,L]^V$ and $t\in(0,L]$ put
+$U_t(x)=\{v\in V: x_v\ge t\}$. We prove the lemma together with the
+two facts used after it:
+\begin{itemize}
+\item[(i)] if $S_j$ is \emph{any} minimizer of $H_j$ for each $j$,
+ then $\sum_j d_j{\bf1}_{S_j}$ minimizes $J$;
+\item[(ii)] if $S_j^-$ and $S_j^+$ denote the intersection and the
+ union of all minimizers of $H_j$, then
+ $x^-=\sum_j d_j{\bf1}_{S_j^-}$ and $x^+=\sum_j d_j{\bf1}_{S_j^+}$
+ minimize $J$, and every real minimizer $x$ of $J$ satisfies
+ $x^-\le x\le x^+$ coordinatewise.
+\end{itemize}
+
+\emph{Threshold formula.} For $p,q\in[0,L]$ we have
+\[
+ |p-q|=\int_0^L\bigl|{\bf1}[p\ge t]-{\bf1}[q\ge t]\bigr|\,dt ,
+\]
+since the integrand is $1$ for $\min(p,q)<t\le\max(p,q)$ and $0$
+otherwise. Moreover, if $c_{j-1}<t\le c_j$, then
+${\bf1}[b_v\ge t]={\bf1}_{B_j}(v)$: as $b_v$ is one of the labels,
+$b_v\ge t>c_{j-1}$ forces $b_v\ge c_j$, and conversely
+$b_v\ge c_j\ge t$. Applying the displayed identity to every term of
+$J$ and splitting $(0,L]$ into the slabs $(c_{j-1},c_j]$ gives, for
+every $x\in[0,L]^V$,
+\begin{equation}\label{eq:cuts-layer}
+ J(x)=\sum_{j=1}^m\int_{c_{j-1}}^{c_j}H_j\bigl(U_t(x)\bigr)\,dt .
+\end{equation}
+The integrand is a step function of $t$, because $U_t(x)$ changes
+only when $t$ passes a coordinate of $x$.
+
+\emph{Lower bound.} In \eqref{eq:cuts-layer} the $j$th integrand is at
+least $\mu_j$, and the $j$th slab has length $d_j$. Hence
+$J(x)\ge\sum_j d_j\mu_j$ for all $x\in[0,L]^V$.
+
+\emph{Upper bound and (i).} Let $S_1,\ldots,S_m\subseteq V$ be
+arbitrary and set $y=\sum_j d_j{\bf1}_{S_j}$. Then
+$0\le y_v\le\sum_j d_j=L$, so $y\in[0,L]^V$. Also
+$b=\sum_j d_j{\bf1}_{B_j}$: if $b_v=c_k$, then $v\in B_j$ exactly
+for $j\le k$, and $\sum_{j\le k}d_j=c_k$. By the triangle inequality,
+\[
+ |y_u-y_v|\le\sum_j d_j\bigl|{\bf1}_{S_j}(u)-{\bf1}_{S_j}(v)\bigr|,
+ \qquad
+ |y_v-b_v|\le\sum_j d_j\bigl|{\bf1}_{S_j}(v)-{\bf1}_{B_j}(v)\bigr| .
+\]
+Multiplying by the nonnegative weights and summing yields
+\begin{equation}\label{eq:cuts-upper}
+ J(y)\le\sum_{j=1}^m d_jH_j(S_j).
+\end{equation}
+If each $S_j$ minimizes $H_j$, the right side is $\sum_j d_j\mu_j$.
+With the lower bound, this shows that $J$ attains its minimum, that
+the minimum equals $\sum_j d_j\mu_j$, and that $y$ is a minimizer.
+This proves the lemma and (i). The argument uses no relation among
+the sets $S_j$ and no relation among the widths $d_j$. In
+particular the $S_j$ need not be nested, and $y_v$ need not be a
+label.
+
+\emph{Minimizers of $H_j$ form a lattice.} Fix $j$ and
+$S,T\subseteq V$. We claim
+\begin{equation}\label{eq:cuts-submod}
+ H_j(S\cap T)+H_j(S\cup T)\le H_j(S)+H_j(T).
+\end{equation}
+For each vertex $v$, the pair
+$\bigl({\bf1}_{S\cap T}(v),{\bf1}_{S\cup T}(v)\bigr)$ is the pair
+$\bigl({\bf1}_S(v),{\bf1}_T(v)\bigr)$ sorted increasingly. So the
+vertex terms contribute equally to both sides. Now let $uv\in F$. If
+${\bf1}_S\le{\bf1}_T$ at both endpoints, or ${\bf1}_S\ge{\bf1}_T$ at
+both endpoints, then sorting applies the same permutation at $u$
+and at $v$, and the edge contributes equally to both sides. In the
+remaining case one endpoint lies in $S\setminus T$ and the other in
+$T\setminus S$. Then neither endpoint is in $S\cap T$ and both are
+in $S\cup T$, so the edge contributes $0$ to the left side and
+$2w_{uv}$ to the right side. This proves \eqref{eq:cuts-submod}.
+
+If $S$ and $T$ minimize $H_j$, the right side of
+\eqref{eq:cuts-submod} is $2\mu_j$, while each term on the left is at
+least $\mu_j$. Hence $S\cap T$ and $S\cup T$ also minimize $H_j$.
+There are finitely many minimizers, and at least one, so by
+induction $S_j^-$ and $S_j^+$ minimize $H_j$. By (i), $x^-$ and
+$x^+$ minimize $J$.
+
+\emph{Extremality.} Let $x\in[0,L]^V$ be any minimizer of $J$. By
+\eqref{eq:cuts-layer} and the lemma,
+\[
+ \sum_{j=1}^m\int_{c_{j-1}}^{c_j}
+ \Bigl(H_j\bigl(U_t(x)\bigr)-\mu_j\Bigr)\,dt=0 .
+\]
+The integrand is nonnegative. List the distinct values among the
+labels and the coordinates of $x$ as $0=p_0<p_1<\cdots<p_r=L$. Each
+interval $(p_{i-1},p_i]$ lies in a single slab, and $U_t(x)$ is
+constant on it, because no coordinate of $x$ lies strictly between
+$p_{i-1}$ and $p_i$. So the integrand is constant on each of these
+intervals of positive length, and therefore vanishes on all of
+$(0,L]$. Thus $U_t(x)$ minimizes $H_j$ whenever $c_{j-1}<t\le c_j$,
+and consequently
+\[
+ S_j^-\subseteq U_t(x)\subseteq S_j^+
+ \qquad\text{for } c_{j-1}<t\le c_j .
+\]
+Finally, for each $v\in V$,
+\[
+ x_v=\int_0^L{\bf1}[x_v\ge t]\,dt
+ =\sum_{j=1}^m\int_{c_{j-1}}^{c_j}{\bf1}_{U_t(x)}(v)\,dt ,
+\]
+and by the inclusions the $j$th integral lies between
+$d_j{\bf1}_{S_j^-}(v)$ and $d_j{\bf1}_{S_j^+}(v)$. Summing over $j$
+gives $x^-_v\le x_v\le x^+_v$. Since $x^-$ and $x^+$ are themselves
+minimizers, they are the coordinatewise least and greatest real
+minimizers of $J$, which proves (ii).
+\end{proof}

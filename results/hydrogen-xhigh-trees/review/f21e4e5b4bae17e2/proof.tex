@@ -1,0 +1,134 @@
+\begin{proof}
+For any subset $F\subseteq E$ and index sets $A,C$, write $c(F)$ for the number of connected components of $(V,F)$, and for a matrix $M$ write $M_{A,C}$ for the submatrix on rows $A$ and columns $C$, using $*$ for all rows or all columns. Let $\mathcal{T}_{\min}$ be the set of minimum-cost spanning trees of $G$, and set $Z:=\sum_{T\in\mathcal{T}_{\min}}\prod_{e\in T}a_e$. Since $G$ is connected ($|V|\ge 1$, $r=|V|-1\ge 0$) and $a_e>0$ for all $e\in E$, $\mathcal{T}_{\min}$ is nonempty and $Z>0$.
+
+Let $c_1<\dots<c_k$ be the distinct edge costs in $G$ ($k=0$ if $E=\varnothing$). Set $E_{\le 0}:=\varnothing$, and for $1\le i\le k$ put $E_i:=\{e\in E:w_e=c_i\}$, $E_{<i}:=\{e\in E:w_e<c_i\}$, and $E_{\le i}:=\{e\in E:w_e\le c_i\}$. We first claim that a spanning tree $T\subseteq E$ lies in $\mathcal{T}_{\min}$ if and only if $(V,T\cap E_{\le i})$ has the same connected components as $(V,E_{\le i})$ for every $0\le i\le k$. Indeed, if $T\in\mathcal{T}_{\min}$ and some edge $e\in E_{\le i}$ joined distinct components of $(V,T\cap E_{\le i})$, the unique $T$-path between its endpoints would use an edge $f\in T\setminus E_{\le i}$ (so $w_f>c_i\ge w_e$), and $(T\setminus\{f\})\cup\{e\}$ would be a spanning tree of strictly smaller cost, a contradiction; since $T\cap E_{\le i}\subseteq E_{\le i}$, the components of $(V,T\cap E_{\le i})$ and $(V,E_{\le i})$ must coincide. Conversely, for any spanning tree $T$ with this property, each $(V,T\cap E_{\le i})$ is a spanning forest of $(V,E_{\le i})$, so $|T\cap E_{\le i}|=|V|-c(E_{\le i})$ and hence $|T\cap E_i|=c(E_{<i})-c(E_{\le i})$ depends only on $G$ and $(w_e)$. By Kruskal's theorem there exists some $T^*\in\mathcal{T}_{\min}$, which by the forward direction has the same edge counts $|T^*\cap E_i|$; thus $T$ has the same total cost as $T^*$ and belongs to $\mathcal{T}_{\min}$.
+
+For each $1\le i\le k$, let $H_i$ be the multigraph obtained from $(V,E_i)$ by contracting each connected component of $(V,E_{<i})$ to a vertex, retaining every edge $e\in E_i$ with its original identity (an edge with both endpoints in the same component of $(V,E_{<i})$ becomes a loop in $H_i$, and parallel edges remain distinct elements of $E_i$). Note that $|V(H_i)|=c(E_{<i})$ and $c(H_i)=c(E_{\le i})$. We next show that $T\subseteq E$ lies in $\mathcal{T}_{\min}$ if and only if $T\cap E(H)$ is a spanning tree of $H$ for every $1\le i\le k$ and every connected component $H$ of $H_i$. If $T\in\mathcal{T}_{\min}$, then for each $i$ the quotient map contracting $(V,E_{<i})=(V,T\cap E_{<i})$ sends any path in $(V,T\cap E_{\le i})$ to a walk in $(V(H_i),T\cap E_i)$, so $T\cap E(H)$ connects each component $H$ of $H_i$ and therefore $|T\cap E(H)|\ge |V(H)|-1$. Summing over the components $H$ of $H_i$ yields $|T\cap E_i|\ge |V(H_i)|-c(H_i)=c(E_{<i})-c(E_{\le i})=|T\cap E_i|$, forcing $|T\cap E(H)|=|V(H)|-1$ for every $H$. Any connected multigraph on $n$ vertices with $n-1$ edges is acyclic (deleting a loop or cycle edge preserves connectivity and leaves at most $n-2$ edges), so $T\cap E(H)$ is a spanning tree of $H$. Conversely, if $T\cap E(H)$ is a spanning tree of every component $H$ of every $H_i$, induction on $i=0,\dots,k$ shows that $(V,T\cap E_{\le i})$ is a spanning forest of $(V,E_{\le i})$: the case $i=0$ is immediate, and for $i\ge 1$ the induction hypothesis ensures $(V,T\cap E_{<i})$ spans each vertex-component of $H_i$ while $T\cap E_i$ spans each component of $H_i$, so $(V,T\cap E_{\le i})$ has the same connected components as $(V,E_{\le i})$ and edge count $(|V|-c(E_{<i}))+(c(E_{<i})-c(E_{\le i}))=|V|-c(E_{\le i})$, forcing it to be acyclic. At $i=k$, connectivity of $G$ gives $c(E_{\le k})=1$, so $T$ is a spanning tree satisfying the first claim and hence $T\in\mathcal{T}_{\min}$.
+
+Let $\mathcal{H}$ be the collection of all connected components $H$ with $|V(H)|\ge 2$ over all $H_1,\dots,H_k$, and put $r_H:=|V(H)|-1\ge 1$. Then
+\[
+\sum_{H\in\mathcal{H}} r_H = \sum_{i=1}^k \big(|V(H_i)|-c(H_i)\big) = \sum_{i=1}^k \big(c(E_{<i})-c(E_{\le i})\big) = c(E_{\le 0})-c(E_{\le k}) = |V|-1 = r.
+\]
+For each $H\in\mathcal{H}$, choose an orientation $u_e\to v_e$ for each $e\in E(H)$ and a root vertex $v_H\in V(H)$. Define $D_H\in\mathbb{R}^{(V(H)\setminus\{v_H\})\times E(H)}$ to be the reduced incidence matrix whose $(v,e)$-entry is $1$ if $v=v_e\neq u_e$, $-1$ if $v=u_e\neq v_e$, and $0$ otherwise (so a loop in $H$ gives a zero column, and parallel edges have distinct columns indexed by $E$), and define $B_H$ from $D_H$ by multiplying column $e$ by $\sqrt{a_e}$. Let $B\in\mathbb{R}^{r\times E}$ have row set $\bigsqcup_{H\in\mathcal{H}}(V(H)\setminus\{v_H\})$ and column set $E$, with diagonal blocks $B_H$ on $(V(H)\setminus\{v_H\})\times E(H)$ and zeros elsewhere (in particular, edges in single-vertex components of any $H_i$ get zero columns; if $r=0$, then $\mathcal{H}=\varnothing$ and $B$ is $0\times E$).
+
+For every $F\subseteq E$ with $|F|=r$, we have
+\[
+(\det B_{*,F})^2 = \begin{cases}
+\displaystyle\prod_{e\in F} a_e & \text{if } F\in\mathcal{T}_{\min},\\[2ex]
+0 & \text{if } F\notin\mathcal{T}_{\min}.
+\end{cases}
+\]
+For $r=0$, the unique $F=\varnothing$ has $\det B_{*,\varnothing}=1$ and $\mathcal{T}_{\min}=\{\varnothing\}$. For $r\ge 1$, if $F$ contains any edge outside $\bigsqcup_{H\in\mathcal{H}} E(H)$ or fails to satisfy $|F\cap E(H)|=r_H$ for all $H\in\mathcal{H}$, then (as $\sum_{H\in\mathcal{H}}r_H=r=|F|$) some $H\in\mathcal{H}$ has $|F\cap E(H)|<r_H$, so the $r_H$ rows of $B_{*,F}$ belonging to $H$ are supported on fewer than $r_H$ columns and $\det B_{*,F}=0$. Otherwise, up to a column permutation, $B_{*,F}$ is block-diagonal with square blocks $(B_H)_{*,F_H}$ where $F_H:=F\cap E(H)$ has $|F_H|=r_H$, giving $(\det B_{*,F})^2=\bigl(\prod_{e\in F} a_e\bigr)\prod_{H\in\mathcal{H}}(\det (D_H)_{*,F_H})^2$. Fix $H\in\mathcal{H}$. If $F_H$ is not a spanning tree of $H$, then $|F_H|=|V(H)|-1$ implies $(V(H),F_H)$ is disconnected, so it has a connected component $C\subseteq V(H)\setminus\{v_H\}$; every edge in $F_H$ has either both or neither of its endpoints in $C$, whence the rows of $(D_H)_{*,F_H}$ indexed by $C$ sum to $0$ and $\det(D_H)_{*,F_H}=0$. If $F_H$ is a spanning tree of $H$, induction on the vertex count shows $|\det(D_H)_{*,F_H}|=1$: for $1$ vertex it is an empty determinant, and for $\ge 2$ vertices the tree $F_H$ has a leaf $u\neq v_H$ incident to a single edge $e\in F_H$, so row $u$ has a single nonzero entry $\pm 1$ in column $e$ and expanding along row $u$ reduces to the corresponding determinant for the tree $F_H\setminus\{e\}$ on $V(H)\setminus\{u\}$ with deleted vertex $v_H$. By the characterization of $\mathcal{T}_{\min}$, the formula for $(\det B_{*,F})^2$ follows.
+
+Now set $L:=BB^{\mathsf T}\in\mathbb{R}^{r\times r}$. By Cauchy--Binet,
+\[
+\det L = \sum_{\substack{F\subseteq E\\ |F|=r}} (\det B_{*,F})^2 = \sum_{T\in\mathcal{T}_{\min}} \prod_{e\in T} a_e = Z > 0
+\]
+(including $r=0$, where $\det L = 1 = Z$). Thus $L$ is real symmetric positive definite and invertible, and we define the concrete matrix
+\[
+K := B^{\mathsf T}L^{-1}B \in \mathbb{R}^{E\times E}
+\]
+(which is $0\times 0$ if $E=\varnothing$, and $0_{E\times E}$ if $r=0$). Clearly $K$ is real and symmetric ($K^{\mathsf T}=B^{\mathsf T}(L^{-1})^{\mathsf T}B=K$), and
+\[
+K^2 = B^{\mathsf T}L^{-1}(BB^{\mathsf T})L^{-1}B = B^{\mathsf T}L^{-1}B = K,
+\]
+so $K$ is an orthogonal projection on $\mathbb{R}^E$. Because a real symmetric idempotent matrix has all eigenvalues in $\{0,1\}$, its rank equals its trace:
+\[
+\operatorname{rank}(K) = \operatorname{tr}(K) = \operatorname{tr}(B^{\mathsf T}L^{-1}B) = \operatorname{tr}(L^{-1}BB^{\mathsf T}) = \operatorname{tr}(\operatorname{Id}_r) = r.
+\]
+
+Next let $I,J\subseteq E$ be disjoint, put $U:=I\cup J$ and $R:=E\setminus U$, and order $U=I\sqcup J$ with $I$ before $J$. Let
+\[
+P_I := \begin{pmatrix} \operatorname{Id}_I & 0 \\ 0 & 0 \end{pmatrix}, \qquad
+P_J := \begin{pmatrix} 0 & 0 \\ 0 & \operatorname{Id}_J \end{pmatrix}
+\]
+in $\mathbb{R}^{U\times U}$. Every $T\in\mathcal{T}_{\min}$ in $A_{I,J}$ has the form $T=F_R\sqcup I$ with $F_R\subseteq R$ and $|F_R|=r-|I|$ (no such tree exists if $|I|>r$), so
+\[
+Z\cdot\Pr(A_{I,J}) = \sum_{\substack{F_R\subseteq R\\ |F_R|=r-|I|}} (\det B_{*,F_R\cup I})^2.
+\]
+Consider the $(r+|I|)\times(r+|I|)$ determinant
+\[
+\Delta := \det\begin{pmatrix} B_{*,R}B_{*,R}^{\mathsf T} & B_{*,I} \\ -B_{*,I}^{\mathsf T} & 0 \end{pmatrix} = \det(\Phi\Psi),
+\]
+where
+\[
+\Phi := \begin{pmatrix} B_{*,R} & B_{*,I} & 0 \\ 0 & 0 & -\operatorname{Id}_I \end{pmatrix}, \qquad
+\Psi := \begin{pmatrix} B_{*,R}^{\mathsf T} & 0 \\ 0 & \operatorname{Id}_I \\ B_{*,I}^{\mathsf T} & 0 \end{pmatrix},
+\]
+with shared index set $R\sqcup I^{(1)}\sqcup I^{(2)}$ consisting of $R$ and two disjoint copies of $I$. By Cauchy--Binet, $\Delta = \sum_W \det(\Phi_{*,W})\det(\Psi_{W,*})$ over $(r+|I|)$-element subsets $W\subseteq R\sqcup I^{(1)}\sqcup I^{(2)}$. If $I^{(2)}\not\subseteq W$, then $\Phi_{*,W}$ has a zero row in its bottom block and $\det(\Phi_{*,W})=0$; if $I^{(1)}\not\subseteq W$, then $\Psi_{W,*}$ has a zero column in its right block and $\det(\Psi_{W,*})=0$. Hence only sets $W=F_R\sqcup I^{(1)}\sqcup I^{(2)}$ with $F_R\subseteq R$ and $|F_R|=r-|I|$ contribute (and there are none if $|I|>r$, giving $\Delta=0$). Ordering such $W$ as $(F_R,I^{(1)},I^{(2)})$, the matrix $\Phi_{*,W}$ is block upper-triangular with determinant $(-1)^{|I|}\det\begin{pmatrix} B_{*,F_R} & B_{*,I}\end{pmatrix}$, while swapping row blocks $I^{(1)}$ and $I^{(2)}$ in $\Psi_{W,*}$ uses $|I|^2$ adjacent row transpositions (sign $(-1)^{|I|^2}=(-1)^{|I|}$) and yields a block lower-triangular matrix with determinant $\det\begin{pmatrix} B_{*,F_R} & B_{*,I}\end{pmatrix}$. Therefore
+\[
+\Delta = \sum_{\substack{F_R\subseteq R\\ |F_R|=r-|I|}} \Bigl(\det\begin{pmatrix} B_{*,F_R} & B_{*,I}\end{pmatrix}\Bigr)^2 = Z\cdot\Pr(A_{I,J}).
+\]
+
+Substituting $B_{*,R}B_{*,R}^{\mathsf T}=L-B_{*,U}B_{*,U}^{\mathsf T}$, multiplying on the left by $\operatorname{diag}(L^{-1},\operatorname{Id}_I)$ (which has determinant $Z^{-1}$), and negating the last $|I|$ rows yields
+\[
+\Pr(A_{I,J}) = \frac{\Delta}{\det L} = (-1)^{|I|}\det\begin{pmatrix} \operatorname{Id}_r - L^{-1}B_{*,U}B_{*,U}^{\mathsf T} & L^{-1}B_{*,I} \\ B_{*,I}^{\mathsf T} & 0 \end{pmatrix} = (-1)^{|I|}\det(\operatorname{Id}_{r+|I|}-M_1 M_2),
+\]
+where
+\[
+M_1 := \begin{pmatrix} L^{-1}B_{*,I} & L^{-1}B_{*,J} \\ -\operatorname{Id}_I & 0 \end{pmatrix}, \qquad
+M_2 := \begin{pmatrix} B_{*,I}^{\mathsf T} & -\operatorname{Id}_I \\ B_{*,J}^{\mathsf T} & 0 \end{pmatrix}.
+\]
+Since $B_{*,A}^{\mathsf T}L^{-1}B_{*,C}=K_{A,C}$ for all $A,C\subseteq E$, we have
+\[
+M_2 M_1 = \begin{pmatrix} K_{I,I}+\operatorname{Id}_I & K_{I,J} \\ K_{J,I} & K_{J,J} \end{pmatrix}.
+\]
+Applying Sylvester's determinant identity $\det(\operatorname{Id}_{r+|I|}-M_1 M_2)=\det(\operatorname{Id}_{|I|+|J|}-M_2 M_1)$ gives the signed mixed-event determinant of order $|I|+|J|$:
+\[
+\Pr(A_{I,J})
+= (-1)^{|I|}\det\begin{pmatrix} -K_{I,I} & -K_{I,J} \\ -K_{J,I} & \operatorname{Id}_J - K_{J,J} \end{pmatrix}
+= \det\begin{pmatrix} K_{I,I} & K_{I,J} \\ -K_{J,I} & \operatorname{Id}_J - K_{J,J} \end{pmatrix}
+= (-1)^{|J|}\det(K_{U,U}-P_J),
+\]
+where the second equality negates the $I$-rows and the third negates the $J$-rows. In particular, for any $S\subseteq E$, taking $I=S$ and $J=\varnothing$ yields $\Pr(S\subseteq T)=\Pr(A_{S,\varnothing})=\det K_{SS}$, proving the lemma.
+
+Finally, put $A_U := K_{U,U}-P_J \in \mathbb{R}^{U\times U}$. By $\Pr(A_{I,J})=(-1)^{|J|}\det A_U$, the pivot block $A_U$ is invertible---so the block elimination on $U$ is legitimate---if and only if $\Pr(A_{I,J})>0$ (equivalently, since $a_e>0$ for all $e$, there exists $T\in\mathcal{T}_{\min}$ with $I\subseteq T$ and $T\cap J=\varnothing$). Assume $\Pr(A_{I,J})>0$, and define the conditional kernel on $R$ by the single block elimination (Schur complement)
+\[
+K^{I,J} := K_{R,R} - K_{R,U}A_U^{-1}K_{U,R} \in \mathbb{R}^{R\times R},
+\]
+interpreted as the $0\times 0$ matrix when $R=\varnothing$. For any $X\subseteq R$, the sets $I,J,X$ are pairwise disjoint, so applying the mixed-event determinant to $(I\cup X,J)$ and conjugating by a permutation matrix to order $U\sqcup X$ as $(U,X)$ (so that the indicator matrix for $J$ is $\operatorname{diag}(P_J,0_X)$) gives
+\[
+\Pr(A_{I\cup X,J}) = (-1)^{|J|}\det\begin{pmatrix} A_U & K_{U,X} \\ K_{X,U} & K_{X,X} \end{pmatrix}.
+\]
+Because $A_U$ is invertible, the Schur complement determinant formula (with empty determinant $1$ when $X=\varnothing$) yields
+\[
+\det\begin{pmatrix} A_U & K_{U,X} \\ K_{X,U} & K_{X,X} \end{pmatrix}
+= \det(A_U)\det\bigl(K_{X,X}-K_{X,U}A_U^{-1}K_{U,X}\bigr)
+= \det(A_U)\det\bigl(K^{I,J}_{X,X}\bigr).
+\]
+Multiplying by $(-1)^{|J|}$ and dividing by $\Pr(A_{I,J})=(-1)^{|J|}\det(A_U)>0$ produces
+\[
+\Pr(X\subseteq T \mid A_{I,J}) = \frac{\Pr(A_{I\cup X,J})}{\Pr(A_{I,J})} = \det\bigl(K^{I,J}_{X,X}\bigr) \qquad\text{for all } X\subseteq R.
+\]
+
+It remains to verify that $K^{I,J}$ is an orthogonal projection of rank $r-|I|$ on $R$, including when $R=\varnothing$. Symmetry is immediate since $K$ and $A_U$ are real symmetric. For idempotence and rank, decomposing $K^2=K$ along $E=U\sqcup R$ gives
+\[
+K_{U,R}K_{R,U}=K_{U,U}(\operatorname{Id}_U-K_{U,U}),\quad
+K_{R,R}K_{R,U}=K_{R,U}(\operatorname{Id}_U-K_{U,U}),\quad
+K_{U,R}K_{R,R}=(\operatorname{Id}_U-K_{U,U})K_{U,R},\quad
+K_{R,R}^2=K_{R,R}-K_{R,U}K_{U,R}.
+\]
+Hence $(K^{I,J})^2 - K^{I,J} = K_{R,U} M K_{U,R}$, where
+\[
+M := -\operatorname{Id}_U + A_U^{-1} - (\operatorname{Id}_U-K_{U,U})A_U^{-1} - A_U^{-1}(\operatorname{Id}_U-K_{U,U}) + A_U^{-1}K_{U,U}(\operatorname{Id}_U-K_{U,U})A_U^{-1}.
+\]
+Substituting $K_{U,U}=A_U+P_J$ and $\operatorname{Id}_U-K_{U,U}=P_I+P_J-K_{U,U}=P_I-A_U$, and using $P_J P_I=0$ and $P_I+P_J=\operatorname{Id}_U$, we compute
+\begin{align*}
+A_U M A_U
+&= -A_U^2 + A_U - A_U(P_I-A_U) - (P_I-A_U)A_U + (A_U+P_J)(P_I-A_U) \\
+&= A_U - (P_I+P_J)A_U + P_J P_I = 0,
+\end{align*}
+so $M=0$ and $(K^{I,J})^2=K^{I,J}$. Therefore $K^{I,J}$ is an orthogonal projection on $\mathbb{R}^R$, and its rank equals its trace. By $K_{U,R}K_{R,U}=(A_U+P_J)(P_I-A_U)$, $P_J P_I=0$, and cyclicity of the trace,
+\begin{align*}
+\operatorname{tr}\bigl(K_{R,U}A_U^{-1}K_{U,R}\bigr)
+&= \operatorname{tr}\bigl(A_U^{-1}K_{U,R}K_{R,U}\bigr) \\
+&= \operatorname{tr}\bigl((\operatorname{Id}_U+A_U^{-1}P_J)(P_I-A_U)\bigr) \\
+&= \operatorname{tr}(P_I) - \operatorname{tr}(A_U) - \operatorname{tr}(A_U^{-1}P_J A_U) \\
+&= |I| - \bigl(\operatorname{tr}(K_{U,U})-|J|\bigr) - |J| = |I| - \operatorname{tr}(K_{U,U}).
+\end{align*}
+Consequently,
+\[
+\operatorname{rank}(K^{I,J}) = \operatorname{tr}(K^{I,J}) = \operatorname{tr}(K_{R,R}) - \bigl(|I|-\operatorname{tr}(K_{U,U})\bigr) = \operatorname{tr}(K)-|I| = r-|I|.
+\]
+In particular, when $R=\varnothing$ (so $K^{I,J}$ is the $0\times 0$ matrix of rank $0$), this trace identity and the existence of a tree $T=I\in A_{I,J}$ both confirm $|I|=r$ and $\operatorname{rank}(K^{I,J})=0=r-|I|$.
+\end{proof}

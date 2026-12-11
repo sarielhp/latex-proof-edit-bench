@@ -1,0 +1,67 @@
+\begin{proof}
+Let $R\subseteq U$ be an independent $p$-sample of $U$, and form
+$R'\subseteq R$ by retaining each element of $R$ independently with
+probability $1/2$. Then each element of $U$ belongs to $R'$
+independently with probability $p/2$, so $R'$ is an independent
+$(p/2)$-sample of $U$.
+
+Fix a configuration $c\in\mathcal C$ with $|K_c|\ge k$, and let
+$\mathcal F_c=\{A\subseteq U : D\subseteq A\text{ for some }D\in\mathcal D_c\}$
+be the family of subsets containing at least one witness of $c$.
+Since $R'\subseteq R$ and $\mathcal F_c$ is upward-closed, the event
+$\{R'\in\mathcal F_c\}$ implies $\{R\in\mathcal F_c\}$.
+For each $A\in\mathcal F_c$, we have $\Pr[R=A]>0$ (as $0<p<1$), and we
+fix a single witness $D_A\in\mathcal D_c$ with $D_A\subseteq A$
+(depending only on $A$, e.g., the first in a fixed order on
+$\mathcal D_c$). Conditioned on $R=A$, retaining all elements of $D_A$
+ensures $R'\in\mathcal F_c$; since $|D_A|\le b$ and each element of $A$
+is retained independently with probability $1/2$,
+\[
+ \Pr[R'\in\mathcal F_c\mid R=A]
+ \ge \Pr[D_A\subseteq R'\mid R=A]
+ = 2^{-|D_A|}
+ \ge 2^{-b}.
+\]
+Because $\{R'\in\mathcal F_c\}\subseteq\{R\in\mathcal F_c\}$, the law
+of total probability gives
+\[
+ \Pr[R'\in\mathcal F_c]
+ = \sum_{A\in\mathcal F_c}\Pr[R=A]\,\Pr[R'\in\mathcal F_c\mid R=A]
+ \ge 2^{-b}\sum_{A\in\mathcal F_c}\Pr[R=A]
+ = 2^{-b}\Pr[R\in\mathcal F_c].
+\]
+Crucially, we never sum over the witnesses in $\mathcal D_c$: for each
+realization $R=A\in\mathcal F_c$ we test only the single chosen witness
+$D_A$, and we compare directly to the single event
+$\{R'\in\mathcal F_c\}$. Thus each outcome $R'\in\mathcal F_c$---and
+hence the configuration $c$ itself---is charged only once on the
+right-hand side, regardless of how many alternative witnesses $c$ has
+or how many of them appear in $R$ or $R'$.
+
+Since every witness in $\mathcal D_c$ is a subset of $U\setminus K_c$,
+membership $S\in\mathcal F_c$ depends only on $S\cap(U\setminus K_c)$.
+For any independent $q$-sample $S$ of $U$, the events
+$\{S\in\mathcal F_c\}$ and $\{S\cap K_c=\emptyset\}$ are therefore
+independent, so
+$\Pr[c\text{ is visible in }S]=(1-q)^{|K_c|}\Pr[S\in\mathcal F_c]$.
+Combining this with $\Pr[R\in\mathcal F_c]\le 2^b\Pr[R'\in\mathcal F_c]$
+yields
+\begin{align*}
+ \Pr[c\text{ is visible in }R]
+ &= (1-p)^{|K_c|}\Pr[R\in\mathcal F_c]\\
+ &\le 2^b\left(\frac{1-p}{1-p/2}\right)^{|K_c|}
+      (1-p/2)^{|K_c|}\Pr[R'\in\mathcal F_c]\\
+ &\le 2^b\left(\frac{1-p}{1-p/2}\right)^k
+      \Pr[c\text{ is visible in }R'],
+\end{align*}
+where the last inequality uses $|K_c|\ge k$ and
+$0<\frac{1-p}{1-p/2}<1$. Multiplying by $w_c\ge 0$, summing over all
+$c\in\mathcal C$ with $|K_c|\ge k$, and applying linearity of
+expectation gives
+\[
+ {\bf E}Z_p(k)
+ \le 2^b\left(\frac{1-p}{1-p/2}\right)^k{\bf E}Z_{p/2}(k)
+ \le 2^b\left(\frac{1-p}{1-p/2}\right)^k{\bf E}Z_{p/2}(0),
+\]
+since all weights $w_c$ are nonnegative.
+\end{proof}

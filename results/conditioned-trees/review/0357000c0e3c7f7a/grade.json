@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The signed determinant, residual kernel, fixed-size law and rank are established coherently. The initial justification only shows which prefixes Kruskal spans and how to realize chosen local trees. The reverse direction needed to identify the law on all optimal trees requires an exchange argument for an arbitrary minimum tree."
+}

@@ -1,0 +1,109 @@
+\begin{proof}
+At each distinct cost $c$, contract the components of the graph on $V$
+formed by all edges of cost strictly less than $c$, and retain the edges
+of cost $c$ on the contracted vertices. Keep every edge under its original
+index, including loops and parallel edges. For each connected component
+$H$ of this level graph, orient the edges arbitrarily, delete one row of
+the incidence matrix, and multiply each column $e$ by $\sqrt{a_e}$.
+A loop has zero column. Assemble these matrices into a block diagonal
+matrix $M$ with columns indexed by $E$.
+
+The number of rows contributed at level $c$ is
+$\sum_H (|V(H)|-1)$, the decrease in the number of components when
+all edges of cost $c$ are added. Thus $M$ has $r$ rows. In each block,
+a selection of as many columns as rows has determinant zero if it
+contains a cycle, by column dependence. Otherwise it is a spanning
+tree of $H$, and its determinant before column scaling is $\pm1$,
+by successively expanding along the row of a leaf other than the
+vertex whose row was deleted. In particular, $M$ has full row rank.
+
+By Kruskal's theorem, choosing a spanning tree in each block gives a
+minimum-cost spanning tree of $G$. Indeed, within each tie one may
+process the chosen edges first, and after each level the chosen forest
+has the same components as all edges processed so far. Conversely,
+every minimum-cost tree spans each component of every cost prefix
+using edges of that prefix. Otherwise some prefix edge joins two
+components of the tree restricted to the prefix, and adding it to
+the tree permits removal of a strictly more expensive edge on the
+resulting cycle. Hence every minimum-cost tree induces a spanning
+tree in each block. Since a nonsingular maximal minor must take as
+many columns from each block as it has rows, for $|B|=r$ we obtain
+\[
+  \det(M_{:,B})^2 =
+  \begin{cases}
+    \prod_{e\in B}a_e, & B\text{ is a minimum-cost spanning tree},\\
+    0, & \text{otherwise}.
+  \end{cases}
+\]
+
+Put $Q=(MM^{\mathsf T})^{-1/2}M$ and
+\[
+  K=Q^{\mathsf T}Q=M^{\mathsf T}(MM^{\mathsf T})^{-1}M.
+\]
+Since $QQ^{\mathsf T}=\mathrm{Id}_r$, $K$ is the orthogonal projection
+onto the row space of $M$, of rank $r$. Left multiplication by
+$(MM^{\mathsf T})^{-1/2}$ scales all maximal minors by the same factor,
+and Cauchy--Binet gives $\sum_{|B|=r}\det(Q_{:,B})^2=1$. Thus these
+squared minors are the probabilities of the corresponding trees.
+
+Write $X_e=\mathbf{1}_{\{e\in T\}}$. For diagonal matrices
+$D=\operatorname{diag}(d_e)$ and $Z=\operatorname{diag}(z_e)$ on $E$,
+Sylvester's identity and Cauchy--Binet give
+\begin{align*}
+  \det(D+ZK)
+  &=\det(D)\det(\mathrm{Id}_r+QD^{-1}ZQ^{\mathsf T})\\
+  &=\det(D)\det\bigl(Q(\mathrm{Id}_{|E|}+D^{-1}Z)Q^{\mathsf T}\bigr)\\
+  &=\mathbb E\prod_{e\in E}(d_e+z_eX_e).
+\end{align*}
+The calculation assumes $D$ invertible, but the first and last
+expressions agree for all $D$ by polynomial identity. Taking
+$D=\mathrm{Id}_{|E|}$ and comparing coefficients of
+$\prod_{e\in S}z_e$ by row multilinearity gives
+$\Pr(S\subseteq T)=\det K_{SS}$.
+
+Now order $U=I\cup J$ with $I$ first, and put
+\[
+  C=K_{UU}-\operatorname{diag}(0_I,\mathrm{Id}_J)
+   =\begin{pmatrix}
+      K_{II}&K_{IJ}\\
+      K_{JI}&K_{JJ}-\mathrm{Id}_J
+     \end{pmatrix},
+\]
+where $0_I$ denotes the zero matrix on $I$. Set $(d_e,z_e)=(0,1)$
+on $I$, $(d_e,z_e)=(1,-1)$ on $J$, and $d_e=1$ on $R$, leaving
+$Z_R=\operatorname{diag}(z_e:e\in R)$ free. Factoring $-1$ from
+each row in $J$ gives
+\[
+  \mathbb E\left[\mathbf{1}_{A_{I,J}}
+       \prod_{e\in R}(1+z_eX_e)\right]
+  =(-1)^{|J|}
+    \det\begin{pmatrix}
+      C & K_{UR}\\
+      Z_RK_{RU} & \mathrm{Id}_R+Z_RK_{RR}
+    \end{pmatrix}.
+\]
+In particular, setting $Z_R=0$ yields
+\[
+  \Pr(A_{I,J})=(-1)^{|J|}\det C.
+\]
+Thus elimination with pivot block $C$ is legitimate exactly when
+$\Pr(A_{I,J})>0$. In that case taking the Schur complement of $C$
+and dividing by the event probability gives
+\[
+  \mathbb E\left[\prod_{e\in R}(1+z_eX_e)\,\middle|\,A_{I,J}\right]
+    =\det(\mathrm{Id}_R+Z_RK^{I,J}),\qquad
+  K^{I,J}=K_{RR}-K_{RU}C^{-1}K_{UR}.
+\]
+Coefficient comparison now gives
+$\Pr(S\subseteq T\mid A_{I,J})=\det K^{I,J}_{SS}$ for every $S\subseteq R$.
+
+Finally, $K^{I,J}$ is real symmetric. On $A_{I,J}$ exactly $r-|I|$
+edges of $T$ lie in $R$, so taking $Z_R=t\,\mathrm{Id}_R$ gives
+\[
+  \det(\mathrm{Id}_R+tK^{I,J})=(1+t)^{r-|I|}.
+\]
+By the spectral theorem, the nonzero eigenvalues of $K^{I,J}$ are
+therefore all equal to one, with total multiplicity $r-|I|$. This
+proves the orthogonal projection and rank claims, also when $R$ is
+empty, in which case positivity forces $r=|I|$.
+\end{proof}

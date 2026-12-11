@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive step is correct. Cauchy–Binet and Sylvester give E∏z_e = det(Id + (Z − Id)K). Setting z = 1 on R and z = 0 on J, then using row multilinearity, gives p = (−1)^{|J|} det M with M = K_UU − D, which has the correct sign. Because p ≥ 0, M is invertible exactly when p > 0. The Schur complement applied to A_{I∪S,J} gives H = K_RR − K_RU M^{-1} K_UR. This yields 1 for unit parallel edges and handles a singular pivot from a single absent edge. H is symmetric, and det(Id + tH) = (1 + t)^{r−|I|} proves it is a projection of rank r − |I|. Loops, labels, parallel edges, ties, row rank and the empty case are all handled. The first gap is the tree characterization. The 'Indeed' argument only shows that Kruskal outputs span each prefix component, and that every choice of local trees can be produced. It never shows that an arbitrary minimum tree spans each cost-prefix component. That converse is cited as 'Kruskal's theorem' rather than proved, for example by an exchange argument. So the claim that det(B_F)^2 vanishes off the minimum trees has a local gap. Structurally, the proof replaces all the enumeration with a single generating-polynomial and Schur-complement argument, and it is ready to paste."
+}

@@ -1,0 +1,37 @@
+\begin{proof}
+Fix $c$, write $h=|K_c|$, and let $V_q(c)$ be the event that $c$ is
+visible in a $q$-sample.  Put $N=U\setminus K_c$ and let $\mathcal L$
+be the family of subsets of $N$ containing at least one witness.
+
+Let $X$ be a $p$-sample of $N$, and obtain $Y$ by retaining each element
+of $X$ independently with probability $1/2$.  Thus $Y$ is a
+$(p/2)$-sample of $N$.  For each $A\in\mathcal L$, fix one witness
+$D_A\subseteq A$, using a prescribed order.  In particular, a cell with
+many witnesses is charged only once, through its chosen $D_A$.  Since
+$D_A\subseteq Y$ implies $Y\in\mathcal L$,
+\[
+ \Pr(Y\in\mathcal L)
+ \ge \Pr(X\in\mathcal L,\ D_X\subseteq Y)
+ =\sum_{A\in\mathcal L}\Pr(X=A)\,2^{-|D_A|}
+ \ge 2^{-b}\Pr(X\in\mathcal L).
+\]
+Avoidance of $K_c$ is independent of the sample on $N$, so
+\[
+ \Pr(V_p(c))=(1-p)^h\Pr(X\in\mathcal L),\qquad
+ \Pr(V_{p/2}(c))=(1-p/2)^h\Pr(Y\in\mathcal L).
+\]
+Consequently,
+\[
+ \Pr(V_p(c))\le
+ 2^b\left(\frac{1-p}{1-p/2}\right)^h\Pr(V_{p/2}(c)).
+\]
+The ratio in parentheses is at most $1$.  Hence, for every $c$ with
+$h\ge k$, we may replace $h$ by $k$.  Multiplying by $w_c$, summing over
+these configurations, and then enlarging the right-hand sum to all
+configurations gives
+\[
+ {\bf E}Z_p(k)\le
+ 2^b\left(\frac{1-p}{1-p/2}\right)^k{\bf E}Z_{p/2}(0).
+ \qedhere
+\]
+\end{proof}

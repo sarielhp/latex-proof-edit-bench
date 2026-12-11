@@ -1,0 +1,82 @@
+\begin{proof}
+At each distinct cost, contract the components formed by all strictly
+cheaper edges and retain the edges of the current cost with their
+original labels. In each connected component of this level graph,
+Kruskal's algorithm selects a spanning tree. Conversely, any choice
+of one tree per component at every level is realized by placing its
+edges first among the ties at that level. By Kruskal's theorem these
+choices give exactly the minimum-cost trees. The total number of edges
+chosen is $r$, since the number chosen at each level is the decrease
+in the number of components.
+
+Orient each level graph arbitrarily. For each component take its
+incidence matrix, delete one vertex row, and multiply each column $e$
+by $\sqrt{a_e}$. Assemble the resulting blocks into a matrix $B$ with
+$r$ rows and columns indexed by $E$. Loops, including those created by
+contraction, have zero columns, and parallel edges retain distinct
+columns. In a component on $n$ vertices, a selection of $n-1$ edges
+containing a cycle has dependent columns, while an acyclic selection
+of that size is a tree. Its unweighted reduced incidence determinant
+is $\pm1$, by successively expanding along a leaf row other than the
+deleted vertex. Thus for $|F|=r$, the squared determinant of the
+column submatrix $B_F$ is $\prod_{e\in F}a_e$ if $F$ is a minimum
+tree and zero otherwise. Indeed, a selection taking the wrong number
+of columns in some block leaves a block with fewer columns than rows.
+
+In particular $B$ has full row rank. Put
+\[
+ Q=(BB^{\mathsf T})^{-1/2}B,\qquad
+ K=Q^{\mathsf T}Q=B^{\mathsf T}(BB^{\mathsf T})^{-1}B .
+\]
+Since $QQ^{\mathsf T}=\mathrm{Id}_r$, $K$ is the orthogonal
+projection onto the row space of $B$ and has rank $r$. Row
+normalization multiplies all squared maximal minors by the same
+factor, and Cauchy--Binet gives $\sum_{|F|=r}\det(Q_F)^2=1$.
+Hence these minors squared are precisely the tree probabilities.
+
+For $Z=\operatorname{diag}(z_e:e\in E)$, Cauchy--Binet and
+Sylvester's identity now give
+\[
+ \mathbb E\prod_{e\in T}(1+z_e)
+ =\det\!\bigl(Q(\mathrm{Id}+Z)Q^{\mathsf T}\bigr)
+ =\det(\mathrm{Id}+KZ).
+\]
+By column multilinearity, the coefficient of $\prod_{e\in S}z_e$
+on the right is $\det K_{SS}$, proving the containment claim.
+
+Order $D=I\cup J$ with $I$ first, and put
+$M=K_{DD}-\operatorname{diag}(0_I,\mathrm{Id}_J)$, where $0_I$
+is the zero matrix on $I$. For any $S\subseteq R$, multilinearity
+in the columns indexed by $J$ gives
+\[
+ (-1)^{|J|}\det
+ \begin{pmatrix} M&K_{DS}\\ K_{SD}&K_{SS}\end{pmatrix}
+ =\sum_{L\subseteq J}(-1)^{|L|}
+   \det K_{I\cup S\cup L,I\cup S\cup L}
+ =\Pr(A_{I,J},\,S\subseteq T).
+\]
+Indeed, choosing the negative unit columns on $J\setminus L$ deletes
+the corresponding rows and columns, and the last equality is
+inclusion--exclusion. Taking $S=\varnothing$ yields the single
+signed determinant $\Pr(A_{I,J})=(-1)^{|J|}\det M$. Thus elimination
+of the whole block $M$ is legitimate exactly when the event has
+positive probability. In that case the Schur complement and division
+by the event probability give
+\[
+ H=K^{I,J}=K_{RR}-K_{RD}M^{-1}K_{DR},\qquad
+ \Pr(S\subseteq T\mid A_{I,J})=\det H_{SS}.
+\]
+
+Finally, $H$ is real symmetric. Expanding by principal minors and
+using $|T\cap R|=r-|I|$ on $A_{I,J}$ gives
+\[
+ \det(\mathrm{Id}_R+tH)
+ =\mathbb E\bigl[(1+t)^{|T\cap R|}\mid A_{I,J}\bigr]
+ =(1+t)^{r-|I|}.
+\]
+Each nonzero eigenvalue $\lambda$ contributes a factor $1+t\lambda$,
+so all nonzero eigenvalues are one and their number is $r-|I|$.
+Hence $H$ is an orthogonal projection of the asserted rank. When
+$R$ is empty, positivity forces $|I|=r$, and the empty matrix is
+the rank-zero projection.
+\end{proof}

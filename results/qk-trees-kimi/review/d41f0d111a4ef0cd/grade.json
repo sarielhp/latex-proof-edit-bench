@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The mixed-event signs, Schur update and complement-projection rank argument are correct. The proof infers the support of the maximal minors directly from Kruskal without showing why an arbitrary optimum spans every cheaper prefix. The missing exchange is essential to identifying the determinant law with the law of all minimum trees."
+}

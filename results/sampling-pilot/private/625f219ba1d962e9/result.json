@@ -1,0 +1,11 @@
+{
+  "requested": [
+    "opencode",
+    "litellm/lumen/qwen3.8-27b"
+  ],
+  "started_utc": "2026-12-11 17:33:10 UTC",
+  "executable": "opencode",
+  "runner_seconds": 137.06,
+  "gate": "ok",
+  "length_ratio": 1.5465116279069768
+}

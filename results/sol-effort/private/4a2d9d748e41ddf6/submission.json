@@ -1,0 +1,13 @@
+{
+  "text": "\\begin{proof}\nFor $t\\in(0,L]$ let $A_t(x)=\\{v:x_v\\ge t\\}$. For\n$p,q\\in[0,L]$,\n\\[\n |p-q|=\\int_0^L\n \\bigl|{\\bf1}_{\\{p\\ge t\\}}-{\\bf1}_{\\{q\\ge t\\}}\\bigr|\\,dt.\n\\]\nSince $\\{v:b_v\\ge t\\}=B_j$ for $c_{j-1}<t\\le c_j$, writing\n$h_j=\\min_{S\\subseteq V}H_j(S)$ gives\n\\[\n J(x)=\\sum_{j=1}^m\\int_{c_{j-1}}^{c_j}H_j(A_t(x))\\,dt\n \\ge \\sum_{j=1}^m d_jh_j.\n\\]\n\nLet $S_j$ be the actual independently chosen minimizer of $H_j$,\nand set $x_v=\\sum_j d_j{\\bf1}_{S_j}(v)$. Then $x_v\\in[0,L]$ and\n$b_v=\\sum_j d_j{\\bf1}_{B_j}(v)$ by telescoping. The triangle\ninequality applied to each edge and vertex term gives\n\\[\n\\begin{aligned}\n J(x)\n &\\le \\sum_{j=1}^m d_j\n \\left(\\sum_{uv\\in F}w_{uv}\n   |{\\bf1}_{S_j}(u)-{\\bf1}_{S_j}(v)|\n +\\sum_{v\\in V}a_v|{\\bf1}_{S_j}(v)-{\\bf1}_{B_j}(v)|\\right)\\\\\n &=\\sum_{j=1}^m d_jh_j.\n\\end{aligned}\n\\]\nThus the weighted sum of the chosen cuts attains the lower bound\nfor arbitrary slab widths and tie breaking.\n\nEach $H_j$ is submodular because its edge terms are nonnegative\nmultiples of submodular cut functions and its vertex terms are\nmodular. In particular,\n\\[\n H_j(P\\cap Q)+H_j(P\\cup Q)\\le H_j(P)+H_j(Q).\n\\]\nIf $P$ and $Q$ minimize $H_j$, both terms on the left are at least\n$h_j$, so both attain $h_j$. By finiteness, the intersection $I_j$\nand union $U_j$ of all minimizers also minimize $H_j$. The recovery\nargument shows that the vectors with coordinates\n$\\sum_j d_j{\\bf1}_{I_j}(v)$ and $\\sum_j d_j{\\bf1}_{U_j}(v)$\nboth minimize $J$.\n\nFor any real minimizer $y\\in[0,L]^V$, equality in the integral\nlower bound implies that $A_t(y)$ minimizes $H_j$ for almost every\n$t\\in(c_{j-1},c_j)$, since the integrand minus $h_j$ is nonnegative.\nFor such $t$ we have $I_j\\subseteq A_t(y)\\subseteq U_j$.\nIntegrating the membership indicators gives, for every $v$,\n\\[\n \\sum_{j=1}^m d_j{\\bf1}_{I_j}(v)\n \\le \\int_0^L {\\bf1}_{A_t(y)}(v)\\,dt\n =y_v\n \\le \\sum_{j=1}^m d_j{\\bf1}_{U_j}(v).\n\\]\nThe two recovered vectors are therefore the coordinatewise least\nand greatest among all real minimizers of $J$.\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "codex",
+      "gpt-6.2-sol",
+      "low"
+    ],
+    "started_utc": "2026-12-11 18:31:21 UTC",
+    "executable": "codex",
+    "runner_seconds": 21.66
+  }
+}

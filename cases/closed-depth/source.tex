@@ -1,0 +1,33 @@
+Take $n\ge1$ closed axis-parallel rectangles in the plane, each with
+positive width and height, and $1\le k\le n$. Let $P_k$ consist of
+points in at least $k$ rectangles, including their sides. We measure
+$\partial P_k$ by one-dimensional Hausdorff measure, so a line
+segment counts once even when $P_k$ has no interior near it.
+At each distinct vertical side coordinate $x$ let $L,C,R$ be the
+subsets of the $y$-axis attaining depth at least $k$ just to the
+left, on the line, and just to the right. Use empty exterior sections.
+\begin{lemma}\label{lem:closeddepth}
+The total vertical boundary length is
+$\sum_x (|C|-|L\cap R|)$, where bars denote length. The horizontal
+term is given by interchanging the axes.
+\end{lemma}
+% BEGIN EDIT
+\begin{proof}
+Draw the full grid of side coordinates. Mark every open two-dimensional
+cell with its depth. For a vertical grid interval, make a separate
+list of all rectangles that contain its midpoint. Count these,
+count again just to its left, and count again just to its right.
+If the middle count falls short of $k$, cross out the interval.
+Otherwise put the lengths in three columns according as both, one,
+or neither of the open neighboring cells are marked. Discard the first
+column and keep the other two. Repeat the exercise for horizontal
+intervals. Grid vertices have zero length. In this notation the kept
+columns sum to the claimed section differences.
+\end{proof}
+% END EDIT
+The implementation needs the exact length in $O(kn\log(2n))$ time
+and $O(kn)$ space in the comparison and arithmetic model. It must
+tolerate arbitrary coincident sides and arbitrarily large depth jumps
+with no expansion into the full Cartesian grid. A list of net signed
+interval updates is available at each coordinate, together with the
+original entering and leaving sides. Sweeping twice is allowed.

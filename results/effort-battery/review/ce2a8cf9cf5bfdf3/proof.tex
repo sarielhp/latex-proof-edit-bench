@@ -1,0 +1,71 @@
+\begin{proof}
+Write \(n_-(H)\) for the number of strictly negative eigenvalues of
+\(H\), counted with multiplicity. For each eigenvalue \(\lambda\) of
+\(A_0\), let \(P\) be its spectral projection and let \(R\) be the
+inverse of \(A_0-\lambda I\) on \(P^\perp\), extended by zero on
+\(\operatorname{ran}P\). On \(\operatorname{ran}P\) form
+\[
+ B=PA_1P,\qquad C=P(A_2-A_1RA_1)P.
+\]
+For each \(\alpha\in\sigma(B)\), let \(E\) be its spectral projection
+and let \(S\) be the inverse of \(B-\alpha I\) on
+\(\operatorname{ran}P\ominus\operatorname{ran}E\), extended by zero
+on \(\operatorname{ran}E\). Set
+\[
+ D_\alpha=P\bigl(A_3-A_2RA_1-A_1RA_2
+                  +A_1R(A_1-\alpha I)RA_1\bigr)P.
+\]
+For each eigenvalue \(\beta\) of \(ECE\) on \(\operatorname{ran}E\),
+let \(F\) be its spectral projection. Output
+\((\lambda,\alpha,\beta,\gamma)\) for the eigenvalues \(\gamma\) of
+\[
+ G=F(D_\alpha-CSC)F\quad\text{on }\operatorname{ran}F,
+\]
+with multiplicity, and sort the records lexicographically. All the
+coefficient operators are self-adjoint.
+
+Fix such a triple \((\lambda,\alpha,\beta)\) and a real
+\(c\notin\sigma(G)\). Put \(h=\lambda+t\alpha+t^2\beta+t^3c\).
+In \(A(t)-hI\), the block on \(P^\perp\) has the same inertia as
+\((A_0-\lambda I)|_{P^\perp}\) for small \(t\). Its inverse, extended
+by zero, is
+\(R-tR(A_1-\alpha I)R+O(t^2)\) by the Neumann expansion.
+Substitution in the Schur complement and division by \(t\) give,
+on \(\operatorname{ran}P\),
+\[
+ B-\alpha I+t(C-\beta I)+t^2(D_\alpha-cI)+o(t^2).
+\]
+The block complementary to \(E\) now has inverse \(S+O(t)\) on that
+complement, and the off-diagonal block is \(tEC(P-E)+O(t^2)\).
+Taking its Schur complement and dividing by \(t\) give, on
+\(\operatorname{ran}E\),
+\[
+ ECE-\beta I+tE(D_\alpha-CSC-cI)E+o(t).
+\]
+Here the block complementary to \(F\) has bounded inverse and the
+off-diagonal block is \(O(t)\), so the Schur correction is \(O(t^2)\).
+One last division by \(t\) thus leaves \(G-cI+o(1)\) on
+\(\operatorname{ran}F\).
+
+At each elimination, congruence adds the negative counts of the
+eliminated block and its Schur complement, and division by \(t>0\)
+preserves inertia. Each eliminated block has an invertible limit on
+its complement, and \(G-cI\) is invertible as well. Hence for all
+sufficiently small \(t\) the strict count below \(h\) is exactly
+\[
+ n_-(A_0-\lambda I)+n_-(B-\alpha I)
+ +n_-(ECE-\beta I)+n_-(G-cI),
+\]
+with each count taken on the space where its operator was defined.
+Since the spectral subspaces at each stage partition the preceding
+space, this is precisely the number of records lexicographically below
+\((\lambda,\alpha,\beta,c)\).
+
+For the \(k\)-th record, take \(c=\gamma-\varepsilon\) and
+\(c=\gamma+\varepsilon\), with \(\varepsilon>0\) arbitrarily small
+and both endpoints outside \(\sigma(G)\). The first strict count is
+less than \(k\) and the second is at least \(k\), including when
+\(\gamma\) is repeated. Thus the \(k\)-th eigenvalue differs from its
+stated cubic polynomial by at most \(\varepsilon t^3\) for all
+sufficiently small \(t\), proving the \(o(t^3)\) remainder.
+\end{proof}

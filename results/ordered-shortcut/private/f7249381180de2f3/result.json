@@ -1,0 +1,12 @@
+{
+  "requested": [
+    "opencode",
+    "opencode-go/glm-5.4",
+    "high"
+  ],
+  "started_utc": "2026-12-11 17:35:15 UTC",
+  "executable": "opencode",
+  "runner_seconds": 153.48,
+  "gate": "ok",
+  "length_ratio": 2.68359375
+}

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Only two orientations of an induced cycle carry the unknown sign. Extending the triangle basis yields exactly b-d probes. Complement atom probabilities give the sharp lower bound, and the explicit orthogonal sign matrices yield 0 and 1/64 on the same four labels."
+}

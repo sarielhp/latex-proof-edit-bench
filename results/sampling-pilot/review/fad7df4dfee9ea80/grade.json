@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "One designated witness chosen before thinning gives the desired bound, and conflict avoidance and the weight sum are handled correctly. The survival probability 2^{-|D|} refers to all its elements jointly; the sentence can read as a per-element claim. The event involving D in the next display should explicitly restrict to samples with a witness, as the preceding paragraph does."
+}

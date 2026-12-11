@@ -1,0 +1,11 @@
+/runs/
+/local-suite/
+/engines.local.json
+.env
+.env.*
+*.lock
+*.log
+*.aux
+*.synctex.gz
+.bundle/
+.DS_Store

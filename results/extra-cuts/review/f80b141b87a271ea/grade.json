@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "The recovery and extremal bounds work, but the proof of cut submodularity asserts that the union and intersection cannot both separate an edge. Take A=B={u} for an edge uv. Both sets separate it. The desired inequality still holds, since both inputs also pay, but that case is missing from the argument. The last two endpoint cases could be replaced by integrating the indicator sandwich."
+}

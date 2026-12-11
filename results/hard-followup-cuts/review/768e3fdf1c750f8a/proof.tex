@@ -1,0 +1,97 @@
+\begin{proof}
+For any $x\in[0,L]^V$ and $t\in[0,L]$, set $X_t=\{v\in V:x_v>t\}$, so
+that ${\bf1}_{X_t}(v)={\bf1}_{[0,x_v)}(t)$. For any
+$\alpha,\beta\in[0,L]$, the step function
+$t\mapsto|{\bf1}_{[0,\alpha)}(t)-{\bf1}_{[0,\beta)}(t)|$ is the
+indicator of $[\min(\alpha,\beta),\max(\alpha,\beta))$, whose integral
+over $[0,L]$ is $|\alpha-\beta|$; taking $\beta=0$ gives
+$\alpha=\int_0^L{\bf1}_{[0,\alpha)}(t)\,dt$. For each
+$j\in\{1,\ldots,m\}$ and $t\in[c_{j-1},c_j)$, because
+$b_v\in\{c_0,\ldots,c_m\}$ and $c_0<c_1<\cdots<c_m$, having $b_v<c_j$
+implies $b_v\le c_{j-1}\le t$; hence $b_v>t$ if and only if
+$b_v\ge c_j$, so ${\bf1}_{[0,b_v)}(t)={\bf1}_{B_j}(v)$. Splitting
+$[0,L]$ into the slabs $[c_{j-1},c_j]$ (where the single endpoint
+$t=c_j$ does not affect the integral of a step function) and
+interchanging finite sums with integration gives, for every
+$x\in[0,L]^V$,
+\[
+ J(x)=\sum_{j=1}^m\int_{c_{j-1}}^{c_j} H_j(X_t)\,dt
+     \ge\sum_{j=1}^m d_j\min_S H_j(S).
+\]
+
+Conversely, since $V$ is finite, each level's minimizer set
+$\mathcal{M}_j=\{S\subseteq V:H_j(S)=\min_T H_j(T)\}$ is finite and
+nonempty. For any subsets $S_1,\ldots,S_m\subseteq V$, which need not be
+nested, define $x\in\mathbb{R}^V$ by
+$x_v=\sum_{j=1}^m d_j{\bf1}_{S_j}(v)$. Since $d_j=c_j-c_{j-1}>0$ and
+$\sum_{j=1}^m d_j=c_m-c_0=L$, we have $x\in[0,L]^V$. Moreover, if
+$b_v=c_k$ with $0\le k\le m$, then $v\in B_j$ precisely for
+$1\le j\le k$, so
+$\sum_{j=1}^m d_j{\bf1}_{B_j}(v)=\sum_{j=1}^k(c_j-c_{j-1})=c_k=b_v$.
+Because $d_j>0$, the triangle inequality gives
+\[
+ |x_u-x_v|
+ =\Bigl|\sum_{j=1}^m d_j\bigl({\bf1}_{S_j}(u)-{\bf1}_{S_j}(v)\bigr)\Bigr|
+ \le\sum_{j=1}^m d_j|{\bf1}_{S_j}(u)-{\bf1}_{S_j}(v)|
+\]
+for every $uv\in F$, and
+\[
+ |x_v-b_v|
+ =\Bigl|\sum_{j=1}^m d_j\bigl({\bf1}_{S_j}(v)-{\bf1}_{B_j}(v)\bigr)\Bigr|
+ \le\sum_{j=1}^m d_j|{\bf1}_{S_j}(v)-{\bf1}_{B_j}(v)|
+\]
+for every $v\in V$. Multiplying by $w_{uv}\ge0$ and $a_v\ge0$ and
+summing yields $J(x)\le\sum_{j=1}^m d_j H_j(S_j)$. Choosing any
+$S_j\in\mathcal{M}_j$ independently for each $j=1,\ldots,m$, with
+arbitrary positive slab widths $d_j$, combines with the lower bound to
+give
+\[
+ \sum_{j=1}^m d_j\min_S H_j(S)\le J(x)\le\sum_{j=1}^m d_j\min_S H_j(S).
+\]
+This establishes the minimum value of $J$ and shows that
+$x_v=\sum_{j=1}^m d_j{\bf1}_{S_j}(v)$ minimizes $J$ for any
+independently chosen cuts $S_j\in\mathcal{M}_j$.
+
+Finally, each $H_j$ is submodular on $2^V$: for any $A,B\subseteq V$, at
+each $v\in V$ we have
+$\{{\bf1}_{A\cap B}(v),{\bf1}_{A\cup B}(v)\}=\{{\bf1}_A(v),{\bf1}_B(v)\}$
+as multisets, so the vertex sums in $H_j(A\cap B)+H_j(A\cup B)$ and
+$H_j(A)+H_j(B)$ agree; for each $uv\in F$, if neither $A$ nor $B$
+separates $u$ and $v$ then neither does $A\cap B$ or $A\cup B$, while if
+both $A\cap B$ and $A\cup B$ separate $u$ and $v$, the endpoint in
+$A\cap B\subseteq A\cup B$ lies in both $A$ and $B$ and the other lies
+outside $A\cup B$, so both $A$ and $B$ separate $u$ and $v$. Since
+$w_{uv}\ge0$, it follows that
+$H_j(A\cap B)+H_j(A\cup B)\le H_j(A)+H_j(B)$. If $A,B\in\mathcal{M}_j$,
+then
+$2\min_S H_j(S)\le H_j(A\cap B)+H_j(A\cup B)\le H_j(A)+H_j(B)=2\min_S H_j(S)$,
+so $A\cap B,A\cup B\in\mathcal{M}_j$. Because $\mathcal{M}_j$ is finite
+and nonempty, repeated pairwise intersection and union show that
+$S_j^-=\bigcap_{S\in\mathcal{M}_j}S$ and
+$S_j^+=\bigcup_{S\in\mathcal{M}_j}S$ belong to $\mathcal{M}_j$; by the
+preceding paragraph, the vectors $x^-,x^+\in[0,L]^V$ defined by
+$x_v^-=\sum_{j=1}^m d_j{\bf1}_{S_j^-}(v)$ and
+$x_v^+=\sum_{j=1}^m d_j{\bf1}_{S_j^+}(v)$ minimize $J$. Now let
+$x\in[0,L]^V$ be any minimizer of $J$. Since $H_j(X_t)\ge\min_S H_j(S)$
+everywhere and $J(x)=\sum_{j=1}^m d_j\min_S H_j(S)$, each slab satisfies
+$\int_{c_{j-1}}^{c_j}\bigl(H_j(X_t)-\min_S H_j(S)\bigr)\,dt=0$. For any
+$j\in\{1,\ldots,m\}$ and $t_0\in[c_{j-1},c_j)$, finiteness of $V$ gives
+$\varepsilon=\min\bigl(\{c_j-t_0\}\cup\{x_v-t_0:v\in V,\,x_v>t_0\}\bigr)>0$
+with $X_t=X_{t_0}$ on $[t_0,t_0+\varepsilon)\subseteq[c_{j-1},c_j)$, so
+the $j$th integral is at least
+$\varepsilon\bigl(H_j(X_{t_0})-\min_S H_j(S)\bigr)$. Hence
+$X_t\in\mathcal{M}_j$, and therefore $S_j^-\subseteq X_t\subseteq S_j^+$,
+for all $t\in[c_{j-1},c_j)$. Integrating
+${\bf1}_{S_j^-}(v)\le{\bf1}_{X_t}(v)\le{\bf1}_{S_j^+}(v)$ over
+$(c_{j-1},c_j)$ and summing over $j=1,\ldots,m$ gives
+\[
+ x_v^-
+ =\sum_{j=1}^m d_j{\bf1}_{S_j^-}(v)
+ \le\sum_{j=1}^m\int_{c_{j-1}}^{c_j}{\bf1}_{[0,x_v)}(t)\,dt
+ =x_v
+ \le\sum_{j=1}^m d_j{\bf1}_{S_j^+}(v)
+ =x_v^+
+\]
+for every $v\in V$, so $x^-$ and $x^+$ are the coordinatewise least and
+greatest minimizers of $J$ on $[0,L]^V$.
+\end{proof}

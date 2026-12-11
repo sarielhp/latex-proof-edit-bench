@@ -1,0 +1,13 @@
+{
+  "text": "\\begin{proof}\nWrite \\(h_j=\\min_{S\\subseteq V}H_j(S)\\) and \\(X_t=\\{v:x_v\\ge t\\}\\).\nFor \\(p,q\\in[0,L]\\), the indicators of \\(p\\ge t\\) and \\(q\\ge t\\)\ndiffer on an interval of length \\(|p-q|\\). Since\n\\(\\{v:b_v\\ge t\\}=B_j\\) for \\(c_{j-1}<t\\le c_j\\), applying this\nidentity to each term of \\(J\\) gives\n\\[\n J(x)=\\sum_{j=1}^m\\int_{c_{j-1}}^{c_j}H_j(X_t)\\,dt\n \\ge \\sum_{j=1}^m d_jh_j .\n\\]\nEquality holds precisely when, in each slab, \\(X_t\\) minimizes \\(H_j\\)\nfor almost every \\(t\\).\n\nNow let \\(S_j\\) be any independently chosen minimizer of \\(H_j\\), and\nset \\(y_v=\\sum_j d_j{\\bf1}_{S_j}(v)\\). Since\n\\(b_v=\\sum_j d_j{\\bf1}_{B_j}(v)\\), the triangle inequality gives\n\\[\n \\begin{aligned}\n |y_u-y_v|&\\le\\sum_j d_j\n   |{\\bf1}_{S_j}(u)-{\\bf1}_{S_j}(v)|,\\\\\n |y_v-b_v|&\\le\\sum_j d_j\n   |{\\bf1}_{S_j}(v)-{\\bf1}_{B_j}(v)|.\n \\end{aligned}\n\\]\nMultiplying by the nonnegative weights and summing yields\n\\(J(y)\\le\\sum_j d_jH_j(S_j)=\\sum_j d_jh_j\\).\nThus the chosen cuts attain the lower bound with their given slab widths.\n\nFor each \\(j\\), the edge cut function is submodular and the vertex\nterm is modular. Hence for any two minimizers \\(A,C\\) of \\(H_j\\),\n\\[\n H_j(A\\cap C)+H_j(A\\cup C)\\le H_j(A)+H_j(C)=2h_j.\n\\]\nBoth terms on the left are at least \\(h_j\\), so both sets minimize\n\\(H_j\\). By finiteness, the intersection \\(I_j\\) and the union \\(U_j\\)\nof all its minimizers are themselves minimizers. For any real minimizer\n\\(x\\) of \\(J\\), the equality condition above gives\n\\(I_j\\subseteq X_t\\subseteq U_j\\) for almost every \\(t\\) in slab \\(j\\).\nIntegrating the corresponding indicators gives, for every \\(v\\),\n\\[\n \\sum_j d_j{\\bf1}_{I_j}(v)\n \\le x_v=\\int_0^L{\\bf1}_{X_t}(v)\\,dt\n \\le \\sum_j d_j{\\bf1}_{U_j}(v).\n\\]\nBoth bounding vectors attain the minimum by the independent-cut\nconstruction, so they are the coordinatewise least and greatest\nreal minimizers, respectively.\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "codex",
+      "gpt-6.2-astra",
+      "high"
+    ],
+    "started_utc": "2026-12-11 17:18:44 UTC",
+    "executable": "codex",
+    "runner_seconds": 17.77
+  }
+}

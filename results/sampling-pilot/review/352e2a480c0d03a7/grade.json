@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 2,
+  "reason": "Ordering the witnesses before thinning produces disjoint first-witness events. The independent half-sample gives each selected witness its required survival probability, and the conflict factor and final weighted sum are exact. The event-by-event partition is lucid but more elaborate than a single conditional survival bound."
+}

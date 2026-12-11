@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is the comparison of witness events through a coupling. T is built by thinning the p-sample S, so it is a (p/2)-sample. On W_S the proof picks a single first witness D, which depends only on S∩N. Conditioned on S∩N, D survives into T with probability 2^{-|D|} ≥ 2^{-b}, and D ⊆ T implies W_T. So Pr[W_T] ≥ E[1_{W_S} 2^{-|D|}] ≥ 2^{-b} Pr[W_S]. This is a lower bound on the event itself, not a sum over witness probabilities, so a cell with many witnesses is charged only once, and the proof says why. Edge cases need no division: an empty witness family gives probability 0, and an empty witness gives 2^0 = 1. Because K_c and N are disjoint, the visibility probabilities factor as (1-q)^h Pr[W]. This gives the exact factor ((1-p)/(1-p/2))^h, and the proof states the correct direction for h ≥ k because the ratio lies in (0,1). Nonnegative weights justify both the sum and adding the configurations with |K_c| < k on the right. The subset tables are gone entirely, and both sources of loss (witness survival and the conflict ratio) remain. Notation is introduced where it is used, and the text is ready to paste."
+}

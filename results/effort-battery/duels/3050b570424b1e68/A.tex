@@ -1,0 +1,78 @@
+\begin{proof}
+Fix an eigenvalue $\lambda$ of $A_0$, let $P$ be its spectral
+projection, and let $R$ be the inverse of $A_0-\lambda I$ on
+$P^\perp$, extended by zero on $P$. We identify projections with
+their ranges and regard compressions as operators on those ranges.
+On $P$ form
+\[
+ H=PA_1P,\qquad B=P(A_2-A_1RA_1)P.
+\]
+For each eigenvalue $\alpha$ of $H$, let $E$ be its spectral
+projection and let $S$ be the inverse of $H-\alpha I$ on
+$P\ominus E$, extended by zero on $E$. Form
+\[
+ \begin{aligned}
+ K&=EBE,\\
+ C_\alpha
+ &=P\bigl(A_3-A_2RA_1-A_1RA_2
+       +A_1R(A_1-\alpha I)RA_1\bigr)P .
+ \end{aligned}
+\]
+For each eigenvalue $\beta$ of $K$ on $E$, let $F$ be its spectral
+projection. The cubic coefficients for $(\lambda,\alpha,\beta)$
+are the eigenvalues, with multiplicity, of the operator on $F$
+given by
+\[
+ G=F(C_\alpha-BSB)F .
+\]
+These operations use only spectral projections, compressions, and
+inverses on separated complements. All coefficient operators are
+self-adjoint.
+
+To verify the rule, fix such a triple and take $c\notin\sigma(G)$.
+Set $h=\lambda+t\alpha+t^2\beta+t^3c$. In $A(t)-hI$ the block on
+$P^\perp$ is invertible for small $t$, and its inverse, extended by
+zero, is $R-tR(A_1-\alpha I)R+O(t^2)$ by the norm expansion of the
+inverse. Taking the Schur complement of this block and dividing by
+$t$ gives on $P$
+\[
+ H-\alpha I+t(B-\beta I)+t^2(C_\alpha-cI)+o(t^2).
+\]
+Here the off-diagonal block before elimination is
+$tPA_1(I-P)+t^2PA_2(I-P)+O(t^3)$, which gives the displayed
+terms in $B$ and $C_\alpha$. In the scaled operator the inverse
+block on $P\ominus E$ is $S+O(t)$ on that space, and the
+off-diagonal block is $tEB(P-E)+O(t^2)$. Its Schur complement,
+divided by $t$, is therefore
+\[
+ K-\beta I+tE(C_\alpha-BSB-cI)E+o(t)
+ \qquad\text{on }E .
+\]
+The block on $E\ominus F$ now has bounded inverse and the
+off-diagonal block is $O(t)$, so the last Schur correction is
+$O(t^2)$. Dividing the resulting block on $F$ by $t$ gives
+$G-cI+o(1)$.
+
+Write $N_T(x)$ for the number of eigenvalues of $T$ strictly below
+$x$. Each Schur elimination preserves inertia by congruence with the
+direct sum of the eliminated block and its Schur complement, and
+each scaling is positive. The eliminated blocks converge to the
+restrictions of $A_0-\lambda I$, $H-\alpha I$, and $K-\beta I$ to
+their respective kernel complements. These limits and $G-cI$ are
+invertible, so their negative counts persist for all sufficiently
+small $t$. Thus the strict counting certificate is
+\[
+ N_{A(t)}(h)=N_{A_0}(\lambda)+N_H(\alpha)+N_K(\beta)+N_G(c).
+\]
+Each spectral decomposition partitions its parent space with
+multiplicity, so the rule produces one record per eigenvalue.
+In lexicographic order the right-hand side counts precisely the
+records below $(\lambda,\alpha,\beta,c)$. For a record of rank $j$
+ending in $\gamma$, choose $c_-<\gamma<c_+$ arbitrarily close to
+$\gamma$ with $[c_-,c_+]\cap\sigma(G)=\{\gamma\}$. The two counts
+are respectively less than $j$ and at least $j$, including when
+$\gamma$ is repeated. Hence the $j$th ordered eigenvalue lies between
+the two trial heights for all sufficiently small $t$. Subtracting
+$\lambda+t\alpha+t^2\beta$, dividing by $t^3$, and letting
+$c_-,c_+\to\gamma$ proves the asserted $o(t^3)$ remainder.
+\end{proof}

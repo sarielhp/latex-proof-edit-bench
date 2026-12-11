@@ -1,0 +1,43 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+
+\begin{document}
+On a labeled $n$-element ground set a random subset $T$ has inclusion
+probabilities $p(S)=\Pr(S\subseteq T)=\det K_{SS}$ for a real symmetric
+orthogonal projection $K$. Such a law exists for every such $K$ and
+has $|T|=\operatorname{rank}K$ almost surely. The report contains
+$p(S)$ for every $|S|\le3$. Form the simple support graph of the
+nonzero off-diagonal entries of $K$. Let $b$ be its cycle-space
+dimension over $\mathbb F_2$ and let $d$ be the dimension of the
+span of its triangles. A probe returns $p(S)$ for one specified
+set of labels.
+\begin{lemma}\label{lem:audit}
+The report plus at most $b-d$ further probes suffices to reconstruct
+the entire labeled law.
+\end{lemma}
+% BEGIN EDIT
+\begin{proof}
+Make a symmetric table with a slot for every pair of labels. Copy the
+singleton values onto the diagonal. From each two-by-two minor recover
+the magnitude of the corresponding table entry. For each remaining
+slot make two copies of the table, insert the two possible signs,
+and reject completed copies that are not projections or disagree
+with some reported three-by-three minor. Each triangle enforces a
+sign product. To compare two surviving copies, change vertex signs
+until their entries agree on a spanning forest. Every remaining
+edge closes a cycle. Subdivide that cycle into triangles by joining
+its first vertex to the others in cyclic order, and multiply the
+triangle products to recover the missing edge sign. Thus all surviving
+copies give identical principal minors, and even the report alone
+suffices. Finally expand all minors in a table to recover the law.
+\end{proof}
+% END EDIT
+The validation routine must decide whether triples always suffice
+for real projections. If they can fail, its regression fixture needs
+the smallest possible $n$, with two explicit rational projections
+on those same labels and a specified inclusion probability on which
+they disagree. It also needs a reconstruction procedure meeting
+Lemma~\ref{lem:audit} when the support has missing edges.
+
+\end{document}

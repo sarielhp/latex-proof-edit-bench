@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive step is the section argument. Because the rectangles are closed, L∪R⊆C. At a generic y, a point of C is interior exactly when y∈L∩R. So the boundary on each side line has length |C|−|L∩R|. A filament on the line is counted once, and two unit squares sharing a side with k=2 give 1. The same argument drives the sweep. Where δ≥0 the left depth is the smaller one, so min(left,right)≥k is queried before any update. Adding every entering side gives the closed middle, and the root returns |C|. Removing every leaving side gives the right depths, which are queried where δ<0. Splitting the line into constant-δ pieces keeps intervals with δ=0, so a zero net change can still create boundary. The tree stores, for each node, its minimum and k bins counted relative to that minimum. A shift by any amount or sign leaves the bins unchanged. When children merge, a child's bin moves up by b−a≥0, so every needed bin is already stored. Depths are nonnegative at every stage, including the middle stage, so querying for depth below k is exact. The time, O(kn log(2n)), and space, O(kn), are justified with no grid expansion. The proof is ready to paste."
+}

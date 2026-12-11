@@ -1,0 +1,64 @@
+\begin{proof}
+Fix $u\ge 0$. Any traversal supplies nondecreasing segment parameters
+at the successive chain vertices. Thus the endpoint costs are at most
+$u$, as is every $M_{ij}$.
+
+Conversely, suppose these quantities are all at most $u$. By convexity,
+each set
+\[
+ S_i=\{t\in[0,1]:h_i(t)\le u\}=[\ell_i,r_i]
+\]
+is a nonempty closed interval; nonemptiness follows from $M_{ii}\le u$.
+The endpoint tests give $0\in S_0$ and $1\in S_n$. Set
+\[
+ t_0=0,\qquad
+ t_j=\max\{0,\ell_1,\ldots,\ell_j\}\quad(1\le j<n),
+ \qquad t_n=1.
+\]
+For $1\le j<n$, the condition $M_{ij}\le u$ implies
+$\ell_i\le r_j$ whenever $1\le i\le j$. Hence $t_j\le r_j$,
+and clearly $t_j\ge\ell_j$. Thus $t_j\in S_j$, and the parameters
+$t_0,\ldots,t_n$ are nondecreasing.
+
+On each chain edge, traverse the edge and the segment from $t_i$ to
+$t_{i+1}$ at the same linear rate. The difference vector interpolates
+linearly between its values at the endpoints, so convexity of the
+squared norm bounds its squared length by $u$. This constructs a
+traversal of cost at most $u$ and proves the formula.
+
+It remains to give an explicit evaluation of $M_{ij}$. If $A=B$, then
+every $h_k$ is constant and
+\[
+ M_{ij}=\max\{\|z_i-A\|^2,\|z_j-A\|^2\}.
+\]
+Otherwise, put $v=B-A$ and let
+\[
+ p_k=\min\!\left\{1,\max\!\left\{0,
+       \frac{(z_k-A)\cdot v}{\|v\|^2}\right\}\right\}.
+\]
+For $F(s,t)=\max\{h_i(s),h_j(t)\}$, evaluate $F$ at the following
+points:
+\[
+ (p_i,1),\quad (0,p_j),\quad
+ (0,0),\quad(1,1),\quad(p_i,p_i),\quad(p_j,p_j),
+\]
+and also at $(p_i,p_j)$ if $p_i\le p_j$. Finally, write
+\[
+ h_i(x)-h_j(x)=a+bx.
+\]
+If $b\ne0$ and $x_*=-a/b$ lies in $[0,1]$, also evaluate $F(x_*,x_*)$.
+The least value in this list is $M_{ij}$.
+
+To see this, note that $p_k$ minimizes $h_k$ on $[0,1]$. If
+$p_i\le p_j$, the point $(p_i,p_j)$ minimizes both terms separately.
+Otherwise, from any feasible $(s,t)$ one can move $s$ toward $p_i$
+and $t$ toward $p_j$, without increasing $F$, until a boundary of
+$0\le s\le t\le1$ is reached. On the edges $t=1$ and $s=0$, the
+minimum is attained at $(p_i,1)$ and $(0,p_j)$, respectively. On
+the diagonal, the minimum of $\max\{h_i(x),h_j(x)\}$ is attained
+at an endpoint, a minimizer of one of the two functions, or a point
+where they are equal. The difference of the functions is affine, so
+the listed points cover all these possibilities, including coincident
+functions and ties. Clipping the projections and including the endpoints
+also covers projections outside the segment.
+\end{proof}

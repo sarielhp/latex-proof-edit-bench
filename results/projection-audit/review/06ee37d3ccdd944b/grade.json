@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The matching expansion isolates the induced-cycle sign. Basis extension, forest switching and the fixed-size complement identity close both reconstruction and minimality. The two displayed blocks verify the witness."
+}

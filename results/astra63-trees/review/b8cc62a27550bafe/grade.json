@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The cost-prefix exchange and tie ordering prove both directions of the block characterization. The identity for det(D+ZK) admits singular D by polynomial continuation, so one substitution imposes both inclusions and exclusions. One block elimination and its scalar specialization then supply all conditional minors, idempotence and rank."
+}

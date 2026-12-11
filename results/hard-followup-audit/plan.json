@@ -1,0 +1,182 @@
+{
+  "configs": {
+    "astra-low": [
+      "codex",
+      "gpt-6.2-astra",
+      "low"
+    ],
+    "sol-high": [
+      "codex",
+      "gpt-6.2-sol",
+      "high"
+    ],
+    "astra-medium": [
+      "codex",
+      "gpt-6.2-astra",
+      "medium"
+    ],
+    "astra-high": [
+      "codex",
+      "gpt-6.2-astra",
+      "high"
+    ],
+    "opus-medium": [
+      "claude",
+      "opus",
+      "medium"
+    ],
+    "opus-high": [
+      "claude",
+      "opus",
+      "high"
+    ],
+    "fable": [
+      "claude",
+      "fable"
+    ],
+    "hydrogen-high": [
+      "agy",
+      "gemini-4-hydrogen-high"
+    ],
+    "neon-high": [
+      "agy",
+      "gemini-4-neon-high"
+    ],
+    "ds-1017": [
+      "opencode",
+      "litellm/lumen/deepseek-v4.1-flash-1017"
+    ],
+    "glm-5.3": [
+      "opencode",
+      "litellm/lumen/glm-5.3"
+    ],
+    "control-draft": [
+      "control",
+      "draft"
+    ],
+    "control-reference": [
+      "control",
+      "reference"
+    ],
+    "control-negative": [
+      "control",
+      "negative"
+    ],
+    "fable-high": [
+      "claude",
+      "fable",
+      "high"
+    ],
+    "glm-5.3-high": [
+      "opencode",
+      "litellm/lumen/glm-5.3",
+      "high"
+    ],
+    "ember-max": [
+      "opencode",
+      "opencode-go/muse-ember-1.1-free",
+      "max"
+    ],
+    "carbon-medium": [
+      "agy",
+      "gemini-4-carbon-medium"
+    ],
+    "carbon-high": [
+      "agy",
+      "gemini-4-carbon-high"
+    ],
+    "qwen4-35b-high": [
+      "opencode",
+      "litellm/lumen/qwen4-35b-a3b",
+      "high"
+    ],
+    "nemotron-super": [
+      "opencode",
+      "litellm/lumen/nemotron-3-super-120b-a12b"
+    ],
+    "qwen3.8-27b": [
+      "opencode",
+      "litellm/lumen/qwen3.8-27b"
+    ],
+    "kimi-k3.1-pro-high": [
+      "opencode",
+      "opencode-go/kimi-k3.1-pro",
+      "high"
+    ],
+    "qwen4-max-high": [
+      "opencode",
+      "opencode-go/qwen4-max",
+      "high"
+    ],
+    "glm-5.4-high": [
+      "opencode",
+      "opencode-go/glm-5.4",
+      "high"
+    ],
+    "sol-low": [
+      "codex",
+      "gpt-6.2-sol",
+      "low"
+    ],
+    "sol-medium": [
+      "codex",
+      "gpt-6.2-sol",
+      "medium"
+    ],
+    "terra-high": [
+      "codex",
+      "gpt-6.1-terra",
+      "high"
+    ],
+    "hydrogen-low": [
+      "agy",
+      "gemini-4-hydrogen-low"
+    ],
+    "hydrogen-medium": [
+      "agy",
+      "gemini-4-hydrogen-medium"
+    ],
+    "hydrogen-xhigh": [
+      "agy",
+      "gemini-4-hydrogen-xhigh"
+    ]
+  },
+  "jobs": [
+    {
+      "engine": "carbon-high",
+      "case": "projection-audit",
+      "rep": 1,
+      "id": "5c48a01bbfbbc5c6"
+    },
+    {
+      "engine": "hydrogen-xhigh",
+      "case": "projection-audit",
+      "rep": 1,
+      "id": "2195b1d2e2306aa4"
+    },
+    {
+      "engine": "neon-high",
+      "case": "projection-audit",
+      "rep": 1,
+      "id": "6ab85be651e3023a"
+    },
+    {
+      "engine": "sol-low",
+      "case": "projection-audit",
+      "rep": 1,
+      "id": "314f1a7de31c6218"
+    },
+    {
+      "engine": "opus-high",
+      "case": "projection-audit",
+      "rep": 1,
+      "id": "0011070606dbad2b"
+    },
+    {
+      "engine": "carbon-medium",
+      "case": "projection-audit",
+      "rep": 1,
+      "id": "924d20c319642a0f"
+    }
+  ]
+}

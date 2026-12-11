@@ -1,0 +1,16 @@
+{
+  "requested": [
+    "claude",
+    "opus",
+    "high"
+  ],
+  "started_utc": "2026-12-11 19:00:20 UTC",
+  "executable": "claude",
+  "reported_models": [
+    "claude-opus-5-5"
+  ],
+  "runner_seconds": 255.25,
+  "gate": "ok",
+  "length_ratio": 5.347682119205298,
+  "repair": "Replace ten Markdown emphasis terminators with closing braces for the matching LaTeX emphasis commands."
+}

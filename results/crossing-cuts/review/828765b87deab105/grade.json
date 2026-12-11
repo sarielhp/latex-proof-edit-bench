@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The integral lower bound applies to every real labeling and the triangle inequality yields its matching upper bound for arbitrary returned cuts. Within-level submodularity and almost-everywhere equality then give both attained extrema."
+}

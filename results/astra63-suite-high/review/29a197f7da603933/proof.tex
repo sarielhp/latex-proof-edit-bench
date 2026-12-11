@@ -1,0 +1,60 @@
+\begin{proof}
+Let $u$ denote the right-hand side of the claimed equality. Any
+traversal visits the successive vertices in order, so the corresponding
+segment parameters give a feasible pair for each $M_{ij}$. The two
+endpoints must also be matched as stated. Thus $E\ge u$.
+
+For the reverse inequality, let
+\[
+ S_i=\{t\in[0,1]:h_i(t)\le u\}.
+\]
+By continuity and convexity, each $S_i$ is a closed interval, nonempty
+since $M_{ii}\le u$. Write $S_i=[\ell_i,r_i]$. For $i\le j$, the
+minimum defining $M_{ij}$ is attained by compactness, so $M_{ij}\le u$
+implies $\ell_i\le r_j$. Set
+\[
+ t_0=0,\qquad
+ t_j=\max_{0\le i\le j}\ell_i\quad(0<j<n),\qquad
+ t_n=1.
+\]
+These parameters are nondecreasing. For each interior vertex,
+$\ell_j\le t_j\le r_j$, and the endpoint bounds give $t_0\in S_0$
+and $t_n\in S_n$. On each edge $z_{j-1}z_j$, interpolate linearly
+between its endpoints and simultaneously between $t_{j-1}$ and $t_j$
+on the segment. The difference vector interpolates linearly between
+the two endpoint difference vectors, so convexity of the squared norm
+bounds the cost throughout by $u$. Hence $E\le u$.
+
+To evaluate $M_{ij}$, put $d=B-A$. If $d=0$, then
+$M_{ij}=\max\{h_i(0),h_j(0)\}$. Otherwise, for $k\in\{i,j\}$ let
+\[
+ a_k=\min\left\{1,\max\left\{0,
+ \frac{\langle z_k-A,d\rangle}{\|d\|^2}\right\}\right\}.
+\]
+The function $h_k$ is nonincreasing on $[0,a_k]$ and nondecreasing
+on $[a_k,1]$. Thus if $a_i\le a_j$, the two individual minima are
+attained in order and
+\[
+ M_{ij}=\max\{h_i(a_i),h_j(a_j)\}.
+\]
+
+Suppose $a_i>a_j$. For any $s\le t$ in $[0,1]$, put
+$r=\min\{a_i,\max\{a_j,s\}\}$. Then $h_i(r)\le h_i(s)$, and
+$h_j(r)\le h_j(t)$ since either $r=a_j$ or $a_j\le r\le t$.
+It therefore suffices to minimize
+$g(r)=\max\{h_i(r),h_j(r)\}$ on $[a_j,a_i]$. Now
+\[
+ h_i(r)-h_j(r)
+ =h_i(0)-h_j(0)-2r\langle z_i-z_j,d\rangle.
+\]
+The inner product is positive because $a_i>a_j$ implies the same
+strict ordering of the unclipped projections. Form the candidate set
+$C=\{a_j,a_i\}$ and include
+\[
+ r_*=\frac{h_i(0)-h_j(0)}{2\langle z_i-z_j,d\rangle}
+\]
+if $a_j\le r_*\le a_i$. Between consecutive candidates, $g$ agrees
+with one of the two monotone functions throughout, so its minimum
+occurs at a candidate. Consequently $M_{ij}=\min_{r\in C}g(r)$,
+which requires at most three evaluations.
+\end{proof}

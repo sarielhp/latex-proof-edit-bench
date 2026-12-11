@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The cost-prefix identity and block induction characterize all minimum trees. Orthogonal-basis completion proves the minor identity, and signed elimination plus an idempotence calculation yield the conditional rank. The multiple case splits and repeated empty-block arguments make the submission harder to edit into the paper."
+}

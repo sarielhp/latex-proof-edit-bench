@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The equality condition for the threshold integral yields extremality. The weighted triangle inequality uses the actual cuts and a single edge-indicator identity proves submodularity."
+}

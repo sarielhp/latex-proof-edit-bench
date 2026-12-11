@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "The cost identity forces every optimum to attain each prefix rank. The generating polynomial gives the mixed-event pivot, and showing that the update maps into and fixes the restricted row space proves idempotence before the trace argument. The rank-zero convention covers the singleton. The repeated contraction and forest-count arguments, rederivation of Sylvester's identity, and unsolicited iterated elimination make this a cumbersome paper edit."
+}

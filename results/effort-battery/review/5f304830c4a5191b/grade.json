@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The opposite reduced-inverse sign convention is used consistently. Tracking the actual powers of t at the three eliminations gives the cubic operator and the inertia counts; the final two probes imply little-o accuracy for repeated eigenvalues too."
+}

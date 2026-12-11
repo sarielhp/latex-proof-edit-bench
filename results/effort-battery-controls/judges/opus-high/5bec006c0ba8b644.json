@@ -1,0 +1,6 @@
+{
+  "math": 1,
+  "structure": 0,
+  "clarity": 0,
+  "reason": "The submission is the original worksheet proof copied word for word, so it makes none of the changes the brief asks for. Only one step holds up: the first-order slopes α are the eigenvalues of the compression of A_1 to the λ-eigenspace of A_0. Everything after that depends on differentiating eigenvectors ('first displacement of the eigenvector'). The hypotheses do not allow this, because A(t) is only given as a norm expansion at zero, and the implementation note forbids it explicitly. The proof gives no basis-independent operators for β or γ. It never states the spectral-parameter correction in the first resolvent (L − tL(A_1−α)L), so its rule would get the wrong answer for A0=diag(0,1), A1=[[1,1],[1,0]], where the lower expansion is t−t²−t³. It also says nothing about coupling through the other slopes in the same eigenspace (the term −UCV(V(B−α)V)^{-1}VCU), so it fails the case A0=0, A1=diag(0,2) with A2 off-diagonals 1, where the cubic coefficient is −1/2. When ties appear, 'rotate inside the box' chooses a preferred basis, which the brief rules out. There is no strict counting certificate, no control of multiplicities, and no proof of the o(t³) remainder; breaking ties 'by the order of the original columns' is arbitrary. The worksheet and box language is vague and hard to reconstruct."
+}

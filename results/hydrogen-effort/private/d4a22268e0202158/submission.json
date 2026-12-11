@@ -1,0 +1,12 @@
+{
+  "text": "\\begin{proof}\nFix a configuration $c \\in \\mathcal C$ with $h = |K_c| \\ge k$. Let $R'$ be an independent $p$-sample of $U \\setminus K_c$, and form a $(p/2)$-sample $S' \\subseteq R'$ by retaining each element of $R'$ independently with probability $1/2$.\n\nFix an arbitrary linear order on $\\mathcal D_c$. Whenever $R'$ contains at least one witness in $\\mathcal D_c$, let $D(R')$ be the first such witness. Conditioning on $R'$, the sample $S'$ contains $D(R')$ with probability $2^{-|D(R')|} \\ge 2^{-b}$, since $|D(R')| \\le b$. Because each $R'$ is charged to at most one witness $D(R')$ rather than summed over all witnesses it contains, taking expectations over $R'$ gives\n\\[\n\\Pr[S' \\text{ contains a witness}] \\ge 2^{-b}\\Pr[R' \\text{ contains a witness}].\n\\]\n\nLet $R$ and $S$ be independent $p$- and $(p/2)$-samples of $U$. Since $K_c$ and $U \\setminus K_c$ are disjoint, avoiding $K_c$ is independent of containing a witness in $U \\setminus K_c$, so\n\\[\n\\Pr[c \\text{ is visible in } R]\n= (1-p)^h \\Pr[R' \\text{ contains a witness}]\n\\le 2^b \\left(\\frac{1-p}{1-p/2}\\right)^h \\Pr[c \\text{ is visible in } S].\n\\]\nAs $0 < \\frac{1-p}{1-p/2} < 1$ and $h \\ge k$, we may replace $h$ by $k$ for an upper bound. Multiplying by $w_c \\ge 0$, summing over all $c \\in \\mathcal C$ with $|K_c| \\ge k$, and extending the sum on the right-hand side to all $c \\in \\mathcal C$ yields the claimed inequality by linearity of expectation.\n\\end{proof}\n",
+  "metadata": {
+    "requested": [
+      "agy",
+      "gemini-4-hydrogen-low"
+    ],
+    "started_utc": "2026-12-11 18:42:18 UTC",
+    "executable": "agy",
+    "runner_seconds": 11.1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The two termwise triangle inequalities prove attainment for the original cuts. The same threshold integral bounds every minimizer between the lattice extremes."
+}

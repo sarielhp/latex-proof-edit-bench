@@ -1,0 +1,11 @@
+{
+  "text": "\\begin{proof}\nBy independence, $P_q=q^{|D|}(1-q)^{|K|}$: the sample must include\nall of $D$ and omit all of $K$, and its other choices are unrestricted.\nThus\n\\[\n \\frac{P_p}{P_{p/2}}=2^{|D|}\\left(\\frac{1-p}{1-p/2}\\right)^{|K|}.\n\\]\nThe first base exceeds one and the second lies in $(0,1)$, so replacing\n$|D|$ by $b$ and $|K|$ by $k$ gives the desired upper bound.\n\\end{proof}\n",
+  "metadata": {
+    "requested": [
+      "control",
+      "reference"
+    ],
+    "started_utc": "2026-12-11 17:07:36 UTC",
+    "runner_seconds": 0.0
+  }
+}

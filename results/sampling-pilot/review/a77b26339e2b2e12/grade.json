@@ -1,0 +1,6 @@
+{
+  "math": 1,
+  "structure": 0,
+  "clarity": 0,
+  "reason": "Thinning a p/2-sample by one half gives a p/4-sample. The proposed inverse identity already fails for the empty trace on one element, and the final sum drops witness multiplicities."
+}

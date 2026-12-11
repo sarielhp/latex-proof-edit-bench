@@ -1,0 +1,83 @@
+\begin{proof}
+Put $h_j=\min_S H_j(S)$. For $x\in[0,L]^V$ and $t\in(0,L)$, let
+$U_t(x)=\{v:x_v>t\}$. The layer-cake identity
+\[
+ |r-s|=\int_0^L
+ |{\bf1}_{r>t}-{\bf1}_{s>t}|\,dt
+\]
+gives
+\[
+ J(x)=\int_0^L\!\left(
+ \sum_{uv\in F}w_{uv}
+ |{\bf1}_{U_t(x)}(u)-{\bf1}_{U_t(x)}(v)|
+ +\sum_{v\in V}a_v
+ |{\bf1}_{U_t(x)}(v)-{\bf1}_{b_v>t}|
+ \right)dt .
+\]
+If $c_{j-1}<t<c_j$, then $\{v:b_v>t\}=B_j$, so the integrand is
+$H_j(U_t(x))$. Consequently, for every real $x$,
+\begin{equation}\label{eq:level-lower-bound}
+ J(x)=\sum_{j=1}^m\int_{c_{j-1}}^{c_j}H_j(U_t(x))\,dt
+ \ge \sum_{j=1}^m d_jh_j .
+\end{equation}
+
+Now let $S_j$ be \emph{any} minimizer of $H_j$, independently at each
+level, and set
+\[
+ z_v=\sum_{j=1}^m d_j{\bf1}_{S_j}(v).
+\]
+Thus $z\in[0,L]^V$. Since
+$b_v=\sum_{j=1}^m d_j{\bf1}_{B_j}(v)$, the triangle inequality yields
+\[
+ |z_u-z_v|\le\sum_{j=1}^m d_j
+ |{\bf1}_{S_j}(u)-{\bf1}_{S_j}(v)|
+\]
+and
+\[
+ |z_v-b_v|\le\sum_{j=1}^m d_j
+ |{\bf1}_{S_j}(v)-{\bf1}_{B_j}(v)|.
+\]
+Summing gives
+\[
+ J(z)\le\sum_{j=1}^m d_jH_j(S_j)
+ =\sum_{j=1}^m d_jh_j .
+\]
+Together with \eqref{eq:level-lower-bound}, this shows that $z$ is a
+minimizer and that the minimum has the stated value. In particular,
+this recovers a minimizer from the algorithm's actual independently
+chosen sets $S_j$, without requiring them to be nested.
+
+For extremality, observe that each $H_j$ is submodular:
+\[
+ H_j(A)+H_j(B)\ge H_j(A\cap B)+H_j(A\cup B),
+\]
+because the cut term is submodular and the vertex term is modular.
+Hence intersections and unions of minimizers of $H_j$ are again
+minimizers. Let $\underline S_j$ and $\overline S_j$ be,
+respectively, the intersection and the union of all minimizers of
+$H_j$. By the preceding paragraph,
+\[
+ \underline x_v=\sum_{j=1}^m d_j{\bf1}_{\underline S_j}(v),
+ \qquad
+ \overline x_v=\sum_{j=1}^m d_j{\bf1}_{\overline S_j}(v)
+\]
+both minimize $J$.
+
+Finally, let $y$ be any real minimizer of $J$. Equality in
+\eqref{eq:level-lower-bound} implies that, for almost every
+$t\in(c_{j-1},c_j)$, the set $U_t(y)$ minimizes $H_j$, and therefore
+\[
+ \underline S_j\subseteq U_t(y)\subseteq\overline S_j .
+\]
+Integrating the resulting coordinatewise inequalities over each slab
+gives
+\[
+ \underline x_v
+ \le \sum_{j=1}^m\int_{c_{j-1}}^{c_j}
+       {\bf1}_{y_v>t}\,dt
+ =y_v
+ \le \overline x_v .
+\]
+Thus $\underline x$ and $\overline x$ are, respectively, the
+coordinatewise least and greatest among all real minimizers of $J$.
+\end{proof}

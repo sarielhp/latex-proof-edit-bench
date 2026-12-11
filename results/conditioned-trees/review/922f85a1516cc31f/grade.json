@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The normalized incidence blocks and row-multilinearity yield the right elimination and rank proof. The stated characterization of all minimum trees is justified only for outputs of Kruskal. The enumeration weights all optima, so the omitted converse needs an exchange or a tie-order argument starting from an arbitrary optimum."
+}

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The proof couples the quotient arc with the internal choice at its actual head, explains descendant constraints in both directions, and obtains even the zero rooted weights with one factorization. The parent-chain construction and reverse pass achieve the claimed bound."
+}

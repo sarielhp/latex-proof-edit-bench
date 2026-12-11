@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The layer integral and triangle inequality establish equality without nesting, including unequal widths. The single-level lattice argument proves the endpoint vectors are optimal, and integrating the almost-everywhere inclusions bounds every real minimizer. All four steps are ready to paste."
+}

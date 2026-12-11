@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive step is the layer-cake identity |p−q| = ∫_0^L |1{p≥t} − 1{q≥t}| dt. For t in (c_{j−1}, c_j], the set {b ≥ t} equals B_j, so the identity gives J(x) = Σ_j ∫ H_j(S_t(x)) dt ≥ Σ_j d_j h_j for every real x in [0,L]^V. For attainment, the submission writes x and b as d_j-weighted sums of indicators. The triangle inequality then bounds J(x) above by Σ_j d_j H_j(S_j) = Σ_j d_j h_j for any independently chosen minimizers, even if they cross or have unequal widths. This covers the algorithm's actual unaltered output, with no sorting or uncrossing. Submodularity, with modular vertex terms, together with finiteness gives a least minimizer S_j^- and a greatest minimizer S_j^+ at each level. Equality in the integral bound forces almost every threshold set S_t(y) of any real optimum y to be a minimizer at its level. Integrating the indicators then places y coordinatewise between the two synthesized vectors, and both are optimal by the arbitrary-choice argument. One step is left implicit but is routine: the per-slab equality, which holds because each slab integral is at least d_j h_j. The tables and the cross-level uncrossing procedure are removed entirely in favor of one coarea idea. Notation is introduced where it is used, and the proof is ready to paste."
+}

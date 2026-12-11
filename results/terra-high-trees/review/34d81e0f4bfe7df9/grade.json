@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The diagonal determinant expansion, single elimination and rank proof are correct. The claimed characterization of all minimum trees is cited directly as Kruskal's theorem. The frozen rubric requires the missing prefix converse."
+}

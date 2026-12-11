@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "Correct for arbitrary crossing cuts and all real optimizers. The upper bound applies the triangle inequality to the actual choices. The proof reintroduces a list of all coordinate breakpoints merely to upgrade an almost-everywhere statement before integration, and repeats both downstream claims before and during the proof. The lower bound and extremality could share a single threshold argument."
+}

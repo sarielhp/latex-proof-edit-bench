@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The nested projections separate the cubic shift and other-slope corrections cleanly. Block congruences and positive scalings count each earlier eigenspace with its dimension; the last probes handle repeated final coefficients."
+}

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Cheaper-prefix exchange covers every optimum and the tie ordering realizes all local choices. The same determinant supplies both the mixed-event sign and every conditional minor. The fixed-size polynomial plus symmetry proves projection and rank, including empty residual sets."
+}

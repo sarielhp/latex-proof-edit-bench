@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The prefix and contraction arguments characterize the full optimal family. Applying the mixed determinant a second time to enlarged inclusion sets gives all conditional minors directly, and the size polynomial certifies idempotence and rank."
+}

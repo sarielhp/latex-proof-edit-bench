@@ -1,0 +1,4 @@
+{
+  "winner": "tie",
+  "reason": "Both obtain the peak, undo the starts, and construct the minimum by applying negative net changes first. Both give a short correct merge argument."
+}

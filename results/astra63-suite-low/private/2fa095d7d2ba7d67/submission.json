@@ -1,0 +1,13 @@
+{
+  "text": "\\begin{proof}\nFix $c$ with $h=|K_c|\\ge k$, and let $W_c(S)$ be the event that $S$\ncontains some witness in $\\mathcal D_c$. Form a $p$-sample $S$ of $U$\nand retain each element of $S$ independently with probability $1/2$\nto obtain a $(p/2)$-sample $T$.\n\nWhenever $W_c(S)$ holds, choose the first witness $D\\subseteq S$ in a\nfixed ordering of $\\mathcal D_c$. Conditional on $S$, this witness\nsurvives in $T$ with probability $2^{-|D|}\\ge 2^{-b}$. Thus\n\\[\n \\Pr(W_c(T))\\ge 2^{-b}\\Pr(W_c(S)).\n\\]\nChoosing just one witness for each $S$ ensures that $c$ is counted\nonly once, however many witnesses $S$ contains.\n\nSince all witnesses are disjoint from $K_c$, the event of containing\na witness is independent of avoiding $K_c$ in either sample. Hence\n\\[\n \\Pr(c\\text{ is visible in }S)\n =(1-p)^h\\Pr(W_c(S))\n \\le 2^b\\left(\\frac{1-p}{1-p/2}\\right)^h\n \\Pr(c\\text{ is visible in }T).\n\\]\nThe ratio is less than one, so we may replace $h$ by $k$.\nMultiplying by $w_c$, summing over $c$ with $|K_c|\\ge k$, and\nextending the sum on the right to all $c$ gives the claim by\nlinearity of expectation.\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "codex",
+      "gpt-6.3-astra",
+      "low"
+    ],
+    "started_utc": "2026-12-11 20:46:35 UTC",
+    "executable": "codex",
+    "runner_seconds": 10.15
+  }
+}

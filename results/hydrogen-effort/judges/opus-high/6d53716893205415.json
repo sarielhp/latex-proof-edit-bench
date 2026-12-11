@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is the layer-cake identity. Because each b_v is one of the labels, b_v >= t holds exactly when v is in B_j, for t inside slab j. So J(x) equals the sum over j of the integral of H_j(U_t) over slab j, which gives the lower bound for every real x. Attainment holds for any independently chosen, possibly crossing minimizers S_j with unequal widths: write b as the weighted sum of the indicators of B_j, then apply the weighted triangle inequality with nonnegative weights. This leaves the algorithm's cuts unchanged. Extremality also holds. H_j is submodular (the vertex terms are shown to be modular; submodularity of the cut term is a standard fact). With finiteness, this makes the intersection and union of all minimizers minimizers too. Equality in the integral forces almost every threshold set of any real optimum to minimize at its level, and integrating the indicator bounds gives x^- <= x <= x^+. This matches the reference argument and removes the tables and the uncrossing entirely. Minor wording issues: the phrase 'For A,B' is left hanging before it is used, and closure under union and intersection is asserted with 'so' rather than written out, but it follows immediately from submodularity."
+}

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive step is the rank-one adjugate argument. The submission first derives c(T)-b as the sum of slacks plus Σ y_S(|T∩δ^-(S)|-1), which characterizes all optimal trees exactly. It then proves F_C(x)=F_{D_k}(x)τ_k by contracting the children and reassembling. The weight w_ij = Σ a_e F_{D_j}(v) charges each quotient arc for its head child's internal tree, entered at the actual arc head, while the root child uses x. Impossible entrances get weight zero, which handles the {u,v} example. The global tree of cost b restricts to every node, so some τ_k>0. That gives rank q-1 and adj L = 1τ^T. With M = L+11^T, det M = qΣτ > 0 and τ^T = (det M/q)1^T M^{-1}. One factorization yields all cofactors, including zero ones, in O(q^3) per node. Construction costs are accounted for: hierarchy in O(n^2), arc assignment in O(nm), and the sums and F values within the bound. Marginals come from one reverse-differentiated circuit with fixed nonzero pivots. Parallel labeled arcs and discarded arcs are handled correctly. No gaps found."
+}

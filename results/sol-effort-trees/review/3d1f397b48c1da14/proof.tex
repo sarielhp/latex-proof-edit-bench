@@ -1,0 +1,108 @@
+\begin{proof}
+At each distinct cost $\lambda$, contract the components of the graph
+formed by all edges of cost strictly less than $\lambda$, and retain
+the edges of cost $\lambda$ with their original identities. A minimum
+tree must span every component of every cost prefix using edges in
+that prefix. Indeed, if an edge of cost at most $\lambda$ joins two
+components of the tree's forest of edges of cost at most $\lambda$,
+the path between its endpoints in the tree contains an edge of cost
+greater than $\lambda$. Exchanging these edges would lower the cost.
+Consequently, after contraction, the edges of a minimum tree at each
+level form a spanning tree in each connected component of the level
+graph. Conversely, any such choice of local trees is obtained by
+Kruskal's algorithm by processing the chosen edges first within each
+cost level. Thus the minimum trees are precisely the unions of these
+local trees.
+
+For each connected component of each level graph, orient the nonloop
+edges and take its vertex-edge incidence matrix with one row deleted.
+Use zero columns for loops, including edges made into loops by
+contraction, and multiply each edge column by $\sqrt{a_e}$. Assemble
+the resulting matrices on disjoint row and column blocks into a
+matrix $B$ indexed by the original edges. A component on $v$ vertices
+contributes $v-1$ rows. At each level the sum of these row counts is
+the decrease in the number of components across that level, so $B$
+has $r$ rows.
+
+In a square selection of $r$ columns, a nonzero determinant requires
+each block to receive exactly as many columns as it has rows, since
+otherwise some block has too few columns to span its rows. Within
+such a block, a cycle gives linearly dependent columns, and an
+acyclic selection of $v-1$ edges on $v$ vertices is a spanning tree.
+For a tree the unweighted reduced incidence determinant is $\pm1$,
+by successive expansion along the row of a leaf other than the vertex
+whose row was deleted. Thus $\det(B_{:,U})^2$ is $\prod_{e\in U}a_e$
+when $U$ is a minimum tree and is zero for every other $r$-edge set.
+In particular $B$ has full row rank. This construction preserves
+parallel edges as separate columns.
+
+Set
+\[
+Q=(BB^{\mathsf T})^{-1/2}B,\qquad
+K=B^{\mathsf T}(BB^{\mathsf T})^{-1}B=Q^{\mathsf T}Q,
+\]
+with the empty row space giving $K=0$ when $r=0$.
+Since $QQ^{\mathsf T}=I_r$, the matrix $K$ is a real symmetric
+projection of rank $r$. Row normalization scales all squared maximal
+minors by the same factor, and Cauchy--Binet gives
+$\sum_{|U|=r}\det(Q_{:,U})^2=1$. Hence the squared maximal minors of
+$Q$ are the probabilities of the corresponding $r$-edge sets.
+For edge variables $z=(z_e)_{e\in E}$, Cauchy--Binet and Sylvester's
+identity now give
+\[
+\mathbb E\prod_{e\in T}z_e
+=\det\!\bigl(Q\operatorname{diag}(z)Q^{\mathsf T}\bigr)
+=\det\!\bigl(I+\operatorname{diag}(z-1)K\bigr).
+\]
+With $z_e=1+x_e$, the coefficient of $\prod_{e\in S}x_e$ on the
+left is $\Pr(S\subseteq T)$. By row multilinearity the same
+coefficient on the right is $\det K_{SS}$.
+
+For a mixed query let $F=I\cup J$, let $P_J$ be the diagonal matrix
+on $F$ with entries one on $J$ and zero on $I$, and put
+$M=K_{FF}-P_J$. Set $z_j=0$ on $J$ and $z_e=1+x_e$ on $R$,
+and extract the coefficient of $\prod_{i\in I}z_i$.
+On the determinant side this selects the row of $K$ on each index
+in $I$. On each index in $J$ the row is the corresponding identity
+row minus the row of $K$, so factoring out $-1$ there gives, with
+$X=\operatorname{diag}(x_e:e\in R)$,
+\[
+\mathbb E\!\left[\mathbf 1_{A_{I,J}}
+                  \prod_{e\in T\cap R}(1+x_e)\right]
+=(-1)^{|J|}
+\det\begin{pmatrix}
+M & K_{FR}\\
+XK_{RF} & I_R+XK_{RR}
+\end{pmatrix}.
+\]
+At $X=0$ this yields the signed mixed-event determinant
+\[
+\Pr(A_{I,J})=(-1)^{|J|}\det M.
+\]
+Elimination with the full queried block $M$ is legitimate exactly
+when $M$ is nonsingular, equivalently when $\Pr(A_{I,J})>0$.
+The empty queried block is invertible on the zero-dimensional space
+and requires no elimination. For a positive-probability event,
+taking the Schur complement and dividing by its probability gives
+\[
+\mathbb E\!\left[\prod_{e\in T\cap R}(1+x_e)\,\middle|\,A_{I,J}\right]
+=\det(I_R+XK^{I,J}),\qquad
+K^{I,J}=K_{RR}-K_{RF}M^{-1}K_{FR}.
+\]
+Comparing coefficients gives
+$\Pr(S\subseteq T\mid A_{I,J})=\det K^{I,J}_{SS}$ for every
+$S\subseteq R$.
+
+The conditional kernel is real symmetric because $K$ and $M$ are.
+On $A_{I,J}$ exactly $r-|I|$ tree edges lie in $R$. Setting all
+$x_e=t$ therefore gives
+\[
+\det(I_R+tK^{I,J})=(1+t)^{r-|I|}.
+\]
+By the spectral theorem every nonzero eigenvalue contributes a linear
+factor $1+t\mu$ to the left-hand side. The degree gives exactly
+$r-|I|$ nonzero eigenvalues, and comparison of roots gives $\mu=1$
+for each of them. Thus $K^{I,J}$ is an orthogonal projection of rank
+$r-|I|$. When $R$ is empty, positivity forces $r=|I|$, and the
+empty kernel has rank zero.
+\end{proof}

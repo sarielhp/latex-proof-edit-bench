@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is the product formula P_q=q^d(1-q)^h. The submission justifies it properly: D and K are disjoint, so the cell's appearance depends on d+h independent events about distinct elements, and elements outside D∪K do not matter. Setting q=p and q=p/2 gives the exact ratio 2^d ρ^h with ρ=(1-p)/(1-p/2). The submission notes that P_{p/2}>0, so the ratio is defined. It also explains both exponent directions: the base 2 is greater than 1, so d≤b gives 2^d≤2^b, and 0<1-p<1-p/2 gives 0<ρ<1, so h≥k gives ρ^h≤ρ^k. It then multiplies back using positivity. Empty D or K causes no problem because the formula then gives a factor of 1. Both enumerations of samples and the binomial-sum machinery are gone, which carries out the brief fully. Notation is introduced where it is used, the inferences run in order, and the proof is ready to paste."
+}

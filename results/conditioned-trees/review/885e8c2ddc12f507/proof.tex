@@ -1,0 +1,80 @@
+\begin{proof}
+At each distinct cost \(c\), contract the components of the graph on \(V\)
+formed by all edges of cost strictly less than \(c\), and retain the edges
+of cost \(c\) with their original identities. In each connected component
+of this level graph, choose an orientation and delete one vertex row from
+the incidence matrix. Multiply column \(e\) by \(\sqrt{a_e}\), using a zero
+column for every loop, including those created by contraction. Assemble
+the resulting matrices as disjoint blocks of a matrix \(B\) indexed by
+\(E\) in its columns. A component with \(k\) vertices contributes \(k-1\)
+rows, exactly the decrease in the number of components when its edges
+are added. Summing over levels gives \(|V|-1=r\) rows.
+
+By Kruskal's theorem, the minimum spanning trees are precisely the unions
+of one spanning tree from each block. Indeed, at each level Kruskal
+extends the cheaper forest by a spanning tree in each level component,
+and any prescribed local trees can be obtained by processing their edges
+first among the ties. For \(|F|=r\), write \(B_F\) for the columns indexed
+by \(F\). If \(F\) takes the wrong number of columns from any block, some
+block has fewer columns than rows, so \(\det B_F=0\). With the correct
+counts, a local selection that is not a tree contains a cycle and has
+dependent columns. This includes a loop or a pair of parallel edges
+forming a cycle. On a local tree the unweighted reduced incidence
+determinant is \(\pm1\), by successively expanding at a leaf other than
+the deleted vertex. Thus \((\det B_F)^2=\prod_{e\in F}a_e\) on minimum
+trees and is zero otherwise. In particular \(B\) has full row rank.
+
+Set \(Q=(BB^{\mathsf T})^{-1/2}B\) and \(K=Q^{\mathsf T}Q\), with the
+empty-row convention when \(r=0\). Since \(QQ^{\mathsf T}=\mathrm{Id}_r\),
+\(K\) is the orthogonal projection onto the row space of \(B\) and has
+rank \(r\). For \(Z=\operatorname{diag}(z_e:e\in E)\), Cauchy--Binet
+applied to \(BZB^{\mathsf T}\) and to \(BB^{\mathsf T}\) gives
+\[
+ \mathbb E\prod_{e\in T}z_e
+ =\frac{\det(BZB^{\mathsf T})}{\det(BB^{\mathsf T})}
+ =\det\!\bigl(\mathrm{Id}_r+Q(Z-\mathrm{Id})Q^{\mathsf T}\bigr)
+ =\det\!\bigl(\mathrm{Id}+(Z-\mathrm{Id})K\bigr),
+\]
+where the last equality is Sylvester's identity.
+
+Put \(U=I\cup J\), and let \(D\) be diagonal on \(U\), with entries one
+on \(J\) and zero on \(I\). Set \(z_J=0\) and \(z_R=1\) in the generating
+polynomial and take the coefficient of \(\prod_{i\in I}z_i\). On the left
+this gives \(\Pr(A_{I,J})\). On the right, multilinearity selects the row
+of \(K\) at each \(i\in I\), the row of \(\mathrm{Id}-K\) at each
+\(j\in J\), and the identity row at each \(e\in R\). Expanding along the
+identity rows and extracting a minus sign from each row in \(J\) gives
+\[
+ M=K_{UU}-D,\qquad \Pr(A_{I,J})=(-1)^{|J|}\det M.
+\]
+Taking \(I=S\) and \(J=\varnothing\) proves the containment formula.
+
+The block \(M\) is invertible exactly when \(\Pr(A_{I,J})>0\). Under
+this condition define, by one block elimination,
+\[
+ H=K^{I,J}=K_{RR}-K_{RU}M^{-1}K_{UR}.
+\]
+For any \(S\subseteq R\), the mixed-event formula with \(I\cup S\) in
+place of \(I\), ordered with \(U\) first, gives by the Schur complement
+\[
+ \Pr(A_{I\cup S,J})
+ =(-1)^{|J|}\det
+ \begin{pmatrix} M&K_{US}\\ K_{SU}&K_{SS}\end{pmatrix}
+ =\Pr(A_{I,J})\det H_{SS}.
+\]
+Division gives every conditional inclusion probability.
+
+Finally, \(H\) is real symmetric. Expanding its determinant in principal
+minors and using the conditional inclusion formula yields
+\[
+ \det(\mathrm{Id}_R+tH)
+ =\sum_{S\subseteq R}t^{|S|}\det H_{SS}
+ =\mathbb E\!\left[(1+t)^{|T\cap R|}\mid A_{I,J}\right]
+ =(1+t)^{r-|I|}.
+\]
+The last equality holds because each tree in the event has exactly
+\(r-|I|\) edges in \(R\). By the spectral theorem, every nonzero
+eigenvalue of \(H\) is therefore one, with total multiplicity \(r-|I|\).
+Thus \(H\) is an orthogonal projection of the stated rank, also when
+\(R=\varnothing\), in which case positivity forces \(r=|I|\).
+\end{proof}

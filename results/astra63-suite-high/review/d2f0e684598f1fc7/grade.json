@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The weighted triangle inequality recovers the original cuts. A single edge-weight identity proves closure under union and intersection, and integrating the threshold sandwich simultaneously gives both real extremizers. The proof needs no cross-level ordering."
+}

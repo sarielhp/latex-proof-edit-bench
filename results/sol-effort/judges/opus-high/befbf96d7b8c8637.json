@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is correct. Before thinning, the proof fixes one witness (the first in a fixed order) whenever the p-sample A contains any witness. Given A, that witness survives with probability 2^{-|D|} ≥ 2^{-b}. This compares the event 'contains at least one witness', not a sum over witnesses, so a cell with many descriptions is charged only once. The proof states this explicitly. Edge cases work without division: an empty family gives probability zero, and an empty witness survives with probability 1. Because K_c is disjoint from the witnesses, independence gives the exact factor (1-p)^h versus (1-p/2)^h. Combining it with a_{p/2} ≥ 2^{-b} a_p is a one-line substitution the proof leaves implicit, which is acceptable. The proof correctly argues that the ratio is below one when h ≥ k. It uses nonnegative weights both to sum and to extend the right-hand sum to all of C, then applies linearity. The subset tables are gone, and both sources of loss remain (the 2^b from thinning and the conflict ratio). The proof can be pasted as is."
+}

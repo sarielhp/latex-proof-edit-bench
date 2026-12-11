@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 1,
+  "reason": "The same feasible intervals yield both the prefix traversal and a two-candidate implementation. At the greater of the two individual minima the editor tests feasibility; if it fails, first contact gives the crossing value. The equality branch would read better with one sentence explaining why the denominator is nonzero: equal projection centers give a shared clipped minimizer, making the first test pass."
+}

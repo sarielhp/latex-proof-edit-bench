@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The prefix-edge exchange applies to an arbitrary minimum tree and local tie ordering realizes every allowed choice. The same generating determinant supplies the inclusion law, signed pivot and conditional kernel, and its scalar specialization proves both idempotence and rank without additional casework."
+}

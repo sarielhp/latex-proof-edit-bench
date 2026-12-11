@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive inference is correct. The proof thins a p-sample S into a p/2-sample T. When S contains a witness, it picks one witness D before thinning, using a fixed order. Given S, D survives in T with probability 2^{-|D|} >= 2^{-b}. So Pr(T contains a witness) >= 2^{-b} Pr(S contains a witness). Because only one witness per S is charged, many witnesses do not inflate the bound. Empty witnesses (2^0 = 1) and empty witness families (both sides 0) work without any division. Witnesses lie outside K_c, so avoiding K_c is independent of containing a witness. This gives the exact factor ((1-p)/(1-p/2))^h. The ratio is below one and h >= k, so replacing h by k keeps the inequality in the right direction. The proof then sums with the weights and extends the right-hand sum to all configurations. Those last steps rely on w_c >= 0, which the hypotheses give but the proof never names; this is a negligible omission. Structurally, the subset tables are gone, and both sources of loss (the 2^{-b} survival factor and the conflict ratio) are kept. The proof is concise and ready to paste."
+}

@@ -1,0 +1,253 @@
+\begin{proof}
+\emph{Notation.} Fix a linear order on $E$. If a matrix $N$ has columns
+indexed by $E$ and $X\subseteq E$, then $N_X$ is the submatrix made of
+the columns in $X$. For $X,Y\subseteq E$, $K_{XY}$ has rows $X$ and
+columns $Y$. Changing the order of the columns changes a maximal minor
+only by a sign. Every time we do this, the sign is either squared or
+applied to rows and columns together, so no identity below depends on
+the order. For $J\subseteq U\subseteq E$ let $\Delta_J$ be the diagonal
+$U\times U$ matrix with $(\Delta_J)_{ee}=1$ for $e\in J$ and
+$(\Delta_J)_{ee}=0$ for $e\in U\setminus J$. Edges keep their identities
+under every contraction below. Loops and parallel edges are never
+merged or discarded.
+
+\emph{Step 1: minimum trees, level by level.}
+Let $c_1<\dots<c_m$ be the distinct costs and $E_k=\{e:w_e=c_k\}$. Edges
+of equal cost form a single level. Let $G_{\le k}=(V,E_1\cup\dots\cup E_k)$,
+so $G_{\le 0}$ has no edges. Let $\kappa_k$ be its number of components
+and $\rho_k=|V|-\kappa_k$. A forest $F\subseteq E_1\cup\dots\cup E_k$
+has $|F|\le\rho_k$, with equality exactly when $F$ has the same
+components as $G_{\le k}$. We then call $F$ a \emph{spanning forest} of
+$G_{\le k}$. Because $G$ is connected, $\rho_m=r$. Take a spanning tree
+$T$ and put $s_k=|T\cap(E_1\cup\dots\cup E_k)|\le\rho_k$, with $s_0=0$
+and $s_m=r$. Summation by parts gives
+\[
+ w(T)=\sum_{k=1}^m c_k(s_k-s_{k-1})
+ =c_m r-\sum_{k=1}^{m-1}(c_{k+1}-c_k)\,s_k
+ \;\ge\; c_m r-\sum_{k=1}^{m-1}(c_{k+1}-c_k)\,\rho_k .
+\]
+By Kruskal's theorem, the tree built by Kruskal's algorithm (with any
+tie-breaking) has $s_k=\rho_k$ for every $k$. This holds because after
+all edges of cost at most $c_k$ have been processed, the algorithm's
+forest spans every component of $G_{\le k}$. So the bound is attained.
+Since $c_{k+1}-c_k>0$, a spanning tree $T$ is of minimum cost if and
+only if $s_k=\rho_k$ for all $k$. Let $\mathcal T$ be the set of minimum
+trees.
+
+Let $H_k$ be the multigraph whose vertices are the components of
+$G_{\le k-1}$ and whose edge set is $E_k$. Each $e\in E_k$ joins the
+components that contain its ends, and it is a loop when they coincide.
+Original loops are therefore loops of $H_k$. $H_k$ has $\kappa_{k-1}$
+vertices, and its components correspond to those of $G_{\le k}$. Its
+rank is therefore $r_k:=\kappa_{k-1}-\kappa_k=\rho_k-\rho_{k-1}$, and
+$\sum_k r_k=r$.
+
+We use a standard fact about contracting a forest. Suppose
+$F_0\subseteq E_1\cup\dots\cup E_{k-1}$ is a spanning forest of
+$G_{\le k-1}$. Then for $F\subseteq E_k$, the set $F_0\cup F$ is
+acyclic exactly when $F$ is acyclic in $H_k$.
+
+Claim: an $r$-set $S\subseteq E$ lies in $\mathcal T$ iff, for every
+$k$, $S\cap E_k$ is a spanning forest of $H_k$, that is, acyclic in
+$H_k$ with $r_k$ edges.
+\begin{itemize}
+\item If $S\in\mathcal T$, then $S\cap(E_1\cup\dots\cup E_k)$ is a
+spanning forest of $G_{\le k}$ for every $k$. By the contraction fact,
+$S\cap E_k$ is acyclic in $H_k$, and it has $\rho_k-\rho_{k-1}=r_k$
+edges.
+\item Conversely, use induction on $k$. Then
+$S\cap(E_1\cup\dots\cup E_k)$ is acyclic with
+$\rho_{k-1}+r_k=\rho_k$ edges, so $s_k=\rho_k$ for all $k$, and
+$S\in\mathcal T$.
+\end{itemize}
+
+\emph{Step 2: the matrix $K$.}
+In each component of $H_k$ fix a root vertex, and orient every non-loop
+edge of $E_k$. Let $B_k$ be the matrix with rows indexed by the $r_k$
+non-root vertices of $H_k$ and columns indexed by $E_k$. The column of
+an edge directed from $x$ to $y$ with $x\ne y$ has $+1$ in row $y$ and
+$-1$ in row $x$, whenever these rows exist. The column of a loop is
+zero.
+
+Standard fact: if $F\subseteq E_k$ and $|F|=r_k$, then
+$\det(B_k)_F=\pm1$ when $F$ is a spanning forest of $H_k$, and
+$\det(B_k)_F=0$ otherwise.
+\begin{itemize}
+\item If $F$ contains a cycle (a loop, two parallel edges, or a longer
+cycle), then a signed sum of the columns of that cycle vanishes.
+\item If $F$ is acyclic with $r_k$ edges, then each tree of $F$ is the
+vertex set of a component of $H_k$ and contains exactly one root.
+Expanding along the row of a non-root leaf, which has a single nonzero
+entry $\pm1$, proves the claim by induction.
+\end{itemize}
+
+Let $M$ be the $r\times E$ matrix whose rows are the disjoint union of
+the row sets of the $B_k$. For $e\in E_k$ put
+$M_{\cdot,e}=\sqrt{a_e}\,(B_k)_{\cdot,e}$ on the rows of level $k$, and
+$0$ on all other rows. Take an $r$-set $S$.
+\begin{itemize}
+\item If $|S\cap E_k|>r_k$ for some $k$, those columns lie in an
+$r_k$-dimensional coordinate subspace, so $\det M_S=0$.
+\item Otherwise $|S\cap E_k|=r_k$ for all $k$. Then $M_S$ is block
+diagonal, and $\det M_S=\pm\prod_k\det(B_k)_{S\cap E_k}
+\prod_{e\in S}\sqrt{a_e}$.
+\end{itemize}
+By the claim of Step 1,
+\[
+ (\det M_S)^2=[S\in\mathcal T]\prod_{e\in S}a_e
+ \qquad(|S|=r).
+\]
+By Cauchy--Binet, $\det(MM^{\mathsf T})=\sum_{T\in\mathcal T}
+\prod_{e\in T}a_e=:Z>0$. So $MM^{\mathsf T}$ is positive definite, and
+we put
+\[
+ K:=M^{\mathsf T}(MM^{\mathsf T})^{-1}M,\qquad
+ Q:=(MM^{\mathsf T})^{-1/2}M .
+\]
+Then $QQ^{\mathsf T}=\mathrm{Id}_r$ and $K=Q^{\mathsf T}Q$. Hence
+$K^{\mathsf T}=K$ and $K^2=Q^{\mathsf T}(QQ^{\mathsf T})Q=K$. So $K$ is
+the orthogonal projection onto $L:=Q^{\mathsf T}\mathbb R^r$, the row
+space of $M$. Since $Q^{\mathsf T}$ is injective, $K$ has rank
+$\dim L=r=\operatorname{tr}K$. Moreover, for every $r$-set $S$,
+\[
+ (\det Q_S)^2=\frac{(\det M_S)^2}{Z}=\Pr(T=S). \tag{P}
+\]
+$K$ depends only on $G$, $w$ and $a$, so it can be precomputed. A loop
+$e$ gives a zero column, so $K_{eE}=0$. Parallel edges keep separate
+columns, and these columns are proportional.
+
+\emph{Step 3: mixed events.} In Steps 3 and 4 we use only (P), the
+identity $QQ^{\mathsf T}=\mathrm{Id}_r$, and the fact that $|T|=r$.
+Let $I,J$ be disjoint, $U=I\cup J$ and $R=E\setminus U$. We prove the
+signed mixed-event formula
+\[
+ \Pr(A_{I,J})=\det\begin{pmatrix}K_{II}&K_{IJ}\\-K_{JI}&\mathrm{Id}_J-K_{JJ}
+ \end{pmatrix}=(-1)^{|J|}\det\bigl(K_{UU}-\Delta_J\bigr). \tag{1}
+\]
+Negating the $J$-rows gives the second equality. Since $|T|=r$, (P)
+gives
+$\Pr(A_{I,J})=\sum_{T'}(\det Q_{I\cup T'})^2$, where $T'$ ranges over
+the subsets of $R$ with $|T'|=r-|I|$.
+
+\emph{Case 1: the columns of $Q_I$ are dependent.* This includes the
+case $|I|>r$. Then every term of the sum vanishes. Take $v\neq0$ with
+$Q_Iv=0$. Then $K_{EI}v=Q^{\mathsf T}Q_Iv=0$, so $(v,0)\in\mathbb R^U$
+lies in the kernel of the matrix in (1). Both sides of (1) are $0$.
+
+\emph{Case 2: $Q_I$ has independent columns,* that is,
+$\det K_{II}=\det(Q_I^{\mathsf T}Q_I)>0$. Let $W=[W_1\,W_2]$ be an
+orthogonal $r\times r$ matrix such that the columns of $W_1$ span
+$\operatorname{col}Q_I$, and the $r-|I|$ columns of $W_2$ span its
+orthogonal complement. Then
+$\Pi:=W_2W_2^{\mathsf T}=\mathrm{Id}_r-Q_IK_{II}^{-1}Q_I^{\mathsf T}$.
+
+The columns of $(\mathrm{Id}_r-\Pi)Q_{T'}$ lie in $\operatorname{col}Q_I$,
+so $\det[Q_I\,|\,Q_{T'}]=\det[Q_I\,|\,\Pi Q_{T'}]$. Using
+$W_2^{\mathsf T}Q_I=0$, $W_1^{\mathsf T}\Pi=0$ and
+$W_2^{\mathsf T}\Pi=W_2^{\mathsf T}$, we get
+\[
+ W^{\mathsf T}[Q_I\,|\,\Pi Q_{T'}]=
+ \begin{pmatrix}W_1^{\mathsf T}Q_I&0\\0&Y_{T'}\end{pmatrix},
+ \qquad Y:=W_2^{\mathsf T}Q_R .
+\]
+Also $(\det W_1^{\mathsf T}Q_I)^2=\det(Q_I^{\mathsf T}W_1W_1^{\mathsf T}Q_I)
+=\det K_{II}$. Summing over $T'$ and applying Cauchy--Binet to the
+$(r-|I|)\times R$ matrix $Y$ gives
+\[
+ \Pr(A_{I,J})=\det K_{II}\cdot\det(YY^{\mathsf T}). \tag{2}
+\]
+Now $Q_RQ_R^{\mathsf T}=\mathrm{Id}_r-Q_IQ_I^{\mathsf T}-Q_JQ_J^{\mathsf T}$,
+and $W_2^{\mathsf T}Q_I=0$. So
+$YY^{\mathsf T}=\mathrm{Id}_{r-|I|}-(W_2^{\mathsf T}Q_J)(Q_J^{\mathsf T}W_2)$.
+By Sylvester's identity,
+\[
+ \det(YY^{\mathsf T})=\det(\mathrm{Id}_J-Q_J^{\mathsf T}\Pi Q_J)
+ =\det\bigl(\mathrm{Id}_J-K_{JJ}+K_{JI}K_{II}^{-1}K_{IJ}\bigr).
+\]
+The last matrix is the Schur complement of $K_{II}$ in the matrix of
+(1), and this proves (1). Empty blocks are allowed throughout: when
+$r=|I|$ the matrix $Y$ has no rows and $\det(YY^{\mathsf T})=1$.
+
+Taking $J=\varnothing$ in (1) gives $\Pr(S\subseteq T)=\det K_{SS}$ for
+every $S\subseteq E$. This is the lemma. For $|S|>r$ both sides are $0$,
+and for $S=\varnothing$ both sides are $1$.
+
+\emph{Step 4: the conditional kernel.}
+Put $N:=K_{UU}-\Delta_J$.
+
+\emph{When elimination is legitimate.* By (1), $N$ is invertible exactly
+when $\Pr(A_{I,J})>0$. In that case, for $I'\subseteq I$ and
+$J'\subseteq J$, the principal submatrix of $N$ on $I'\cup J'$ is
+$K_{U'U'}-\Delta_{J'}$, and by (1) its determinant is
+$\pm\Pr(A_{I',J'})$. Its absolute value is at least $\Pr(A_{I,J})>0$.
+So eliminating the edges of $U$ one pivot at a time, in any order,
+never meets a zero pivot. If $\Pr(A_{I,J})=0$, then $N$ is singular and
+the block elimination is not defined. When $\Pr(A_{I,J})>0$ we define
+\[
+ K^{I,J}:=K_{RR}-K_{RU}N^{-1}K_{UR}
+ =K_{RR}-K_{RU}\bigl(K_{UU}-\Delta_J\bigr)^{-1}K_{UR}.
+\]
+This uses only entries of $K$.
+
+\emph{Query identity.* Let $S\subseteq R$. Then
+$\{S\subseteq T\}\cap A_{I,J}=A_{I\cup S,J}$, and on $U\cup S$ we have
+$\Delta_J=\operatorname{diag}(\Delta_J,0)$. Apply (1) with $U$ listed
+before $S$, then take the Schur complement of the invertible block $N$:
+\[
+ \Pr(A_{I\cup S,J})=(-1)^{|J|}\det\begin{pmatrix}N&K_{US}\\K_{SU}&K_{SS}
+ \end{pmatrix}=(-1)^{|J|}\det N\cdot\det K^{I,J}_{SS}.
+\]
+Therefore
+\[
+ \Pr(S\subseteq T\mid A_{I,J})=\det K^{I,J}_{SS}
+ \qquad\text{for all } S\subseteq R. \tag{3}
+\]
+
+\emph{Projection.* Let $L_0=\{x\in L:x_I=0\}$ and
+$L'=\{x_R:x\in L_0\}\subseteq\mathbb R^R$. Recall that $Kx=x$ for
+$x\in L$. The matrix $K^{I,J}$ is symmetric.
+\begin{enumerate}
+\item[(a)] \emph{The image of $K^{I,J}$ lies in $L'$.* Take
+$z\in\mathbb R^R$, put $u=-N^{-1}K_{UR}z$, and let $v=(u,z)\in\mathbb R^E$.
+Then $(Kv)_U=K_{UU}u+K_{UR}z=K_{UU}u-Nu=\Delta_Ju$. So $x:=Kv\in L$
+has $x_I=0$, which means $x\in L_0$. Also
+$x_R=K_{RU}u+K_{RR}z=K^{I,J}z$.
+\item[(b)] \emph{$K^{I,J}$ is the identity on $L'$.* Let $y=x_R$ with
+$x\in L_0$, and put $u=x_U$. Then $Kx=x$ gives
+$K_{UU}u+K_{UR}y=u=\Delta_Ju$, because $u_I=0$. So $Nu=-K_{UR}y$, that
+is, $u=-N^{-1}K_{UR}y$. Hence $K^{I,J}y=K_{RR}y+K_{RU}u=(Kx)_R=y$.
+\end{enumerate}
+By (a) and (b), $(K^{I,J})^2=K^{I,J}$. So $K^{I,J}$ is the orthogonal
+projection of $\mathbb R^R$ onto $L'$.
+
+\emph{Rank.* Since $\Pr(I\subseteq T)\ge\Pr(A_{I,J})>0$, the lemma
+gives $\det K_{II}>0$, so $Q_I^{\mathsf T}$ is onto $\mathbb R^I$.
+Therefore $L_0=Q^{\mathsf T}\ker Q_I^{\mathsf T}$ has dimension
+$r-|I|$. Restricting to $R$ is injective on $L_0$: if $x\in L_0$ and
+$x_R=0$, then (b) with $y=0$ gives $Nx_U=0$, so $x=0$. Hence
+$\operatorname{rank}K^{I,J}=\dim L'=r-|I|$.
+
+\emph{Empty $R$.* If $R=\varnothing$, then $K^{I,J}$ is the empty
+matrix, the projection of $\mathbb R^0$, of rank $0$. This is
+consistent: on $A_{I,J}$ we have $T\subseteq E\setminus J=I$, so
+$|I|=r$. In this case (3) says only that the empty set has conditional
+probability $1$.
+
+\emph{Iterating updates.* Write $r'=r-|I|$ and
+$K^{I,J}=Q'^{\mathsf T}Q'$, where the rows of $Q'$ form an orthonormal
+basis of $L'$. On $A_{I,J}$ we have $T\cap U=I$, so $|T\cap R|=r'$.
+Then (3) gives $\Pr(T\cap R=S\mid A_{I,J})=\det K^{I,J}_{SS}
+=(\det Q'_S)^2$ for every $r'$-set $S\subseteq R$. So (P) holds for
+$T\cap R$ under the conditional law, and Steps 3 and 4 apply again with
+$K^{I,J}$ in place of $K$. Further queries and updates therefore need
+neither the graph nor an expansion over subsets of $J$.
+
+All identities above are indexed by original edges, and they remain
+valid with ties, loops and parallel edges:
+\begin{itemize}
+\item a loop $e$ has $K_{eE}=0$, so $\Pr(e\in T)=0$, and $e\in I$ makes
+$\Pr(A_{I,J})=0$;
+\item two parallel edges have proportional columns, so any set $S$
+containing both has $\det K_{SS}=0$.
+\end{itemize}
+\end{proof}

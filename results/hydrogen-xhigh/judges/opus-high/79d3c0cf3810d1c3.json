@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive step is the exact layer-cake identity J(x)=Σ_j∫_{c_{j-1}}^{c_j}H_j(U_t(x))dt, with U_t(x)={v: x_v>t}. It holds for any real x, using the observation that for t in slab j, t<b_v exactly when b_v≥c_j. This gives the lower bound for arbitrary real vectors. For attainment, the submission writes b=Σd_j1_{B_j} and applies the weighted triangle inequality. This bounds J(Σd_j1_{S_j}) for any levelwise minimizers, including crossing cuts with unequal slab widths, so the algorithm's actual output is validated without altering its cuts. For extremality, a case check on each edge proves submodularity of every H_j, with the vertex terms modular. Finiteness then puts the intersection and the union of all minimizers into M_j. For any real optimum y, every slab integral of the excess cost must vanish. Because U_s(y) is constant on a short interval to the right of each t, every threshold set U_t(y) is a minimizer, not merely almost every one. Integrating S_j^-⊆U_t(y)⊆S_j^+ then bounds y between x^- and x^+. No gaps. The proof removes the tables and the uncrossing procedure and uses the threshold-integral idea throughout. Notation is introduced where it is used, and the proof can be pasted as is."
+}

@@ -1,0 +1,48 @@
+\begin{proof}
+At each distinct cost, contract the components formed by all strictly cheaper edges and retain the edges of the current cost with their original identities. In each connected component of this level graph, orient the edges, form the incidence matrix with zero columns for loops, and delete one vertex row. Multiply the column of each edge \(e\) by \(\sqrt{a_e}\). Let \(B\) be the direct sum of these matrices over all levels and components, with columns indexed by \(E\). A component on \(h\) contracted vertices contributes \(h-1\) rows, exactly the decrease in the number of components when it is joined. Summing over levels gives \(r\) rows.
+
+The minimum trees are precisely the unions of one spanning tree from each level component. Indeed, in a minimum tree the edges up to any cost must span every component formed by all edges up to that cost. Otherwise an edge of at most that cost joining two distinct tree components at the cutoff could replace a strictly more expensive edge on its tree path. Thus, after contraction of the cheaper components, the tree edges at each level form a spanning tree in each level component. Conversely, any such choices are realized by Kruskal's algorithm by processing the chosen edges first within each tie.
+
+For \(|F|=r\), write \(B_F\) for the columns indexed by \(F\). A nonzero determinant requires exactly as many selected columns as rows in every block. Within such a block a cycle gives dependent columns, and an acyclic selection of \(h-1\) edges is a spanning tree. Its unweighted reduced incidence determinant is \(\pm1\), by successively expanding at a leaf other than the deleted vertex. Hence \(\det(B_F)^2=\prod_{e\in F}a_e\) for minimum trees and is zero otherwise. This also proves that \(B\) has full row rank. The argument includes singleton components, zero loop columns, and distinct columns indexed by parallel edge identities.
+
+Set
+\[
+ Q=(BB^{\mathsf T})^{-1/2}B,\qquad
+ K=Q^{\mathsf T}Q=B^{\mathsf T}(BB^{\mathsf T})^{-1}B .
+\]
+Since \(QQ^{\mathsf T}=\mathrm{Id}_r\), \(K\) is an orthogonal projection of rank \(r\). For indeterminates \(z_e\), let \(D_z=\operatorname{diag}(z_e:e\in E)\). Cauchy--Binet applied to \(B(\mathrm{Id}+D_z)B^{\mathsf T}\) and to \(BB^{\mathsf T}\), followed by Sylvester's identity, gives
+\[
+ \mathbb E\prod_{e\in T}(1+z_e)
+ =\frac{\det\!\bigl(B(\mathrm{Id}+D_z)B^{\mathsf T}\bigr)}
+        {\det(BB^{\mathsf T})}
+ =\det(\mathrm{Id}_r+QD_zQ^{\mathsf T})
+ =\det(\mathrm{Id}+D_zK).
+\]
+By row multilinearity, the coefficient of \(\prod_{e\in S}z_e\) on the right is \(\det K_{SS}\). On the left it is \(\Pr(S\subseteq T)\).
+
+Order \(U=I\cup J\) with \(I\) first, and let \(P_J\) be the diagonal matrix on \(U\) with ones on \(J\) and zeros elsewhere. Set \(z_e=-1\) on \(J\) and \(z_e=0\) on \(R\), then extract the coefficient of \(\prod_{e\in I}z_e\). On the left this gives \(\Pr(A_{I,J})\). On the right the identity rows on \(R\) reduce the determinant to \(U\). Coefficient extraction selects the rows of \(K_{UU}\) on \(I\), while the rows on \(J\) are those of \(\mathrm{Id}_U-K_{UU}\). Factoring out their signs gives
+\[
+ M=K_{UU}-P_J,\qquad
+ \Pr(A_{I,J})=(-1)^{|J|}\det M .
+\]
+Thus elimination with pivot \(M\) is legitimate exactly when \(A_{I,J}\) has positive probability, with the empty pivot allowed. Under this condition define
+\[
+ K^{I,J}=K_{RR}-K_{RU}M^{-1}K_{UR}.
+\]
+For any \(S\subseteq R\), apply the mixed-event formula with \(I\cup S\) forced present. Ordering the indices as \(U,S\) and taking the Schur complement gives
+\[
+ \Pr(S\subseteq T\mid A_{I,J})
+ =\frac{\det\begin{pmatrix}M&K_{US}\\K_{SU}&K_{SS}\end{pmatrix}}
+        {\det M}
+ =\det (K^{I,J})_{SS}.
+\]
+One block elimination therefore supplies the kernel for every such query.
+
+Finally, expanding by principal minors and using \(|T\cap R|=r-|I|\) on \(A_{I,J}\) yields
+\[
+ \det(\mathrm{Id}_R+tK^{I,J})
+ =\mathbb E\bigl[(1+t)^{|T\cap R|}\mid A_{I,J}\bigr]
+ =(1+t)^{r-|I|}.
+\]
+The matrix \(K^{I,J}\) is real symmetric. In the product of \(1+t\lambda\) over its eigenvalues, each nonzero eigenvalue must therefore equal one, and the degree counts exactly \(r-|I|\) such eigenvalues. Hence \(K^{I,J}\) is an orthogonal projection of that rank, including rank zero when \(R\) is empty.
+\end{proof}

@@ -1,0 +1,57 @@
+\begin{proof}
+Let \(U\) denote the right-hand side of the claimed formula. In any
+traversal, the segment parameters matched to successive chain vertices
+are nondecreasing. Thus the cost is at least \(M_{ij}\) for every
+\(i\le j\), and the prescribed endpoint matches give the lower bounds
+\(h_0(0)\) and \(h_n(1)\). Hence \(E\ge U\).
+
+For each \(i\), let \(S_i=\{t\in[0,1]:h_i(t)\le U\}\). The minimum
+defining each \(M_{ij}\) is attained by compactness. In particular,
+\(M_{ii}\le U\) makes \(S_i\) nonempty, and convexity and continuity
+give \(S_i=[\ell_i,r_i]\). For \(i\le j\), a minimizing pair for
+\(M_{ij}\) gives \(s\in S_i\) and \(t\in S_j\) with \(s\le t\), so
+\(\ell_i\le r_j\). Assign vertex \(j\) the parameter
+\[
+ p_j=\max_{0\le i\le j}\ell_i.
+\]
+These parameters are nondecreasing and satisfy
+\(\ell_j\le p_j\le r_j\). Since \(0\in S_0\), we have \(p_0=0\).
+Set \(p_n=1\), which preserves the order and belongs to \(S_n\).
+On each edge, traverse the chain linearly and interpolate linearly
+between the assigned segment parameters. The difference vector then
+interpolates between its endpoint values, so convexity of the squared
+norm bounds the cost on the entire edge by \(U\). This proves \(E=U\).
+
+To evaluate \(M_{ij}\), write \(d=B-A\). If \(d=0\), both functions
+are constant and \(M_{ij}=\max\{h_i(0),h_j(0)\}\). Otherwise, for
+\(k\in\{i,j\}\) the minimizer of \(h_k\) on \([0,1]\) is
+\[
+ a_k=\min\!\left\{1,\max\!\left\{0,
+       \frac{\langle z_k-A,d\rangle}{\|d\|^2}\right\}\right\}.
+\]
+If \(a_i\le a_j\), the two individual minima are attained in order,
+giving \(M_{ij}=\max\{h_i(a_i),h_j(a_j)\}\).
+
+Suppose \(a_i>a_j\). From any feasible pair \((s,t)\), interpolate
+linearly toward \((a_i,a_j)\). The two coordinates meet before their
+order reverses, and by convexity neither squared distance at the
+meeting point exceeds its starting value. It therefore suffices to
+minimize \(H(x)=\max\{h_i(x),h_j(x)\}\) on the diagonal. Start with
+\(C=\{0,1,a_i,a_j\}\). The difference
+\[
+ h_i(x)-h_j(x)
+ =\|z_i-A\|^2-\|z_j-A\|^2-2x\langle z_i-z_j,d\rangle
+\]
+is affine. If \(\langle z_i-z_j,d\rangle\ne0\), add its root
+\[
+ x_*=\frac{\|z_i-A\|^2-\|z_j-A\|^2}
+            {2\langle z_i-z_j,d\rangle}
+\]
+to \(C\) whenever \(x_*\in[0,1]\). This root, when present, divides
+the segment into intervals on each of which \(H\) equals one quadratic
+\(h_k\). A constant difference, including an identically zero
+difference, gives one such interval spanning the segment. On each
+interval the minimum occurs at an endpoint or at \(a_k\) if it lies
+in the interval. Thus \(M_{ij}=\min_{x\in C}H(x)\), with at most five
+explicit evaluations.
+\end{proof}

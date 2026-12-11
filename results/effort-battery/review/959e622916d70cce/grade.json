@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The proof gives one setwise boundary test for ordinary sides and filaments. Comparing the old and new profiles only on intervals of constant net change and querying the closed peak yields the exact length. The shift-relative bins and global operation count cover the full complexity claim."
+}

@@ -1,0 +1,13 @@
+{
+  "text": "\\begin{proof}\nFix \\(c\\) with \\(h=|K_c|\\ge k\\), and let \\(H_c(S)\\) be the event that \\(S\\) contains a witness for \\(c\\). Draw a \\(p\\)-sample \\(S\\), then retain each element of \\(S\\) independently with probability \\(1/2\\) to obtain a \\(p/2\\)-sample \\(T\\). On \\(H_c(S)\\), select the first witness \\(D\\subseteq S\\) in a fixed ordering of \\(\\mathcal D_c\\). Conditional on \\(S\\), this witness survives in \\(T\\) with probability \\(2^{-|D|}\\ge 2^{-b}\\). Selecting just one witness for each such \\(S\\) gives\n\\[\n\\Pr(H_c(T))\\ge 2^{-b}\\Pr(H_c(S)),\n\\]\nregardless of how many witnesses \\(S\\) contains.\n\nAt either sampling rate, witness containment is independent of avoiding \\(K_c\\), since every witness lies outside \\(K_c\\). Hence\n\\[\n\\Pr(c\\text{ is visible in }S)\n\\le 2^b\\left(\\frac{1-p}{1-p/2}\\right)^h\n       \\Pr(c\\text{ is visible in }T).\n\\]\nThe ratio is less than one, so replacing \\(h\\) by \\(k\\) preserves the upper bound. Multiplying by \\(w_c\\), summing over \\(c\\) with \\(|K_c|\\ge k\\), and extending the right-hand sum to all \\(c\\) gives the claim by linearity of expectation.\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "codex",
+      "gpt-6.2-astra",
+      "low"
+    ],
+    "started_utc": "2026-12-11 18:20:56 UTC",
+    "executable": "codex",
+    "runner_seconds": 10.92
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "text": "\\begin{proof}\nDiagonalize $A_0$ and draw a box around equal diagonal entries. A\nfirst worksheet lists unit vectors in the box for $\\lambda$. For\neach direction, record its linear Rayleigh correction. Extremizing\nthese entries gives the eigenvalues of the compression of $A_1$.\nFor a simple extremizer solve the complementary equations for the\nfirst displacement of the eigenvector, substitute in the Rayleigh\nquotient, and continue with the next coefficient. The resulting\nfractions have denominators equal to differences of eigenvalues at\nthe preceding stage. With repeated entries, first rotate inside the\nbox to diagonalize the next worksheet, then repeat the substitution\nfor each column. If a new tie appears, open a smaller worksheet.\nContinuing through degree three gives one record per original\ncolumn. Breaking leftover ties by the order of the original columns\ncompletes the list.\n\\end{proof}\n",
+  "metadata": {
+    "requested": [
+      "control",
+      "draft"
+    ],
+    "started_utc": "2026-12-11 18:01:04 UTC",
+    "runner_seconds": 0.0
+  }
+}

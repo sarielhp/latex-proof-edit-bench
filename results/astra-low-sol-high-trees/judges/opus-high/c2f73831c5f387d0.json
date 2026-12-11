@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The algebra is correct and complete. Cauchy–Binet plus Sylvester's identity give E∏(1+x_e)=det(Id+XK), and coefficient extraction gives det K_SS. Setting x_j=-1 on J, extracting the coefficient on I and factoring -1 from the J rows gives the block matrix with M=K_DD-diag(0_I,Id_J), so p=(-1)^{|J|}det M. Elimination is legitimate exactly when p>0. The Schur complement has the correct minus sign, so the parallel-edge test gives 1. H is symmetric, and det(Id+tH)=(1+t)^{r-|I|} forces its nonzero eigenvalues to equal 1 and gives rank r-|I|. Loops created by contraction, parallel edge identities, activities, row rank and the empty R case are all handled. The first gap is in the combinatorial characterization. 'Kruskal's theorem' and the 'Indeed' sentence show only that Kruskal outputs have the level-wise form and that every choice of local trees is realizable. They do not show the converse: that an arbitrary minimum tree spans every component of each cost prefix, for example by the exchange argument with a strictly dearer cycle edge. Without that converse, the stated support of the tree law is unjustified. This is a local gap that needs one explicit inference. Structurally, one generating polynomial replaces both tables and the post-update enumeration. The proof is ready to paste."
+}

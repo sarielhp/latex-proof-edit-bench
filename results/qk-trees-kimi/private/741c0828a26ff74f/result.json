@@ -1,0 +1,12 @@
+{
+  "requested": [
+    "opencode",
+    "opencode-go/kimi-k3.1-pro",
+    "high"
+  ],
+  "started_utc": "2026-12-11 20:23:25 UTC",
+  "executable": "opencode",
+  "runner_seconds": 133.94,
+  "gate": "ok",
+  "length_ratio": 1.9503311258278146
+}

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The prefix maxima give a monotone traversal. In the reversed case clipping the two parameters to the projection interval and then coalescing them gives a three-candidate computation. Endpoint candidates also handle a missing crossing."
+}

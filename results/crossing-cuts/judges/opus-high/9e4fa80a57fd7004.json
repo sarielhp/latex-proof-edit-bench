@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Every required claim is proved. The decisive step is the threshold identity J(y)=Σ_j∫H_j(Y_t)dt, which holds because {b≥t}=B_j on each slab. It gives the lower bound for every real vector. A weighted triangle inequality then shows that any independently chosen, possibly crossing, minimizers S_j yield a vector with energy at most Σd_jh_j, even when the slab widths differ. The cuts are never sorted or replaced, so the algorithm's output is unchanged. Submodularity within each level, together with finiteness, shows that the least and greatest minimizers I_j and U_j exist. If y is optimal, equality in the integral bound forces almost every threshold set Y_t to minimize H_j, so I_j⊆Y_t⊆U_j. Integrating then gives coordinatewise extremality among all real minimizers. The tables and the uncrossing procedure are gone, replaced by the threshold integral throughout. Two points are left implicit: x lies in [0,L]^V, which follows because the d_j sum to L, and the cut function's submodularity is asserted without proof. Both are acceptable at this level."
+}

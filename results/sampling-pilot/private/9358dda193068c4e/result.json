@@ -1,0 +1,11 @@
+{
+  "requested": [
+    "agy",
+    "gemini-4-neon-high"
+  ],
+  "started_utc": "2026-12-11 16:53:35 UTC",
+  "executable": "agy",
+  "runner_seconds": 140.23,
+  "gate": "ok",
+  "length_ratio": 1.445736434108527
+}

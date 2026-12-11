@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The interval maxima construct the traversal and the ordered-pair costs are correct. The case split first gives a diagonal point that may be outside the displayed bracket. Clamping it to the bracket only improves both quadratics by the preceding projection formula, and saying so would clarify the inference."
+}

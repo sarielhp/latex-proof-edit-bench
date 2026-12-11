@@ -1,0 +1,45 @@
+\begin{proof}
+Write \(p_i=p(\{i\})\) and \(p_{ij}=p(\{i,j\})\). The report gives
+\(K_{ii}=p_i\) and \(K_{ij}^2=p_ip_j-p_{ij}\), so it determines the support graph \(G\) and every entry magnitude. On the cycle space of \(G\), the product of the edge signs defines a character: under symmetric difference, signs on common edges cancel. We recover this character directly.
+
+Let \(C\) be a chordless cycle of length \(m\ge 3\), with vertex set \(U\). In the permutation expansion of \(\det K_{UU}\), every nonzero term consists of fixed points and edge transpositions, except for the two orientations of \(C\). Indeed, a permutation cycle of length at least three must trace a simple cycle in \(G[U]\), whose only simple cycle is \(C\). Thus
+\[
+ p(U)=
+ \sum_{M}(-1)^{|M|}
+    \prod_{ij\in M}K_{ij}^{2}
+    \prod_{i\in U\setminus V(M)}K_{ii}
+ +2(-1)^{m-1}\prod_{ij\in C}K_{ij},
+\]
+where \(M\) ranges over the matchings of \(C\). The sum is known, and every edge of \(C\) has nonzero magnitude, so \(p(U)\) determines the sign product on \(C\). In particular, the report gives all triangle products.
+
+Chordless cycles span the cycle space: simple cycles span it, and a chord splits a simple cycle into two shorter cycles whose symmetric difference is the original cycle. Extend a basis of the triangle span, chosen from the triangles, to a cycle-space basis using chordless cycles. This choice depends only on \(G\). Probing the vertex set of each added cycle takes \(b-d\) probes and determines the character on the whole basis.
+
+Choose a spanning tree in each component. Conjugating \(K\) by a diagonal sign matrix preserves every principal minor and can make every tree edge positive, by choosing vertex signs successively from each root. In this normalization the sign of each non-tree edge is the character value on its fundamental cycle, since all other edges of that cycle are positive. This reconstructs a representative of \(K\), including its known zero entries and the diagonals of isolated vertices. Its principal minors give all inclusion probabilities, which determine the labeled law by inclusion-exclusion.
+
+To see when triples can fail, first write \(r=\sum_i p_i=\operatorname{rank}K\). If \(r\le 3\), then for each \(r\)-set \(A\) we have \(\Pr(T=A)=p(A)\), since \(|T|=r\) almost surely. If \(n-r\le 3\), then for each \((n-r)\)-set \(B\),
+\[
+ \Pr(T^c=B)=\Pr(T\cap B=\varnothing)
+           =\sum_{S\subseteq B}(-1)^{|S|}p(S).
+\]
+Thus the report suffices whenever \(n\le 7\).
+
+On the fixed labels \(1,\ldots,8\), let
+\[
+ H=\begin{pmatrix}
+ 1&1&1&1\\
+ 1&1&-1&-1\\
+ 1&-1&1&-1\\
+ 1&-1&-1&1
+ \end{pmatrix},
+ \qquad
+ K(Q)=\frac12\begin{pmatrix}I_4&Q\\ Q^{\mathsf T}&I_4\end{pmatrix}.
+\]
+Take \(Q=H/2\) and \(Q'=HP/2\), where \(P\) interchanges coordinates \(2\) and \(3\). Both matrices are orthogonal since \(HH^{\mathsf T}=4I_4\), so block multiplication shows that \(K(Q)\) and \(K(Q')\) are rational symmetric projections. They have identical diagonals and entry magnitudes, and their common support graph is bipartite. Hence their minors through order three agree, since a sign-dependent term at order three requires a triangle.
+
+For the same set \(U=\{1,2,5,6\}\) in both projections, block elimination gives
+\[
+ \det K(Q)_{UU}=2^{-4}\det(I_2-AA^{\mathsf T}),
+ \qquad A=Q_{\{1,2\},\{1,2\}}.
+\]
+For \(Q\), both rows of \(A\) are \((1/2,1/2)\), so the determinant is zero. For \(Q'\), the rows are \((1/2,1/2)\) and \((1/2,-1/2)\), giving \(p(U)=1/64\). These projections therefore give a regression fixture on the smallest possible number of labels.
+\end{proof}

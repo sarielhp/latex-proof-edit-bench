@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "An explicit induced-cycle formula turns the budget into one probe per added basis element. The complement identity proves minimality and the labeled Schur complement gives the claimed two probabilities."
+}

@@ -1,0 +1,1 @@
+Give a short direct proof that avoids enumerating the possible samples. Explain why the exponent bounds have the indicated directions.

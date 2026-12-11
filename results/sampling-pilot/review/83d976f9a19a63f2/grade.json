@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "Selecting the first witness conditional on the full first sample proves the displayed bound on witness occurrence, and independence supplies the exact conflict factor. Replace the sentence saying the surviving witness makes the cell visible by saying it certifies witness occurrence: visibility also requires conflict avoidance. The proof already supplies that separate factor."
+}

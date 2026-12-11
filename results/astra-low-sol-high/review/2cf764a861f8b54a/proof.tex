@@ -1,0 +1,58 @@
+\begin{proof}
+Every traversal matches the successive vertices to nondecreasing segment
+parameters, starting at \(0\) and ending at \(1\). Thus its squared cost
+is at least \(h_0(0)\), \(h_n(1)\), and every \(M_{ij}\).
+
+Let \(u\) be the maximum of these lower bounds. For each \(i\), the set
+\(S_i=\{t\in[0,1]:h_i(t)\le u\}\) is a closed interval by convexity
+and is nonempty because \(M_{ii}\le u\). Write \(S_i=[\ell_i,r_i]\).
+For \(i\le j\), the minimum defining \(M_{ij}\) is attained on the
+compact parameter triangle, so some \(s\in S_i\) and \(t\in S_j\)
+satisfy \(s\le t\). Hence \(\ell_i\le r_j\). Assign vertex \(j\) the
+parameter
+\[
+ p_j=\max_{0\le i\le j}\ell_i \quad (0\le j<n),
+ \qquad p_n=1.
+\]
+These parameters are nondecreasing, and \(\ell_j\le p_j\le r_j\) for
+\(j<n\). The endpoint bounds give \(p_0=0\) and \(1\in S_n\).
+On each edge, interpolate linearly between the assigned parameters
+while traversing the edge linearly. The difference vector then
+interpolates between the two endpoint difference vectors, so convexity
+of the squared norm bounds the squared distance by \(u\) throughout.
+This proves the formula for \(E\).
+
+To evaluate \(M_{ij}\), put \(d=B-A\). If \(d=0\), both functions are
+constant and \(M_{ij}=\max\{h_i(0),h_j(0)\}\). Otherwise, for
+\(k\in\{i,j\}\) let
+\[
+ a_k=\min\!\left\{1,\max\!\left\{0,
+       \frac{(z_k-A)\cdot d}{\|d\|^2}\right\}\right\}.
+\]
+This is the minimizer of \(h_k\) on \([0,1]\). If \(a_i\le a_j\),
+the two minima are attained in order, giving
+\(M_{ij}=\max\{h_i(a_i),h_j(a_j)\}\).
+
+Suppose \(a_j<a_i\). Given any feasible \(s\le t\), put
+\(x=\min\{a_i,\max\{a_j,s\}\}\). If \(s<a_j\), moving \(s\) to
+\(a_j\) decreases \(h_i\), and \(a_j\) minimizes \(h_j\). If
+\(s\ge a_j\), then \(x=\min\{s,a_i\}\) gives \(h_i(x)\le h_i(s)\),
+and \(a_j\le x\le t\) gives \(h_j(x)\le h_j(t)\). Thus the diagonal
+pair \((x,x)\) costs no more than \((s,t)\), and
+\[
+ M_{ij}=\min_{a_j\le x\le a_i}\max\{h_i(x),h_j(x)\}.
+\]
+On this interval \(h_i\) is nonincreasing and \(h_j\) is nondecreasing.
+Their difference is affine, since their quadratic terms agree. Start
+with \(C=\{a_j,a_i\}\). If \(2(z_i-z_j)\cdot d\ne0\), also include
+\[
+ x_*=\frac{h_i(0)-h_j(0)}{2(z_i-z_j)\cdot d}
+\]
+in \(C\) whenever \(a_j\le x_*\le a_i\). This is the unique crossing
+when it lies in the interval. Between consecutive candidates the
+maximum agrees with one monotone function, so its minimum occurs at
+an endpoint. The same conclusion holds when the difference is
+constant, including an identical tie. Consequently
+\(M_{ij}=\min_{x\in C}\max\{h_i(x),h_j(x)\}\), which requires at most
+three candidate evaluations.
+\end{proof}

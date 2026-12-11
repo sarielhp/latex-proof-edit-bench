@@ -1,0 +1,13 @@
+\begin{proof}
+For each configuration $c$, let $A_c$ be the event that the sample avoids $K_c$ and contains a witness from $\mathcal D_c$.
+Then $\mathbb E Z_p(k)=\sum_c w_c\,\mathbb P_p(A_c\land |K_c|\ge k)$.
+If $|K_c|\ge k$ then $\mathbb P_p(A_c)\le (1-p)^{|K_c|}\mathbb P_p(\text{witness}\mid\text{avoid})$.
+Condition on avoidance; the non‑conflicting elements are sampled independently with probability $p$.
+The event “contains a witness” is monotone and has a witness of size at most $b$.
+By the standard coupling (retain each $p$‑sample element with probability $1/2$ to obtain a $p/2$‑sample),
+$\mathbb P_p(\text{witness}\mid\text{avoid})\le 2^b\,\mathbb P_{p/2}(\text{witness}\mid\text{avoid})$.
+Hence
+$\mathbb P_p(A_c)\le 2^b\bigl(\frac{1-p}{1-p/2}\bigr)^{|K_c|}\mathbb P_{p/2}(A_c)$.
+Since the ratio $\frac{1-p}{1-p/2}\le1$, for $|K_c|\ge k$ we replace the exponent by $k$.
+Summing over $c$ and using $\mathbb E Z_{p/2}(0)=\sum_c w_c\,\mathbb P_{p/2}(A_c)$ gives the claimed bound.
+\end{proof}

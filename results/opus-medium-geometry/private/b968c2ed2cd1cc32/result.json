@@ -1,0 +1,16 @@
+{
+  "requested": [
+    "claude",
+    "opus",
+    "medium"
+  ],
+  "started_utc": "2026-12-11 19:18:00 UTC",
+  "executable": "claude",
+  "reported_models": [
+    "claude-opus-5-5"
+  ],
+  "runner_seconds": 64.46,
+  "gate": "ok",
+  "length_ratio": 2.51171875,
+  "repair": "Close the two printed braces in the clamped projection formula with LaTeX delimiter escapes."
+}

@@ -1,0 +1,95 @@
+\begin{proof}
+At each distinct cost $c$, contract the components of the graph on
+$V$ formed by all edges of cost strictly less than $c$, and retain
+the edges of cost $c$ on the contracted vertices. Keep each edge's
+original index, including those of loops and parallel edges.
+In each connected component $H$ of this level graph, orient the
+edges arbitrarily, delete one row of the incidence matrix, and
+multiply each column $e$ by $\sqrt{a_e}$. Loops have zero columns.
+Let $B$ be the block diagonal sum of these matrices over all levels
+and components.
+
+By Kruskal's theorem, the minimum spanning trees are precisely the
+unions of independently chosen spanning trees of the components $H$.
+Indeed, after each level the forest must span every component of the
+graph of edges processed so far, and any prescribed local trees can
+be obtained by processing their edges first within each tie.
+The number of rows contributed at each level is the decrease in the
+number of components at that level, so $B$ has $r$ rows.
+In each block, a selection of $|V(H)|-1$ columns has determinant
+zero if it contains a cycle, by column dependence, and otherwise
+forms a tree whose unweighted reduced incidence determinant is
+$\pm1$, by successive expansion at leaves other than the deleted
+vertex. Thus $B$ has full row rank, and for $|F|=r$,
+\[
+ \det(B_{:,F})^2=
+ \begin{cases}
+   \displaystyle\prod_{e\in F}a_e,& F\text{ is a minimum spanning tree},\\
+   0,&\text{otherwise}.
+ \end{cases}
+\]
+Indeed, a selection with the wrong number of columns in any block
+has deficient rank.
+
+Set
+\[
+ Q=(BB^{\mathsf T})^{-1/2}B,\qquad
+ K=Q^{\mathsf T}Q=B^{\mathsf T}(BB^{\mathsf T})^{-1}B.
+\]
+Since $QQ^{\mathsf T}=\mathrm{Id}_r$, $K$ is a symmetric projection
+of rank $r$. Row normalization multiplies all squared maximal minors
+by the same factor, and Cauchy--Binet gives their sum as
+$\det(QQ^{\mathsf T})=1$. Hence $\Pr(T=F)=\det(Q_{:,F})^2$ for
+$|F|=r$. For $Z=\operatorname{diag}(z_e:e\in E)$, Cauchy--Binet
+and Sylvester's identity now give
+\[
+ \mathbb E\prod_{e\in T}(1+z_e)
+ =\det\bigl(Q(\mathrm{Id}_E+Z)Q^{\mathsf T}\bigr)
+ =\det(\mathrm{Id}_E+ZK).
+\]
+Comparing coefficients of $\prod_{e\in S}z_e$ by row multilinearity
+gives $\Pr(S\subseteq T)=\det K_{SS}$.
+
+Write $D=I\cup J$ and let $P_J$ be the diagonal matrix on $D$ with
+ones on $J$ and zeros elsewhere. Put $M=K_{DD}-P_J$.
+In the generating identity, set $z_e=-1$ on $J$ and take the
+coefficient of $\prod_{e\in I}z_e$, leaving the variables on $R$
+free. This selects rows of $K$ on $I$ and rows of
+$\mathrm{Id}_E-K$ on $J$. Factoring $-1$ from each row on $J$
+and ordering both axes by $D,R$ yields
+\[
+ \mathbb E\left[\mathbf 1_{A_{I,J}}
+             \prod_{e\in T\cap R}(1+z_e)\right]
+ =(-1)^{|J|}
+ \det\begin{pmatrix}
+ M & K_{DR}\\
+ Z_RK_{RD} & \mathrm{Id}_R+Z_RK_{RR}
+ \end{pmatrix},
+ \qquad Z_R=Z_{RR}.
+\]
+Setting $Z_R=0$ gives
+\[
+ \Pr(A_{I,J})=(-1)^{|J|}\det M.
+\]
+Thus elimination of the block $M$ is legitimate exactly when the
+event has positive probability. In that case, taking its Schur
+complement and dividing by the event probability gives
+\[
+ \mathbb E\left[\prod_{e\in T\cap R}(1+z_e)\,\middle|\,A_{I,J}\right]
+ =\det(\mathrm{Id}_R+Z_RK^{I,J}),\qquad
+ K^{I,J}=K_{RR}-K_{RD}M^{-1}K_{DR}.
+\]
+Coefficient comparison gives all conditional inclusion probabilities
+as the corresponding principal minors of $K^{I,J}$.
+
+Finally, $K^{I,J}$ is real symmetric. Setting $Z_R=t\mathrm{Id}_R$
+in the last identity gives
+\[
+ \det(\mathrm{Id}_R+tK^{I,J})=(1+t)^{r-|I|},
+\]
+since exactly $r-|I|$ edges of the conditioned tree lie in $R$.
+By the spectral theorem, each nonzero eigenvalue contributes a
+linear factor $1+t\lambda$, so all nonzero eigenvalues equal one
+and their number is $r-|I|$. Thus $K^{I,J}$ is an orthogonal
+projection of the asserted rank, also when $R$ is empty.
+\end{proof}

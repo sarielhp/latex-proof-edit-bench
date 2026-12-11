@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "The prefix construction is correct and projection onto the reversed interval gives a valid common parameter. The formula and endpoint tests handle unequal heights exactly. The edit develops an expanded common-value expression, proves three branches, gives a second equivalent clamping rule, then restates the tie cases. This leaves considerable redundant machinery in a proof intended to be direct."
+}

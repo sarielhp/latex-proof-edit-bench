@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 0,
+  "clarity": 1,
+  "reason": "The submission is the original proof copied word for word. Its math is correct: factoring each enumerated sum gives P_q = q^d(1-q)^h, and the ratio 2^d((1-p)/(1-p/2))^h is right. Empty D or K is handled implicitly. The first gap is in the last step. The proof says that raising d to b and lowering h to k 'cannot decrease' the ratio but never says why. The reason is that 2 > 1 and that 0 < (1-p)/(1-p/2) < 1 for 0 < p < 1. The brief explicitly asks for this explanation, so it is a local gap that needs one stated inference. The brief also asks for a direct product argument from disjointness and independence with no enumeration of samples. The submission keeps both enumerations and both binomial expansions, so it makes none of the required structural change. It is readable, but it is long-winded and uses the undefined word 'row' for the listed samples. 'Cancelling these factors' is vague, and the direction step needs a local edit."
+}

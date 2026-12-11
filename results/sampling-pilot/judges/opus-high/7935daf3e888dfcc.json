@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is the coupling inequality Pr(Y∈L) ≥ Pr(X∈L, D_X⊆Y) = Σ_{A∈L} Pr(X=A)·2^{-|D_A|} ≥ 2^{-b} Pr(X∈L). The submission picks one witness per sample before thinning, so it compares the event of having at least one witness. It does not sum probabilities over witnesses, so a cell with many witnesses is charged only once, as the brief asks. Since Y is a correct p/2-thinning of X, the inequality holds. Empty witnesses give a factor of 2^0=1, and an empty family makes both sides zero, so nothing divides by zero. The conflict set is disjoint from N, which gives the exact factor (1-p)^h/(1-p/2)^h. The ratio is at most 1, which justifies replacing h by k when h≥k. Summing with the weights and enlarging the right-hand sum both rely on nonnegative weights. The submission uses this only implicitly, but correctly. The subset tables are gone and replaced by a short thinning argument. The two sources of loss are kept: 2^{-b} from the witness and the ratio from the conflicts. Notation is introduced where it is first used, and the proof is ready to paste."
+}

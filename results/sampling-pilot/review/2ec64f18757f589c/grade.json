@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Thinning the nonconflicting sample and conditioning on its first witness gives the survival bound in one paragraph. Independence supplies the exact conflict ratio, and the final sum uses nonnegativity. Ready to paste."
+}

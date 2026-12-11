@@ -1,0 +1,1 @@
+OpenCode output limit exhausted on three calls. Each call returned zero answer tokens across three 32,000-token reasoning segments.

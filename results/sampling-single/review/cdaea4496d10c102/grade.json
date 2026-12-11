@@ -1,0 +1,6 @@
+{
+  "math": 2,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "Omitting every conflict has probability (1-q)^h. The expression 1-q^h only rules out including all conflicts, so it includes forbidden samples."
+}

@@ -1,0 +1,163 @@
+\begin{proof}
+Let $\mathcal{T}$ be the set of minimum-cost spanning trees of $G$.
+If $r=0$, then $|V|=1$, every edge in $E$ is a loop, $T=\varnothing$ almost surely, and we set $K:=0_{E\times E}$ (taking $Q$ to be the empty $0\times |E|$ matrix).
+
+Assume now that $r>0$, so $E\neq\varnothing$.
+Let $c_1<\dots<c_m$ be the distinct edge costs, and set $E_k:=\{e\in E : w_e=c_k\}$, $E_{<k}:=\bigcup_{j<k}E_j$, and $E_{\le k}:=\bigcup_{j\le k}E_j$.
+Let $\kappa_k$ be the number of connected components of $(V,E_{\le k})$, with $\kappa_0:=|V|$ and $\kappa_m=1$ because $G$ is connected.
+For any spanning tree $F$ of $G$, put $F_k:=F\cap E_k$ and $F_{\le k}:=F\cap E_{\le k}$.
+Since $(V,F_{\le k})$ is an acyclic subgraph of $(V,E_{\le k})$, it has $|V|-|F_{\le k}|\ge \kappa_k$ components, so $|F_{\le k}|\le |V|-\kappa_k$ for $1\le k\le m$, with equality at $k=m$.
+By summation by parts,
+\[
+\sum_{e\in F} w_e
+= c_m|F_{\le m}| - \sum_{k=1}^{m-1}(c_{k+1}-c_k)|F_{\le k}|
+\ge c_m(|V|-1) - \sum_{k=1}^{m-1}(c_{k+1}-c_k)(|V|-\kappa_k),
+\]
+with equality if and only if $|F_{\le k}|=|V|-\kappa_k$ for all $k=1,\dots,m$, since $c_{k+1}-c_k>0$.
+By Kruskal's theorem, greedy selection in nondecreasing cost order produces a minimum-cost spanning tree $F^*$ whose prefixes $F^*_{\le k}$ are maximal acyclic subgraphs of $(V,E_{\le k})$, attaining $|F^*_{\le k}|=|V|-\kappa_k$ for every $k$.
+Hence $F\in\mathcal{T}$ if and only if $F$ is acyclic in $G$ and $|F_{\le k}|=|V|-\kappa_k$ for all $k=1,\dots,m$.
+
+For each $k\in\{1,\dots,m\}$, let $H_k$ be the multigraph obtained from $(V,E_{\le k})$ by contracting each connected component of $(V,E_{<k})$ to a single vertex and keeping only the edges in $E_k$ with their original edge identities; edges of $E_k$ whose endpoints lie in the same component of $(V,E_{<k})$ (including loops of $G$) become loops of $H_k$, while parallel edges retain distinct identities.
+Then $H_k$ has vertex set $V_k$ of size $\kappa_{k-1}$ and $\kappa_k$ connected components, so its spanning forests have size $r_k:=\kappa_{k-1}-\kappa_k$, and $\sum_{k=1}^m r_k=\kappa_0-\kappa_m=r$.
+By induction on $k$, $F\subseteq E$ is acyclic in $G$ with $|F_{\le k}|=|V|-\kappa_k$ for all $k$ if and only if $F_k$ is a spanning forest of $H_k$ for every $k$: whenever $(V,F_{<k})$ has the same connected components as $(V,E_{<k})$, the graph $(V,F_{\le k})$ is acyclic if and only if $F_k$ is acyclic in $H_k$, and then $|F_{\le k}|=|V|-\kappa_k$ holds if and only if $|F_k|=r_k$ (equivalently, $F_k$ is a spanning forest of $H_k$), in which case $(V,F_{\le k})$ has the same connected components as $(V,E_{\le k})$.
+
+For each $k$, orient the non-loop edges of $H_k$ arbitrarily and form the $r_k\times |E_k|$ reduced incidence matrix $\widetilde{B}_k$ with columns indexed by $E_k$: loop columns are zero, each non-loop edge has $-1$ at its tail and $+1$ at its head, and one root vertex row is deleted from each connected component of $H_k$.
+Let $B_k$ be obtained from $\widetilde{B}_k$ by scaling column $e$ by $\sqrt{a_e}$ for every $e\in E_k$, and let $M:=\operatorname{diag}(B_1,\dots,B_m)$ be the resulting $r\times |E|$ block-diagonal matrix indexed on columns by $E=\bigsqcup_{k=1}^m E_k$ (levels with $r_k=0$ contribute no rows and $|E_k|$ zero columns).
+For any matrix $A$ with columns indexed by $E$ and any $F\subseteq E$, write $A_{\cdot,F}$ for the submatrix with columns $F$.
+Take $F\subseteq E$ with $|F|=r$ and set $F_k:=F\cap E_k$.
+If $|F_k|\neq r_k$ for some $k$, then some level $j$ satisfies $|F_j|<r_j$, so the $r_j$ rows of block $j$ in $M_{\cdot,F}$ have at most $|F_j|$ nonzero columns and are linearly dependent, giving $\det M_{\cdot,F}=0$.
+If $|F_k|=r_k$ for every $k$, then
+\[
+\det M_{\cdot,F}
+= \prod_{k=1}^m \det(B_k)_{\cdot,F_k}
+= \Bigl(\prod_{e\in F}\sqrt{a_e}\Bigr)\prod_{k=1}^m \det(\widetilde{B}_k)_{\cdot,F_k}.
+\]
+Because the components of $(V_k,F_k)$ refine the $\kappa_k$ components of $H_k$, an acyclic choice of $F_k$ with $|F_k|=\kappa_{k-1}-\kappa_k$ must span every component of $H_k$.
+Hence, if $F_k$ is not a spanning forest of $H_k$, then $(V_k,F_k)$ contains either a loop in $H_k$ (a zero column) or a simple cycle of length at least $2$ (including parallel edges, whose signed edge traversal gives a nonzero vector in $\ker(\widetilde{B}_k)_{\cdot,F_k}$), so $\det(\widetilde{B}_k)_{\cdot,F_k}=0$.
+If $F_k$ is a spanning forest of $H_k$, ordering the non-root vertices of each tree component by decreasing distance from its deleted root and pairing each vertex with its parent edge permutes $(\widetilde{B}_k)_{\cdot,F_k}$ to a lower-triangular matrix with diagonal entries $\pm 1$, so $\det(\widetilde{B}_k)_{\cdot,F_k}=\pm 1$.
+Therefore $(\det M_{\cdot,F})^2=\prod_{e\in F}a_e$ if $F\in\mathcal{T}$ and $0$ otherwise.
+
+Since $G$ is connected, $\mathcal{T}\neq\varnothing$, and $a_e>0$ for all $e$, Cauchy--Binet yields
+\[
+\det(MM^{\mathsf T})
+= \sum_{\substack{F\subseteq E\\ |F|=r}} (\det M_{\cdot,F})^2
+= \sum_{F\in\mathcal{T}}\prod_{e\in F} a_e =: Z > 0.
+\]
+Thus the symmetric positive semidefinite matrix $MM^{\mathsf T}$ is positive definite, and we define
+\[
+K := M^{\mathsf T}(MM^{\mathsf T})^{-1}M, \qquad Q := (MM^{\mathsf T})^{-1/2}M,
+\]
+where $(MM^{\mathsf T})^{-1/2}$ is the symmetric positive definite inverse square root of $MM^{\mathsf T}$.
+Then $QQ^{\mathsf T}=I_r$ and $K=Q^{\mathsf T}Q$, so $K$ is real symmetric and $K^2=Q^{\mathsf T}(QQ^{\mathsf T})Q=K$; hence $K$ is an orthogonal projection, its eigenvalues lie in $\{0,1\}$, and $\operatorname{rank}(K)=\operatorname{tr}(K)=\operatorname{tr}(QQ^{\mathsf T})=r$.
+Moreover, for every $F\subseteq E$ of size $r$,
+\[
+(\det Q_{\cdot,F})^2
+= \det\bigl((MM^{\mathsf T})^{-1}\bigr)(\det M_{\cdot,F})^2
+= Z^{-1}(\det M_{\cdot,F})^2
+= \Pr(T=F).
+\]
+These same properties of $K$ and $Q$ also hold when $r=0$, where $K=0_{E\times E}$ and $F=\varnothing$.
+
+Now let $I,J\subseteq E$ be disjoint, $U:=I\cup J$, and $R:=E\setminus U$.
+For $t\in\mathbb R$, let $D(t)$ be the diagonal matrix indexed by $E$ with entries $t$ on $I$, $0$ on $J$, and $1$ on $R$, and write $D(t)=I_E+\Delta(t)$, so $\Delta(t)$ vanishes outside $U$ and has $U\times U$ restriction $\Delta_U(t)=\operatorname{diag}\bigl((t-1)I_I,-I_J\bigr)$.
+Applying Cauchy--Binet to $\bigl(QD(t)\bigr)Q^{\mathsf T}$ gives
+\[
+\det\bigl(QD(t)Q^{\mathsf T}\bigr)
+= \sum_{\substack{F\subseteq E\\ |F|=r}}\Bigl(\prod_{e\in F} D(t)_{ee}\Bigr)(\det Q_{\cdot,F})^2
+= \sum_{\substack{F\subseteq E,\, |F|=r\\ F\cap J=\varnothing}} t^{|F\cap I|}\Pr(T=F).
+\]
+On the other hand, using $QQ^{\mathsf T}=I_r$ and Sylvester's determinant identity,
+\[
+\det\bigl(QD(t)Q^{\mathsf T}\bigr)
+= \det\bigl(I_r + Q_{\cdot,U}\Delta_U(t)Q_{\cdot,U}^{\mathsf T}\bigr)
+= \det\bigl(I_U + \Delta_U(t)K_{UU}\bigr),
+\]
+which remains valid when $r=0$ or $U=\varnothing$ (both sides equal $1$).
+Equating the two expressions and dividing by $t^{|I|}$ for $t>0$ (scaling the $|I|$ rows indexed by $I$ by $t^{-1}$) yields
+\[
+\sum_{\substack{F\subseteq E,\, |F|=r\\ F\cap J=\varnothing}} t^{|F\cap I|-|I|}\Pr(T=F)
+= \det\begin{pmatrix}
+K_{II} + t^{-1}(I_I - K_{II}) & K_{IJ} - t^{-1}K_{IJ} \\
+-K_{JI} & I_J - K_{JJ}
+\end{pmatrix}.
+\]
+Because $|F\cap I|\le |I|$ with equality if and only if $I\subseteq F$, letting $t\to\infty$ gives the signed mixed-event determinant of order $|I|+|J|$,
+\[
+\Pr(A_{I,J})
+= \det\begin{pmatrix} K_{II} & K_{IJ} \\ -K_{JI} & I_J - K_{JJ} \end{pmatrix}
+= (-1)^{|J|}\det C_{I,J},
+\]
+where $P_J$ is the diagonal indicator matrix of $J$ on $E$ and
+\[
+C_{I,J} := (K-P_J)_{UU} = \begin{pmatrix} K_{II} & K_{IJ} \\ K_{JI} & K_{JJ}-I_J \end{pmatrix}
+\]
+is obtained by negating the $|J|$ rows indexed by $J$.
+Setting $I=S$ and $J=\varnothing$ gives $\Pr(S\subseteq T)=\det K_{SS}$ for all $S\subseteq E$, establishing Lemma~\ref{lem:tree-queries}.
+
+Block elimination on the queried block $U$ pivots on $C_{I,J}$ and is therefore legitimate if and only if $C_{I,J}$ is nonsingular; by $\Pr(A_{I,J})=(-1)^{|J|}\det C_{I,J}$, this holds if and only if $\Pr(A_{I,J})>0$ (equivalently, some minimum-cost spanning tree lies in $A_{I,J}$).
+In fact, $\ker C_{I,J}=\ker K_{II}\oplus\ker(I_J-K_{JJ})$: if $C_{I,J}\binom{x}{y}=0$ with $x\in\mathbb R^I$ and $y\in\mathbb R^J$, then
+\[
+0
+= x^{\mathsf T}(K_{II}x+K_{IJ}y) - y^{\mathsf T}\bigl(K_{JI}x+(K_{JJ}-I_J)y\bigr)
+= x^{\mathsf T}K_{II}x + y^{\mathsf T}(I_J-K_{JJ})y,
+\]
+and since $K$ and $I_E-K$ are orthogonal projections (hence positive semidefinite), both terms vanish, giving $x\in\ker K_{II}$ and $y\in\ker(I_J-K_{JJ})$; conversely, $x\in\ker K_{II}$ implies $\|K_{\cdot,I}x\|_2^2=x^{\mathsf T}K_{II}x=0$ (so $K_{JI}x=0$), while $y\in\ker(I_J-K_{JJ})$ implies $\|(I_E-K)_{\cdot,J}y\|_2^2=y^{\mathsf T}(I_J-K_{JJ})y=0$ (so $K_{IJ}y=0$ because $I\cap J=\varnothing$).
+Thus elimination is legitimate precisely when $\Pr(A_{I,J})>0$, equivalently when both $K_{II}$ and $I_J-K_{JJ}$ are nonsingular (i.e., $\Pr(I\subseteq T)>0$ and $\Pr(T\cap J=\varnothing)>0$).
+
+Assume now that $\Pr(A_{I,J})>0$, so $C_{I,J}$ is invertible, and define the conditional kernel on $R$ by a single block elimination (Schur complement of $C_{I,J}$ in $K-P_J$):
+\[
+K^{I,J}
+:= K_{RR} - K_{RU}C_{I,J}^{-1}K_{UR}
+= K_{RR} - \begin{pmatrix} K_{RI} & K_{RJ} \end{pmatrix}
+  \begin{pmatrix} K_{II} & K_{IJ} \\ K_{JI} & K_{JJ}-I_J \end{pmatrix}^{-1}
+  \begin{pmatrix} K_{IR} \\ K_{JR} \end{pmatrix}
+\]
+(with $K^{I,J}$ the empty $0\times 0$ matrix when $R=\varnothing$, and $K^{\varnothing,\varnothing}=K$ when $U=\varnothing$).
+For any $S\subseteq R$, since $S\cap J=\varnothing$, the principal submatrix $(K-P_J)_{U\cup S,U\cup S}$ differs from
+\[
+\begin{pmatrix} C_{I,J} & K_{US} \\ K_{SU} & K_{SS} \end{pmatrix}
+\]
+only by applying the same permutation to rows and columns, which preserves the determinant.
+Applying the mixed-event formula to $I\cup S$ and $J$, and taking the Schur complement of $C_{I,J}$, gives
+\[
+\Pr(A_{I\cup S,J})
+= (-1)^{|J|}\det\begin{pmatrix} C_{I,J} & K_{US} \\ K_{SU} & K_{SS} \end{pmatrix}
+= (-1)^{|J|}(\det C_{I,J})\det\bigl(K_{SS}-K_{SU}C_{I,J}^{-1}K_{US}\bigr)
+= \Pr(A_{I,J})\det\bigl((K^{I,J})_{SS}\bigr).
+\]
+Dividing by $\Pr(A_{I,J})>0$ yields $\Pr(S\subseteq T\mid A_{I,J})=\det\bigl((K^{I,J})_{SS}\bigr)$ for all $S\subseteq R$.
+
+Finally, we verify that $K^{I,J}$ is an orthogonal projection of rank $r-|I|$ on $R$.
+If $R=\varnothing$, then any $T\in A_{I,J}$ satisfies $I\subseteq T\subseteq E\setminus J=I$, so $T=I$ and $r-|I|=0$; the empty matrix $K^{I,J}$ is trivially an orthogonal projection of rank $0$ on $R$.
+If $U=\varnothing$, then $K^{I,J}=K$, which is already an orthogonal projection of rank $r=r-|I|$ on $E$.
+Suppose therefore that $U\neq\varnothing$ and $R\neq\varnothing$.
+Since $K$ and $C_{I,J}$ are real symmetric, $K^{I,J}$ is real symmetric.
+Write $K_U:=K_{UU}$, $P:=(P_J)_{UU}=\operatorname{diag}(0_I,I_J)$, and $C:=C_{I,J}=K_U-P$, noting that $P^2=P$ and $(I_U-P)P=0$.
+In $(U,R)$-block form, $K^2=K$ gives
+\[
+K_{RR}^2 = K_{RR} - K_{RU}K_{UR}, \quad
+K_{RR}K_{RU} = K_{RU}(I_U-K_U), \quad
+K_{UR}K_{RR} = (I_U-K_U)K_{UR}, \quad
+K_{UR}K_{RU} = K_U - K_U^2.
+\]
+Expanding $(K^{I,J})^2=(K_{RR}-K_{RU}C^{-1}K_{UR})^2$ and substituting these four identities yields $(K^{I,J})^2=K_{RR}-K_{RU}XK_{UR}$, where
+\[
+X := I_U + (I_U-K_U)C^{-1} + C^{-1}(I_U-K_U) - C^{-1}(K_U-K_U^2)C^{-1}.
+\]
+Using $C=K_U-P$ and $P^2=P$,
+\begin{align*}
+CXC &= C^2 + C(I_U-K_U) + (I_U-K_U)C - (K_U-K_U^2) \\
+    &= C(I_U-P) - (I_U-K_U)P \\
+    &= (K_U-P)(I_U-P) - (I_U-K_U)P = K_U - P = C.
+\end{align*}
+Multiplying on both sides by $C^{-1}$ gives $X=C^{-1}$, so $(K^{I,J})^2=K^{I,J}$; thus $K^{I,J}$ is a real symmetric (orthogonal) projection on $R$.
+Its eigenvalues therefore lie in $\{0,1\}$, and using $\operatorname{tr}(K_{RR})=\operatorname{tr}(K)-\operatorname{tr}(K_U)=r-\operatorname{tr}(K_U)$, cyclicity of trace, and $(I_U-P)C=(I_U-P)(K_U-P)=(I_U-P)K_U$, we obtain
+\begin{align*}
+\operatorname{rank}(K^{I,J}) = \operatorname{tr}(K^{I,J})
+&= r - \operatorname{tr}(K_U) - \operatorname{tr}\bigl(C^{-1}(K_U-K_U^2)\bigr) \\
+&= r - \operatorname{tr}\bigl(C^{-1}(CK_U+K_U-K_U^2)\bigr) \\
+&= r - \operatorname{tr}\bigl(C^{-1}(I_U-P)K_U\bigr) \\
+&= r - \operatorname{tr}\bigl(C^{-1}(I_U-P)C\bigr)
+= r - \operatorname{tr}(I_U-P) = r - |I|. \qedhere
+\end{align*}
+\end{proof}

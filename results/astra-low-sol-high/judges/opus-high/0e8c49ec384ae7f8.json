@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive inference is the layer-cake identity |p-q| = ∫_0^L |1{p≥t} - 1{q≥t}| dt. Because each b_v is a label, {b_v ≥ t} equals B_j on slab j, so J(x) = Σ_j ∫_slab_j H_j(U_t) dt ≥ Σ d_j h_j for every real x. Attainment holds for the actual, unaltered independent choices: b = Σ d_j 1_{B_j}, and the triangle inequality with nonnegative weights gives J(x) ≤ Σ d_j H_j(S_j). This works even when the cuts cross and the slab widths differ. Submodularity is checked explicitly: the vertex terms are modular and the edge terms leave a surplus of 2w(A\\C, C\\A). Together with finiteness, this makes the intersection and the union of all minimizers into minimizers. Equality in the integral bound forces almost every threshold set of any real optimum y to minimize H_j. Integrating the resulting indicator sandwich gives x^- ≤ y ≤ x^+. Every required claim, including both downstream uses, is proved under the stated hypotheses with no gaps. The tables and the uncrossing procedure are replaced by the single threshold argument, and the result is ready to paste."
+}

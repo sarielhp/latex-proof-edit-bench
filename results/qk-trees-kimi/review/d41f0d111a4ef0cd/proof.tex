@@ -1,0 +1,134 @@
+\begin{proof}
+For each cost level \(c\), contract the components formed by the edges of
+cost strictly less than \(c\), and let \(H_c\) be the graph whose edges
+are the cost-\(c\) edges joining distinct contracted components.  In each
+connected component of \(H_c\), orient the edges arbitrarily and take a
+reduced oriented incidence matrix, deleting one vertex row.  Give the
+column indexed by \(e\) the multiplier \(\sqrt{a_e}\), and use a zero
+column if \(e\) is a loop at its level.  Concatenate all these matrices
+on disjoint row and column blocks, retaining the original edge labels;
+in particular, parallel edges remain distinct columns.  Call the
+resulting matrix \(B\).
+
+A nonzero maximal minor of a reduced incidence matrix corresponds exactly
+to a spanning tree of its component.  Hence Kruskal's theorem, applied at
+each cost level, shows that \(B\) has \(r\) rows and that, for
+\(|U|=r\),
+\[
+(\det B_U)^2=
+\begin{cases}
+\prod_{e\in U}a_e,&U\text{ is a minimum-cost spanning tree},\\
+0,&\text{otherwise}.
+\end{cases}
+\]
+Thus, by Cauchy--Binet,
+\[
+Z:=\det(BB^{\mathsf T})
+ =\sum_{T\text{ minimum}}\prod_{e\in T}a_e>0.
+\]
+Put
+\[
+Q=(BB^{\mathsf T})^{-1/2}B,\qquad
+K:=Q^{\mathsf T}Q=B^{\mathsf T}(BB^{\mathsf T})^{-1}B .
+\]
+Then \(QQ^{\mathsf T}=\operatorname{Id}_r\), so \(K\) is a real
+symmetric orthogonal projection of rank \(r\).  Moreover,
+\((\det Q_U)^2=(\det B_U)^2/Z\) when \(|U|=r\).  Cauchy--Binet and
+Laplace expansion, using \(QQ^{\mathsf T}=\operatorname{Id}_r\), give
+for \(|S|\leq r\)
+\[
+\det K_{SS}
+ =\det(Q_S^{\mathsf T}Q_S)
+ =\sum_{\substack{|U|=r\\S\subseteq U}}(\det Q_U)^2
+ =\Pr(S\subseteq T).
+\]
+If \(|S|>r\), both sides are zero.  This proves the query identity.
+
+Now write \(D=I\cup J\), and let \(E_J\) be the diagonal matrix on \(D\)
+whose diagonal entry is \(1\) precisely at indices in \(J\).  Define
+\[
+C:=K_{DD}-E_J .
+\]
+Inclusion--exclusion and expansion of a determinant along the \(J\)
+diagonal entries yield the signed mixed-event determinant
+\[
+\begin{aligned}
+\Pr(A_{I,J})
+&=\sum_{L\subseteq J}(-1)^{|L|}
+       \det K_{I\cup L,I\cup L}  \\
+&=(-1)^{|J|}\det C  \\
+&=\det\begin{pmatrix}
+K_{II}&K_{IJ}\\
+-K_{JI}&\operatorname{Id}_J-K_{JJ}
+\end{pmatrix}.
+\end{aligned}
+\]
+This is one determinant of order \(|I|+|J|\), including the empty-index
+cases.
+
+Assume henceforth that \(\Pr(A_{I,J})>0\); equivalently, \(C\) is
+nonsingular.  On \(R=E\setminus D\), define the single Schur elimination
+\[
+K^{I,J}:=K_{RR}-K_{RD}C^{-1}K_{DR}.
+\]
+For \(S\subseteq R\), applying the same inclusion--exclusion expansion to
+the event \(A_{I,J}\cap\{S\subseteq T\}\), followed by the Schur
+determinant identity, gives
+\[
+\begin{aligned}
+\Pr(A_{I,J}\cap\{S\subseteq T\})
+&=(-1)^{|J|}
+ \det\begin{pmatrix}
+ C&K_{DS}\\
+ K_{SD}&K_{SS}
+ \end{pmatrix} \\
+&=(-1)^{|J|}\det C\,
+ \det\!\left(K_{SS}-K_{SD}C^{-1}K_{DS}\right)\\
+&=\Pr(A_{I,J})\det(K^{I,J})_{SS}.
+\end{aligned}
+\]
+Consequently
+\[
+\Pr(S\subseteq T\mid A_{I,J})=\det(K^{I,J})_{SS}
+\qquad(S\subseteq R).
+\]
+
+It remains to identify the type of \(K^{I,J}\).  We use the elementary
+Schur-complement fact that if \(M=P^{\mathsf T}P\), where
+\(PP^{\mathsf T}\) is an identity matrix, and \(M_{AA}\) is nonsingular,
+then the Schur complement of \(M_{AA}\) in \(M\) is again an orthogonal
+projection, of rank \(\operatorname{rk}M-|A|\).  Indeed, with
+\[
+F=\operatorname{Id}-P_A(P_A^{\mathsf T}P_A)^{-1}P_A^{\mathsf T},
+\]
+the complement is \(P_{A^c}^{\mathsf T}FP_{A^c}\), and
+\(FP_{A^c}P_{A^c}^{\mathsf T}F=F\), which implies idempotence and the
+stated rank.
+
+First condition on inclusion of \(I\).  Since \(\Pr(I\subseteq T)>0\),
+\(K_{II}\) is nonsingular.  Thus, on \(U=E\setminus I\),
+\[
+H:=K_{UU}-K_{UI}K_{II}^{-1}K_{IU}
+\]
+is a projection of rank \(r-|I|\).  Let \(M=\operatorname{Id}_U-H\), a
+projection of rank \(|E|-r\).  Positive probability of the subsequent
+exclusion of \(J\) says precisely that \(M_{JJ}\) is nonsingular.
+Composition of Schur complements identifies the single elimination above
+with conditioning first on \(I\) and then on \(J\):
+\[
+K^{I,J}=H_{RR}+H_{RJ}M_{JJ}^{-1}H_{JR}
+ =\operatorname{Id}_R-
+ \left(M_{RR}-M_{RJ}M_{JJ}^{-1}M_{JR}\right).
+\]
+The matrix in parentheses is a projection of rank
+\(|E|-r-|J|\), by the same Schur-complement fact.  Therefore \(K^{I,J}\)
+is an orthogonal projection on \(R\), of rank
+\[
+|R|-(|E|-r-|J|)=r-|I|.
+\]
+When \(R=\varnothing\), this is the empty matrix, of rank \(0\).
+
+The block elimination is legitimate exactly when
+\(\Pr(A_{I,J})>0\), equivalently \(\det C\neq0\).  If this probability is
+zero, \(C\) is singular and the conditional update is not defined.
+\end{proof}

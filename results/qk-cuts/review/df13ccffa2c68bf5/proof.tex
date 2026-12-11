@@ -1,0 +1,27 @@
+\begin{proof}
+Write $m_j=\min_S H_j(S)$. The minimum of $J$ is attained, since $J$ is continuous on the compact set $[0,L]^V$.
+
+\emph{Lower bound.} For $p,q\in[0,L]$ one has $|p-q|=\int_0^L|{\bf1}_{p\ge s}-{\bf1}_{q\ge s}|\,ds$, since the integrand is $1$ exactly for $s$ between $p$ and $q$ and vanishes elsewhere. Apply this to each edge difference $x_u-x_v$ and each data difference $x_v-b_v$. Because every $b_v$ equals some $c_i$, we have ${\bf1}_{b_v\ge s}={\bf1}_{B_i}(v)$ for every $s\in(c_{i-1},c_i]$. Splitting $[0,L]$ into the slabs $(c_{i-1},c_i]$ (the finitely many endpoints contribute nothing), we get, for every $x\in[0,L]^V$,
+\[
+ J(x)=\sum_{i=1}^m\int_{c_{i-1}}^{c_i}H_i(\{v:x_v\ge s\})\,ds\ \ge\ \sum_{i=1}^m d_i m_i,
+\]
+because the integrand of the $i$-th integral is $H_i$ evaluated at a subset and so is at least $m_i$.
+
+\emph{Upper bound and recovery from independent cuts.} Every datum satisfies $b_v=\sum_{j=1}^m d_j{\bf1}_{B_j}(v)$, since ${\bf1}_{B_j}(v)=1$ exactly for $j$ up to the index of $b_v$. Hence for arbitrary $S_1,\dots,S_m\subseteq V$, the vector $x_v=\sum_j d_j{\bf1}_{S_j}(v)$ lies in $[0,L]^V$, and the triangle inequality together with $b_v=\sum_j d_j{\bf1}_{B_j}(v)$ gives
+\[
+ J(x)\le\sum_{uv\in F}w_{uv}\sum_{j=1}^m d_j|{\bf1}_{S_j}(u)-{\bf1}_{S_j}(v)|+\sum_{v\in V}a_v\sum_{j=1}^m d_j|{\bf1}_{S_j}(v)-{\bf1}_{B_j}(v)|=\sum_{j=1}^m d_j H_j(S_j).
+\]
+No nesting of the $S_j$ and no constraint on the widths $d_j$ was used. If each $S_j$ is a minimizer, this yields $J(x)\le\sum_j d_j m_j$, which with the lower bound gives $J(x)=\min J=\sum_j d_j m_j$. Thus the sets actually chosen by the algorithm, under any tie breaking and with unequal widths, produce a minimizer.
+
+\emph{Extremality among all real minimizers.} $H_j$ is submodular: for each edge,
+\[
+|{\bf1}_{S\cap T}(u)-{\bf1}_{S\cap T}(v)|+|{\bf1}_{S\cup T}(u)-{\bf1}_{S\cup T}(v)|\le|{\bf1}_S(u)-{\bf1}_S(v)|+|{\bf1}_T(u)-{\bf1}_T(v)|
+\]
+(checked directly from the values of the indicators), and the data term is modular. Hence $H_j(S\cap T)+H_j(S\cup T)\le H_j(S)+H_j(T)$; applying this to two minimizers and using $H_j\ge m_j$ shows that $M_j:=\{S:H_j(S)=m_j\}$ is closed under intersection and union. Put $T_j^{\cap}=\bigcap M_j$ and $T_j^{\cup}=\bigcup M_j$; both lie in $M_j$, so the previous paragraph shows that $x^{\cap}_v=\sum_j d_j{\bf1}_{T_j^{\cap}}(v)$ and $x^{\cup}_v=\sum_j d_j{\bf1}_{T_j^{\cup}}(v)$ are minimizers.
+
+Let $y$ be any real minimizer. Since $J(y)=\sum_i d_i m_i$, the integrand above equals $m_{i(s)}$ for almost every $s$, so for each $i$ and almost every $s\in(c_{i-1},c_i]$,
+\[
+ \{v:y_v\ge s\}\in M_i.
+\]
+If $v\in T_i^{\cap}$ then $v$ lies in every member of $M_i$, so $y_v\ge s$ for almost every $s\in(c_{i-1},c_i]$, forcing $y_v\ge c_i$. If $v\notin T_i^{\cup}$ then $v$ lies in no member of $M_i$, so $y_v<s$ for almost every such $s$, forcing $y_v\le c_{i-1}$. Fix $v$. If $v\in T_j^{\cap}$ for some $j$, take the largest such $j$; then $x^{\cap}_v=\sum_{j:v\in T_j^{\cap}}d_j\le c_j\le y_v$, and otherwise $x^{\cap}_v=0\le y_v$. Dually, if $v\notin T_i^{\cup}$ for some $i$, take the smallest such $i$; then $v\in T_j^{\cup}$ for all $j<i$, so $y_v\le c_{i-1}\le\sum_{j<i}d_j\le x^{\cup}_v$, and otherwise $y_v\le L=x^{\cup}_v$. Hence $x^{\cap}$ and $x^{\cup}$ are the coordinatewise least and greatest among all real minimizers of $J$.
+\end{proof}

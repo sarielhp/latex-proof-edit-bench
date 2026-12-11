@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 2,
+  "reason": "The prefix assignment and interpolation construct the traversal. The diagonal replacement and five candidates are valid. The extra parameter cases and constant-difference discussion can be removed by restricting to the bracket between reversed projections."
+}

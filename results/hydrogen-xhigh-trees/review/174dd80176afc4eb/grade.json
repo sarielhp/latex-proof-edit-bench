@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "An exchange and a tie order prove both directions. Block counts and local minors correctly handle cycles, one coefficient gives the signed pivot, and uniqueness of the eliminated variables proves idempotence. Displaying the same pivot and update repeatedly makes the edit cumbersome."
+}

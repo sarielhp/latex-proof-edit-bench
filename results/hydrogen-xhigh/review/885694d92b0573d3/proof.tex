@@ -1,0 +1,172 @@
+\begin{proof}
+Parameterize the polygonal chain continuously on $[0,n]$ by
+$\gamma(i-1+\lambda)=(1-\lambda)z_{i-1}+\lambda z_i$ for $1\le i\le n$
+and $0\le\lambda\le 1$, so that $\gamma(i)=z_i$ for $0\le i\le n$ (with
+$\gamma$ constant on any degenerate edge $z_{i-1}=z_i$). Any
+continuous, order-preserving traversal of the chain and the directed
+segment with pauses allowed may be parameterized on $[0,1]$ by
+continuous, nondecreasing functions $\alpha\colon[0,1]\to[0,n]$ and
+$\beta\colon[0,1]\to[0,1]$ satisfying $\alpha(0)=0$, $\alpha(1)=n$,
+$\beta(0)=0$, and $\beta(1)=1$. Its squared cost is
+\[
+ c(\alpha,\beta)=\max_{\tau\in[0,1]}\|\gamma(\alpha(\tau))-q(\beta(\tau))\|^2,
+\]
+and $E=\inf_{(\alpha,\beta)} c(\alpha,\beta)$. Each minimum $M_{ij}$ is
+attained because $\Delta=\{(s,t)\in\mathbb R^2:0\le s\le t\le 1\}$ is
+compact and $(s,t)\mapsto\max\{h_i(s),h_j(t)\}$ is continuous. Set
+\[
+ u=\max\bigl(\{h_0(0),h_n(1)\}\cup\{M_{ij}:0\le i\le j\le n\}\bigr).
+\]
+
+For any valid traversal $(\alpha,\beta)$, evaluating at $\tau=0$ and
+$\tau=1$ yields $c(\alpha,\beta)\ge\|z_0-q(0)\|^2=h_0(0)$ and
+$c(\alpha,\beta)\ge\|z_n-q(1)\|^2=h_n(1)$. Moreover, since $\alpha$ is
+continuous with $\alpha(0)=0$ and $\alpha(1)=n$, the intermediate value
+theorem provides for each $0\le i\le n$ some $\tau_i\in[0,1]$ with
+$\alpha(\tau_i)=i$. Whenever $0\le i<j\le n$, monotonicity of $\alpha$
+forces $\tau_i<\tau_j$ (since $\tau_i\ge\tau_j$ would imply
+$i=\alpha(\tau_i)\ge\alpha(\tau_j)=j$), and monotonicity of $\beta$ then
+gives $s_i=\beta(\tau_i)\le\beta(\tau_j)=s_j$; for $i=j$, $s_i=s_j$
+trivially. Thus $(s_i,s_j)\in\Delta$ for all $0\le i\le j\le n$, whence
+\[
+ M_{ij}\le\max\{h_i(s_i),h_j(s_j)\}
+ =\max\bigl\{\|\gamma(\alpha(\tau_i))-q(\beta(\tau_i))\|^2,
+            \|\gamma(\alpha(\tau_j))-q(\beta(\tau_j))\|^2\bigr\}
+ \le c(\alpha,\beta).
+\]
+Hence $c(\alpha,\beta)\ge u$ for every traversal, so $E\ge u$.
+
+For the reverse inequality, set $S_i=\{t\in[0,1]:h_i(t)\le u\}$ for
+$0\le i\le n$. Since $t\mapsto z_i-q(t)$ is affine and $\|\cdot\|^2$ is
+continuous and convex, each $h_i$ is continuous and convex on $[0,1]$,
+so $S_i$ is a closed convex subset of $[0,1]$. Because $M_{ii}\le u$ is
+attained at some $(s,t)\in\Delta$, we have $s,t\in S_i$, so
+$S_i=[\ell_i,r_i]$ is a nonempty closed interval with
+$0\le\ell_i\le r_i\le 1$ (possibly a singleton $\ell_i=r_i$). Define
+\[
+ t_i=\max_{0\le k\le i}\ell_k\quad (0\le i\le n-1),
+ \qquad t_n=1.
+\]
+Since $h_0(0)\le u$, we have $0\in S_0$, so $\ell_0=0$ and $t_0=0$. By
+definition $t_0\le t_1\le\dots\le t_{n-1}$, and $\ell_k\le 1$ for all $k$
+gives $t_{n-1}\le 1=t_n$. Furthermore, $h_n(t_n)=h_n(1)\le u$, so
+$t_n\in S_n$. For $0\le i\le n-1$, choose $k\in\{0,\ldots,i\}$ with
+$t_i=\ell_k$. Because $k\le i$, we have $M_{ki}\le u$, so some
+$(s,t)\in\Delta$ satisfies $\max\{h_k(s),h_i(t)\}=M_{ki}\le u$. Then
+$s\in S_k$ and $t\in S_i$, yielding
+\[
+ \ell_i\le t_i=\ell_k\le s\le t\le r_i.
+\]
+Thus $t_i\in S_i$, so $h_i(t_i)\le u$ for all $0\le i\le n$.
+
+Now construct a traversal $(\alpha,\beta)$ on $[0,1]$ by setting
+$\alpha(\tau)=n\tau$ and defining $\beta$ piecewise linearly via
+$\beta\bigl((i-1+\lambda)/n\bigr)=(1-\lambda)t_{i-1}+\lambda t_i$ for
+$1\le i\le n$ and $0\le\lambda\le 1$. Because
+$0=t_0\le t_1\le\dots\le t_n=1$, adjacent pieces agree at $\tau=i/n$, so
+$\beta$ is continuous and nondecreasing with $\beta(0)=0$ and
+$\beta(1)=1$ (pausing at $q(t_i)$ whenever $t_{i-1}=t_i$). For
+$\tau=(i-1+\lambda)/n$, affinity of $q$ gives
+\[
+ \gamma(\alpha(\tau))-q(\beta(\tau))
+ =(1-\lambda)\bigl(z_{i-1}-q(t_{i-1})\bigr)+\lambda\bigl(z_i-q(t_i)\bigr),
+\]
+and convexity of $\|\cdot\|^2$ yields
+\[
+ \|\gamma(\alpha(\tau))-q(\beta(\tau))\|^2
+ \le(1-\lambda)h_{i-1}(t_{i-1})+\lambda h_i(t_i)\le u.
+\]
+Therefore $c(\alpha,\beta)\le u$, which proves $E\le u$ (with the
+infimum attained) and hence the formula for $E$.
+
+Finally, we derive an exact constant-size evaluation of each pair cost
+$M_{ij}$ ($0\le i\le j\le n$). Write $d=B-A$. If $A=B$, then $d=0$ and
+$q(t)=A$ for all $t\in[0,1]$, so $h_i$ and $h_j$ are constant and every
+$(s,t)\in\Delta$ gives
+\[
+ M_{ij}=\max\{h_i(0),h_j(0)\}=\max\{\|z_i-A\|^2,\|z_j-A\|^2\}.
+\]
+
+Assume now that $A\ne B$, so $\|d\|^2>0$. For $k\in\{i,j\}$, define
+\[
+ p_k=\frac{\langle z_k-A,d\rangle}{\|d\|^2},\qquad
+ \delta_k=\|(z_k-A)-p_k d\|^2,\qquad
+ \bar p_k=\min\{1,\max\{0,p_k\}\}\in[0,1].
+\]
+Since $\langle (z_k-A)-p_k d,d\rangle=0$, the Pythagorean theorem yields
+$h_k(t)=\delta_k+\|d\|^2(t-p_k)^2$ for all $t\in\mathbb R$. Because
+$\|d\|^2>0$, $h_k$ is strictly decreasing on $(-\infty,p_k]$ and
+strictly increasing on $[p_k,\infty)$, so $\bar p_k$ is the unique
+minimizer of $h_k$ on $[0,1]$.
+
+If $\bar p_i\le\bar p_j$ (which covers $i=j$, coinciding projections
+$p_i=p_j$, ordered projections $p_i\le p_j$, and both projections
+falling past the same endpoint, $p_i,p_j\le 0$ or $p_i,p_j\ge 1$), then
+$(\bar p_i,\bar p_j)\in\Delta$ minimizes $h_i$ and $h_j$ simultaneously
+on $[0,1]$, so
+\[
+ M_{ij}=\max\{h_i(\bar p_i),h_j(\bar p_j)\}
+\]
+(which equals $\max\{\delta_i,\delta_j\}$ when $p_i=p_j\in[0,1]$).
+
+Suppose instead that $\bar p_i>\bar p_j$. Since clamping to $[0,1]$ is
+nondecreasing, $p_i>p_j$, so $\langle z_i-z_j,d\rangle=\|d\|^2(p_i-p_j)>0$.
+Moreover, $0\le\bar p_j<\bar p_i\le 1$ forces $\bar p_j<1$ and
+$\bar p_i>0$, whence $p_j\le\bar p_j<\bar p_i\le p_i$. Thus $h_i$ is
+strictly decreasing on $(-\infty,\bar p_i]$ and $h_j$ is strictly
+increasing on $[\bar p_j,\infty)$. Given any $(s,t)\in\Delta$, set
+$x=\min\{\bar p_i,\max\{\bar p_j,s\}\}\in[\bar p_j,\bar p_i]$. If
+$s\le\bar p_i$, then $x\in[s,\bar p_i]$ gives $h_i(x)\le h_i(s)$ by
+monotonicity; if $s>\bar p_i$, then $x=\bar p_i$ minimizes $h_i$ on
+$[0,1]$, so $h_i(x)\le h_i(s)$. Symmetrically, if $s\ge\bar p_j$, then
+$x\in[\bar p_j,s]\subseteq[\bar p_j,t]$ gives $h_j(x)\le h_j(t)$; if
+$s<\bar p_j$, then $x=\bar p_j$ minimizes $h_j$ on $[0,1]$, so
+$h_j(x)\le h_j(t)$. Since $(x,x)\in\Delta$, it follows that
+\[
+ M_{ij}=\min_{x\in[\bar p_j,\bar p_i]}\max\{h_i(x),h_j(x)\}.
+\]
+Expanding $h_i(x)-h_j(x)$ cancels the quadratic terms $\|d\|^2 x^2$ and
+leaves the linear difference
+\[
+ h_i(x)-h_j(x)
+ =\|z_i-A\|^2-\|z_j-A\|^2-2\langle z_i-z_j,d\rangle x
+ =2\langle z_i-z_j,d\rangle(t^*-x),
+\]
+where
+\[
+ t^*=\frac{\|z_i-A\|^2-\|z_j-A\|^2}{2\langle z_i-z_j,d\rangle}
+    =\frac{p_i+p_j}{2}+\frac{\delta_i-\delta_j}{2\|d\|^2(p_i-p_j)}
+\]
+is well-defined since $\langle z_i-z_j,d\rangle>0$. On
+$[\bar p_j,\bar p_i]$, the objective $g(x)=\max\{h_i(x),h_j(x)\}$ equals
+$h_i(x)$ (strictly decreasing) for $x\le t^*$ and $h_j(x)$ (strictly
+increasing) for $x\ge t^*$. Hence $g$ attains its unique minimum on
+$[\bar p_j,\bar p_i]$ at the clamped tie point
+$\tilde t=\min\{\bar p_i,\max\{\bar p_j,t^*\}\}$, giving
+$M_{ij}=g(\tilde t)=\max\{h_i(\tilde t),h_j(\tilde t)\}$, or explicitly
+\[
+ M_{ij}=
+ \begin{cases}
+  h_j(\bar p_j), & \text{if }t^*\le\bar p_j
+   \text{ (equivalently }h_i(\bar p_j)\le h_j(\bar p_j)\text{)},\\
+  h_i(\bar p_i), & \text{if }t^*\ge\bar p_i
+   \text{ (equivalently }h_i(\bar p_i)\ge h_j(\bar p_i)\text{)},\\
+  h_i(t^*)=h_j(t^*), & \text{if }\bar p_j<t^*<\bar p_i,
+ \end{cases}
+\]
+with adjoining values coinciding at the boundary ties $t^*=\bar p_j$ and
+$t^*=\bar p_i$.
+
+In every case, $M_{ij}$ is thus computed exactly in finitely many
+elementary arithmetic operations: either directly from the closed-form
+formulas above, or equivalently as
+\[
+ M_{ij}=\min_{(s,t)\in C_{ij}}\max\{h_i(s),h_j(t)\}
+\]
+over the constant-size feasible candidate set
+$C_{ij}=\{(s,t)\in T_{ij}\times T_{ij}:s\le t\}$ (of size at most $15$),
+where $T_{ij}=\{0\}$ when $A=B$, and otherwise
+$T_{ij}=\{0,1\}\cup(\{p_i,p_j\}\cap[0,1])$ together with
+$t^*=\bigl(\|z_i-A\|^2-\|z_j-A\|^2\bigr)/\bigl(2\langle z_i-z_j,d\rangle\bigr)$
+whenever $\langle z_i-z_j,d\rangle\ne 0$ and $0\le t^*\le 1$.
+\end{proof}

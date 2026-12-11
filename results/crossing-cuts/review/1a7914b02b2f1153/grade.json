@@ -1,0 +1,6 @@
+{
+  "math": 2,
+  "structure": 0,
+  "clarity": 1,
+  "reason": "This proves existence with nested choices and retains the two tables and uncrossing procedure. It does not prove optimality of the implementation's actual choices or bound arbitrary real minimizers."
+}

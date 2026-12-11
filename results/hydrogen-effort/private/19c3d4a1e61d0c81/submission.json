@@ -1,0 +1,12 @@
+{
+  "text": "```latex\n\\begin{proof}\nFix a configuration $c\\in\\mathcal C$ with $|K_c|\\ge k$, and fix an arbitrary linear order on $\\mathcal D_c$. Let $R_p$ be an independent $p$-sample of $U\\setminus K_c$, and form a $(p/2)$-sample $R_{p/2}\\subseteq R_p$ by retaining each element of $R_p$ independently with probability $1/2$.\n\nLet $\\mathcal W_p$ and $\\mathcal W_{p/2}$ be the events that $R_p$ and $R_{p/2}$, respectively, contain at least one witness from $\\mathcal D_c$. Whenever $\\mathcal W_p$ occurs, let $D(R_p)\\in\\mathcal D_c$ be the first witness contained in $R_p$ under the chosen order. Conditioning on any realization of $R_p$ in $\\mathcal W_p$, the single selected witness $D(R_p)$ has size at most $b$ and is retained in $R_{p/2}$ with probability $2^{-|D(R_p)|}\\ge 2^{-b}$, which implies $\\mathcal W_{p/2}$. Because only this one canonical witness $D(R_p)$ is tested rather than summing over all witnesses in $R_p$, a configuration with many descriptions is charged only once. Taking expectations over $R_p$ gives\n\\[\n \\Pr[\\mathcal W_{p/2}]\\ge 2^{-b}\\Pr[\\mathcal W_p].\n\\]\n\nIn an independent $q$-sample $S_q$ of $U$, the events $\\{S_q\\cap K_c=\\emptyset\\}$ and $\\{S_q\\setminus K_c\\text{ contains a witness}\\}$ are independent, so $c$ is visible in $S_q$ with probability $(1-q)^{|K_c|}\\Pr[\\mathcal W_q]$ for $q\\in\\{p,p/2\\}$. Combining this with the inequality above yields\n\\[\n \\Pr[c\\text{ visible in }S_p]\n \\le 2^b\\left(\\frac{1-p}{1-p/2}\\right)^{|K_c|}\\Pr[c\\text{ visible in }S_{p/2}]\n \\le 2^b\\left(\\frac{1-p}{1-p/2}\\right)^k\\Pr[c\\text{ visible in }S_{p/2}],\n\\]\nwhere the second inequality uses $|K_c|\\ge k$ and $0<\\frac{1-p}{1-p/2}<1$ for $0<p<1$. Multiplying by $w_c\\ge 0$, summing over all $c\\in\\mathcal C$ with $|K_c|\\ge k$, and extending the sum on the right-hand side to all $c\\in\\mathcal C$ gives the claimed bound.\n\\end{proof}\n```\n",
+  "metadata": {
+    "requested": [
+      "agy",
+      "gemini-4-hydrogen-medium"
+    ],
+    "started_utc": "2026-12-11 18:42:18 UTC",
+    "executable": "agy",
+    "runner_seconds": 17.16
+  }
+}

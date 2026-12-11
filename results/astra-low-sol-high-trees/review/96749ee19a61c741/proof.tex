@@ -1,0 +1,104 @@
+\begin{proof}
+At each distinct cost \(c\), contract the components of the subgraph
+formed by all edges of cost strictly less than \(c\), and retain the
+edges of cost \(c\). In each connected component of this level graph,
+orient the nonloop edges, delete one row of the incidence matrix, and
+multiply the column for edge \(e\) by \(\sqrt{a_e}\). Assemble these
+matrices on disjoint row and column blocks to form a matrix \(M\)
+indexed by the original edges, with zero columns for edges that are
+loops at their level. Parallel edges keep separate columns. The row
+count at each level is the decrease in the number of components when
+that level is added, so \(M\) has \(r\) rows.
+
+The minimum spanning trees are exactly the unions of one spanning tree
+from each level component. In one direction, Kruskal's algorithm
+realizes any such choice by processing the chosen edges first within
+each cost level. Conversely, in a minimum spanning tree \(T\), the
+edges of cost at most \(c\) span every component of the subgraph of
+edges of cost at most \(c\). Otherwise an edge of cost at most \(c\)
+joining two components of that forest could replace an edge of cost
+greater than \(c\) on its path in \(T\). Applying this property before
+and after each level shows that contracting the cheaper forest of \(T\)
+leaves a spanning tree in each level component.
+
+For a component with \(m\) vertices, a selection of \(m-1\) columns of
+its unweighted reduced incidence matrix has determinant zero if it
+contains a cycle or is disconnected. A cycle gives a column dependence,
+and in the disconnected case the rows of a component avoiding the
+deleted vertex sum to zero on the selected columns. On a tree the
+determinant is \(\pm1\), by successive expansion at leaves other than
+the deleted vertex. An \(r\)-column selection using a zero column or
+taking too few columns from a block has zero determinant. Any other
+\(r\)-column selection takes exactly the row count from each block.
+Thus \(\det(M_{:,T})^2=\prod_{e\in T}a_e\) on minimum spanning trees and
+vanishes on all other \(r\)-edge sets. In particular, \(M\) has full row
+rank. Put
+\[
+Q=(MM^{\mathsf T})^{-1/2}M,\qquad K=Q^{\mathsf T}Q,
+\]
+with the normalization interpreted on the zero-dimensional row space
+when \(r=0\). Since \(QQ^{\mathsf T}=\mathrm{Id}_r\), \(K\) is the
+orthogonal projection onto the row space of \(Q\) and has rank \(r\).
+
+The normalization multiplies all squared maximal minors by the same
+factor, and Cauchy--Binet gives their sum as
+\(\det(QQ^{\mathsf T})=1\). Hence the squared maximal minors of \(Q\)
+are the tree probabilities. Writing \(D_x=\operatorname{diag}(x_e)\),
+Cauchy--Binet and Sylvester's identity give
+\[
+\mathbb E\prod_{e\in T}(1+x_e)
+=\det\bigl(Q(\mathrm{Id}+D_x)Q^{\mathsf T}\bigr)
+=\det(\mathrm{Id}+D_xK).
+\]
+The coefficient of \(\prod_{e\in S}x_e\) is \(\Pr(S\subseteq T)\) on
+the left and \(\det K_{SS}\) on the right, by multilinearity in the
+rows. More generally, substituting \(x_e=v_e/u_e\) and multiplying by
+\(\prod_e u_e\) gives
+\[
+\mathbb E\prod_{e\in E}
+   \bigl(u_e+v_e\mathbf 1_{\{e\in T\}}\bigr)
+=\det(D_u+D_vK).
+\]
+Both sides are polynomials, so the identity also holds when some
+\(u_e=0\).
+
+Let \(B=I\cup J\), let \(P_J\) be the diagonal matrix on \(B\) with
+ones on \(J\) and zeros on \(I\), and set \(H=K_{BB}-P_J\). Use
+\((u_e,v_e)=(0,1)\) on \(I\), \((1,-1)\) on \(J\), and \((1,x_e)\)
+on \(R\). Ordering rows and columns by \(B,R\) and extracting a
+minus sign from each row in \(J\) gives
+\[
+\mathbb E\!\left[\mathbf 1_{A_{I,J}}
+                 \prod_{e\in T\cap R}(1+x_e)\right]
+=(-1)^{|J|}
+ \det\begin{pmatrix}
+ H & K_{BR}\\
+ D_{x_R}K_{RB} & \mathrm{Id}_R+D_{x_R}K_{RR}
+ \end{pmatrix}.
+\]
+At \(x_R=0\) this yields \(\Pr(A_{I,J})=(-1)^{|J|}\det H\).
+Elimination with pivot block \(H\) is legitimate exactly when this
+probability is positive, equivalently when \(H\) is invertible. For
+\(B=\varnothing\) the elimination is vacuous. For a positive-probability
+event, the Schur complement and division by the event probability give
+\[
+\mathbb E\!\left[\prod_{e\in T\cap R}(1+x_e)\,\middle|\,A_{I,J}\right]
+=\det(\mathrm{Id}_R+D_{x_R}K^{I,J}),
+\qquad
+K^{I,J}=K_{RR}-K_{RB}H^{-1}K_{BR}.
+\]
+Comparing coefficients gives every conditional inclusion probability
+as the corresponding principal minor of \(K^{I,J}\).
+
+The conditional kernel is real symmetric because \(H\) is real
+symmetric. On \(A_{I,J}\), exactly \(r-|I|\) tree edges lie in \(R\).
+Taking every \(x_e=t\) on \(R\) therefore gives
+\[
+\det(\mathrm{Id}_R+tK^{I,J})=(1+t)^{r-|I|}.
+\]
+By the spectral theorem, each nonzero eigenvalue \(\lambda\) contributes
+a factor \(1+t\lambda\). The identity forces every nonzero eigenvalue
+to equal \(1\), with multiplicity \(r-|I|\). Thus \(K^{I,J}\) is an
+orthogonal projection of that rank. If \(R=\varnothing\), positivity
+forces \(|I|=r\), and the empty kernel is the rank-zero projection.
+\end{proof}

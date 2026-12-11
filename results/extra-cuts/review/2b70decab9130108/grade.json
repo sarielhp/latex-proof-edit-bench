@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The threshold identity and weighted triangle inequality recover the unmodified cuts. The comparable/incomparable endpoint argument proves submodularity, and integrating the almost-everywhere inclusions proves extremality. The data expansion and the independence of tie breaking are each explained twice."
+}

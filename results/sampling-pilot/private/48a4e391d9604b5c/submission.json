@@ -1,0 +1,13 @@
+{
+  "text": "\\begin{proof}\nFix \\(c\\in\\mathcal C\\) and write \\(h=|K_c|\\). Draw a \\(p\\)-sample \\(A\\) of\n\\(U\\setminus K_c\\), then retain each element of \\(A\\) independently with\nprobability \\(1/2\\) to obtain a \\(p/2\\)-sample \\(B\\). Let \\(H(S)\\) denote\nthe event that \\(S\\) contains a witness for \\(c\\). Whenever \\(H(A)\\) holds,\nchoose the first witness \\(D\\subseteq A\\) in a fixed ordering of\n\\(\\mathcal D_c\\). Conditional on \\(A\\), this witness survives in \\(B\\) with\nprobability \\(2^{-|D|}\\ge 2^{-b}\\). Thus\n\\[\n\\Pr(H(B))\\ge 2^{-b}\\Pr(H(A)).\n\\]\nEach realization of \\(A\\) containing a witness contributes only once to\nthis bound, regardless of how many witnesses it contains.\n\nWrite \\(P_q(c)\\) for the probability that \\(c\\) is visible in a\n\\(q\\)-sample. Avoiding \\(K_c\\) has probability \\((1-q)^h\\) and is\nindependent of containing a witness. Hence\n\\[\nP_p(c)=(1-p)^h\\Pr(H(A))\n\\le 2^b\\left(\\frac{1-p}{1-p/2}\\right)^h P_{p/2}(c).\n\\]\nThe ratio is less than one, so for \\(h\\ge k\\) we may replace \\(h\\) by\n\\(k\\) on the right. Multiplying by \\(w_c\\), summing over \\(c\\) with\n\\(|K_c|\\ge k\\), and extending the right-hand sum to all \\(c\\) by\nnonnegativity gives the claim by linearity of expectation.\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "codex",
+      "gpt-6.2-astra",
+      "medium"
+    ],
+    "started_utc": "2026-12-11 17:03:57 UTC",
+    "executable": "codex",
+    "runner_seconds": 13.9
+  }
+}

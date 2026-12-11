@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 2,
+  "reason": "The key step is correct. The proof conditions on the first-stage trace A in L, which is the event that at least one witness is present. It fixes one designated witness D(A) and only then thins the sample. Because the events {A} are disjoint, this gives Pr_{p/2}(W_c) >= sum_{A in L} a(A) 2^{-|D(A)|} >= 2^{-b} Pr_p(W_c), with no sum over individual witnesses. Empty witnesses give 2^0 = 1, and an empty family gives L = empty, so no division is needed. Independence over K_c and its complement gives the exact factor ((1-p)/(1-p/2))^h. The ratio lies in (0,1) and h >= k, so replacing h by k keeps the bound in the right direction. Nonnegative weights justify both the weighted sum and dropping the threshold on the right. Structurally, the coupling replaces the subset tables and keeps both sources of loss. However, the proof still works through the explicit trace set L and the sums over a(A), where the reference compares event probabilities directly. That leftover machinery is why structure gets 3 rather than 4. The proof is ready to paste: notation is introduced where it is used, and it states plainly why a cell with many witnesses is charged only once."
+}

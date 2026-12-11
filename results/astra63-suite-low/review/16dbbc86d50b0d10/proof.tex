@@ -1,0 +1,48 @@
+\begin{proof}
+For $x\in[0,L]^V$ let $S_t(x)=\{v:x_v\ge t\}$ and write
+$h_j=\min_S H_j(S)$. For $p,q\in[0,L]$ we have
+\[
+ |p-q|=\int_0^L |{\bf1}_{\{p\ge t\}}-{\bf1}_{\{q\ge t\}}|\,dt.
+\]
+Since $\{v:b_v\ge t\}=B_j$ for $c_{j-1}<t\le c_j$, applying this
+identity to each term gives
+\[
+ J(x)=\sum_{j=1}^m\int_{c_{j-1}}^{c_j}H_j(S_t(x))\,dt
+ \ge \sum_{j=1}^m d_jh_j.
+\]
+
+Now choose any minimizer $S_j$ of each $H_j$ independently and set
+$x_v=\sum_j d_j{\bf1}_{S_j}(v)$. Since
+$b_v=\sum_j d_j{\bf1}_{B_j}(v)$, the triangle inequality gives
+\[
+ |x_u-x_v|\le\sum_j d_j|{\bf1}_{S_j}(u)-{\bf1}_{S_j}(v)|,
+ \qquad
+ |x_v-b_v|\le\sum_j d_j|{\bf1}_{S_j}(v)-{\bf1}_{B_j}(v)|.
+\]
+Thus $J(x)\le\sum_j d_jH_j(S_j)=\sum_j d_jh_j$, proving equality
+for every such choice.
+
+For each $j$, the minimizers of $H_j$ are closed under intersection
+and union. Indeed, the edge cut function is submodular and the
+vertex term is modular, so
+\[
+ H_j(A\cap B)+H_j(A\cup B)\le H_j(A)+H_j(B).
+\]
+If $A$ and $B$ both minimize $H_j$, each term on the left must
+equal $h_j$. By finiteness, the intersection $S_j^-$ and union
+$S_j^+$ of all minimizers therefore also minimize $H_j$.
+
+Finally, if $y\in[0,L]^V$ minimizes $J$, equality in the integral
+lower bound implies that $S_t(y)$ minimizes $H_j$ for almost every
+$t\in(c_{j-1},c_j]$. Hence
+$S_j^-\subseteq S_t(y)\subseteq S_j^+$ almost everywhere in that
+slab. Integrating the membership indicators gives
+\[
+ \sum_j d_j{\bf1}_{S_j^-}(v)
+ \le y_v=\int_0^L{\bf1}_{S_t(y)}(v)\,dt
+ \le\sum_j d_j{\bf1}_{S_j^+}(v).
+\]
+Both bounding vectors minimize $J$ by the independent-choice
+argument above, so they are the coordinatewise least and greatest
+real minimizers, respectively.
+\end{proof}

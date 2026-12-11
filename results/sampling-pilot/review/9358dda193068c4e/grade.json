@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 2,
+  "reason": "Selecting one witness before thinning correctly compares two events regardless of how many witnesses survive. The factorization on the conflict set and the last two expectation bounds are exact. For this brief, the proof could omit the positivity check, repeated event inclusion and full total-probability expansion."
+}

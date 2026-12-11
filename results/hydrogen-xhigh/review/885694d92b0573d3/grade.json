@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "The prefix construction and the clipped tie formula both work. The implementation gives the same answer three times, by a clamp, an endpoint table, and a search over up to fifteen pairs. This redundant machinery misses the simplification goal."
+}

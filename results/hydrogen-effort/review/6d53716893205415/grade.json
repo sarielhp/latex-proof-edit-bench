@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 2,
+  "reason": "The lower integral bound and the triangle inequality give equality for the given cuts. Integrating the extremal inclusions works for every optimizer. The final display repeats the extremal-vector definitions."
+}

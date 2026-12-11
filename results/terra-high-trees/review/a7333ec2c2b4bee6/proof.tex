@@ -1,0 +1,100 @@
+\begin{proof}
+Process the distinct edge costs in increasing order. At each cost level,
+contract every connected component formed by strictly cheaper edges.
+In each connected component of the resulting level graph, orient the
+edges and form its incidence matrix with one row deleted. Multiply the
+column of each edge $e$ by $\sqrt{a_e}$. Put these matrices in disjoint
+row blocks, indexed by the original edges, with zero columns for loops
+and for edges that become loops upon contraction. Call the resulting
+matrix $B$.
+
+The rows of $B$ are independent, and their number is $r$: at each
+level the number of rows is the decrease in the number of components
+when that level is added, and these decreases sum to $|V|-1$.
+For any set of $r$ edges, the square of the corresponding maximal
+minor of $B$ is zero unless the edges form a spanning tree in every
+level component; in that case it is the product of their activities.
+This follows from the usual incidence-matrix calculation: a cycle
+makes the columns dependent, while a tree has reduced incidence
+determinant $\pm1$. By Kruskal's theorem, these selections are exactly
+the minimum-cost spanning trees. This remains true with tied costs and
+with parallel edges distinguished by their original identities.
+
+Set
+\[
+ Q=(BB^{\mathsf T})^{-1/2}B,\qquad K=Q^{\mathsf T}Q.
+\]
+Then $QQ^{\mathsf T}=I_r$, so $K$ is a real symmetric projection of
+rank $r$. Cauchy--Binet shows that the squared maximal minors of $Q$
+sum to one and give the stated tree probabilities. More generally, for
+indeterminates $x_e$, Cauchy--Binet and Sylvester's identity give
+\[
+ \mathbb E\!\left[\prod_{e\in T}(1+x_e)\right]
+ =\det\!\bigl(I_r+Q\operatorname{diag}(x)Q^{\mathsf T}\bigr)
+ =\det\!\bigl(I+\operatorname{diag}(x)K\bigr).
+\]
+Comparing coefficients yields $\Pr(S\subseteq T)=\det K_{SS}$.
+
+For the mixed event, put $H=I\cup J$, order $H$ with $I$ first, and let
+\[
+ D=K_{HH}-\begin{pmatrix}0_I&0\\[2pt]0&I_J\end{pmatrix}.
+\]
+Expanding the determinant in the diagonal entries indexed by $J$ and
+using inclusion--exclusion gives the signed formula
+\[
+ \Pr(A_{I,J})=(-1)^{|J|}\det D.
+\]
+Thus $D$ is invertible exactly when $\Pr(A_{I,J})>0$; this is precisely
+when the following elimination is legitimate.
+
+For such an event define
+\[
+ K^{I,J}=K_{RR}-K_{RH}D^{-1}K_{HR}.
+\]
+To derive its query identities, expand the determinant below first in
+the diagonal variables on $R$, and then in the subtracted diagonal
+entries on $J$:
+\[
+ \mathbb E\!\left[
+   \mathbf 1_{A_{I,J}}\prod_{e\in T\cap R}(1+x_e)
+ \right]
+ =(-1)^{|J|}
+ \det\begin{pmatrix}
+ D&K_{HR}\\
+ \operatorname{diag}(x)K_{RH}&
+ I_R+\operatorname{diag}(x)K_{RR}
+ \end{pmatrix}.
+\]
+The Schur complement of $D$, followed by division by
+$\Pr(A_{I,J})$, gives
+\[
+ \mathbb E\!\left[
+   \prod_{e\in T\cap R}(1+x_e)\,\middle|\,A_{I,J}
+ \right]
+ =\det\!\bigl(I_R+\operatorname{diag}(x)K^{I,J}\bigr).
+\]
+Comparing coefficients proves all conditional inclusion identities.
+
+It remains to verify the projection and rank claims. Write
+$P=\operatorname{diag}(0_I,I_J)$ and $C=K_{HR}$, so that
+$K_{HH}=D+P$. The $HH$ block of $K^2=K$ gives
+\[
+ D^2-D+DP+PD+CC^{\mathsf T}=0.
+\]
+Using also the $HR$ and $RR$ blocks of $K^2=K$, direct substitution
+shows that
+\[
+ (K^{I,J})^2-K^{I,J}
+ =C^{\mathsf T}D^{-1}
+   \bigl(D^2-D+DP+PD+CC^{\mathsf T}\bigr)D^{-1}C=0.
+\]
+The matrix $K^{I,J}$ is symmetric, hence an orthogonal projection.
+Every tree satisfying $A_{I,J}$ has exactly $r-|I|$ edges in $R$.
+Setting every $x_e=t-1$ in the conditional identity therefore gives
+\[
+ \det\!\bigl(I_R+(t-1)K^{I,J}\bigr)=t^{\,r-|I|}.
+\]
+For a symmetric projection the left side is $t$ raised to its rank,
+so $\operatorname{rank}K^{I,J}=r-|I|$. The same formulas apply when
+$H$ or $R$ is empty, with the stated empty determinant convention.
+\end{proof}

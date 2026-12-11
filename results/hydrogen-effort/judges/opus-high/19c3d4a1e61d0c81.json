@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is correct. The proof conditions on a realization of R_p in W_p, picks one canonical witness D(R_p) before thinning, and notes that this witness survives with probability 2^{-|D|} ≥ 2^{-b}, which forces W_{p/2}. Taking expectations then gives Pr[W_{p/2}] ≥ 2^{-b} Pr[W_p], so the proof avoids the fatal step of summing over individual witnesses. Empty witnesses give factor 1, and an empty witness family makes W_p impossible, so neither case needs division. Because the sample on K_c is independent of the sample on U\\K_c, the visibility probability factors exactly as (1-q)^{|K_c|} Pr[W_q]. The ratio (1-p)/(1-p/2) lies in (0,1), so the bound holds in the right direction when |K_c| ≥ k. Nonnegative weights justify summing and extending the right-hand sum to all c. The subset tables are replaced by a single thinning coupling that keeps both sources of loss: 2^{-b} from the witness and the exact conflict ratio from K_c. The proof also states explicitly why a configuration with many witnesses is charged only once. Notation is introduced where it is used, and the proof is ready to paste."
+}

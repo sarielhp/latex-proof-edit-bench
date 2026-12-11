@@ -1,0 +1,13 @@
+\begin{proof}
+At the proposed threshold the feasible parameter intervals are nonempty,
+and the left end of each is at most the right end of every later one.
+Use successive prefix maxima of left ends, fixing the endpoints at
+zero and one. Linear interpolation gives a traversal by convexity,
+and necessity follows by reading off the vertex parameters.
+
+For a nonconstant segment take the clipped projection parameters.
+When ordered, evaluate the two individual minima. When reversed, the
+optimum is where the two squared distances agree, so evaluate at the
+intersection with the perpendicular bisector. Constant segments require
+only the distances to their common endpoint.
+\end{proof}

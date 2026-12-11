@@ -1,0 +1,27 @@
+\begin{proof}
+Fix a configuration $c$. Form a $p$-sample $A$ of $U\setminus K_c$,
+then retain each element of $A$ independently with probability $1/2$
+to obtain a $(p/2)$-sample $B$. Whenever $A$ contains a witness, select
+the first one in a fixed ordering of $\mathcal D_c$. Conditional on
+$A$, this witness survives in $B$ with probability at least $2^{-b}$.
+Thus
+\[
+ \Pr(B\text{ contains a witness})
+ \ge 2^{-b}\Pr(A\text{ contains a witness}).
+\]
+Choosing a single witness for each $A$ lets us count each outcome once,
+regardless of how many witnesses it contains.
+
+Write $v_q(c)$ for the probability that $c$ is visible in a $q$-sample
+of $U$. Since avoiding $K_c$ is independent of the sample on
+$U\setminus K_c$, the preceding inequality gives
+\[
+ v_p(c)\le
+ 2^b\left(\frac{1-p}{1-p/2}\right)^{|K_c|}v_{p/2}(c).
+\]
+The ratio is less than one, so for $|K_c|\ge k$ we may replace the
+exponent by $k$. Multiplying by $w_c$ and summing over these
+configurations counts each configuration once by linearity of
+expectation. Extending the right-hand sum to all of $\mathcal C$
+gives the claimed bound.
+\end{proof}

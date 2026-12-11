@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 2,
+  "reason": "The chosen witness depends only on the original sample, so its conditional survival gives the correct bound despite overlapping witnesses. Independence gives the exact conflict factor, and nonnegativity permits the final extension. The rewrite removes the tables, but the indicator display and the paragraph after it repeat the preceding survival argument."
+}

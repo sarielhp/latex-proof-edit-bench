@@ -1,0 +1,6 @@
+{
+  "math": 1,
+  "structure": 0,
+  "clarity": 0,
+  "reason": "The submission is the original grid-table proof, word for word, so it does not carry out the brief's structural change. The key step is never argued. It should say that closedness gives L∪R⊆C, and that a point of C is interior exactly when both neighbouring sections cover it, so the boundary length is |C|−|L∩R|. Instead the proof just asserts that 'the kept columns sum to the claimed section differences'. 'Marked' is ambiguous: every cell is marked with its depth, so it is unclear whether marked means depth at least k. Lengths per grid interval are listed without explaining why boundary lies only on side lines. The downstream obligation is missing entirely. There is no sweep, no stored coverage data, no handling of batched simultaneous starts and ends or signed updates, and no invariant for large depth jumps. It never mentions filaments or intervals with zero net change. It also gives no O(kn log(2n)) time or O(kn) space bound, and it relies on expanding the full grid, which the brief forbids. Only a vague fragment of the counting idea is present."
+}

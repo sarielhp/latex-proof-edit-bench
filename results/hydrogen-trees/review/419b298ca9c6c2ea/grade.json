@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The lift of a vector through the Schur complement gives a direct idempotence argument. The prefix-count equivalence is stated for arbitrary edge subsets, though the preceding count argument assumes a spanning tree. With all costs tied, an r-edge subset can contain a cycle and satisfy every count. Restrict the equivalence to trees and justify the local-tree converse by joining components inductively."
+}

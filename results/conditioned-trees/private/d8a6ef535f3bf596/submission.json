@@ -1,0 +1,11 @@
+{
+  "text": "\\begin{proof}\nList all subsets of $E$ of size $r$. From each subset discard the\nrecord if an edge closes a cycle, or if two vertices lie in distinct\ncomponents when all edges have been inserted. Record the sum of the\ncosts of the accepted edges on the remaining records. Cross out every\nrecord with sum greater than the least recorded sum. In a new column\nwrite the product of the selected edge activities, and sum this\ncolumn. To answer a containment query, make another copy of the\ntable, cross out records missing a prescribed edge, and divide the\nnew column sum by the old one.\n\nTo compress the first table, at each cost level contract the\ncomponents formed by all strictly cheaper edges. In every connected\ncomponent of the resulting level graph, orient its edges and delete\none row of the incidence matrix. Give an edge column the multiplier\n$\\sqrt{a_e}$. The full-size minors of this matrix vanish on cycles\nand on disconnected selections; on a spanning tree their squares\nare the products in the activity column. Concatenate these matrices\non disjoint row and column blocks, leaving zero columns for loops.\nKruskal's theorem allows compatible choices of local trees at all\nlevels; these recover the minimum trees. Row normalization gives a\nmatrix $Q$ with orthonormal rows. Its maximal minors have the same\nsquared ratios as the records in the table, so $K=Q^{\\mathsf T}Q$\nrepresents the tree law on complete trees.\n\nFor a shorter query one could again enumerate all completions, adding\nthe squared minors for the complete records. To handle forced absent\nedges, one could make an alternating-sum worksheet indexed by all of\ntheir subsets, and repeat the computation for every mixed event.\nA conditional query can be answered by dividing two such worksheet\ntotals whenever the earlier event has positive probability.\n\\end{proof}\n",
+  "metadata": {
+    "requested": [
+      "control",
+      "draft"
+    ],
+    "started_utc": "2026-12-11 17:47:56 UTC",
+    "runner_seconds": 0.0
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The summation-by-parts converse and the projection proof work. The global minor argument falsely says that selecting any zero column forces some block to be short of columns. In a two-vertex block with an edge and a loop, selecting the loop fills its one column slot. The determinant vanishes directly from the zero column."
+}

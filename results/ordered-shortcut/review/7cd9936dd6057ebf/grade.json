@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The running maxima and the common parameter obtained by clamping establish the claimed equivalences. The endpoint tests and finite candidate set work even for a missing crossing or point segment. A long parenthetical list of projection ties and a second implementation formula make the proof harder to read than the clamping argument requires."
+}

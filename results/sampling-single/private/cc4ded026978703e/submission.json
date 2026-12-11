@@ -1,0 +1,12 @@
+{
+  "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\\begin{proof}\nSince the sampling is independent,\n\\[\nP_q = q^{|D|}(1-q)^{|K|}.\n\\]\nHence\n\\[\n\\frac{P_p}{P_{p/2}} = \\frac{p^{|D|}(1-p)^{|K|}}{(p/2)^{|D|}(1-p/2)^{|K|}}\n= 2^{|D|}\\left(\\frac{1-p}{1-p/2}\\right)^{|K|}.\n\\]\nBecause $0<p<1$, we have $\\frac{1-p}{1-p/2}<1$, so increasing the exponent\ndecreases the factor; thus $|K|\\ge k$ gives\n$\\left(\\frac{1-p}{1-p/2}\\right)^{|K|}\\le\\left(\\frac{1-p}{1-p/2}\\right)^{k}$.\nAlso $2^{|D|}\\le 2^{b}$ because $|D|\\le b$. Multiplying these inequalities yields\n\\[\n\\frac{P_p}{P_{p/2}}\\le 2^{b}\\left(\\frac{1-p}{1-p/2}\\right)^{k},\n\\]\nwhich rearranges to the claimed bound.\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "opencode",
+      "litellm/lumen/nemotron-3-super-120b-a12b"
+    ],
+    "started_utc": "2026-12-11 17:35:19 UTC",
+    "executable": "opencode",
+    "runner_seconds": 100.66
+  }
+}

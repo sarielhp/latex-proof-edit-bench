@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "The induced-cycle probe and explicit Hadamard fixture are correct. The multi-case lower bound counts common neighbors for two projections. The given fixed-size law yields the same result directly from rank and corank, and would substantially simplify this edit."
+}

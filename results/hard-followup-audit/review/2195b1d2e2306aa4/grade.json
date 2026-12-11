@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "Chordless cycle determinants recover sign bits, and the forest gauge gives a unique representative. Fixed size and its complement establish minimality. The labeled Hadamard fixtures give zero and 1/64. The fundamental-cycle and switching arguments repeat the same forest reasoning, making this correct rewrite longer than necessary."
+}

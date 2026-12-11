@@ -1,0 +1,103 @@
+\begin{proof}
+At each distinct cost $c$, contract the components of the graph on $V$
+formed by the edges of cost strictly less than $c$, and retain the
+edges of cost $c$ on the contracted vertices. Keep all edge identities,
+including those of parallel edges and loops. In each connected component
+of this level graph, orient the edges arbitrarily, form the incidence
+matrix with zero columns for loops, delete one vertex row, and multiply
+each column $e$ by $\sqrt{a_e}$. Let $B$ be the direct sum of these
+matrices, with columns indexed by $E$.
+
+At each level Kruskal's algorithm selects a spanning tree in each
+component of the level graph. Conversely, any such choices can be
+realized by processing the chosen edges first within each tie, since
+the components after each level are independent of the tie order.
+These choices give precisely the minimum-cost spanning trees. Indeed,
+every minimum-cost tree must connect each component of the graph of
+edges of cost at most $c$ using only such edges. Otherwise some edge
+of cost at most $c$ joins two components of the tree restricted to
+these costs, and adding it allows a strictly more expensive edge to
+be removed from the resulting cycle. Thus the tree induces the
+required spanning trees at every level.
+
+The number of rows contributed by each level is the decrease in the
+number of components at that level, so $B$ has $r$ rows. In each
+block, a selection of as many columns as rows has determinant zero
+if it contains a cycle, by column dependence. Otherwise it is a
+spanning tree, and the unweighted determinant is $\pm1$ by successive
+expansion along leaf rows other than the deleted row. Since a nonzero
+maximal minor must take as many columns as rows from each block,
+$B$ has full row rank and, for $|F|=r$,
+\[
+ \det(B_{:,F})^2=
+ \begin{cases}
+   \displaystyle\prod_{e\in F}a_e,& F\text{ is a minimum-cost spanning tree},\\
+   0,&\text{otherwise}.
+ \end{cases}
+\]
+Set
+\[
+ Q=(BB^{\mathsf T})^{-1/2}B,\qquad
+ K=Q^{\mathsf T}Q=B^{\mathsf T}(BB^{\mathsf T})^{-1}B .
+\]
+Since $QQ^{\mathsf T}=\mathrm{Id}_r$, $K$ is the orthogonal projection
+onto the row space of $B$ and has rank $r$.
+
+Write $X_e=\mathbf 1_{\{e\in T\}}$ and $Z=\operatorname{diag}(z_e:e\in E)$.
+By Cauchy--Binet and Sylvester's determinant identity,
+\[
+ \mathbb E\prod_{e\in E}(1+z_eX_e)
+ =\frac{\det\bigl(B(\mathrm{Id}_E+Z)B^{\mathsf T}\bigr)}
+         {\det(BB^{\mathsf T})}
+ =\det(\mathrm{Id}_r+QZQ^{\mathsf T})
+ =\det(\mathrm{Id}_E+ZK).
+\]
+By row multilinearity, the coefficient of $\prod_{e\in S}z_e$ on
+the right is $\det K_{SS}$, proving the containment formula.
+
+Now put $D=I\cup J$, ordered with $I$ first, and set
+\[
+ M=K_{DD}-\operatorname{diag}(0_I,\mathrm{Id}_J).
+\]
+In the generating identity set $z_e=-1$ for $e\in J$ and take the
+coefficient of $\prod_{e\in I}z_e$, leaving the variables on $R$ free.
+This selects the rows of $K$ on $I$ and the rows of $\mathrm{Id}_E-K$
+on $J$. Factoring $-1$ from each row on $J$ gives
+\[
+ \mathbb E\left[\mathbf 1_{A_{I,J}}\prod_{e\in R}(1+z_eX_e)\right]
+ =(-1)^{|J|}\det
+ \begin{pmatrix}
+ M & K_{DR}\\
+ Z_RK_{RD} & \mathrm{Id}_R+Z_RK_{RR}
+ \end{pmatrix},
+ \qquad Z_R=Z_{RR}.
+\]
+In particular, setting $Z_R=0$ gives
+\[
+ \Pr(A_{I,J})=(-1)^{|J|}\det
+ \begin{pmatrix}
+ K_{II}&K_{IJ}\\
+ K_{JI}&K_{JJ}-\mathrm{Id}_J
+ \end{pmatrix}.
+\]
+Thus elimination with pivot block $M$ is legitimate exactly when
+$\Pr(A_{I,J})>0$. In that case, taking its Schur complement and
+dividing by the event probability yields
+\[
+ \mathbb E\left[\prod_{e\in R}(1+z_eX_e)\,\middle|\,A_{I,J}\right]
+ =\det(\mathrm{Id}_R+Z_RK^{I,J}),\qquad
+ K^{I,J}=K_{RR}-K_{RD}M^{-1}K_{DR}.
+\]
+Comparing coefficients gives all conditional inclusion probabilities
+as principal minors of this single matrix.
+
+Finally, $K^{I,J}$ is real symmetric. Setting $Z_R=t\,\mathrm{Id}_R$
+and using $|T\cap R|=r-|I|$ on $A_{I,J}$ gives
+\[
+ \det(\mathrm{Id}_R+tK^{I,J})=(1+t)^{r-|I|}.
+\]
+By the spectral theorem, every nonzero eigenvalue is therefore $1$,
+with $r-|I|$ such eigenvalues counted with multiplicity. Hence
+$K^{I,J}$ is an orthogonal projection of rank $r-|I|$, also when
+$R$ is empty.
+\end{proof}

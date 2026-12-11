@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The repeated-Schur recursion retains both cubic corrections; invertible pivots and strict inertia counts squeeze the ordered eigenvalues."
+}

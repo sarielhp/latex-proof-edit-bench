@@ -1,0 +1,15 @@
+{
+  "requested": [
+    "claude",
+    "fable",
+    "high"
+  ],
+  "started_utc": "2026-12-11 19:44:32 UTC",
+  "executable": "claude",
+  "reported_models": [
+    "claude-fable-5-2"
+  ],
+  "runner_seconds": 539.67,
+  "gate": "ok",
+  "length_ratio": 6.983443708609271
+}

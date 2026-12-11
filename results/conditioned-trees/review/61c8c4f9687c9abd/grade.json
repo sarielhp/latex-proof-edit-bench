@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The determinant identity, column signs, Schur update and spectral argument are correct. The paragraph identifying the law only shows which trees Kruskal can output and that these trees are optimal. It does not justify that every minimum tree is captured, as required by the case rubric. One exchange across a cheaper prefix repairs it."
+}

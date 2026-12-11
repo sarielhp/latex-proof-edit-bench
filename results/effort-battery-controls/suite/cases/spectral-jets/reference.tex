@@ -1,0 +1,42 @@
+\begin{proof}
+Probe at $z=\lambda+t\alpha+t^2\beta+t^3 g$. At each stage
+eliminate a separated complementary block by symmetric Schur
+complement: congruence adds its negative inertia to that of the
+remaining block. Compress all products below to the indicated spaces.
+Let $P$ project onto the $\lambda$-space of $A_0$, $Q=1-P$,
+$L=(Q(A_0-\lambda)Q)^{-1}$ on $Q$, and $X=PA_1Q$, $Y=PA_2Q$.
+The first residual, divided by $t>0$, is
+\[
+ B-\alpha+t(C-\beta)+t^2(D-g)+o(t^2),
+\]
+where on $P$
+\[
+ B=PA_1P,\quad C=PA_2P-XLX^*,\qquad
+ D=PA_3P-YLX^*-XLY^*+XLQ(A_1-\alpha)QLX^* .
+\]
+Indeed the eliminated inverse is
+$L-tLQ(A_1-\alpha)QL+O(t^2)$; the off-diagonal block starts at $tX$.
+
+Take $U$ to be the $\alpha$-projection of $B$ and $V=P-U$.
+Eliminating $V$ and dividing the residual once more by $t$ gives
+$UCU-\beta+t(F-g)+o(t)$ on $U$, where
+\[
+ F=UDU-UCV\bigl(V(B-\alpha)V\bigr)^{-1}VCU .
+\]
+Here the cross term before division starts at $t^2$, so only the
+leading inverse is needed. Let $W$ project in $U$ onto the
+$\beta$-space of $UCU$. Eliminating $U-W$ and dividing by $t$
+leaves $WFW-g+o(1)$ on $W$: its cross term before division is
+$O(t^2)$. Thus the coefficient rule branches successively over
+$\lambda$ of $A_0$, $\alpha$ of $B$, $\beta$ of $UCU$, and
+$\gamma$ of $WFW$, keeping final multiplicities.
+
+For $g$ outside the final spectrum, every separated block has for
+small $t$ the inertia of its invertible leading term. The accumulated
+negative count is exactly the number of records lexicographically
+below $(\lambda,\alpha,\beta,g)$, since earlier eigenspaces contribute
+their full dimensions. Probe just below and just above each distinct
+$\gamma$ and then let the probe offsets shrink. The ordered eigenvalues
+in its multiplicity block are thereby squeezed to the claimed
+$o(t^3)$ accuracy.
+\end{proof}

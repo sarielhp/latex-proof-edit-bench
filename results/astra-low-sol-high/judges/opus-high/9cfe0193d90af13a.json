@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The proof meets every requirement of the brief and is ready to paste. The key step is the layer-cake identity J(x)=Σ_j∫_{c_{j-1}}^{c_j}H_j(X_t)dt. It holds because b_v takes only label values, so {b_v≥t}=B_j on each slab. This gives the lower bound for every real x. The upper bound uses the algorithm's actual, unchanged cuts with unequal widths: writing b=Σd_j1_{B_j}, the weighted triangle inequality gives J(Σd_j1_{S_j})≤Σd_jH_j(S_j). This holds even when the cuts cross. Within each level, submodularity is checked correctly edge by edge: an edge cut by both the union and the intersection is cut by both inputs, and an edge cut by either output is cut by at least one input. The vertex terms are only reordered. Together with finiteness, this shows that I_j and U_j are minimizers. For extremality, equality in the integral forces almost every threshold set X_t to be a minimizer at its level. Integrating gives the coordinatewise bounds, and the bounding vectors attain the minimum by the independent-choice step. The proof drops the tables and the uncrossing procedure completely. One small point is left implicit: y lies in [0,L]^V because Σd_j=L."
+}

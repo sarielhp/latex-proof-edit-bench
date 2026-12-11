@@ -1,0 +1,1 @@
+Follow up on the Sol effort comparison with three Hydrogen high submissions on the same conditioned-tree proof. Use the same 600-second timeout and frozen prompt and rubric. Publish every attempt. The primary reviewer knows the engine because it is the sole entrant. The Opus grader receives anonymous submissions.

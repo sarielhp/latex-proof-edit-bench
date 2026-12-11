@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Selecting the first witness before thinning handles every multiplicity. The proof isolates the conflict factor and explicitly extends the weighted sum after relaxing the exponent."
+}

@@ -1,0 +1,12 @@
+{
+  "text": "\\begin{proof}\nSet $d=|D|$ and $h=|K|$. The cell appears in $R_q$ exactly when the $d$ defining elements are all included and the $h$ conflicting elements are all excluded; the remaining $|U|-d-h$ elements are unconstrained. Hence\n\\[\nP_q=q^{d}(1-q)^{h},\n\\]\nsince the unconstrained elements contribute a factor $\\sum_{j}\\binom{|U|-d-h}{j}q^{j}(1-q)^{|U|-d-h-j}=1$. Therefore\n\\[\n\\frac{P_p}{P_{p/2}}\n=\\frac{p^{d}(1-p)^{h}}{(p/2)^{d}(1-p/2)^{h}}\n=2^{d}\\left(\\frac{1-p}{1-p/2}\\right)^{h}.\n\\]\nBoth directions of the bounds follow from the ranges $0<p<1$: the base $2$ exceeds $1$, so raising it to the larger exponent $d\\le b$ gives $2^{d}\\le 2^{b}$; and the ratio $(1-p)/(1-p/2)$ lies in $(0,1)$, so raising it to the exponent $h\\ge k$ reverses the inequality, giving $\\bigl((1-p)/(1-p/2)\\bigr)^{h}\\le\\bigl((1-p)/(1-p/2)\\bigr)^{k}$. Multiplying the two bounds,\n\\[\n\\frac{P_p}{P_{p/2}}\\le 2^{b}\\left(\\frac{1-p}{1-p/2}\\right)^{k},\n\\]\nwhich is the claim.\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "opencode",
+      "litellm/lumen/deepseek-v4.1-flash-1017"
+    ],
+    "started_utc": "2026-12-11 17:07:27 UTC",
+    "executable": "opencode",
+    "runner_seconds": 7.53
+  }
+}

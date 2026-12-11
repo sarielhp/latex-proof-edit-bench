@@ -1,0 +1,174 @@
+\begin{proof}
+Let $P\colon[0,n]\to\mathbb R^2$ parametrize the chain, with
+$P(i+\lambda)=(1-\lambda)z_i+\lambda z_{i+1}$ for $0\le i<n$ and
+$0\le\lambda\le1$. A \emph{traversal} is a pair of continuous
+nondecreasing surjections $\alpha\colon[0,1]\to[0,n]$ and
+$\beta\colon[0,1]\to[0,1]$. Its cost is
+$\max_{\tau}\|P(\alpha(\tau))-q(\beta(\tau))\|^2$, and $E$ is the infimum
+of the costs of all traversals. Let $u$ denote the right-hand side of the
+lemma. We show that every traversal costs at least $u$, and we construct
+a traversal of cost at most $u$. Hence the infimum is attained and
+$E=u$. In a final part we derive the closed-form evaluation of each
+$M_{ij}$ used by the implementation.
+
+\emph{Lower bound.} Let $(\alpha,\beta)$ be a traversal of cost $c$.
+Since $\alpha$ and $\beta$ are nondecreasing and onto, $\alpha(0)=0$,
+$\beta(0)=0$, $\alpha(1)=n$ and $\beta(1)=1$. Hence $h_0(0)\le c$ and
+$h_n(1)\le c$. Fix $0\le i\le j\le n$. Choose $\tau_i$ and $\tau_j$ with
+$\alpha(\tau_i)=i$ and $\alpha(\tau_j)=j$, taking $\tau_j=\tau_i$ if
+$i=j$. If $i<j$, then $\tau_i<\tau_j$ because $\alpha$ is nondecreasing.
+Put $s=\beta(\tau_i)$ and $t=\beta(\tau_j)$. Then $0\le s\le t\le1$, and
+$h_i(s)=\|P(\alpha(\tau_i))-q(\beta(\tau_i))\|^2\le c$; likewise
+$h_j(t)\le c$. Therefore $M_{ij}\le c$. Thus $c\ge u$.
+
+\emph{Construction.} Each $h_i$ is a polynomial in $t$ of degree at most
+two with leading coefficient $\|B-A\|^2\ge0$, so it is continuous and
+convex on $[0,1]$. Let
+\[
+ S_i=\{t\in[0,1]:h_i(t)\le u\}.
+\]
+This set is closed by continuity and an interval by convexity. It is
+nonempty because $M_{ii}\le u$ provides a parameter $s$ with
+$h_i(s)\le u$. Write $S_i=[\ell_i,r_i]$. The endpoint terms give
+$h_0(0)\le u$ and $h_n(1)\le u$, that is, $\ell_0=0$ and $1\in S_n$.
+Define
+\[
+ t_i=\max\{\ell_0,\ldots,\ell_i\}\quad(0\le i<n),\qquad t_n=1.
+\]
+Since $n\ge1$, the two rules do not conflict, and
+$0=t_0\le t_1\le\cdots\le t_{n-1}\le t_n=1$.
+
+We claim that $t_i\in S_i$ for every $i$. For $i=n$ this was noted
+above. Let $i<n$. Clearly $t_i\ge\ell_i$. Choose any $k\le i$ with
+$t_i=\ell_k$; if several indices attain the maximum, any of them will
+do. The minimum defining $M_{ki}$ is attained, because the domain
+$\{0\le s\le t\le1\}$ is compact and the functions are continuous. As
+$M_{ki}\le u$, there are $s\le t$ with $h_k(s)\le u$ and $h_i(t)\le u$,
+that is, $s\in S_k$ and $t\in S_i$. Hence
+$t_i=\ell_k\le s\le t\le r_i$, which proves the claim.
+
+Now define the traversal on each edge by linear interpolation. For
+$0\le i<n$ and $0\le\lambda\le1$, at time $\tau=(i+\lambda)/n$ put
+\[
+ \alpha(\tau)=i+\lambda,\qquad
+ \beta(\tau)=(1-\lambda)t_i+\lambda t_{i+1}.
+\]
+The definitions agree at the common time of two consecutive edges. Both
+maps are continuous and nondecreasing, with $\alpha(0)=0$,
+$\beta(0)=t_0=0$, $\alpha(1)=n$ and $\beta(1)=t_n=1$. So they are
+surjections, by the intermediate value theorem. Because $q$ is affine,
+\[
+ P(\alpha(\tau))-q(\beta(\tau))
+ =(1-\lambda)\bigl(z_i-q(t_i)\bigr)
+ +\lambda\bigl(z_{i+1}-q(t_{i+1})\bigr).
+\]
+By the triangle inequality, the norm of the left-hand side is at most
+$(1-\lambda)\|z_i-q(t_i)\|+\lambda\|z_{i+1}-q(t_{i+1})\|$. This is at
+most $\sqrt u$, because $h_i(t_i)\le u$ and $h_{i+1}(t_{i+1})\le u$.
+Squaring, the traversal has cost at most $u$. Together with the lower
+bound this gives $E=u$ and proves the lemma. No special case is needed
+when $A=B$: then every $h_i$ is constant, $S_i=[0,1]$, and $t_i=0$ for
+$i<n$.
+
+\emph{Evaluation of $M_{ij}$.} Put $d=B-A$ and $L=\|d\|^2$.
+
+If $L=0$, the segment is a point, $h_i(t)=\|z_i-A\|^2$ for all $t$, and
+\[
+ M_{ij}=\max\{\|z_i-A\|^2,\|z_j-A\|^2\}.
+\]
+
+Assume $L>0$ from now on, and set
+\[
+ a_i=\frac{\langle z_i-A,d\rangle}{L},\qquad
+ c_i=\|z_i-A\|^2-La_i^2,\qquad
+ p_i=\min\{1,\max\{0,a_i\}\},\qquad
+ m_i=c_i+L(p_i-a_i)^2 .
+\]
+Expanding the square gives
+$h_i(t)=\|z_i-A\|^2-2t\langle z_i-A,d\rangle+t^2L=c_i+L(t-a_i)^2$.
+Thus $a_i$ is the parameter of the orthogonal projection of $z_i$ on the
+supporting line, and $c_i$ is the squared distance of $z_i$ from that
+line. The clamped value $p_i$ is the minimizer of $h_i$ on $[0,1]$, and
+$m_i=h_i(p_i)$ is its minimum there. By convexity, $h_i$ is
+nonincreasing on $[0,p_i]$ and nondecreasing on $[p_i,1]$. In all cases
+$M_{ij}\ge\max\{m_i,m_j\}$.
+
+\emph{Case $p_i\le p_j$.} The pair $(s,t)=(p_i,p_j)$ is admissible, so
+\[
+ M_{ij}=\max\{m_i,m_j\}.
+\]
+This case contains $i=j$, coincident projections $a_i=a_j$, and two
+projections clamped to the same endpoint of the segment.
+
+\emph{Case $p_j<p_i$.} First, $p_i>p_j\ge0$ forces $a_i>0$, so
+$p_i=\min\{1,a_i\}\le a_i$. Similarly $p_j<p_i\le1$ forces $a_j<1$, so
+$p_j=\max\{0,a_j\}\ge a_j$. Hence
+\[
+ a_j\le p_j<p_i\le a_i,\qquad\text{and}\qquad \delta=a_i-a_j>0 .
+\]
+
+Second, the minimum may be sought on the diagonal over
+$I=[p_j,p_i]$. Let $0\le s\le t\le1$ and put
+$x=\min\{p_i,\max\{s,p_j\}\}\in I$. Then $h_i(x)\le h_i(s)$ and
+$h_j(x)\le h_j(t)$, by the following two checks.
+\begin{itemize}
+\item If $s\ge p_i$, then $x=p_i$ minimizes $h_i$. Otherwise
+ $s\le x=\max\{s,p_j\}\le p_i$, and $h_i$ is nonincreasing on $[0,p_i]$.
+\item If $t\le p_j$, then $s\le p_j$, so $x=p_j$ minimizes $h_j$.
+ Otherwise $p_j\le x\le\max\{s,p_j\}\le t$, and $h_j$ is nondecreasing
+ on $[p_j,1]$.
+\end{itemize}
+Since $(x,x)$ is admissible, $M_{ij}=\min_{x\in I}g(x)$ with
+$g=\max\{h_i,h_j\}$. On $I$ the function $h_i$ is nonincreasing and
+$h_j$ is nondecreasing.
+
+Third, with $\Delta=c_i-c_j$, the difference
+\[
+ D(x)=h_i(x)-h_j(x)=\Delta+L\delta\,(a_i+a_j-2x)
+\]
+is affine with slope $-2L\delta<0$. Its unique zero and the common value
+of $h_i$ and $h_j$ there are
+\[
+ x^*=\frac{a_i+a_j}{2}+\frac{\Delta}{2L\delta},\qquad
+ w_{ij}=h_i(x^*)=h_j(x^*)
+ =\frac{c_i+c_j}{2}+\frac{L\delta^2}{4}+\frac{\Delta^2}{4L\delta^2}.
+\]
+The last expression follows by substituting
+$x^*-a_i=-\delta/2+\Delta/(2L\delta)$ into $c_i+L(x^*-a_i)^2$. There are
+three subcases.
+\begin{itemize}
+\item If $h_i(p_j)\le m_j$, then $g(x)\ge h_j(x)\ge m_j=g(p_j)$ for
+ every $x\in I$. Hence $M_{ij}=m_j$. Here $m_i\le h_i(p_j)\le m_j$.
+\item If $h_j(p_i)\le m_i$, then $g(x)\ge h_i(x)\ge m_i=g(p_i)$ for
+ every $x\in I$. Hence $M_{ij}=m_i$. Here $m_j\le h_j(p_i)\le m_i$.
+\item Otherwise $D(p_j)>0>D(p_i)$, so $p_j<x^*<p_i$. For $x\in I$ with
+ $x\le x^*$ we get $g(x)\ge h_i(x)\ge h_i(x^*)=w_{ij}$. For $x\in I$
+ with $x\ge x^*$ we get $g(x)\ge h_j(x)\ge h_j(x^*)=w_{ij}$. As
+ $g(x^*)=w_{ij}$, we conclude $M_{ij}=w_{ij}$, and
+ $w_{ij}\ge\max\{m_i,m_j\}$.
+\end{itemize}
+The first two subcases exclude each other, because $D$ is strictly
+decreasing and $p_j<p_i$. So exactly one of the three occurs.
+
+\emph{Summary.} For $L>0$, the value $M_{ij}$ is one of the three
+candidates $m_i$, $m_j$, $w_{ij}$:
+\[
+ M_{ij}=
+ \begin{cases}
+ w_{ij}, & \text{if } p_j<p_i,\ h_i(p_j)>m_j \text{ and } h_j(p_i)>m_i,\\
+ \max\{m_i,m_j\}, & \text{otherwise.}
+ \end{cases}
+\]
+Equivalently, when $p_j<p_i$ we have $M_{ij}=g(\hat x)$ with
+$\hat x=\min\{p_i,\max\{p_j,x^*\}\}$. Ties are harmless. If
+$h_i(p_j)=m_j$, then $x^*=p_j$ and $w_{ij}=m_j$. If $h_j(p_i)=m_i$,
+then $x^*=p_i$ and $w_{ij}=m_i$. So adjacent branches return the same
+number, and it does not matter whether the comparisons are strict.
+Projections outside the segment enter only through the clamped values
+$p_i$ and $p_j$. Division by $\delta$ occurs only in the branch
+returning $w_{ij}$, where $\delta>0$ was shown. Every quantity is
+obtained from the input coordinates by a bounded number of additions,
+multiplications, divisions by the nonzero numbers $L$ and $L\delta^2$,
+and comparisons. No square root, search, or optimization routine is
+involved, so the evaluation is exact and takes constant time per pair.
+\end{proof}

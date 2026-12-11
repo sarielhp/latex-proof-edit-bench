@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive step is the layer identity J(x)=Σ_j∫_{c_{j-1}}^{c_j} H_j(U_t(x)) dt. The submission derives it correctly from the threshold formula for |p−q| and from 1[b_v≥t]=1_{B_j}(v) on each slab. This identity gives the lower bound for every real x. The upper bound comes from b=Σ d_j 1_{B_j} and a weighted triangle inequality. Together they give J(Σ d_j 1_{S_j}) ≤ Σ d_j H_j(S_j) for arbitrary, possibly crossing, independently chosen cuts and unequal widths. This covers the algorithm's output without sorting or replacing its cuts. Submodularity of H_j is proved correctly by cases on the endpoints, and finiteness then gives minimizing intersections and unions S_j^±. For extremality, the integrand is a nonnegative step function, constant on intervals of positive length that lie inside single slabs. A zero integral therefore forces every threshold set to minimize H_j at its level, not just almost every one. Integrating the inclusions S_j^- ⊆ U_t(x) ⊆ S_j^+ bounds every real minimizer between x^- and x^+, which are minimizers by (i). The tables and the cross-level uncrossing are gone, replaced by one identity that also supplies the downstream facts. Notation is introduced where it is used, and the text is ready to paste."
+}

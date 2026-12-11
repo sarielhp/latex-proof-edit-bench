@@ -1,0 +1,42 @@
+\begin{proof}
+At each cost level \(c\), contract the components of the graph on \(V\) formed by all edges of cost strictly less than \(c\), then retain the edges of cost \(c\) with their original identities. Write \(H_c\) for this level graph, including isolated vertices. If \(T\) is a minimum tree, its edges of cost at most \(c\) span every component of the graph of all edges of cost at most \(c\). Indeed, if they did not, some edge \(e\) of cost at most \(c\) would join two components of the corresponding forest in \(T\). The path in \(T\) between its endpoints would contain an edge of cost greater than \(c\), and replacing that edge by \(e\) would lower the cost. Thus the cheaper edges of \(T\) span each contracted component, and its edges of cost \(c\) form a spanning tree in each component of \(H_c\): they connect it by the same threshold property, and contracting subtrees of a tree preserves acyclicity. Conversely, any choice of these local trees is realized by Kruskal's algorithm by processing the chosen edges first at each level. Inductively, the cheaper accepted edges span the contracted components, so every chosen edge is accepted and every remaining edge at that level has endpoints already connected. Kruskal's optimality therefore gives precisely the required minimum trees.
+
+For each component of each \(H_c\), orient its edges, form the incidence matrix with one row deleted, and multiply each edge column by \(\sqrt{a_e}\). A loop has zero column, and parallel edges retain separate columns. Assemble the matrices on disjoint row and column blocks into \(B\). Each block has as many rows as edges in a local tree, so \(B\) has \(r\) rows. In an unweighted block a tree minor has determinant \(\pm1\), by successively expanding at a leaf other than the deleted vertex. Every other selection of the same size contains a cycle and has dependent columns. Consequently, for \(|F|=r\), the squared determinant of the column submatrix \(B_F\) is \(\prod_{e\in F}a_e\) on minimum trees and zero otherwise. Indeed, a selection with incorrect block sizes takes too few columns in some block and cannot have full rank. In particular \(B\) has full row rank. Put
+\[
+ Q=(BB^{\mathsf T})^{-1/2}B,\qquad K=Q^{\mathsf T}Q .
+\]
+Since \(QQ^{\mathsf T}=\mathrm{Id}_r\), \(K\) is an orthogonal projection of rank \(r\).
+
+For \(Z=\operatorname{diag}(z_e)\), Cauchy--Binet and Sylvester's identity give
+\[
+ \mathbb E\prod_{e\in T}(1+z_e)
+ =\det\!\bigl(Q(\mathrm{Id}+Z)Q^{\mathsf T}\bigr)
+ =\det(\mathrm{Id}+ZK).
+\]
+Indeed, the squared maximal minors of \(Q\) are those of \(B\) divided by \(\det(BB^{\mathsf T})\), and sum to one by Cauchy--Binet. Comparing coefficients by row multilinearity gives \(\Pr(S\subseteq T)=\det K_{SS}\).
+
+Order \(D=I\cup J\) with \(I\) first, let \(P=\operatorname{diag}(0_I,\mathrm{Id}_J)\) on \(D\), and put \(M=K_{DD}-P\). In the generating identity set \(z_J=-1\) and \(z_R=0\), and extract the coefficient of \(\prod_{e\in I}z_e\). On the left this gives the mixed-event probability. On the right the rows in \(R\) are identity rows, the coefficient selects the rows of \(K\) in \(I\), and factoring \(-1\) from each row in \(J\) gives
+\[
+ \Pr(A_{I,J})=(-1)^{|J|}\det M .
+\]
+Thus \(M\) is invertible exactly when the event has positive probability. In that case the same formula with \(S\subseteq R\) added to \(I\), followed by a Schur complement, gives
+\[
+ \Pr(S\subseteq T\mid A_{I,J})
+ =\frac{\det\begin{pmatrix}M&K_{DS}\\ K_{SD}&K_{SS}\end{pmatrix}}
+             {\det M}
+ =\det (L_{SS}),\qquad
+ L=K^{I,J}=K_{RR}-K_{RD}M^{-1}K_{DR}.
+\]
+This eliminates the whole block \(M\) in one solve, with no assumption on individual pivots.
+
+The matrix \(L\) is symmetric. For any \(x\in\mathbb R^R\), set \(u=-M^{-1}K_{DR}x\). In the order \(D,R\) we have \(K(u,x)=(Pu,Lx)\). Since \(K\) and \(P\) are orthogonal projections,
+\[
+ \|Pu\|^2+\|Lx\|^2
+ =\langle (u,x),K(u,x)\rangle
+ =\|Pu\|^2+\langle x,Lx\rangle .
+\]
+Hence \(L^2=L\) by symmetry and polarization. Summing the conditional singleton probabilities now gives
+\(\operatorname{rank}L=\operatorname{tr}L
+=\mathbb E[|T\cap R|\mid A_{I,J}]=r-|I|\).
+The same argument includes \(R=\varnothing\), with trace and rank zero.
+\end{proof}

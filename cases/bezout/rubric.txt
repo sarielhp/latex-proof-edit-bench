@@ -1,0 +1,1 @@
+Check the coefficients and sign of the integer combination. Either sign of one suffices. A direct Euclidean remainder argument also earns full credit. Removing just the parity discussion leaves the main redundant case split.

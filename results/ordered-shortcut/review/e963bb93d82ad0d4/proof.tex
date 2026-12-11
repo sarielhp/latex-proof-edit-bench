@@ -1,0 +1,94 @@
+\begin{proof}
+Fix \(u\). If a traversal has squared cost at most \(u\), let \(t_i\)
+be a segment parameter at which it visits \(z_i\). Then
+\(0=t_0\le t_1\le\cdots\le t_n=1\) and \(h_i(t_i)\le u\). Consequently,
+\(h_0(0),h_n(1)\le u\), and \(t_i,t_j\) witness \(M_{ij}\le u\) whenever
+\(i\le j\).
+
+Conversely, suppose that all the quantities in the statement are at
+most \(u\). The set
+\[
+ S_i=\{t\in[0,1]:h_i(t)\le u\}
+\]
+is a closed interval, nonempty because \(M_{ii}\le u\); write
+\(S_i=[\ell_i,r_i]\). Define \(t_0=0\), \(t_n=1\), and, for \(0<i<n\),
+define directly
+\[
+ t_i=\max\bigl(\{0\}\cup\{\ell_k:1\le k\le i\}\bigr).
+\]
+For every \(1\le k\le i\), the condition \(M_{ki}\le u\) supplies
+\(s\in S_k\) and \(t\in S_i\) with \(s\le t\), so
+\(\ell_k\le s\le t\le r_i\). Hence \(\ell_i\le t_i\le r_i\), that is,
+\(t_i\in S_i\). The \(t_i\) are nondecreasing.
+
+Now traverse the edge from \(z_{i-1}\) to \(z_i\) while moving linearly
+from \(q(t_{i-1})\) to \(q(t_i)\). At fraction \(\lambda\), the
+difference vector is
+\[
+ (1-\lambda)\bigl(z_{i-1}-q(t_{i-1})\bigr)
+ +\lambda\bigl(z_i-q(t_i)\bigr).
+\]
+Its squared norm is convex and therefore is at most the maximum of its
+two endpoint values, both at most \(u\). Thus the whole traversal has
+squared cost at most \(u\), proving the formula for \(E\).
+
+For a constant-size evaluation of \(M_{ij}\), put
+\[
+ D=B-A,\qquad c_k=z_k-A .
+\]
+If \(D=0\), each \(h_k\) is constant and
+\(M_{ij}=\max\{\|c_i\|^2,\|c_j\|^2\}\). Otherwise, set
+\[
+ P=\|D\|^2,\qquad
+ \tau_k=\frac{D\cdot c_k}{P},\qquad
+ \delta_k=\|c_k\|^2-\frac{(D\cdot c_k)^2}{P},
+\]
+so that
+\[
+ h_k(t)=\delta_k+P(t-\tau_k)^2 .
+\]
+With \(\widehat\tau_k=\min\{1,\max\{0,\tau_k\}\}\), the one-variable
+minimum is
+\[
+ m_k=\min_{0\le t\le1}h_k(t)
+     =\delta_k+P(\widehat\tau_k-\tau_k)^2 .
+\]
+For \(u\ge m_k\), define
+\[
+ \rho_k(u)=\sqrt{\frac{u-\delta_k}{P}},\qquad
+ a_k(u)=\max\{0,\tau_k-\rho_k(u)\},\qquad
+ b_k(u)=\min\{1,\tau_k+\rho_k(u)\}.
+\]
+Then \(S_k(u):=\{h_k\le u\}=[a_k(u),b_k(u)]\). Consequently,
+\[
+ M_{ij}\le u
+ \quad\Longleftrightarrow\quad
+ u\ge u_0:=\max\{m_i,m_j\}
+ \ \text{and}\ a_i(u)\le b_j(u).
+\]
+Indeed, necessity follows from \(a_i(u)\le s\le t\le b_j(u)\), and
+sufficiency by taking \(s=a_i(u)\), \(t=b_j(u)\).
+
+Thus, if \(a_i(u_0)\le b_j(u_0)\), then \(M_{ij}=u_0\); in particular,
+\(M_{ii}=m_i\), and ties are handled by the weak inequality. Otherwise,
+let \(u_*>u_0\) be the first value for which the inequality holds. Since
+\(a_i\) is nonincreasing and \(b_j\) is nondecreasing,
+\[
+ a_i(u_*)=b_j(u_*)=r.
+\]
+The failure at \(u_0\) and the displayed endpoint formulas imply
+\(0<r<1\), so \(h_i(r)=h_j(r)=u_*\). The quadratic terms cancel in this
+equation, giving the single linear equation
+\[
+ \|c_i\|^2-\|c_j\|^2-2r\,D\cdot(c_i-c_j)=0.
+\]
+Its denominator is necessarily nonzero in this case, and therefore
+\[
+ M_{ij}=u_*=h_i(r),\qquad
+ r=\frac{\|c_i\|^2-\|c_j\|^2}{2D\cdot(c_i-c_j)} .
+\]
+Hence the only candidate values are \(u_0\) and this explicitly
+computed equidistant-point value. Clipping accounts for projections
+outside the segment and for endpoint minima, while the preceding
+\(D=0\) case covers point segments.
+\end{proof}

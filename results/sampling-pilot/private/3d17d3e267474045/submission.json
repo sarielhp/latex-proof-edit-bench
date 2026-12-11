@@ -1,0 +1,16 @@
+{
+  "text": "```latex\n\\begin{proof}\nLet $R$ be an independent $p$-sample of $U$, and let $R'\\subseteq R$ be\nobtained by keeping each element of $R$ independently with probability\n$1/2$. Each element of $U$ lies in $R'$ independently with probability\n$p/2$, so $R'$ is an independent $(p/2)$-sample of $U$. Set\n$\\rho=(1-p)/(1-p/2)\\in(0,1)$.\n\nFix $c\\in\\mathcal C$ and write $h=|K_c|$. For $S\\subseteq U$, let\n$E_c(S)$ be the event that $S$ contains some witness of $c$. Witnesses\nare disjoint from $K_c$, so $E_c(S)$ depends only on $S\\setminus K_c$,\nwhich in an independent sample is independent of $S\\cap K_c$. Hence\n\\begin{equation}\\label{eq:split}\n \\Pr[c\\text{ visible in }R]=(1-p)^h\\Pr[E_c(R)],\n \\qquad\n \\Pr[c\\text{ visible in }R']=(1-p/2)^h\\Pr[E_c(R')].\n\\end{equation}\n\nWe claim that $\\Pr[E_c(R')]\\ge 2^{-b}\\Pr[E_c(R)]$. Fix a linear order\non $\\mathcal D_c$. Whenever $E_c(R)$ occurs, let $D(R)$ be the first\nwitness in this order that is contained in $R$; it is determined by $R$\nalone. Conditioned on $R$, each element of $R$ survives in $R'$\nindependently with probability $1/2$, so $D(R)\\subseteq R'$ with\nprobability exactly $2^{-|D(R)|}\\ge 2^{-b}$, and in that case $E_c(R')$\noccurs. Therefore\n\\[\n \\Pr[E_c(R')]\n \\ge\\Pr\\bigl[E_c(R)\\text{ and }D(R)\\subseteq R'\\bigr]\n ={\\bf E}\\bigl[\\mathbf 1_{E_c(R)}\\,2^{-|D(R)|}\\bigr]\n \\ge 2^{-b}\\Pr[E_c(R)].\n\\]\nEach outcome of $R$ is charged to the single witness $D(R)$, however\nmany witnesses $R$ contains. Thus no sum over $\\mathcal D_c$ appears,\nand the loss is $2^b$ regardless of $|\\mathcal D_c|$. Likewise,\nvisibility is an event, so $c$ contributes $w_c$ at most once to either\nsum.\n\nCombining the claim with \\eqref{eq:split} gives\n\\[\n \\Pr[c\\text{ visible in }R]\n \\le 2^b(1-p)^h\\Pr[E_c(R')]\n =2^b\\rho^{h}\\Pr[c\\text{ visible in }R'].\n\\]\nIf $h\\ge k$, then $\\rho^h\\le\\rho^k$ because $0<\\rho<1$. By linearity of\nexpectation,\n\\[\n {\\bf E}Z_p(k)\n =\\sum_{c:\\,|K_c|\\ge k}w_c\\Pr[c\\text{ visible in }R]\n \\le 2^b\\rho^k\\sum_{c:\\,|K_c|\\ge k}w_c\\Pr[c\\text{ visible in }R']\n \\le 2^b\\rho^k\\,{\\bf E}Z_{p/2}(0),\n\\]\nwhere the last step adds the configurations with $|K_c|<k$, which is\nlegitimate since all weights are nonnegative.\n\\end{proof}\n```",
+  "metadata": {
+    "requested": [
+      "claude",
+      "fable",
+      "high"
+    ],
+    "started_utc": "2026-12-11 17:00:00 UTC",
+    "executable": "claude",
+    "reported_models": [
+      "claude-fable-5-2"
+    ],
+    "runner_seconds": 37.15
+  }
+}

@@ -1,0 +1,44 @@
+\begin{proof}
+Write $h_j=\min_S H_j(S)$ and $S_t(x)=\{v:x_v\ge t\}$. For
+$r,s\in[0,L]$ we have
+\[
+ |r-s|=\int_0^L |{\bf1}_{\{r\ge t\}}-{\bf1}_{\{s\ge t\}}|\,dt.
+\]
+Since $\{v:b_v\ge t\}=B_j$ for $c_{j-1}<t\le c_j$, it follows that
+\[
+ J(x)=\sum_{j=1}^m\int_{c_{j-1}}^{c_j} H_j(S_t(x))\,dt
+ \ge \sum_{j=1}^m d_jh_j.
+\]
+
+Now choose any minimizer $S_j$ of each $H_j$ and set
+$x_v=\sum_j d_j{\bf1}_{S_j}(v)$. Since
+$b_v=\sum_j d_j{\bf1}_{B_j}(v)$, the triangle inequality applied
+to each edge and vertex term gives
+\[
+ J(x)\le \sum_{j=1}^m d_j H_j(S_j)=\sum_{j=1}^m d_jh_j.
+\]
+Thus every such choice attains the minimum, whether or not the
+sets are nested.
+
+For fixed $j$ and $A,B\subseteq V$, the difference
+\[
+ H_j(A)+H_j(B)-H_j(A\cap B)-H_j(A\cup B)
+\]
+equals twice the total weight of the edges joining $A\setminus B$
+to $B\setminus A$, since the vertex terms cancel. Hence the
+intersection and union of two minimizers of $H_j$ are again
+minimizers. By finiteness, so are the intersection $S_j^-$ and
+union $S_j^+$ of all its minimizers.
+
+Finally, if $y\in[0,L]^V$ minimizes $J$, equality in the integral
+lower bound implies that $S_t(y)$ minimizes $H_j$ for almost every
+$t\in(c_{j-1},c_j]$. Thus $S_j^-\subseteq S_t(y)\subseteq S_j^+$
+almost everywhere on that interval. Integrating gives
+\[
+ \sum_{j=1}^m d_j{\bf1}_{S_j^-}(v)
+ \le y_v=\int_0^L{\bf1}_{S_t(y)}(v)\,dt
+ \le \sum_{j=1}^m d_j{\bf1}_{S_j^+}(v).
+\]
+Both bounding vectors attain the minimum by the construction above,
+so they are the coordinatewise least and greatest real minimizers.
+\end{proof}

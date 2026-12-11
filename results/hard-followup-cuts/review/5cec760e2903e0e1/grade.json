@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "Layer integration and the triangle inequality prove the energy bounds for arbitrary cuts. The last section retains a lengthy endpoint and index case analysis after proving optimality for almost every threshold, from which integration would already yield both extremes."
+}

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The same convexity principle controls both whole-edge interpolation and moving a feasible pair toward its individual minimizers until it hits the diagonal. The active quadratic and valid crossing give an exact finite evaluation, including point segments."
+}

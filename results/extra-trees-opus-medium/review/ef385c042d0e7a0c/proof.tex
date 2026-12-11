@@ -1,0 +1,235 @@
+\begin{proof}
+Throughout, matrices indexed by $E$ use the original edge identities.
+For a matrix $X$ and $A,B\subseteq E$, $X_{AB}$ is the submatrix with
+rows in $A$ and columns in $B$. For a matrix $N$ whose columns are indexed
+by $E$, $N_S$ is its column submatrix on $S$. For $J\subseteq E$, $D_J$ is
+the diagonal $E\times E$ matrix with $(D_J)_{ee}=1$ for $e\in J$ and $0$
+otherwise. We write $a^S=\prod_{e\in S}a_e$.
+
+\emph{Step 1: levels.}
+Let $c_1<\dots<c_m$ be the distinct values of $w$. Put
+$E_k=\{e:w_e=c_k\}$, $E_{\le k}=E_1\cup\dots\cup E_k$ and
+$E_{<k}=E_{\le k-1}$. Let $\rho_k=|V|-\kappa(V,E_{\le k})$, where $\kappa$
+counts components. Then $\rho_0=0$ and $\rho_m=r$. For a spanning tree $T$
+let $t_k=|T\cap E_{\le k}|$. Since $T\cap E_{\le k}$ is acyclic,
+$t_k\le\rho_k$. Summation by parts gives
+\[
+  w(T)=\sum_{k=1}^m c_k(t_k-t_{k-1})
+      = c_m r-\sum_{k=1}^{m-1}(c_{k+1}-c_k)\,t_k ,
+\]
+and every coefficient $c_{k+1}-c_k$ is positive. By Kruskal's theorem the
+greedy tree has $t_k=\rho_k$ for all $k$, so it attains the lower bound
+$c_mr-\sum_k(c_{k+1}-c_k)\rho_k$. Hence $T$ has minimum cost iff
+$t_k=\rho_k$ for every $k$, that is, iff each $T\cap E_{\le k}$ is a
+maximal forest of $(V,E_{\le k})$.
+
+Let $V_k$ be the set of components of $(V,E_{<k})$. Let $H_k$ be the
+multigraph on $V_k$ with edge set $E_k$, where $e$ joins the components of
+its ends. Thus $e$ is a loop of $H_k$ if it is a loop of $G$ or if its
+ends are already joined by cheaper edges. Put
+$r_k=|V_k|-\kappa(H_k)=\rho_k-\rho_{k-1}$, so that $\sum_k r_k=r$. If $F$
+is a maximal forest of $(V,E_{<k})$, contracting $F$ yields $H_k$ on the
+edges of $E_k$. Therefore, for $X\subseteq E_k$, the set $F\cup X$ is
+acyclic iff $X$ is acyclic in $H_k$. Also, an acyclic $X$ in $H_k$ has
+$|X|\le r_k$, with equality iff $X$ is a spanning forest of $H_k$.
+Induction on $k$ now gives the following: for $S\subseteq E$ with
+$|S|=r$, the set $S$ is a minimum spanning tree iff $S\cap E_k$ is a
+spanning forest of $H_k$ for every $k$. In the backward direction, each
+$S\cap E_{\le k}$ is acyclic of size $\rho_k$, so at $k=m$ we get a
+spanning tree with all $t_k=\rho_k$.
+
+\emph{Step 2: the matrix $M$.}
+In each component of each $H_k$ fix a root vertex, and orient every
+non-loop edge of $H_k$. Let $B_k$ have rows indexed by the $r_k$ non-root
+vertices of $H_k$ and columns indexed by $E_k$. For a non-loop edge $e$
+set
+\[
+  (B_k)_{xe}=\sqrt{a_e}\,\bigl([x=\mathrm{head}(e)]-[x=\mathrm{tail}(e)]\bigr),
+\]
+and let the column of a loop be zero. Let $M$ be the $r\times E$ matrix
+whose row set is the disjoint union of the row sets of the $B_k$, with
+$M_{(k,x),e}=(B_k)_{xe}$ if $e\in E_k$ and $0$ otherwise.
+
+\emph{Claim.} For $X\subseteq E_k$ with $|X|=r_k$,
+$\det (B_k)_X=\pm\sqrt{a^X}$ if $X$ is a spanning forest of $H_k$, and
+$\det(B_k)_X=0$ otherwise.
+
+Pull the factors $\sqrt{a_e}$ out of the columns. If $X$ contains a loop,
+it has a zero column. If $X$ contains a cycle, a signed sum of its columns
+vanishes in the full incidence matrix, and hence also after the root rows
+are deleted. Otherwise $X$ is a spanning forest with exactly one root in
+each component. We show by induction on $|X|$ that the reduced incidence
+matrix of such a rooted forest has determinant $\pm1$. If $X=\varnothing$,
+the empty determinant is $1$. Otherwise some tree of $X$ has at least two
+leaves, so it has a non-root leaf $x$. Row $x$ has a single nonzero entry
+$\pm1$, at the edge $e\in X$ incident to $x$. Expanding along this row
+leaves the rooted forest $X\setminus e$ on the vertex set without $x$.
+
+Now take $|S|=r$. The matrix $M_S$ is block diagonal with blocks
+$(B_k)_{S\cap E_k}$ of size $r_k\times|S\cap E_k|$. If some
+$|S\cap E_k|>r_k$, those columns lie in $r_k$ coordinates and are
+dependent. Since $\sum_k|S\cap E_k|=\sum_k r_k$, the only alternative is
+$|S\cap E_k|=r_k$ for all $k$. By the Claim and Step 1,
+\begin{equation}\label{eq:minor}
+  \det(M_S)^2=a^S\,[\,S\text{ is a minimum spanning tree}\,].
+\end{equation}
+
+\emph{Step 3: $K$ and the projection claims.}
+Let $\Gamma=MM^{\mathsf T}$. By Cauchy--Binet and \eqref{eq:minor},
+$\det\Gamma=\sum_{|S|=r}\det(M_S)^2=\sum_{T}a^T>0$, where $T$ runs over the
+minimum spanning trees. So $\Gamma$ is invertible and, for $|S|=r$,
+\begin{equation}\label{eq:law}
+  \Pr(T=S)=\det(M_S)^2/\det\Gamma .
+\end{equation}
+Define
+\[
+  K=M^{\mathsf T}\Gamma^{-1}M .
+\]
+Concretely, $K$ is block diagonal over the levels, with
+$K_{E_kE_k}=B_k^{\mathsf T}(B_kB_k^{\mathsf T})^{-1}B_k$ and $K_{ef}=0$
+whenever $w_e\neq w_f$. Here $B_kB_k^{\mathsf T}$ is the reduced weighted
+Laplacian of $H_k$; it is invertible because $\det\Gamma$ is the product
+of these determinants. Every ingredient comes from sorting the costs,
+computing components and inverting matrices, so $K$ can be precomputed.
+
+Clearly $K^{\mathsf T}=K$ and
+$K^2=M^{\mathsf T}\Gamma^{-1}\Gamma\Gamma^{-1}M=K$. Let
+$\mathcal V=\operatorname{im}M^{\mathsf T}$ be the row space of $M$. We
+have $\operatorname{im}K\subseteq\mathcal V$, and
+$KM^{\mathsf T}=M^{\mathsf T}$ gives the reverse inclusion. Since $\Gamma$
+is invertible, $\dim\mathcal V=\operatorname{rank}M=r$. Thus $K$ is the
+orthogonal projection onto $\mathcal V$, and it has rank $r$. If $e$ is a
+loop of $H_k$ at its level, for instance a loop of $G$, then the column
+$M_e$ is zero, so $K_{e\cdot}=K_{\cdot e}=0$.
+
+\emph{Step 4: the mixed-event determinant.}
+Fix disjoint $I,J$, put $U=I\cup J$, and define the $U\times U$ matrix
+$\Delta^{I,J}$ by
+\[
+  \Delta^{I,J}_{ef}=K_{ef}\ (e\in I),\qquad
+  \Delta^{I,J}_{ef}=\delta_{ef}-K_{ef}\ (e\in J).
+\]
+We show
+\begin{equation}\label{eq:mixed}
+  \Pr(A_{I,J})=\det\Delta^{I,J}=(-1)^{|J|}\det(K-D_J)_{UU}.
+\end{equation}
+The second equality holds because $\Delta^{I,J}=\Sigma(K-D_J)_{UU}$, where
+$\Sigma=\operatorname{diag}(\sigma_e)$ with $\sigma_e=1$ on $I$ and
+$\sigma_e=-1$ on $J$.
+
+For the first equality, let $Y$ be diagonal on $U$ with $Y_{ee}=z_e$ for
+$e\in I$, where the $z_e$ are indeterminates, and $Y_{ee}=-1$ for $e\in J$.
+Let $X$ be the diagonal $E\times E$ matrix equal to $1+Y_{ee}$ on $U$ and
+to $1$ on $R$. By Cauchy--Binet,
+\[
+  \det(MXM^{\mathsf T})=\sum_{|S|=r}\det(M_S)^2\prod_{e\in S}X_{ee}
+  =\sum_{\substack{|S|=r\\ S\cap J=\varnothing}}\det(M_S)^2
+     \prod_{e\in S\cap I}(1+z_e).
+\]
+On the other hand, $MXM^{\mathsf T}=\Gamma+M_UYM_U^{\mathsf T}$. Sylvester's
+identity $\det(\mathrm{Id}+AB)=\det(\mathrm{Id}+BA)$, applied with
+$A=\Gamma^{-1}M_U$ and $B=YM_U^{\mathsf T}$, gives
+\[
+  \det(MXM^{\mathsf T})=\det\Gamma\cdot\det(\mathrm{Id}_U+YK_{UU}).
+\]
+Row $e$ of $\mathrm{Id}_U+YK_{UU}$ equals $\delta_{e\cdot}-K_{eU}$ for
+$e\in J$, and $\delta_{e\cdot}+z_eK_{eU}$ for $e\in I$. The determinant is
+multilinear in rows, so the coefficient of $\prod_{e\in I}z_e$ is
+$\det\Delta^{I,J}$. On the first side this coefficient is
+$\sum_{S\supseteq I,\,S\cap J=\varnothing}\det(M_S)^2$. These are
+polynomial identities in the $z_e$, so we may compare coefficients.
+Dividing by $\det\Gamma$ and using \eqref{eq:law} proves
+\eqref{eq:mixed}. With $J=\varnothing$ we get
+$\Pr(S\subseteq T)=\det K_{SS}$ for every $S\subseteq E$, which proves the
+lemma. When $|S|>r$, both sides are $0$.
+
+\emph{Step 5: elimination, the conditional kernel, and update identities.}
+Let $P=\Pr(A_{I,J})$ and $H=K-D_J$. By \eqref{eq:mixed},
+$\det H_{UU}=(-1)^{|J|}P$ and $P\ge0$. Hence \emph{block elimination on
+$U$ is legitimate exactly when $P>0$}, because the pivot block $H_{UU}$
+is invertible iff $P>0$.
+
+Elimination can also proceed one edge at a time, in any order, without
+pivoting. Suppose $u_1,\dots,u_s$ lists $U$ and $U_t=\{u_1,\dots,u_t\}$.
+The $t$-th scalar pivot is $\det H_{U_tU_t}/\det H_{U_{t-1}U_{t-1}}$. Up
+to sign, this is a ratio of probabilities of events that contain
+$A_{I,J}$, so it is nonzero when $P>0$. When $P>0$, define
+\[
+  K^{I,J}=K_{RR}-K_{RU}\,(K_{UU}-D_J|_{UU})^{-1}K_{UR}.
+\]
+This is the $R$-block that remains after eliminating $U$ from $H$, since
+$H_{RU}=K_{RU}$, $H_{UR}=K_{UR}$ and $H_{RR}=K_{RR}$. It is symmetric.
+
+\emph{Update identity.} Let $I',J'\subseteq R$ be disjoint and put
+$U'=I'\cup J'$. Ordering the index set $U\cup U'$ as $(U,U')$, we have
+$\Delta^{I\cup I',J\cup J'}=\operatorname{diag}(\Sigma,\Sigma')\,
+(K-D_{J\cup J'})_{U\cup U',\,U\cup U'}$, where $\Sigma'$ is the
+corresponding sign matrix on $U'$. The off-diagonal blocks of the second
+factor are $K_{UU'}$ and $K_{U'U}$. A Schur complement on the invertible
+block $H_{UU}$ therefore gives
+\[
+  \Pr(A_{I\cup I',J\cup J'})
+  =(-1)^{|J|+|J'|}\det H_{UU}\,\det\bigl(K^{I,J}-D_{J'}\bigr)_{U'U'}
+  =P\,(-1)^{|J'|}\det\bigl(K^{I,J}-D_{J'}\bigr)_{U'U'} .
+\]
+Hence $\Pr(A_{I',J'}\mid A_{I,J})=(-1)^{|J'|}\det(K^{I,J}-D_{J'})_{U'U'}$.
+In particular, for $J'=\varnothing$ and every $S\subseteq R$,
+\[
+  \Pr(S\subseteq T\mid A_{I,J})=\det K^{I,J}_{SS},
+\]
+including $S=\varnothing$. So $K^{I,J}$ plays the role of $K$ for the
+conditional law.
+
+\emph{$K^{I,J}$ is an orthogonal projection of rank $r-|I|$ on $\mathbb
+R^R$.} We use the elimination fact: if $x\in\mathbb R^E$ satisfies
+$(Hx)_U=0$, then $x_U=-H_{UU}^{-1}H_{UR}x_R$ and so
+$(Hx)_R=K^{I,J}x_R$.
+
+Since $P>0$, by \eqref{eq:law} there is $S$ with $I\subseteq S$,
+$S\cap J=\varnothing$ and $\det M_S\neq0$. Then $v\mapsto v_S$ is an
+isomorphism $\mathcal V\to\mathbb R^S$, because $v=M^{\mathsf T}y$ and
+$v_S=M_S^{\mathsf T}y$. Consequently:
+\begin{itemize}
+\item $v\mapsto v_I$ maps $\mathcal V$ onto $\mathbb R^I$;
+\item no nonzero $v\in\mathcal V$ vanishes on $S$, and in particular none
+  is supported on $J$ or vanishes on $I\cup R\supseteq S$.
+\end{itemize}
+Let $\mathcal W=\{v_R: v\in\mathcal V,\ v_I=0\}$. The kernel of
+$v\mapsto v_I$ has dimension $r-|I|$, and restriction to $R$ is injective
+on it, so $\dim\mathcal W=r-|I|$.
+
+\emph{(a) $K^{I,J}$ fixes $\mathcal W$.} Take $v\in\mathcal V$ with
+$v_I=0$. Then $Hv=v-D_Jv$, so $(Hv)_I=0$, $(Hv)_J=0$ and $(Hv)_R=v_R$.
+The elimination fact gives $K^{I,J}v_R=v_R$.
+
+\emph{(b) $K^{I,J}$ kills $\mathcal W^\perp$.} Let
+$\mathcal Z=\{z\in\mathcal V^\perp:z_J=0\}$. The map
+$z\mapsto z_J$ sends $\mathcal V^\perp$ onto $\mathbb R^J$: a vector of
+$\mathbb R^J$ orthogonal to its image, extended by zero, lies in
+$\mathcal V$ and is supported on $J$, hence is $0$. So
+$\dim\mathcal Z=|E|-r-|J|$. The map $z\mapsto z_R$ is injective on
+$\mathcal Z$: a vector of $\mathcal V^\perp$ supported on $I$ is
+orthogonal to every $v_I$, and these fill $\mathbb R^I$. Moreover, for
+$z\in\mathcal Z$ and $v\in\mathcal V$ with $v_I=0$,
+$\langle z_R,v_R\rangle=\langle z,v\rangle=0$. Hence
+$\{z_R:z\in\mathcal Z\}$ is a subspace of $\mathcal W^\perp$ of dimension
+$|I|+|R|-r=\dim\mathcal W^\perp$, so it equals $\mathcal W^\perp$. For
+$z\in\mathcal Z$ we have $Kz=0$ and $D_Jz=0$, so $Hz=0$, and the
+elimination fact gives $K^{I,J}z_R=0$.
+
+By (a) and (b), $K^{I,J}$ is the orthogonal projection of $\mathbb R^R$
+onto $\mathcal W$, and its rank is $r-|I|$. If $R=\varnothing$, the
+argument still applies: $\mathcal W=\mathbb R^\varnothing$ forces
+$|I|=r$, and $K^{I,J}$ is the empty matrix, the rank-$0$ projection, whose
+only principal minor is $1$. If $U=\varnothing$, then $P=1$ and
+$K^{I,J}=K$.
+
+\emph{Ties, loops and parallel edges.} Ties within a level are handled
+inside $H_k$, and Step 1 needs no genericity. Edges are indexed by
+identity throughout. Parallel edges of one level give proportional
+columns of $M$, so $\det K_{\{e,f\}\{e,f\}}=0$, as it must be. Of two
+parallel edges in different levels, the more expensive one is a loop at
+its level. Loops have zero rows and columns in $K$. A loop in $J$
+contributes a row $\delta_{e\cdot}$ and a factor $1$. A loop in $I$ makes
+$P=0$, in which case elimination is correctly flagged as illegitimate.
+\end{proof}

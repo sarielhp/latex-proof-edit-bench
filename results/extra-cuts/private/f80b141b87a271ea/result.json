@@ -1,0 +1,15 @@
+{
+  "requested": [
+    "claude",
+    "opus",
+    "medium"
+  ],
+  "started_utc": "2026-12-11 19:39:43 UTC",
+  "executable": "claude",
+  "reported_models": [
+    "claude-opus-5-5"
+  ],
+  "runner_seconds": 69.12,
+  "gate": "ok",
+  "length_ratio": 2.3443223443223444
+}

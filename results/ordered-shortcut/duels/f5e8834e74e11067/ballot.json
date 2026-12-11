@@ -1,0 +1,4 @@
+{
+  "winner": "A",
+  "reason": "Both give the same elegant diagonal reduction. A observes that reversed clipped projections force a nonzero slope, then proves that each interval between its candidate points is monotone. This avoids B’s separate discussion of an identically zero difference, which cannot occur in the reversed branch."
+}

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is a coupling. The proof thins a p-sample S to a (p/2)-sample T. When S contains a witness, it fixes the first one D before thinning. Conditional on S, D survives with probability 2^{-|D|} ≥ 2^{-b}. This compares the probabilities of the event 'contains some witness' directly, without summing over individual witnesses. Because of that, a cell with many witnesses is charged only once, and the case of an empty witness or an empty family needs no division. Witnesses are disjoint from K_c, so containing a witness is independent of avoiding K_c. This gives the exact conflict factor (1-p)^h against (1-p/2)^h, though the second factor is applied without being written out. Since the ratio is below one and h ≥ k, h can be replaced by k. Summing with the weights and extending the right-hand sum to all c completes the proof. That last step relies on the weights being nonnegative, which the proof uses without saying so; this is only a minor omission. The subset tables are gone, and both sources of loss (2^b and the conflict ratio) are kept. The proof is ready to paste."
+}

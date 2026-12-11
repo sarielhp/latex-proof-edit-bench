@@ -1,0 +1,52 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+
+\begin{document}
+A finite directed multigraph on $n\ge2$ vertices has root $r$,
+$m$ labeled arcs, no arcs into $r$, costs $c_e$ and activities
+$a_e>0$. A tree means a spanning out-arborescence rooted at $r$.
+A laminar family $\mathcal L$ of nonsingleton proper sets avoids
+$r$. A certificate supplies numbers $p_v$, $y_S>0$ and slacks
+$s_e\ge0$ with
+\[
+ c_{uv}=p_v+\sum_{S\in\mathcal L:\ u\notin S,\ v\in S}y_S+s_{uv}.
+\]
+Some tree has cost $b=\sum_{v\ne r}p_v+\sum_S y_S$.
+Among minimum trees the law is proportional to $\prod_{e\in T}a_e$.
+Include $V$ and all singleton vertices as hierarchy nodes. The children
+of a nonsingleton node $C$ partition $C$; denote their number by $q_C$.
+The reduced-cofactor directed matrix-tree formula may be used.
+\begin{lemma}\label{lem:laminar}
+The minimum-tree partition function and the inclusion probabilities
+of all original arcs can be computed in
+$O(nm+n^2+\sum_C q_C^3)$ arithmetic and indexing operations.
+\end{lemma}
+% BEGIN EDIT
+\begin{proof}
+For a small instance prepare a separate list at each possible
+entry vertex of each hierarchy node. At a vertex with no children,
+put one empty record in its list. At a nonsingleton, take the
+Cartesian product of records in its children, trying each possible
+entry vertex in each child list. For each such tuple try every set
+of crossing arcs between the children. Cross out tuples in which the
+head of a crossing arc does not agree with the putative child entry.
+Check connectivity and the indegree condition. Multiply the weights
+of the child records and the crossing arcs. Add the surviving weights
+in the appropriate list. At the top keep the records with root $r$
+and minimal cost. To count occurrences of an arc, run the whole
+procedure again after marking that arc, or delete it and subtract
+the new partition function. The latter argument still requires a
+separate computation for each arc.
+\end{proof}
+% END EDIT
+Our implementation asks for the internal weight of each node at
+\emph{every} possible entry vertex, including entries of weight zero.
+It permits parallel arcs and one-way connections. It requires all
+marginals within the same asymptotic time as one evaluation of the
+partition function and cannot divide by a potentially zero rooted
+cofactor. You may use that a differentiable scalar arithmetic circuit
+can be reverse differentiated for all inputs in time proportional
+to its evaluation cost.
+
+\end{document}

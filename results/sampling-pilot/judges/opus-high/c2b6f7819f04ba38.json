@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive step is the comparison on the event that at least one witness is present. The submission conditions on S∩N=A with A∈𝓛, picks the single witness D_A before thinning, and notes that the thinning coins on A are still fair and independent. So D_A survives with probability 2^{-|D_A|}≥2^{-b}, and averaging gives Pr[S'∩N∈𝓛]≥2^{-b}Pr[S∩N∈𝓛]. This never adds up probabilities of individual witnesses, so a cell with many witnesses is charged only once, and the submission says so explicitly. It covers both special cases without dividing by zero: an empty witness family contributes to neither side, and an empty witness survives with probability 2^0=1. Independence between N and K_c gives the exact factors (1-p)^h and (1-p/2)^h, and the direction from h to k is justified because the ratio lies in (0,1). Nonnegative weights justify extending the right-hand sum to Z_{p/2}(0). Structurally, the subset tables are replaced by a single thinning coupling, and both sources of loss (the 2^b factor and the conflict ratio) are kept. The proof is ready to paste."
+}

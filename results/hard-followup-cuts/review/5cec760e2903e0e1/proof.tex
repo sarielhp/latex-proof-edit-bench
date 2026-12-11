@@ -1,0 +1,103 @@
+\begin{proof}
+Write $\mu_j=\min_S H_j(S)$. Let $\mathcal M_j$ be the nonempty family
+of minimizers of $H_j$. For $x\in[0,L]^V$ and real $t$ put
+$U_t(x)=\{v:x_v>t\}$.
+
+\emph{Lower bound.} For reals $p,q\in[0,L]$ we have
+$|p-q|=\int_0^L|{\bf1}[p>t]-{\bf1}[q>t]|\,dt$, because the integrand
+is $1$ exactly for $t\in[\min(p,q),\max(p,q))$. Let
+$t\in(c_{j-1},c_j)$. Every $b_v$ is a label, so $b_v>t$ holds iff
+$b_v\ge c_j$, that is, ${\bf1}[b_v>t]={\bf1}_{B_j}(v)$. Apply the
+identity to every term of $J$ and split $[0,L]$ into the slabs
+$(c_{j-1},c_j)$; the finitely many endpoints have measure zero. This
+gives
+\begin{equation}\label{eq:layer}
+ J(x)=\sum_{j=1}^m\int_{c_{j-1}}^{c_j}H_j\bigl(U_t(x)\bigr)\,dt
+ \ \ge\ \sum_{j=1}^m d_j\mu_j
+ \qquad\text{for every }x\in[0,L]^V.
+\end{equation}
+
+\emph{Upper bound, for arbitrary cuts.} Let $S_1,\ldots,S_m\subseteq V$
+be \emph{any} sets and put $x=\sum_j d_j{\bf1}_{S_j}$. Since $d_j>0$
+and $\sum_j d_j=L$, we have $x\in[0,L]^V$. If $b_v=c_i$, then
+$v\in B_j$ iff $j\le i$; hence $b_v=\sum_{j\le i}d_j
+=\sum_j d_j{\bf1}_{B_j}(v)$. Therefore
+\[
+ x_u-x_v=\sum_j d_j\bigl({\bf1}_{S_j}(u)-{\bf1}_{S_j}(v)\bigr),
+ \qquad
+ x_v-b_v=\sum_j d_j\bigl({\bf1}_{S_j}(v)-{\bf1}_{B_j}(v)\bigr).
+\]
+Apply the triangle inequality to each term of $J$. The weights
+$w_{uv},a_v$ are nonnegative and $d_j>0$, so
+\begin{equation}\label{eq:tri}
+ J\Bigl(\sum_j d_j{\bf1}_{S_j}\Bigr)\le\sum_{j=1}^m d_jH_j(S_j).
+\end{equation}
+Now take $S_j\in\mathcal M_j$ for each $j$. The right side
+of~\eqref{eq:tri} is then $\sum_j d_j\mu_j$. By~\eqref{eq:layer} this
+is a lower bound for $J$. Hence $x$ minimizes $J$, and
+$\min J=\sum_j d_j\mu_j$, which proves the lemma. Nothing in this
+argument uses nestedness of the $S_j$, the tie-breaking rule or
+equality of the widths $d_j$. In particular, the vector
+$x_v=\sum_j d_j{\bf1}_{S_j}(v)$ returned by the implementation, built
+from its independently chosen optimal cuts, is a minimizer of $J$.
+
+\emph{Extremal minimizers.} Each $H_j$ is submodular:
+\[
+ H_j(S\cup T)+H_j(S\cap T)\le H_j(S)+H_j(T).
+\]
+For an edge term, suppose the edge is cut by neither $S$ nor $T$; then
+its endpoints agree in both sets, so they agree in $S\cup T$ and
+$S\cap T$. Suppose it is cut by both $S\cup T$ and $S\cap T$, with
+say $u\in S\cup T$, $v\notin S\cup T$. Then $v\notin S$ and
+$v\notin T$, and since $S\cap T$ cuts the edge, $u\in S\cap T$; so
+the edge is cut by both $S$ and $T$. The symmetric case is the same.
+In every case the edge contributes no more on the left than on the
+right. The vertex terms are modular: for $\beta\in\{0,1\}$ we have
+$|{\bf1}_S(v)-\beta|={\bf1}_S(v)+\beta-2\beta{\bf1}_S(v)$, which is
+affine in ${\bf1}_S(v)$, and
+${\bf1}_{S\cup T}+{\bf1}_{S\cap T}={\bf1}_S+{\bf1}_T$.
+
+If $S,T\in\mathcal M_j$, both terms on the left are at least $\mu_j$
+and their sum is at most $2\mu_j$, so $S\cup T,S\cap T\in\mathcal M_j$.
+By induction over the finite family $\mathcal M_j$, both
+$S^-_j=\bigcap\mathcal M_j$ and $S^+_j=\bigcup\mathcal M_j$ lie in
+$\mathcal M_j$. Put $x^\pm=\sum_j d_j{\bf1}_{S^\pm_j}$; by the
+previous paragraph, $x^-$ and $x^+$ minimize $J$.
+
+Let $y\in[0,L]^V$ be any real minimizer. Then equality holds
+in~\eqref{eq:layer}, so
+$\sum_j\int_{c_{j-1}}^{c_j}(H_j(U_t(y))-\mu_j)\,dt=0$ with a
+nonnegative integrand. Let $Y$ be the finite set consisting of the
+labels and the coordinates of $y$. On each open interval between
+consecutive points of $Y$, the set $U_t(y)$ is constant. Such an
+interval has positive length, so the integrand vanishes there.
+Hence $U_t(y)\in\mathcal M_j$ for all $t\in(c_{j-1},c_j)\setminus Y$.
+
+Consider $s\in[c_{j-1},c_j)$, and choose $t\in(s,c_j)\setminus Y$ so
+close to $s$ that no coordinate of $y$ lies in $(s,t]$. Then
+$\{v:y_v>s\}=U_t(y)\in\mathcal M_j$. Next consider
+$s\in(c_{j-1},c_j]$, and choose $t\in(c_{j-1},s)\setminus Y$ so
+close to $s$ that no coordinate of $y$ lies in $(t,s)$. Then
+$\{v:y_v\ge s\}=U_t(y)\in\mathcal M_j$. In particular, for every $j$,
+\[
+ \{v:y_v\ge c_j\}\in\mathcal M_j
+ \quad\text{and}\quad
+ \{v:y_v>c_{j-1}\}\in\mathcal M_j .
+\]
+
+Fix $v$ and let $A=\{j:v\in S^-_j\}$. For $j\in A$, the set
+$\{y\ge c_j\}$ lies in $\mathcal M_j$ and so contains $S^-_j$; thus
+$y_v\ge c_j$. If $A=\emptyset$, then $x^-_v=0\le y_v$. Otherwise let
+$k=\max A$; then $x^-_v=\sum_{j\in A}d_j\le\sum_{j\le k}d_j=c_k\le y_v$.
+
+For the other side, if $y_v=0$ then $y_v\le x^+_v$ trivially.
+Otherwise pick $i$ with $c_{i-1}<y_v\le c_i$. For each $j\le i$ the
+set $\{y>c_{j-1}\}$ lies in $\mathcal M_j$ and contains $v$, because
+$y_v>c_{i-1}\ge c_{j-1}$. Hence $v\in S^+_j$, and
+$x^+_v\ge\sum_{j\le i}d_j=c_i\ge y_v$.
+
+Thus $x^-\le y\le x^+$ coordinatewise for every real minimizer $y$.
+Since $x^-$ and $x^+$ are themselves minimizers, they are the
+coordinatewise least and greatest minimizers of $J$ over
+$[0,L]^V$.
+\end{proof}

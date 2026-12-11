@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Characterization: the decisive step is the pair test M_{jk}≤u giving ℓ_j≤s≤t≤r_k for every j≤k. With 0∈S_0 this makes t_k=max{0,ℓ_1,…,ℓ_k} lie in S_k and be nondecreasing. Setting t_n=1 is valid because 1∈S_n and t_{n-1}≤1. Linear interpolation on each whole edge plus convexity of the squared norm bounds the cost. The converse reads off the parameters at the vertex visits, and the diagonal tests give nonemptiness. Pair evaluation: the decisive reduction is m(t)=min_{s≤t}h_i(s)=h_i(min{t,w}) with w=max{p_i,0}, so M_ij=min_t max{m(t),h_j(t)}. On [0,σ] the candidates are the endpoints, the clipped interior minimizer c_j, and the zero t* of the affine difference h_i−h_j, which is accepted only if it lies in [0,σ]. On [σ,1] the minimizer is clip(p_j,σ,1), which is σ or c_j. This is exact. On the rubric example it gives t*=5, which is rejected, and M=9 at t=1. The point segment L=0 is handled with no division, the constant-difference tie case is justified, and all candidates are admissible, so the minimum never underestimates. The prefix-max construction and the running-minimum reduction replace the DP throughout. Only blemish: D_k is defined but never used."
+}

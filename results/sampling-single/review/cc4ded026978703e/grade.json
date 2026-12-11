@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 1,
+  "reason": "The product, ratio, and both exponent inequalities are correct, and the direct computation removes both enumerations. The opening could make the reason for the product explicit in a few words: the required and forbidden memberships concern distinct elements because D and K are disjoint."
+}

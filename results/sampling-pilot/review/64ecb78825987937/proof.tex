@@ -1,0 +1,48 @@
+\begin{proof}
+Let $S$ be an independent $p$-sample of $U$. Obtain $T\subseteq S$ by
+keeping each element of $S$ independently with probability $1/2$.
+Then $T$ is an independent $(p/2)$-sample of $U$. Fix in advance a
+linear order on all witnesses.
+
+Fix $c\in\mathcal C$ with $h=|K_c|\ge k$, and put $N=U\setminus K_c$.
+Let $W_S$ be the event that $S\cap N$ contains some witness of $c$,
+and define $W_T$ in the same way. Because $K_c$ and $N$ are disjoint,
+the part of the sample in $K_c$ is independent of the part in $N$.
+Hence
+\[
+ \Pr[c \text{ visible in } S]=(1-p)^h\Pr[W_S],
+ \qquad
+ \Pr[c \text{ visible in } T]=(1-p/2)^h\Pr[W_T].
+\]
+
+We compare $\Pr[W_T]$ with $\Pr[W_S]$. On $W_S$, let $D$ be the first
+witness of $c$, in the fixed order, that is contained in $S\cap N$.
+Then $D$ depends only on $S\cap N$. Condition on $S\cap N$. Each
+element of $D$ survives into $T$ independently with probability $1/2$,
+so $D\subseteq T$ with probability $2^{-|D|}\ge 2^{-b}$. The event
+$D\subseteq T$ implies $W_T$. Therefore
+\[
+ \Pr[W_T]\ \ge\ \Pr[W_S\cap\{D\subseteq T\}]
+ \ =\ {\bf E}\bigl[\mathbf 1_{W_S}\,2^{-|D|}\bigr]
+ \ \ge\ 2^{-b}\Pr[W_S].
+\]
+This step is why a configuration with many witnesses is charged only
+once. For each outcome of $S$ we follow the single witness $D$, and we
+lower-bound only the probability of the event $W_T$ itself. We never
+sum over the witnesses that $T$ might contain. So the bound does not
+depend on how many witnesses $c$ has.
+
+Combining the displays gives
+\[
+ \Pr[c \text{ visible in } S]
+ \le 2^b\left(\frac{1-p}{1-p/2}\right)^{h}
+ \Pr[c \text{ visible in } T]
+ \le 2^b\left(\frac{1-p}{1-p/2}\right)^{k}
+ \Pr[c \text{ visible in } T].
+\]
+The last inequality holds because $0<(1-p)/(1-p/2)<1$ and $h\ge k$.
+Multiply by $w_c\ge0$ and sum over all $c$ with $|K_c|\ge k$. The
+left side becomes ${\bf E}Z_p(k)$. On the right, adding the
+nonnegative terms for the configurations with $|K_c|<k$ gives at most
+$2^b\bigl(\frac{1-p}{1-p/2}\bigr)^k{\bf E}Z_{p/2}(0)$.
+\end{proof}

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Threshold integration supplies the lower bound and least/greatest property for every optimum. The weighted triangle inequality handles the given crossing cuts, and two edge observations prove the lattice inequality."
+}

@@ -1,0 +1,27 @@
+\begin{proof}
+Fix $c\in\mathcal C$ with $h=|K_c|\ge k$, and write $N=U\setminus K_c$. Let $\mathcal L$ be the family of subsets of $N$ that contain at least one witness of $c$. Then $c$ is visible in a set $S$ exactly when $S\cap K_c=\emptyset$ and $S\cap N\in\mathcal L$. If $\mathcal D_c=\emptyset$, then $\mathcal L=\emptyset$ and $c$ contributes to neither side. So assume otherwise, and fix an ordering of $\mathcal D_c$. For $A\in\mathcal L$, let $D_A$ be the first witness in this order with $D_A\subseteq A$.
+
+Let $S$ be an independent $p$-sample of $U$. Let $S'\subseteq S$ keep each element of $S$ independently with probability $1/2$. Then $S'$ is an independent $(p/2)$-sample of $U$. Because the samples are product measures, the events about $N$ are independent of the events about $K_c$. Therefore
+\[
+ \Pr[c\text{ visible in }S]=(1-p)^h\Pr[S\cap N\in\mathcal L],
+ \qquad
+ \Pr[c\text{ visible in }S']=(1-p/2)^h\Pr[S'\cap N\in\mathcal L].
+\]
+
+Condition on $S\cap N=A$ for some $A\in\mathcal L$. The coins that thin the elements of $A$ are still independent fair coins, so $D_A\subseteq S'$ with probability $2^{-|D_A|}\ge2^{-b}$. When this happens, $S'\cap N$ contains the witness $D_A$, and so $S'\cap N\in\mathcal L$. Averaging over $A\in\mathcal L$ gives
+\[
+ \Pr[S'\cap N\in\mathcal L]\ \ge\ 2^{-b}\Pr[S\cap N\in\mathcal L].
+\]
+
+This step is where a cell with many witnesses is charged only once. Each outcome $A$ of $S\cap N$ uses the single witness $D_A$. On the other side, the event $S'\cap N\in\mathcal L$ is counted once, however many witnesses survive in $S'$. No sum over $\mathcal D_c$ appears, so the bound does not depend on $|\mathcal D_c|$. Only the size bound $b$ enters.
+
+Combining the three displays gives
+\[
+ \Pr[c\text{ visible in }S]
+ \le 2^b\left(\frac{1-p}{1-p/2}\right)^{h}\Pr[c\text{ visible in }S']
+ \le 2^b\left(\frac{1-p}{1-p/2}\right)^{k}\Pr[c\text{ visible in }S'].
+\]
+The last step holds because $0<\frac{1-p}{1-p/2}<1$ and $h\ge k$.
+
+Finally, multiply by $w_c\ge0$ and sum over all $c$ with $|K_c|\ge k$. The left side becomes ${\bf E}Z_p(k)$. On the right, extend the sum to all $c\in\mathcal C$, which can only increase it because the terms are nonnegative. This gives $2^b\bigl(\frac{1-p}{1-p/2}\bigr)^k{\bf E}Z_{p/2}(0)$.
+\end{proof}

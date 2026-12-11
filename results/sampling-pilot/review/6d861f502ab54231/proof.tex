@@ -1,0 +1,43 @@
+\begin{proof}
+Fix $c$ with $h=|K_c|\ge k$, put $m=|U\setminus K_c|$, and let
+\[
+ L=\{A\subseteq U\setminus K_c:\ D\subseteq A\text{ for some }D\in\mathcal D_c\}.
+\]
+Write $\Pr_q$ for the law of the independent $q$-sample, $W_c$ for the
+event that the sample contains a witness of $c$, and $V_c$ for
+visibility. The sample splits independently over $K_c$ and its
+complement, so with $a(A)=p^{|A|}(1-p)^{m-|A|}$,
+\[
+ \Pr_p(V_c)=(1-p)^h\Pr_p(W_c)=(1-p)^h\sum_{A\in L}a(A).
+\]
+Here $L$ is a set of traces: a trace containing many witnesses is
+counted once, so no multiplicity from $\mathcal D_c$ enters. If
+$L=\emptyset$ the contribution is zero and there is nothing to prove.
+
+Couple the two rates on $U\setminus K_c$: first draw the trace $A$
+under $\Pr_p$, then retain each element of $A$ independently with
+probability $1/2$. Each element survives with probability $p/2$, so the
+retained set $T$ is a $p/2$-sample. Fix an ordering of the witnesses
+and, for each $A\in L$, let $D(A)$ be the first witness contained in
+$A$. Conditionally on the first stage returning $A$, the event
+$T\supseteq D(A)$ has probability $2^{-|D(A)|}\ge 2^{-b}$ and forces
+$T\in L$. Only the single designated witness $D(A)$ is used, so a cell
+with many witnesses still pays only the uniform factor $2^{-b}$; and
+the conditioning events $\{A\}$, $A\in L$, are disjoint, so each
+first-stage outcome is charged exactly once:
+\[
+ \Pr_{p/2}(W_c)=\Pr(T\in L)
+ \ \ge\ \sum_{A\in L}a(A)\,2^{-|D(A)|}
+ \ \ge\ 2^{-b}\sum_{A\in L}a(A).
+\]
+Combining the two displays with $\Pr_{p/2}(V_c)=(1-p/2)^h\Pr_{p/2}(W_c)$
+gives
+\[
+ \Pr_p(V_c)\ \le\ 2^b\left(\frac{1-p}{1-p/2}\right)^{h}\Pr_{p/2}(V_c).
+\]
+The ratio lies in $(0,1)$ and $h\ge k$, so replacing $h$ by $k$ only
+enlarges the bound. Multiplying by $w_c\ge0$ and summing over $c$ with
+$|K_c|\ge k$, then enlarging the right-hand sum to all visible
+configurations, yields ${\bf E}Z_p(k)\le
+2^b\big(\frac{1-p}{1-p/2}\big)^k{\bf E}Z_{p/2}(0)$.
+\end{proof}

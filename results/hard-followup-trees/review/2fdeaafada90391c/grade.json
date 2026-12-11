@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The cost-prefix identity and induction over component trees prove both directions. Rank-deficient block selections and cycles are ruled out separately. The signed mixed event leads to a single elimination; the last block multiplication proves idempotence. Repeated matrix and component indices make the argument cumbersome."
+}

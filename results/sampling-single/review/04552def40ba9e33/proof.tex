@@ -1,0 +1,18 @@
+\begin{proof}
+Let $d=|D|$ and $h=|K|$. The cell appears exactly when each of the $d$ elements of $D$ is chosen and each of the $h$ elements of $K$ is not chosen. $D$ and $K$ are disjoint, so these are $d+h$ events about distinct elements, and they are independent. Elements outside $D\cup K$ do not matter. So for every $0<q<1$,
+\[
+ P_q=q^{d}(1-q)^{h}.
+\]
+With $q=p$ and $q=p/2$, and using $P_{p/2}>0$, this gives
+\[
+ \frac{P_p}{P_{p/2}}
+ =\left(\frac{p}{p/2}\right)^{d}\left(\frac{1-p}{1-p/2}\right)^{h}
+ =2^{d}\,\rho^{h},
+ \qquad\text{where }\rho=\frac{1-p}{1-p/2}.
+\]
+We now replace $d$ by $b$ and $h$ by $k$. Because the base $2$ is larger than $1$, the map $x\mapsto 2^x$ is increasing, so $d\le b$ gives $2^d\le 2^b$. Because $0<p<1$, we have $0<1-p<1-p/2$, so $0<\rho<1$. The map $x\mapsto\rho^x$ is therefore nonincreasing, and $h\ge k$ gives $\rho^h\le\rho^k$. Both factors are positive, so
+\[
+ P_p=2^{d}\rho^{h}P_{p/2}\le 2^{b}\rho^{k}P_{p/2}
+ =2^b\left(\frac{1-p}{1-p/2}\right)^k P_{p/2}. \qedhere
+\]
+\end{proof}

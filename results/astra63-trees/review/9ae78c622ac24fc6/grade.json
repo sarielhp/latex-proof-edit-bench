@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The prefix exchange proves that every optimum induces local trees, and placing those local edges first within each tie proves realizability. Keeping the free-edge variables in the same determinant gives the event probability, every conditional minor and the full conditional size polynomial. Its roots and symmetry yield idempotence and rank even when R is empty."
+}

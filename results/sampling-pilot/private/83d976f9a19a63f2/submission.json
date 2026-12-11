@@ -1,0 +1,13 @@
+{
+  "text": "\\begin{proof}\nIn an independent $q$-sample of $U$,\n\\[\nZ_q(k)=\\sum_{\\substack{c\\in\\mathcal C\\\\ |K_c|\\ge k}} w_c\\,\\mathbf 1\\{c\\text{ is visible}\\},\n\\qquad\n{\\bf E}Z_q(k)=\\sum_{|K_c|\\ge k} w_c\\,\\Pr[c\\text{ visible in }S_q],\n\\]\nwhere $S_q$ denotes an independent $q$-sample. We compare the two rates by thinning.\n\n\\emph{Separating conflicts.} Since every witness $D\\in\\mathcal D_c$ satisfies $D\\subseteq U\\setminus K_c$, the event that $S_q$ avoids $K_c$ and the event that $S_q$ contains a witness depend on disjoint blocks of elements, hence are independent:\n\\[\n\\Pr[c\\text{ visible in }S_q]=(1-q)^{h}\\,g_c(q),\n\\qquad\ng_c(q):=\\Pr\\big[\\exists D\\in\\mathcal D_c:\\,D\\subseteq S_q\\big],\n\\quad h=|K_c|.\n\\]\n\n\\emph{Comparing the two rates.} Generate $S_p$, then keep each element of $S_p$ independently with probability $1/2$; the result $T$ is again an independent $p/2$-sample of $U$. Condition on $S_p$ containing some witness and fix one, say the first in a fixed order of $\\mathcal D_c$. Given $S_p$, each of its $|D|\\le b$ elements is retained independently with probability $1/2$, so $D\\subseteq T$ with probability $2^{-|D|}\\ge 2^{-b}$, and $D\\subseteq T$ makes $c$ visible in $T$. Averaging over $S_p$,\n\\[\ng_c(p/2)\\ge 2^{-b}g_c(p).\n\\]\nOnly a single witness is used: the family $\\mathcal D_c$ is never enumerated, so a cell with many descriptions is charged exactly once, and the loss depends on the size bound $b$ alone, not on $|\\mathcal D_c|$.\n\n\\emph{The decay factor.} Since $0<(1-p)/(1-p/2)<1$ and every term of $Z_p(k)$ has $h\\ge k$,\n\\[\n(1-p)^{h}=\\left(\\frac{1-p}{1-p/2}\\right)^{h}(1-p/2)^{h}\n\\le\\left(\\frac{1-p}{1-p/2}\\right)^{k}(1-p/2)^{h}.\n\\]\n\nCombining the three steps, using $w_c\\ge 0$ to drop the restriction $|K_c|\\ge k$ in the last sum, and noting that ${\\bf E}Z_{p/2}(0)=\\sum_{c\\in\\mathcal C}w_c\\Pr[c\\text{ visible in }S_{p/2}]$:\n\\[\n{\\bf E}Z_p(k)\n=\\sum_{|K_c|\\ge k} w_c(1-p)^{h}g_c(p)\n\\le\\left(\\frac{1-p}{1-p/2}\\right)^{k}\\sum_{|K_c|\\ge k} w_c\\,2^{b}(1-p/2)^{h}g_c(p/2)\n\\le 2^{b}\\left(\\frac{1-p}{1-p/2}\\right)^{k}{\\bf E}Z_{p/2}(0).\n\\]\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "opencode",
+      "litellm/lumen/qwen4-35b-a3b",
+      "high"
+    ],
+    "started_utc": "2026-12-11 17:33:10 UTC",
+    "executable": "opencode",
+    "runner_seconds": 58.17
+  }
+}

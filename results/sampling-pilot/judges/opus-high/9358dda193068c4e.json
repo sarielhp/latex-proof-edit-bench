@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is the comparison on the event that at least one witness is present. The proof conditions on R=A, then fixes a single witness D_A ⊆ A chosen only from A, before thinning. That witness survives with probability 2^{-|D_A|} ≥ 2^{-b}. Because the witness family is upward-closed, {R'∈F_c} is contained in {R∈F_c}, so total probability gives Pr[R'∈F_c] ≥ 2^{-b} Pr[R∈F_c]. This compares the events directly and never sums per-witness probabilities, which is the brief's 'charged only once' requirement. Edge cases work without division by zero: an empty witness gives 2^0 = 1, and an empty witness family makes F_c empty so both sides are zero. Independence holds because K_c is disjoint from U∖K_c, which gives the exact factor (1-q)^{|K_c|}. With h ≥ k and a ratio below 1, the exponent can be replaced by k in the correct direction. Nonnegative weights justify both the sum and the step from Z_{p/2}(k) to Z_{p/2}(0). The proof removes both subset tables and keeps the two sources of loss, the 2^b factor and the conflict ratio. Notation is introduced where it is used. The 'Crucially' paragraph is slightly wordy but correct."
+}

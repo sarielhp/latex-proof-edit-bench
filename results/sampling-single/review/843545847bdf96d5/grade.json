@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The disjoint required and forbidden elements give the exact product immediately. Dividing the two positive probabilities isolates the two powers, whose monotonicity is correctly explained. The enumeration disappears completely."
+}

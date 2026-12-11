@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "A single generating polynomial yields the signed update and its projection rank. The proof certifies the outputs of Kruskal and realizability of block choices but does not establish the required direction for every optimum."
+}

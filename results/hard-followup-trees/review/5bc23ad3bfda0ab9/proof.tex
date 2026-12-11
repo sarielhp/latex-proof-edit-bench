@@ -1,0 +1,124 @@
+\begin{proof}
+First suppose $r=0$, i.e., $|V|=1$. Then every edge of $G$ is a loop, the unique minimum-cost spanning tree is $T=\varnothing$ (with probability $1$), and $K=0_{E\times E}$ is a real symmetric projection of rank $0$ indexed by $E$. For disjoint $I,J\subseteq E$ with $U=I\cup J$ ordered with $I$ before $J$, let $\Pi_J=\operatorname{diag}(0,I_{|J|})$ on $U$ (zero on $I$, identity on $J$). Then
+\[
+\det\begin{pmatrix} K_{II} & K_{IJ} \\ -K_{JI} & I_{|J|}-K_{JJ} \end{pmatrix}
+= (-1)^{|J|}\det(K_{UU}-\Pi_J)
+= \begin{cases} 1 & \text{if } I=\varnothing, \\ 0 & \text{if } I\ne\varnothing, \end{cases}
+\]
+which equals $\Pr(A_{I,J})$.
+
+Now assume $r\ge 1$, so $|V|\ge 2$ and $E\ne\varnothing$ by connectedness of $G$. Let $w_1<w_2<\dots<w_m$ be the distinct edge costs in $E$, and for each $\ell\in\{1,\dots,m\}$ put $E_\ell=\{e\in E : w_e=w_\ell\}$, $E_{<\ell}=\{e\in E : w_e<w_\ell\}$, and $E_{\le\ell}=E_{<\ell}\cup E_\ell$. Let $V_\ell$ be the set of connected components of $(V,E_{<\ell})$, and let $H_\ell=(V_\ell,E_\ell)$ be the multigraph obtained by contracting each component in $V_\ell$ to a vertex while retaining all edges of $E_\ell$ under their original edge identities in $E$; thus parallel edges keep distinct indices in $E_\ell$, and any loop of $G$ or edge of $E_\ell$ whose endpoints lie in the same component of $(V,E_{<\ell})$ becomes a loop in $H_\ell$. Let $c_\ell$ be the number of connected components of $H_\ell$ and $r_\ell=|V_\ell|-c_\ell$. Since $|V_1|=|V|$, $c_\ell=|V_{\ell+1}|$ for $\ell<m$, and $c_m=1$ as $G$ is connected, we have $\sum_{\ell=1}^m r_\ell=|V|-1=r$.
+
+Let $\mathcal{T}$ denote the set of minimum-cost spanning trees of $G$. We claim that $T\in\mathcal{T}$ if and only if $T\cap E_\ell$ is a spanning forest of $H_\ell$ of size $r_\ell$ (a spanning tree on each connected component of $H_\ell$) for every $\ell\in\{1,\dots,m\}$. Indeed, if $T^*\subseteq E$ satisfies this condition, induction on $\ell$ shows that $T^*\cap E_{\le\ell}$ is acyclic of size $\sum_{j=1}^\ell r_j=|V|-c_\ell$ and hence spans every component of $(V,E_{\le\ell})$; at $\ell=m$, $T^*$ is a spanning tree of $G$. Conversely, for any spanning tree $T$ of $G$, each $T\cap E_{\le\ell}$ is acyclic in $(V,E_{\le\ell})$, so $|T\cap E_{\le\ell}|\le |V|-c_\ell=|T^*\cap E_{\le\ell}|$, with equality at $\ell=m$. Summation by parts yields
+\[
+\sum_{e\in T} w_e - \sum_{e\in T^*} w_e
+= \sum_{\ell=1}^{m-1}(w_{\ell+1}-w_\ell)\bigl(|T^*\cap E_{\le\ell}|-|T\cap E_{\le\ell}|\bigr) \ge 0.
+\]
+Since $w_{\ell+1}>w_\ell$ for all $\ell$, Kruskal's theorem (equivalently, equality above) shows that $T\in\mathcal{T}$ if and only if $|T\cap E_{\le\ell}|=|V|-c_\ell$ for every $\ell$. This forces $|T\cap E_\ell|=r_\ell$ for every $\ell$, and $T\cap E_\ell$ must be acyclic in $H_\ell$ because any loop or cycle of $T\cap E_\ell$ in $H_\ell$ would lift, using paths in the spanning forest $T\cap E_{<\ell}$ of $(V,E_{<\ell})$, to a cycle in $T$. Thus $T\in\mathcal{T}$ if and only if each $T\cap E_\ell$ is a spanning forest of $H_\ell$ of size $r_\ell$, with cost ties, loops, and parallel edge identities all preserved.
+
+For each $\ell\in\{1,\dots,m\}$, orient every non-loop edge of $H_\ell$ arbitrarily and form the signed incidence matrix of $H_\ell$ indexed by $V_\ell\times E_\ell$, putting $-1$ at the tail, $+1$ at the head, $0$ elsewhere, and a zero column for every loop of $H_\ell$. Delete one vertex row from each connected component of $H_\ell$ to obtain the reduced incidence matrix $M_\ell\in\mathbb{R}^{r_\ell\times E_\ell}$. For any $F_\ell\subseteq E_\ell$ of size $r_\ell$, denoting by $(M_\ell)_{:,F_\ell}$ the submatrix of columns indexed by $F_\ell$, we have $\det(M_\ell)_{:,F_\ell}=0$ if $F_\ell$ contains a loop or cycle in $H_\ell$ (giving a zero column or a linear dependence among the cycle columns); otherwise $F_\ell$ is acyclic of size $|V_\ell|-c_\ell$ and hence a spanning tree on each component of $H_\ell$, so inductively peeling leaves distinct from the deleted root on each component puts $(M_\ell)_{:,F_\ell}$ into triangular form with $\pm 1$ on the diagonal, giving $\det(M_\ell)_{:,F_\ell}=\pm 1$ (and $1$ when $r_\ell=0$).
+
+Set $B_\ell=M_\ell\operatorname{diag}(\sqrt{a_e}:e\in E_\ell)\in\mathbb{R}^{r_\ell\times E_\ell}$ and form the block-diagonal matrix $B=\bigoplus_{\ell=1}^m B_\ell\in\mathbb{R}^{r\times E}$, whose row blocks correspond to levels with $r_\ell>0$ and whose columns are partitioned by $E=E_1\sqcup\dots\sqcup E_m$ under original edge identities (columns of levels with $r_\ell=0$, and of all loops in any $H_\ell$, are zero columns of $B$). Let $S\subseteq E$ have $|S|=r$. If $|S\cap E_\ell|\ne r_\ell$ for some $\ell$, then since $\sum_{\ell=1}^m|S\cap E_\ell|=r=\sum_{\ell=1}^m r_\ell$, some level has $|S\cap E_\ell|<r_\ell$; its $r_\ell$ rows in $B_{:,S}$ are supported on fewer than $r_\ell$ columns, so $\det B_{:,S}=0$. If $|S\cap E_\ell|=r_\ell$ for every $\ell$, then $B_{:,S}$ is block-diagonal with square diagonal blocks $(B_\ell)_{:,S\cap E_\ell}$ ($r_\ell>0$), so
+\[
+\det B_{:,S}
+= \left(\prod_{e\in S}\sqrt{a_e}\right)\prod_{\ell=1}^m \det(M_\ell)_{:,S\cap E_\ell}.
+\]
+By the level-wise characterization of $\mathcal{T}$,
+\[
+(\det B_{:,S})^2 = \begin{cases} \prod_{e\in S} a_e & \text{if } S\in\mathcal{T}, \\ 0 & \text{if } S\notin\mathcal{T}. \end{cases}
+\]
+Because $G$ is connected, $\mathcal{T}$ is nonempty (choose a spanning forest in each $H_\ell$), and $a_e>0$ gives $(\det B_{:,T_0})^2>0$ for any $T_0\in\mathcal{T}$. Hence $B$ has full row rank $r$, so $BB^{\mathsf T}\in\mathbb{R}^{r\times r}$ is symmetric positive definite and invertible. By Cauchy--Binet,
+\[
+Z := \sum_{T'\in\mathcal{T}}\prod_{e\in T'} a_e
+= \sum_{\substack{S\subseteq E\\ |S|=r}}(\det B_{:,S})^2
+= \det(BB^{\mathsf T}) > 0.
+\]
+Define the concrete precomputed matrix
+\[
+K = B^{\mathsf T}(BB^{\mathsf T})^{-1}B \in \mathbb{R}^{E\times E}.
+\]
+Then $K^{\mathsf T}=B^{\mathsf T}((BB^{\mathsf T})^{-1})^{\mathsf T}B=K$ and $K^2=B^{\mathsf T}(BB^{\mathsf T})^{-1}(BB^{\mathsf T})(BB^{\mathsf T})^{-1}B=K$, so $K$ is a real symmetric projection; its eigenvalues lie in $\{0,1\}$, whence
+\[
+\operatorname{rank}(K) = \operatorname{tr}(K) = \operatorname{tr}\bigl(B^{\mathsf T}(BB^{\mathsf T})^{-1}B\bigr) = \operatorname{tr}\bigl((BB^{\mathsf T})^{-1}BB^{\mathsf T}\bigr) = \operatorname{tr}(I_r) = r.
+\]
+
+Next we derive the signed mixed-event determinant for disjoint $I,J\subseteq E$ (still with $r\ge 1$, the case $r=0$ having been checked above). Put $U=I\cup J$, ordered with $I$ before $J$, and $\Pi_J=\operatorname{diag}(0,I_{|J|})$ on $U$. If $U=\varnothing$, both $\Pr(A_{\varnothing,\varnothing})$ and the empty determinant equal $1$. Assume $U\ne\varnothing$. For $t\in\mathbb{R}$, let $X(t)=I_{|E|}+\Delta(t)$ be the diagonal matrix on $E$ with diagonal entries $x_e(t)=1+t$ for $e\in I$, $x_e(t)=0$ for $e\in J$, and $x_e(t)=1$ for $e\in R=E\setminus U$, so that $\Delta_{UU}(t)=\operatorname{diag}(tI_{|I|},-I_{|J|})$ and $\Delta(t)$ vanishes on $R$. By Cauchy--Binet applied to $B$ and $X(t)B^{\mathsf T}$,
+\[
+\det\bigl(BX(t)B^{\mathsf T}\bigr)
+= \sum_{\substack{S\subseteq E\\ |S|=r}}\left(\prod_{e\in S} x_e(t)\right)(\det B_{:,S})^2
+= \sum_{T'\in\mathcal{T}}\left(\prod_{e\in T'} x_e(t)\right)\prod_{e\in T'} a_e.
+\]
+Dividing by $Z=\det(BB^{\mathsf T})$, noting that $B\Delta(t)B^{\mathsf T}=B_{:,U}\Delta_{UU}(t)B_{:,U}^{\mathsf T}$, and applying Sylvester's determinant identity with factors $(BB^{\mathsf T})^{-1}B_{:,U}$ and $\Delta_{UU}(t)B_{:,U}^{\mathsf T}$ yields
+\begin{align*}
+\mathbb{E}\!\left[\prod_{e\in T} x_e(t)\right]
+&= \det\bigl((BB^{\mathsf T})^{-1}B(I_{|E|}+\Delta(t))B^{\mathsf T}\bigr) \\
+&= \det\bigl(I_r+(BB^{\mathsf T})^{-1}B_{:,U}\Delta_{UU}(t)B_{:,U}^{\mathsf T}\bigr) \\
+&= \det\bigl(I_{|U|}+\Delta_{UU}(t)K_{UU}\bigr)
+= \det\begin{pmatrix} I_{|I|}+tK_{II} & tK_{IJ} \\ -K_{JI} & I_{|J|}-K_{JJ} \end{pmatrix}.
+\end{align*}
+For each $T'\in\mathcal{T}$, $\prod_{e\in T'}x_e(t)$ equals $(1+t)^{|T'\cap I|}$ if $T'\cap J=\varnothing$ and $0$ otherwise; since $|T'\cap I|\le |I|$ with equality if and only if $I\subseteq T'$, dividing both sides by $t^{|I|}$ (dividing each of the $|I|$ rows of the $I$-block by $t$ for $t\ne 0$) and letting $t\to\infty$ gives
+\[
+\Pr(A_{I,J})
+= \det\begin{pmatrix} K_{II} & K_{IJ} \\ -K_{JI} & I_{|J|}-K_{JJ} \end{pmatrix}
+= (-1)^{|J|}\det M,
+\]
+where
+\[
+M = K_{UU}-\Pi_J = \begin{pmatrix} K_{II} & K_{IJ} \\ K_{JI} & K_{JJ}-I_{|J|} \end{pmatrix}
+\]
+is obtained by negating the $|J|$ rows in the $J$-block. Taking $J=\varnothing$ and $I=S$ gives $\Pr(S\subseteq T)=\det K_{SS}$ for all $S\subseteq E$, proving Lemma~\ref{lem:tree-queries}.
+
+We now establish the update routine for all $r\ge 0$ and disjoint $I,J\subseteq E$, with $U=I\cup J$ ordered with $I$ before $J$, $R=E\setminus U$, and $M=K_{UU}-\Pi_J$. Because $\Pr(A_{I,J})=(-1)^{|J|}\det M\ge 0$, the symmetric pivot block $M$ (equivalently, the signed block $\begin{pmatrix} K_{II} & K_{IJ} \\ -K_{JI} & I_{|J|}-K_{JJ} \end{pmatrix}$) is invertible if and only if $\Pr(A_{I,J})>0$. Hence block elimination on $U$ is legitimate if and only if $\Pr(A_{I,J})>0$.
+
+Assume $\Pr(A_{I,J})>0$, and define the conditional kernel on $R$ by a single block elimination (the Schur complement of $M$ in $\begin{pmatrix} M & K_{UR} \\ K_{RU} & K_{RR} \end{pmatrix}$):
+\[
+K^{I,J} = K_{RR} - K_{RU}M^{-1}K_{UR} = K_{RR} - K_{RU}(K_{UU}-\Pi_J)^{-1}K_{UR} \in \mathbb{R}^{R\times R},
+\]
+with $K^{\varnothing,\varnothing}=K$ when $U=\varnothing$ and $K^{I,J}$ the empty $0\times 0$ matrix when $R=\varnothing$. Let $S\subseteq R$. If $S=\varnothing$, then $\Pr(\varnothing\subseteq T\mid A_{I,J})=1=\det(K^{I,J})_{\varnothing\varnothing}$; if $U=\varnothing$, then $\Pr(S\subseteq T\mid A_{\varnothing,\varnothing})=\Pr(S\subseteq T)=\det K_{SS}$. When $U$ and $S$ are both nonempty, apply the mixed-event determinant to the disjoint sets $I\cup S$ and $J$, simultaneously permute rows and columns from $(I,S,J)$ to $(I,J,S)=(U,S)$ (preserving the determinant), negate the $|J|$ rows of the $J$-block, and apply the Schur complement determinant identity:
+\begin{align*}
+\Pr(A_{I\cup S,J})
+&= \det\begin{pmatrix} K_{II} & K_{IJ} & K_{IS} \\ -K_{JI} & I_{|J|}-K_{JJ} & -K_{JS} \\ K_{SI} & K_{SJ} & K_{SS} \end{pmatrix}
+ = (-1)^{|J|}\det\begin{pmatrix} M & K_{US} \\ K_{SU} & K_{SS} \end{pmatrix} \\
+&= (-1)^{|J|}\det(M)\det\bigl(K_{SS}-K_{SU}M^{-1}K_{US}\bigr)
+ = \Pr(A_{I,J})\det\bigl((K^{I,J})_{SS}\bigr).
+\end{align*}
+Dividing by $\Pr(A_{I,J})>0$ yields $\Pr(S\subseteq T\mid A_{I,J})=\det((K^{I,J})_{SS})$ for all $S\subseteq R$.
+
+Finally, we verify that $K^{I,J}$ is an orthogonal projection of rank $r-|I|$ on $R$. If $U=\varnothing$, then $K^{\varnothing,\varnothing}=K$ already has this property; if $R=\varnothing$, then $K^{I,J}$ is the $0\times 0$ orthogonal projection of rank $0$, and since $A_{I,J}$ is nonempty, $I$ itself must be a spanning tree of size $r$, so $r-|I|=0$. Assume now that $U$ and $R$ are nonempty. Since $K$ and $M=K_{UU}-\Pi_J$ are real symmetric, $(K^{I,J})^{\mathsf T}=K_{RR}^{\mathsf T}-K_{UR}^{\mathsf T}(M^{-1})^{\mathsf T}K_{RU}^{\mathsf T}=K^{I,J}$. Partitioning $K^2=K$ along $E=U\sqcup R$ gives
+\[
+K_{UR}K_{RU}=K_{UU}-K_{UU}^2,\qquad K_{UR}K_{RR}=(I_{|U|}-K_{UU})K_{UR},
+\]
+\[
+K_{RR}K_{RU}=K_{RU}(I_{|U|}-K_{UU}),\qquad K_{RR}^2=K_{RR}-K_{RU}K_{UR}.
+\]
+Substituting $K_{UU}=M+\Pi_J$ and using $\Pi_J^2=\Pi_J$ yields
+\[
+K_{UU}-K_{UU}^2 = (M+\Pi_J)-(M+\Pi_J)^2 = M-M^2-M\Pi_J-\Pi_JM,
+\]
+whence
+\begin{align*}
+M^2 + M(I_{|U|}-K_{UU}) + (I_{|U|}-K_{UU})M - (K_{UU}-K_{UU}^2)
+&= M^2 + (M-M^2-M\Pi_J) + (M-M^2-\Pi_JM) \\
+&\quad - (M-M^2-M\Pi_J-\Pi_JM) = M.
+\end{align*}
+Multiplying on both sides by $M^{-1}$ gives
+\[
+I_{|U|} + (I_{|U|}-K_{UU})M^{-1} + M^{-1}(I_{|U|}-K_{UU}) - M^{-1}(K_{UU}-K_{UU}^2)M^{-1} = M^{-1},
+\]
+and therefore
+\begin{align*}
+(K^{I,J})^2
+&= K_{RR}^2 - K_{RR}K_{RU}M^{-1}K_{UR} - K_{RU}M^{-1}K_{UR}K_{RR} + K_{RU}M^{-1}K_{UR}K_{RU}M^{-1}K_{UR} \\
+&= K_{RR} - K_{RU}\Bigl(I_{|U|} + (I_{|U|}-K_{UU})M^{-1} + M^{-1}(I_{|U|}-K_{UU}) - M^{-1}(K_{UU}-K_{UU}^2)M^{-1}\Bigr)K_{UR} \\
+&= K_{RR} - K_{RU}M^{-1}K_{UR} = K^{I,J}.
+\end{align*}
+Thus $K^{I,J}$ is a real symmetric (orthogonal) projection on $R$. Every tree $T\in A_{I,J}$ has $|T|=r$, contains $I$, and avoids $J$, so $|T\cap R|=r-|I|$ identically on the nonempty event $A_{I,J}$. Applying the conditional principal-minor identity to singletons $S=\{e\}$ ($e\in R$) gives
+\[
+\operatorname{rank}(K^{I,J})
+= \operatorname{tr}(K^{I,J})
+= \sum_{e\in R}(K^{I,J})_{ee}
+= \sum_{e\in R}\Pr(e\in T\mid A_{I,J})
+= \mathbb{E}\bigl[|T\cap R|\mid A_{I,J}\bigr]
+= r-|I|. \qedhere
+\]
+\end{proof}

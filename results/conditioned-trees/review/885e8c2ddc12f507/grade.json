@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The single polynomial gives the mixed determinant and all conditional minors, and the conditional size polynomial proves projection and rank. The block-law paragraph establishes realization of local choices by Kruskal, but gives no converse for an arbitrary optimum. A prefix edge connecting distinct components of its prefix forest would replace a dearer edge on its tree path."
+}

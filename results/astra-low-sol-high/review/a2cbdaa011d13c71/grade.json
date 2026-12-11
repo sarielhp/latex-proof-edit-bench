@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "One preselected witness per realization gives the thinning bound without overcounting. The conflict ratio then factors by independence and the nonnegative sum gives the claimed inequality."
+}

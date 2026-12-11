@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The proof goes directly from prefix maxima to interpolation. Clamping a feasible parameter into the interval of reversed projections dominates the initial pair and reduces the calculation to its two endpoints and a valid crossing."
+}

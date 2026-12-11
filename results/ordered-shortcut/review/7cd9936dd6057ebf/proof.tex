@@ -1,0 +1,150 @@
+\begin{proof}
+Parameterize the polygonal chain on $[0,n]$ by setting
+$p(k+\lambda)=(1-\lambda)z_k+\lambda z_{k+1}$ for each
+$k\in\{0,\ldots,n-1\}$ and $\lambda\in[0,1]$. A traversal from start to
+finish, in order, with pauses allowed, is given by continuous
+nondecreasing maps $\alpha:[0,1]\to[0,n]$ and $\beta:[0,1]\to[0,1]$
+satisfying $\alpha(0)=0$, $\alpha(1)=n$, $\beta(0)=0$, and $\beta(1)=1$,
+with squared cost
+$\max_{\tau\in[0,1]}\|p(\alpha(\tau))-q(\beta(\tau))\|^2$. Let
+\[
+ U=\max\bigl(\{h_0(0),h_n(1)\}\cup\{M_{ij}:0\le i\le j\le n\}\bigr),
+\]
+noting that each $M_{ij}$ is attained by continuity on the compact
+triangle $\Delta=\{(s,t)\in\mathbb R^2:0\le s\le t\le 1\}$.
+
+For any traversal $(\alpha,\beta)$ of cost $u$, evaluation at $\tau=0$
+and $\tau=1$ yields $h_0(0)\le u$ and $h_n(1)\le u$. Define $\tau_0=0$,
+$\tau_n=1$, and $\tau_i=\min\{\tau\in[0,1]:\alpha(\tau)=i\}$ for
+$1\le i\le n-1$; by continuity and monotonicity of $\alpha$, each
+$\tau_i$ is well-defined with $\alpha(\tau_i)=i$ and
+$0=\tau_0<\tau_1<\cdots<\tau_n=1$. Setting $t_i=\beta(\tau_i)$,
+monotonicity of $\beta$ gives $0=t_0\le t_1\le\cdots\le t_n=1$, while
+$p(\alpha(\tau_i))=z_i$ implies $h_i(t_i)\le u$ for all $i$. Thus
+$(t_i,t_j)\in\Delta$ and $M_{ij}\le\max\{h_i(t_i),h_j(t_j)\}\le u$ for
+all $0\le i\le j\le n$, proving $u\ge U$.
+
+Conversely, we construct a traversal of cost at most $U$. For each
+$0\le i\le n$, let $S_i=\{t\in[0,1]:h_i(t)\le U\}$. Because $q$ is
+affine and $\|\cdot\|^2$ is continuous and convex, each $h_i$ is
+continuous and convex, so $S_i$ is a closed subinterval of $[0,1]$.
+Since $M_{ii}=\min_{t\in[0,1]}h_i(t)\le U$, $S_i$ is nonempty; write
+$S_i=[\ell_i,u_i]$ with $0\le\ell_i\le u_i\le 1$. As $h_0(0)\le U$ and
+$h_n(1)\le U$, we have $0\in S_0$ (so $\ell_0=0$) and $1\in S_n$ (so
+$u_n=1$). Define directly
+\[
+ t_j=\max_{0\le i\le j}\ell_i \quad (0\le j\le n-1), \qquad t_n=1.
+\]
+Then $t_0=\ell_0=0$ and $0=t_0\le t_1\le\cdots\le t_{n-1}\le 1=t_n$,
+since the maxima are taken over nested sets and every $\ell_i\le 1$. We
+claim $t_j\in S_j$ for all $0\le j\le n$. This holds for $j=n$ since
+$1\in S_n$. For $0\le j\le n-1$, clearly $t_j\ge\ell_j$; moreover, for
+every $0\le i\le j$, choosing $(s^*,t^*)\in\Delta$ that attains
+$M_{ij}\le U$ gives $s^*\in S_i$ and $t^*\in S_j$, whence
+$\ell_i\le s^*\le t^*\le u_j$. Taking the maximum over $0\le i\le j$
+yields $t_j\le u_j$, so $t_j\in[\ell_j,u_j]=S_j$ and $h_j(t_j)\le U$.
+Now define $\alpha(\tau)=n\tau$ on $[0,1]$ and define
+$\beta:[0,1]\to[0,1]$ on each subinterval $[k/n,(k+1)/n]$
+($0\le k\le n-1$) by
+\[
+ \beta\Bigl(\frac{k+\lambda}{n}\Bigr)=(1-\lambda)t_k+\lambda t_{k+1}
+ \qquad (\lambda\in[0,1]).
+\]
+The pieces agree at the knots $k/n$, so $\beta$ is continuous, and
+$0=t_0\le\cdots\le t_n=1$ ensures that $\beta$ is nondecreasing with
+$\beta(0)=0$ and $\beta(1)=1$ (pausing whenever $t_k=t_{k+1}$). For
+$\tau=(k+\lambda)/n$ with $\lambda\in[0,1]$, affineness of $q$ gives
+$q(\beta(\tau))=(1-\lambda)q(t_k)+\lambda q(t_{k+1})$, and convexity of
+$\|\cdot\|^2$ yields
+\[
+\begin{aligned}
+ \|p(\alpha(\tau))-q(\beta(\tau))\|^2
+  &= \bigl\|(1-\lambda)(z_k-q(t_k))+\lambda(z_{k+1}-q(t_{k+1}))\bigr\|^2 \\
+  &\le (1-\lambda)h_k(t_k)+\lambda h_{k+1}(t_{k+1})\le U.
+\end{aligned}
+\]
+Thus the minimum cost is attained and $E=U$.
+
+To evaluate each $M_{ij}$ ($0\le i\le j\le n$) in constant size without
+search or numerical optimization, consider first a point segment $A=B$.
+Then $q(t)=A$ is constant on $[0,1]$, so
+$M_{ij}=\max\{h_i(0),h_j(0)\}=\max\{\|z_i-A\|^2,\|z_j-A\|^2\}$.
+
+Assume henceforth that $v=B-A\ne 0$. Completing the square in
+$h_k(t)=\|(z_k-A)-tv\|^2$ gives
+\[
+ h_k(t)=d_k^2+\|v\|^2(t-t_k^*)^2, \qquad
+ t_k^*=\frac{\langle z_k-A,v\rangle}{\|v\|^2}, \qquad
+ d_k^2=h_k(t_k^*),
+\]
+where $t_k^*$ is the unconstrained projection parameter of $z_k$ onto
+the supporting line of $AB$ and $d_k$ is its distance to that line. On
+$[0,1]$, $h_k$ has the unique clamped minimizer
+$\hat t_k=\min\{\max\{t_k^*,0\},1\}$, and is strictly decreasing on
+$[0,\hat t_k]$ and strictly increasing on $[\hat t_k,1]$.
+
+If $\hat t_i\le\hat t_j$---which covers ordered projections
+$t_i^*\le t_j^*$, ties $t_i^*=t_j^*$ (including $i=j$ or distinct
+vertices with equal or unequal distances $d_i,d_j$ whose projections
+coincide), and projections falling outside $[0,1]$ on the same side
+($t_j^*<t_i^*\le 0$, giving $\hat t_i=\hat t_j=0$, or
+$1\le t_j^*<t_i^*$, giving $\hat t_i=\hat t_j=1$)---then
+$(\hat t_i,\hat t_j)\in\Delta$ minimizes $h_i$ and $h_j$ individually on
+$[0,1]$, so $M_{ij}=\max\{h_i(\hat t_i),h_j(\hat t_j)\}$.
+
+If instead $\hat t_j<\hat t_i$, then $0\le\hat t_j<1$ and
+$0<\hat t_i\le 1$, so clamping implies
+$t_j^*\le\hat t_j<\hat t_i\le t_i^*$. For any $(s,t)\in\Delta$, set
+$r=\min\{\max\{s,\hat t_j\},\hat t_i\}\in[\hat t_j,\hat t_i]$. If
+$s\le\hat t_i$, then $s\le r\le\hat t_i$, whereas if $s>\hat t_i$, then
+$r=\hat t_i<s$; in either case monotonicity of $h_i$ gives
+$h_i(r)\le h_i(s)$. Likewise, if $t\ge\hat t_j$, then
+$\hat t_j\le r\le\max\{s,\hat t_j\}\le t$, whereas if $t<\hat t_j$,
+then $t<\hat t_j=r$; in either case $h_j(r)\le h_j(t)$. Hence
+$(r,r)\in\Delta$ never increases $\max\{h_i,h_j\}$, reducing the problem
+to the diagonal interval:
+\[
+ M_{ij}=\min_{r\in[\hat t_j,\hat t_i]}\max\{h_i(r),h_j(r)\}.
+\]
+Because $[\hat t_j,\hat t_i]\subseteq[t_j^*,t_i^*]$, $h_i$ is strictly
+decreasing and $h_j$ is strictly increasing on $[\hat t_j,\hat t_i]$.
+Moreover, the quadratic terms cancel in
+\[
+ h_i(r)-h_j(r)=\|z_i-A\|^2-\|z_j-A\|^2-2r\langle z_i-z_j,v\rangle,
+\]
+where $\langle z_i-z_j,v\rangle=\|v\|^2(t_i^*-t_j^*)>0$. Thus
+$h_i(r)=h_j(r)$ has the unique root
+\[
+ r^*=\frac{\|z_i-A\|^2-\|z_j-A\|^2}{2\langle z_i-z_j,v\rangle}
+  =\frac{t_i^*+t_j^*}{2}+\frac{d_i^2-d_j^2}{2\|v\|^2(t_i^*-t_j^*)},
+\]
+with $h_i>h_j$ on $(-\infty,r^*)$ and $h_i<h_j$ on $(r^*,\infty)$ (when
+$d_i\ne d_j$, the second term shifts $r^*$ from the projection midpoint
+and may push it outside $[\hat t_j,\hat t_i]$ or $[0,1]$). On
+$[\hat t_j,\hat t_i]$, $\max\{h_i(r),h_j(r)\}$ therefore agrees with the
+strictly decreasing function $h_i$ for $r\le r^*$ and with the strictly
+increasing function $h_j$ for $r\ge r^*$, so its unique minimizer on
+$[\hat t_j,\hat t_i]$ is the clamped parameter
+$\hat r=\min\{\max\{r^*,\hat t_j\},\hat t_i\}$, giving
+\[
+ M_{ij}=\max\{h_i(\hat r),h_j(\hat r)\}=
+ \begin{cases}
+  h_i(\hat t_i), & r^*>\hat t_i,\\
+  h_i(r^*)=h_j(r^*), & \hat t_j\le r^*\le\hat t_i,\\
+  h_j(\hat t_j), & r^*<\hat t_j.
+ \end{cases}
+\]
+Equivalently, setting $\hat t_k=0$ when $A=B$ and
+$\hat t_k=\min\{\max\{t_k^*,0\},1\}$ when $A\ne B$, every $M_{ij}$ is
+the minimum of $\max\{h_i(s),h_j(t)\}$ over the feasible candidate set
+\[
+\begin{aligned}
+ \mathcal C_{ij}
+  &= \bigl\{(\hat t_i,\hat t_i),(\hat t_j,\hat t_j)\bigr\}
+   \cup \bigl\{(\hat t_i,\hat t_j):\hat t_i\le\hat t_j\bigr\} \\
+  &\quad\cup \bigl\{(r^*,r^*):\langle z_i-z_j,B-A\rangle\ne 0
+   \text{ and } r^*\in[0,1]\bigr\}\subseteq\Delta,
+\end{aligned}
+\]
+which furnishes at most four explicitly computable candidate values.
+\end{proof}

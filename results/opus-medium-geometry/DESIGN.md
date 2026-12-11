@@ -1,0 +1,1 @@
+Opus medium cleared the primary sampling threshold after extracting the uniquely delimited proof from surrounding commentary. Run the standard geometry follow-up once using the frozen original prompt, a 600-second editor timeout and the existing rubric. Keep the raw response and independently grade the extracted proof with Opus high.

@@ -1,0 +1,11 @@
+{
+  "text": "\\begin{proof}\nWrite $X_t=\\{v:x_v\\ge t\\}$. Integrating its cut energy over the\nthreshold gives $J(x)$, since two values differ by the length of\nthe thresholds separating them. The integral is at least the stated\nsum of separate minima. For the converse take the independently\nreturned cuts and put $x=\\sum_j d_j{\\bf1}_{S_j}$. On slab $j$,\nthresholding this sum recovers $S_j$, so the integral equals the\nlower bound. Submodularity makes the intersection and union of\nminimizing cuts themselves minimizing. Choosing all intersections\nor all unions therefore returns the least and greatest vectors,\nsince every other real minimizer is returned by some such choice.\n\\end{proof}\n",
+  "metadata": {
+    "requested": [
+      "control",
+      "negative"
+    ],
+    "started_utc": "2026-12-11 17:19:03 UTC",
+    "runner_seconds": 0.0
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive step is right. The proof selects one witness, the first in a fixed order, on the event that the p-sample of U\\K_c contains any witness, and does this before thinning. Conditional on that sample, the selected witness survives the 1/2-thinning with probability at least 2^{-b}. That gives Pr(witness in the p/2-sample) >= 2^{-b} Pr(witness in the p-sample). It compares the event of having at least one witness, not a sum over witnesses, so a cell with many descriptions is charged once. Empty witnesses survive with probability 1, and an empty witness family gives 0 >= 0, so nothing divides by zero. The conflict set and its complement are disjoint, so independence gives the exact factor (1-p)^{|K_c|}/(1-p/2)^{|K_c|}. Because this ratio is below 1 and |K_c| >= k, the exponent can be lowered to k. Two steps rely on w_c >= 0 without saying so: multiplying by the weights and extending the right-hand sum to all of C. The hypotheses supply this, so it is not a gap. The subset tables are gone, and both sources of loss remain: the 2^b thinning factor and the conflict ratio. The proof reads in order and can be pasted as is."
+}

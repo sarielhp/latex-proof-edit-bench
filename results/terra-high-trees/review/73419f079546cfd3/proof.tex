@@ -1,0 +1,106 @@
+\begin{proof}
+For each distinct cost, contract the components formed by all strictly cheaper
+edges. In each connected component of the resulting level graph, orient the
+edges and delete one row of its incidence matrix. Multiply the column of
+each edge $e$ by $\sqrt{a_e}$. Put these matrices in disjoint row and column
+blocks to form $B$, retaining zero columns for loops and for edges that
+become loops after contraction. Parallel edges retain their separate
+columns.
+
+By Kruskal's theorem, a minimum-cost spanning tree consists precisely of
+a spanning tree in each of these level-graph components. Thus the total
+number of rows of $B$ is $r$. In each block, a maximal incidence minor is
+zero unless its columns form a spanning tree, in which case it is $\pm1$:
+a cycle makes the columns dependent, while the tree case follows by
+successively deleting leaves. Consequently $B$ has full row rank, and
+$\det(B_F)^2$ is $\prod_{e\in F}a_e$ when $F$ is a minimum-cost spanning
+tree and is zero for every other $r$-element set $F$.
+
+Set
+\[
+ Q=(BB^{\mathsf T})^{-1/2}B,
+ \qquad K=Q^{\mathsf T}Q.
+\]
+Then $QQ^{\mathsf T}=I_r$, so $K$ is a real symmetric projection of rank
+$r$. Cauchy--Binet gives $\sum_{|F|=r}\det(Q_F)^2=1$, and the preceding
+minor calculation shows that $\det(Q_F)^2=\Pr(T=F)$.
+
+For indeterminates $z_e$, Cauchy--Binet and Sylvester's identity now give
+\[
+ \mathbb E\!\left[\prod_{e\in T}z_e\right]
+ =\det\!\bigl(Q\operatorname{diag}(z_e)Q^{\mathsf T}\bigr)
+ =\det\!\bigl(I+K\operatorname{diag}(z_e-1)\bigr).
+\]
+Expanding the last determinant in principal minors, or equivalently
+comparing the coefficient of $\prod_{e\in S}(z_e-1)$, yields
+$\Pr(S\subseteq T)=\det K_{SS}$.
+
+We next derive the mixed-event and update formulas. Put $U=I\cup J$ and
+let $D$ be the diagonal matrix on $U$ with entries zero on $I$ and one on
+$J$. Set
+\[
+ M=K_{UU}-D.
+\]
+For every $S\subseteq R$, extracting the terms that force $I\cup S$ to
+be present and setting $z_e=0$ for $e\in J$ in the generating polynomial
+gives
+\[
+ \Pr(A_{I,J},\,S\subseteq T)
+ =\sum_{H\subseteq J}(-1)^{|H|}
+       \det K_{I\cup H\cup S,\ I\cup H\cup S}
+ =(-1)^{|J|}
+   \det\begin{pmatrix}
+       M & K_{US}\\
+       K_{SU} & K_{SS}
+       \end{pmatrix}.
+\]
+The last equality follows by expanding the determinant in the diagonal
+entries $-1$ indexed by $J$. In particular,
+\[
+ \Pr(A_{I,J})=(-1)^{|J|}\det M.
+\]
+Thus elimination of $M$ is legitimate exactly when
+$\Pr(A_{I,J})>0$: the probability is nonnegative, and it is positive
+precisely when $M$ is nonsingular. If $U$ is empty, this uses the
+empty matrix and determinant convention.
+
+When the event has positive probability, define the matrix on $R$ by
+\[
+ K^{I,J}=K_{RR}-K_{RU}M^{-1}K_{UR}.
+\]
+The Schur complement in the preceding mixed-event formula, divided by
+$\Pr(A_{I,J})$, proves for every $S\subseteq R$ that
+\[
+ \Pr(S\subseteq T\mid A_{I,J})=\det K^{I,J}_{SS}.
+\]
+This also covers $S=\varnothing$.
+
+It remains to prove the projection and rank claims. Write
+$A=K_{UU}$, $C=K_{RR}$, and $B_0=K_{RU}$. From $K^2=K$,
+\[
+ C^2+B_0B_0^{\mathsf T}=C,\qquad
+ CB_0=B_0(I-A),\qquad
+ B_0^{\mathsf T}B_0=A-A^2.
+\]
+Using these identities in the square of $K^{I,J}$ shows that
+$(K^{I,J})^2-K^{I,J}$ is $B_0 X B_0^{\mathsf T}$, where
+\[
+ X=-I-(I-A)M^{-1}-M^{-1}(I-A)
+   +M^{-1}(A-A^2)M^{-1}+M^{-1}.
+\]
+Since $A=M+D$ and $D^2=D$,
+\[
+ A-A^2=M-M^2-MD-DM,
+\]
+and substitution gives $X=0$. Hence $K^{I,J}$ is a symmetric
+projection. Its trace is
+\[
+ \operatorname{tr}K^{I,J}
+ =\sum_{e\in R}\Pr(e\in T\mid A_{I,J})
+ =r-|I|,
+\]
+because every tree has $r$ edges and the event fixes the edges in $I$
+as present and those in $J$ as absent. The rank of a symmetric projection
+equals its trace, so its rank is $r-|I|$. The same argument applies when
+$R$ is empty.
+\end{proof}

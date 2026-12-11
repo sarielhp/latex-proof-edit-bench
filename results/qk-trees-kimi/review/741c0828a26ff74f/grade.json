@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 3,
+  "clarity": 2,
+  "reason": "The signed pivot is correct, and the proof of idempotence from the spectra of H and I-H, vanishing larger minors and fixed trace is sound. The initial characterization of every optimum by local trees is asserted from Kruskal without the required converse. Reorienting one edge also changes K by diagonal sign conjugation, although it preserves every principal minor."
+}

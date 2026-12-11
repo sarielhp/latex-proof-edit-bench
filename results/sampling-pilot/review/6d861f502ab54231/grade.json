@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 2,
+  "clarity": 2,
+  "reason": "The designated witness survives with the claimed conditional probability and the weighted bound follows. The rewrite removes the second table but explicitly retains the first table's family of traces, its exact mass for every trace, and two sums over those entries. The requested short probabilistic reorganization is incomplete."
+}

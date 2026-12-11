@@ -1,0 +1,13 @@
+{
+  "text": "\\begin{proof}\nFor $x\\in[0,L]^V$ let $S_t(x)=\\{v:x_v\\ge t\\}$ and write\n$h_j=\\min_S H_j(S)$. For $p,q\\in[0,L]$ we have\n\\[\n |p-q|=\\int_0^L |{\\bf1}_{\\{p\\ge t\\}}-{\\bf1}_{\\{q\\ge t\\}}|\\,dt.\n\\]\nSince $\\{v:b_v\\ge t\\}=B_j$ for $c_{j-1}<t\\le c_j$, applying this\nidentity to each term gives\n\\[\n J(x)=\\sum_{j=1}^m\\int_{c_{j-1}}^{c_j}H_j(S_t(x))\\,dt\n \\ge \\sum_{j=1}^m d_jh_j.\n\\]\n\nNow choose any minimizer $S_j$ of each $H_j$ independently and set\n$x_v=\\sum_j d_j{\\bf1}_{S_j}(v)$. Since\n$b_v=\\sum_j d_j{\\bf1}_{B_j}(v)$, the triangle inequality gives\n\\[\n |x_u-x_v|\\le\\sum_j d_j|{\\bf1}_{S_j}(u)-{\\bf1}_{S_j}(v)|,\n \\qquad\n |x_v-b_v|\\le\\sum_j d_j|{\\bf1}_{S_j}(v)-{\\bf1}_{B_j}(v)|.\n\\]\nThus $J(x)\\le\\sum_j d_jH_j(S_j)=\\sum_j d_jh_j$, proving equality\nfor every such choice.\n\nFor each $j$, the minimizers of $H_j$ are closed under intersection\nand union. Indeed, the edge cut function is submodular and the\nvertex term is modular, so\n\\[\n H_j(A\\cap B)+H_j(A\\cup B)\\le H_j(A)+H_j(B).\n\\]\nIf $A$ and $B$ both minimize $H_j$, each term on the left must\nequal $h_j$. By finiteness, the intersection $S_j^-$ and union\n$S_j^+$ of all minimizers therefore also minimize $H_j$.\n\nFinally, if $y\\in[0,L]^V$ minimizes $J$, equality in the integral\nlower bound implies that $S_t(y)$ minimizes $H_j$ for almost every\n$t\\in(c_{j-1},c_j]$. Hence\n$S_j^-\\subseteq S_t(y)\\subseteq S_j^+$ almost everywhere in that\nslab. Integrating the membership indicators gives\n\\[\n \\sum_j d_j{\\bf1}_{S_j^-}(v)\n \\le y_v=\\int_0^L{\\bf1}_{S_t(y)}(v)\\,dt\n \\le\\sum_j d_j{\\bf1}_{S_j^+}(v).\n\\]\nBoth bounding vectors minimize $J$ by the independent-choice\nargument above, so they are the coordinatewise least and greatest\nreal minimizers, respectively.\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "codex",
+      "gpt-6.3-astra",
+      "low"
+    ],
+    "started_utc": "2026-12-11 20:47:06 UTC",
+    "executable": "codex",
+    "runner_seconds": 16.46
+  }
+}

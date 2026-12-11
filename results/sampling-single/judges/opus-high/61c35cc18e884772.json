@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive inference is the product formula P_q = q^{|D|}(1-q)^{|K|}. It holds because sampling is independent and D and K are disjoint, so including all of D and omitting all of K are separate events, and elements outside D and K are unrestricted. Taking the ratio at p and p/2 gives exactly 2^{|D|}((1-p)/(1-p/2))^{|K|}. The ratio is well defined because 0 < p/2 < 1 makes P_{p/2} positive; the proof leaves this implicit, but it is immediate. Both exponent directions are justified. The first base is greater than one, so raising |D| to b cannot decrease the bound. The second base lies in (0,1) when 0 < p < 1, so lowering |K| to k cannot decrease it. Empty D or K causes no problem. Structurally, the product formula replaces both enumerations and both binomial-sum cancellations, which removes the original machinery entirely. The proof is short, uses notation as it introduces it, and can be pasted as is."
+}

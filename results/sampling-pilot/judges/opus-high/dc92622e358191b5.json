@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is the coupling: S_{p/2} is built by thinning S_p, and the first witness D in a fixed order is chosen from S_p before the thinning. Given S_p, D survives with probability 2^{-|D|} ≥ 2^{-b}, so Pr[E_{p/2}] ≥ 2^{-b}Pr[E_p]. This compares the at-least-one-witness events directly and never sums over individual witnesses, which is exactly why a cell with many witnesses is charged only once, as the proof states. Edge cases work without division: an empty witness gives 2^0 = 1, and an empty family makes E_p impossible. Because witnesses avoid K_c, the witness event and the conflict-avoidance event are independent, which gives the exact factor (1-p)^{|K_c|}. Rewriting it as ((1-p)/(1-p/2))^{|K_c|}(1-p/2)^{|K_c|} and using 0 < ratio < 1 with |K_c| ≥ k gives the k-power in the correct direction. Nonnegative weights justify both the sum and widening the right side to Z_{p/2}(0). The subset tables are replaced by one thinning argument that keeps both sources of loss, the 2^b witness-survival factor and the conflict ratio. Notation is introduced where it is used, and the text is ready to paste."
+}

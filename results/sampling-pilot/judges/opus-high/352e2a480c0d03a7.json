@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive step is the coupling T = S∩H, where H is an independent 1/2-sample, together with the first-witness events E_D. These events partition W_c(S). On E_D, the event D⊆T is the same as D⊆H, so independence gives probability 2^{-|D|}Pr[E_D]. The subevents E_D∩{D⊆T} are disjoint and lie in W_c(T), which gives Pr[W_c(T)] ≥ 2^{-b}Pr[W_c(S)]. This is a valid comparison on the event that at least one witness is present. It does not sum separate witness probabilities, and it says explicitly why c is charged only once. Empty witnesses (2^0 ≥ 2^{-b}) and empty witness families (both sides 0) work without any division. Witnesses avoid K_c, so the visibility probability factors exactly as (1-q)^{|K_c|}Pr[W_c]. Since 0 < (1-p)/(1-p/2) < 1 and |K_c| ≥ k, the exponent can be lowered from |K_c| to k. The proof then uses w_c ≥ 0 to sum the weights and to extend the right-hand sum to all configurations. The subset tables are replaced by one thinning coupling, and both sources of loss (2^b and the conflict ratio) are kept. The proof is ready to paste, and its notation is introduced where it is first used."
+}

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The direct schedule and edge interpolation work, and clamping the earlier parameter to the reversed projection interval establishes the diagonal optimum. It correctly handles a crossing outside that interval. The explicit enumeration of all three positions of the equalizer and the repeated candidate list obscure a single clamping rule."
+}

@@ -1,0 +1,64 @@
+\begin{proof}
+Write $\mu_j=\min_{S\subseteq V}H_j(S)$ and, for $x\in[0,L]^V$,
+let $A_t(x)=\{v:x_v\ge t\}$. For $p,q\in[0,L]$,
+\[
+ |p-q|=\int_0^L
+   \bigl|{\bf1}_{\{p\ge t\}}-{\bf1}_{\{q\ge t\}}\bigr|\,dt.
+\]
+For $c_{j-1}<t<c_j$, the threshold set of the data is $B_j$.
+Applying the identity to the edge and vertex terms gives
+\[
+ J(x)=\sum_{j=1}^m\int_{c_{j-1}}^{c_j}H_j(A_t(x))\,dt
+ \ge \sum_{j=1}^m d_j\mu_j.
+\]
+Equality holds precisely when $A_t(x)$ minimizes $H_j$ for almost
+every $t$ in each slab, since every integrand exceeds or equals
+its slab minimum.
+
+Now let $S_j$ be any independently chosen minimizer of $H_j$ and
+set $x_v=\sum_j d_j{\bf1}_{S_j}(v)$. This lies in $[0,L]$ since
+$\sum_j d_j=L$. Also $b_v=\sum_j d_j{\bf1}_{B_j}(v)$.
+The triangle inequality gives
+\[
+ \begin{aligned}
+ |x_u-x_v|
+ &\le \sum_j d_j|{\bf1}_{S_j}(u)-{\bf1}_{S_j}(v)|,\\
+ |x_v-b_v|
+ &\le \sum_j d_j|{\bf1}_{S_j}(v)-{\bf1}_{B_j}(v)|.
+ \end{aligned}
+\]
+Multiplying by the nonnegative weights and summing yields
+$J(x)\le \sum_j d_j H_j(S_j)=\sum_j d_j\mu_j$.
+Thus the weighted sum of the chosen cuts attains the lower bound.
+
+At each fixed level $j$, the minimizers are closed under intersection
+and union. Indeed, each vertex term is affine in the membership
+indicator, so its sum on $S,T$ equals its sum on $S\cap T,S\cup T$.
+For an edge $uv$, the crossing indicator is
+${\bf1}_S(u)+{\bf1}_S(v)-2{\bf1}_{\{\{u,v\}\subseteq S\}}$.
+The sum of the first two terms over $S,T$ is preserved by intersection
+and union. The number of sets containing both endpoints can only
+increase: the union contains both if either input does, and the
+intersection contains both if both inputs do. With nonnegative edge
+weights this gives
+\[
+ H_j(S\cap T)+H_j(S\cup T)\le H_j(S)+H_j(T).
+\]
+If $S$ and $T$ minimize $H_j$, each term on the left is at least
+$\mu_j$, so both attain $\mu_j$. By finiteness, the intersection
+$I_j$ and union $U_j$ of all minimizers of $H_j$ are therefore
+themselves minimizers.
+
+The vectors with coordinates $\sum_j d_j{\bf1}_{I_j}(v)$ and
+$\sum_j d_j{\bf1}_{U_j}(v)$ minimize $J$ by the weighted-sum
+argument. For any real minimizer $y\in[0,L]^V$, the equality
+condition gives $I_j\subseteq A_t(y)\subseteq U_j$ for almost every
+$t\in(c_{j-1},c_j)$. Integrating the membership indicators and using
+$y_v=\int_0^L{\bf1}_{A_t(y)}(v)\,dt$ yields
+\[
+ \sum_j d_j{\bf1}_{I_j}(v)\le y_v\le
+ \sum_j d_j{\bf1}_{U_j}(v)\qquad(v\in V).
+\]
+Thus these vectors are the coordinatewise least and greatest real
+minimizers, respectively.
+\end{proof}

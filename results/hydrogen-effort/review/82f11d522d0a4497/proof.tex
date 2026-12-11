@@ -1,0 +1,38 @@
+\begin{proof}
+For any $x\in[0,L]^V$ and $t\in(0,L)$, set $U_t(x)=\{v\in V: x_v\ge t\}$.
+Using $|\alpha-\beta|=\int_0^L |{\bf1}_{\{\alpha\ge t\}}-{\bf1}_{\{\beta\ge t\}}|\,dt$
+for $\alpha,\beta\in[0,L]$, and noting that $\{v: b_v\ge t\}=B_j$ for all
+$t\in(c_{j-1},c_j)$ since $b_v\in\{c_0,\ldots,c_m\}$, we obtain
+\[
+ J(x)=\sum_{j=1}^m\int_{c_{j-1}}^{c_j} H_j(U_t(x))\,dt
+     \ge \sum_{j=1}^m d_j \min_{S\subseteq V} H_j(S).
+\]
+For the reverse inequality, let $S_j\subseteq V$ be any minimizer of $H_j$
+for each $j=1,\ldots,m$, and define $x_v=\sum_{j=1}^m d_j{\bf1}_{S_j}(v)$.
+Since $c_0=0$ and $b_v=\sum_{j=1}^m d_j{\bf1}_{B_j}(v)$, the triangle
+inequality and $d_j>0$ give
+\[
+ |x_u-x_v|\le\sum_{j=1}^m d_j|{\bf1}_{S_j}(u)-{\bf1}_{S_j}(v)|,
+ \qquad
+ |x_v-b_v|\le\sum_{j=1}^m d_j|{\bf1}_{S_j}(v)-{\bf1}_{B_j}(v)|.
+\]
+Multiplying by $w_{uv}\ge0$ and $a_v\ge0$ and summing yields
+$J(x)\le\sum_{j=1}^m d_j H_j(S_j)=\sum_{j=1}^m d_j\min_S H_j(S)$.
+Thus $\min_x J(x)=\sum_{j=1}^m d_j\min_S H_j(S)$, and the vector
+$x_v=\sum_{j=1}^m d_j{\bf1}_{S_j}(v)$ attains this minimum for any
+independently chosen minimizers $S_1,\ldots,S_m$.
+
+Finally, each $H_j$ is submodular (being the sum of a cut function and a
+modular function), so its set of minimizers $\mathcal{M}_j$ is closed under
+union and intersection. Since $V$ is finite, $S_j^-=\bigcap_{S\in\mathcal{M}_j}S$
+and $S_j^+=\bigcup_{S\in\mathcal{M}_j}S$ both belong to $\mathcal{M}_j$; by
+the preceding paragraph, $x_v^-=\sum_{j=1}^m d_j{\bf1}_{S_j^-}(v)$ and
+$x_v^+=\sum_{j=1}^m d_j{\bf1}_{S_j^+}(v)$ are minimizers of $J$.
+For any real minimizer $x\in[0,L]^V$ of $J$, the integral representation
+forces $H_j(U_t(x))=\min_S H_j(S)$, and hence $U_t(x)\in\mathcal{M}_j$,
+for almost every $t\in(c_{j-1},c_j)$. Therefore
+$S_j^-\subseteq U_t(x)\subseteq S_j^+$ for almost every $t\in(c_{j-1},c_j)$.
+Integrating ${\bf1}_{S_j^-}(v)\le {\bf1}_{U_t(x)}(v)\le {\bf1}_{S_j^+}(v)$
+over $t\in(c_{j-1},c_j)$ and summing over $j=1,\ldots,m$ gives
+$x_v^-\le \int_0^L {\bf1}_{\{x_v\ge t\}}\,dt=x_v\le x_v^+$ for all $v\in V$.
+\end{proof}

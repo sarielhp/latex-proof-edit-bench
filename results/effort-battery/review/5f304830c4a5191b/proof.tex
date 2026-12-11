@@ -1,0 +1,74 @@
+\begin{proof}
+Fix an eigenvalue $\lambda$ of $A_0$, and let $P$ be its spectral
+projection. Write $R$ for the inverse of $\lambda I-A_0$ on
+$P^\perp$, extended by zero on $P$, identifying projections with their
+ranges. On $P$ define
+\[
+ H=PA_1P,\qquad B=P(A_2+A_1RA_1)P.
+\]
+For each eigenvalue $\alpha$ of $H$, let $E$ be its spectral projection
+in $P$, and let $S$ be the inverse of $\alpha I-H$ on $P\ominus E$,
+extended by zero on $E$. Set
+\[
+ \begin{aligned}
+ C_\alpha
+ &=P\bigl(A_3+A_2RA_1+A_1RA_2
+              +A_1R(A_1-\alpha I)RA_1\bigr)P,\\
+ K&=EBE,\qquad L=E(C_\alpha+BSB)E
+ \quad\text{on }E.
+ \end{aligned}
+\]
+For each eigenvalue $\beta$ of $K$, let $F$ be its spectral projection
+in $E$. Output $(\lambda,\alpha,\beta,\gamma)$ for each eigenvalue
+$\gamma$ of $FLF$ on $F$, with its multiplicity, and sort the records
+lexicographically. All the operators in this rule are self-adjoint.
+
+To verify the rule, fix a branch $(\lambda,\alpha,\beta)$ and a real
+$c$ outside the spectrum of $FLF$ on $F$. Put
+$h=\lambda+t\alpha+t^2\beta+t^3c$. The number of eigenvalues of
+$A(t)$ strictly below $h$ is the negative inertia of $A(t)-hI$.
+Eliminating an invertible diagonal block by congruence adds its
+negative inertia to that of its Schur complement.
+
+First eliminate the $P^\perp$ block. Its negative inertia is the
+number of eigenvalues of $A_0$ below $\lambda$ for all sufficiently
+small $t$, by the spectral gap. Its inverse, extended by zero on $P$,
+is
+\[
+ -R-tR(A_1-\alpha I)R+O(t^2).
+\]
+Thus the Schur complement on $P$ is
+\[
+ t(H-\alpha I)+t^2(B-\beta I)+t^3(C_\alpha-cI)+o(t^3)
+\]
+in norm. Next eliminate $P\ominus E$. Its block has inverse
+$-t^{-1}S+O(1)$ on that space and, since $t>0$, contributes the
+number of eigenvalues of $H$ below $\alpha$. The off-diagonal block
+from $P\ominus E$ to $E$ is $t^2 EB(P-E)+O(t^3)$, so the Schur
+complement on $E$ is
+\[
+ t^2(K-\beta I)+t^3(L-cI)+o(t^3).
+\]
+Finally, the block on $E\ominus F$ contributes the number of
+eigenvalues of $K$ below $\beta$. Its inverse is $O(t^{-2})$ and
+its off-diagonal block is $O(t^3)$, so elimination changes the
+$F$ block by only $O(t^4)$. The remaining block on $F$ is
+$t^3(FLF-cI)+o(t^3)$. By the choice of $c$, its negative inertia
+equals the number of eigenvalues of $FLF$ below $c$ for small $t$.
+
+Each spectral decomposition partitions its parent space with
+multiplicities summing to the parent dimension. Hence the four
+inertia contributions count exactly the records lexicographically
+strictly below $(\lambda,\alpha,\beta,c)$. For the record of rank $j$,
+choose $c_-<\gamma<c_+$ arbitrarily close to $\gamma$ and outside
+the last spectrum. The strict counts at the two trial heights are
+respectively less than $j$ and at least $j$, even when the record is
+repeated. Thus, writing $\lambda_j(t)$ for the ordered eigenvalue,
+\[
+ c_-\ \le\
+ \frac{\lambda_j(t)-\lambda-t\alpha-t^2\beta}{t^3}
+ \ <\ c_+
+\]
+for all sufficiently small $t$. Letting the endpoints approach
+$\gamma$ gives the asserted $o(t^3)$ remainder.
+\end{proof}

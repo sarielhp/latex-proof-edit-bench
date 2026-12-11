@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Choosing a witness before thinning charges each cell once. Disjoint support gives the exact conflict probability and nonnegativity licenses the final extension of the sum."
+}

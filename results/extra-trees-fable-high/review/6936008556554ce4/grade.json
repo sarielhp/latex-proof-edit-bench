@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "The prefix-cost identity proves the all-optima converse, and the leading coefficient of one variable gives the mixed-event determinant directly. The restricted row-space argument proves idempotence and rank, including the rank-zero convention. The separate equivalent invertibility test, scalar-pivot guarantee, and repeated derivations of component counts leave substantial machinery to remove from a paper proof."
+}

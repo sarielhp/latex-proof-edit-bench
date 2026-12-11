@@ -1,0 +1,256 @@
+\begin{proof}
+\emph{Conventions.}
+For a matrix $M$ and index sets $A,B$, $M_{AB}$ is the submatrix with rows
+$A$ and columns $B$. If $J$ is a subset of the index set of a square
+matrix, $\Delta_J$ is the diagonal matrix of the same format with entry
+$1$ at each $j\in J$ and $0$ elsewhere. Put $a^B=\prod_{e\in B}a_e$.
+An edge set of a multigraph is \emph{acyclic} if it contains no cycle,
+where a loop is a cycle of length one and two parallel edges form a cycle
+of length two. We use the standard count: a multigraph with $n$ vertices,
+$q$ edges and $\kappa$ components has $\kappa\ge n-q$, with equality
+exactly when its edge set is acyclic, and it contains an acyclic edge set
+with $n-\kappa$ edges.
+
+\smallskip\noindent\emph{Step 1: level graphs.}
+Let $c_1<\dots<c_m$ be the distinct edge costs, and put
+$E_k=\{e:w_e=c_k\}$, $E_{<k}=\{e:w_e<c_k\}$,
+$E_{\le k}=E_{<k}\cup E_k$. For $1\le k\le m+1$ let $V_k$ be the set of
+connected components of $(V,E_{<k})$, where $E_{<m+1}=E$; thus $V_1$
+consists of singletons and $V_{m+1}=\{V\}$. Write $[x]_k$ for the class
+of $V_k$ containing $x\in V$. Fix for every edge $e$ an ordering
+$(u_e,v_e)$ of its endpoints, with $u_e=v_e$ for a loop. The level graph
+$G_k$ has vertex set $V_k$ and edge set $E_k$, the edge $e$ joining
+$[u_e]_k$ and $[v_e]_k$. Edges keep their identities; a non-loop of $G$
+may be a loop of $G_k$.
+
+Let $P\subseteq E_{<k}$ be such that the components of $(V,P)$ are exactly
+the classes of $V_k$, and let $S\subseteq E_k$. A path in $(V,P\cup S)$
+projects to a walk in $(V_k,S)$, and a walk in $(V_k,S)$ lifts to
+$(V,P\cup S)$ because every class is connected by $P$. Hence
+\begin{equation}\label{eq:tq-contract}
+(V,P\cup S)\ \text{and}\ (V_k,S)\ \text{have the same number of components.}
+\end{equation}
+With $P=E_{<k}$ and $S=E_k$ this shows that $G_k$ has $|V_{k+1}|$
+components. Put $r_k=|V_k|-|V_{k+1}|\ge 0$ and
+$\rho_k=r_1+\dots+r_k=|V|-|V_{k+1}|$, so $\rho_0=0$ and $\rho_m=r$.
+
+\smallskip\noindent\emph{Step 2: minimum trees, level by level.}
+For $B\subseteq E$ put $B_k=B\cap E_k$. We claim that the following are
+equivalent:
+\begin{enumerate}
+\item[(i)] $B$ is a minimum-cost spanning tree;
+\item[(ii)] for every $k$, $B\cap E_{\le k}$ is acyclic and has $\rho_k$ edges;
+\item[(iii)] for every $k$, $B_k$ is acyclic in $G_k$ and has $r_k$ edges.
+\end{enumerate}
+This is Kruskal's theorem in a form that keeps all ties, and we include
+the short argument.
+
+(ii)$\Leftrightarrow$(iii). By induction on $k$ it suffices to show: if
+$P=B\cap E_{<k}$ is acyclic with $\rho_{k-1}$ edges, then $P\cup B_k$ is
+acyclic with $\rho_k$ edges if and only if $B_k$ is acyclic in $G_k$ with
+$r_k$ edges. By the count, $(V,P)$ has $|V|-\rho_{k-1}=|V_k|$ components.
+Each lies in a class of $V_k$ because $P\subseteq E_{<k}$, and each class
+contains one, so the components of $(V,P)$ are exactly the classes. We
+may assume $|B_k|=r_k$, since both statements fail otherwise. By the
+count and \eqref{eq:tq-contract}, $P\cup B_k$ is acyclic iff
+$(V,P\cup B_k)$ has $|V|-\rho_{k-1}-r_k=|V_k|-|B_k|$ components, iff
+$(V_k,B_k)$ has $|V_k|-|B_k|$ components, iff $B_k$ is acyclic in $G_k$.
+
+(i)$\Leftrightarrow$(ii). Let $B$ be a spanning tree and
+$n_k=|B\cap E_{\le k}|$, so $n_0=0$ and $n_m=r=\rho_m$. The forest
+$(V,B\cap E_{\le k})$ has $|V|-n_k$ components, at least as many as
+$(V,E_{\le k})$, so $n_k\le\rho_k$. Summation by parts gives
+\[
+w(B)=\sum_{k=1}^m c_k\,(n_k-n_{k-1})
+   =c_m r-\sum_{k=1}^{m-1}(c_{k+1}-c_k)\,n_k
+   \ \ge\ c_m r-\sum_{k=1}^{m-1}(c_{k+1}-c_k)\,\rho_k ,
+\]
+and, as $c_{k+1}-c_k>0$, equality holds iff $n_k=\rho_k$ for all $k$.
+The bound is attained: choose in each $G_k$ an acyclic set of $r_k$
+edges; the union satisfies (iii), hence (ii), and (ii) for $k=m$ says
+that it is acyclic with $r$ edges, i.e.\ a spanning tree. So the
+minimum-cost spanning trees are exactly the spanning trees with
+$n_k=\rho_k$ for all $k$, which are exactly the sets satisfying (ii).
+
+\smallskip\noindent\emph{Step 3: the matrix $N$.}
+For each $k$ choose $Z_k\subseteq V_k$ containing exactly one vertex of
+every component of $G_k$; then $|V_k\setminus Z_k|=r_k$. Let $N$ be the
+real matrix with rows indexed by the pairs $(j,x)$, $x\in V_j\setminus Z_j$,
+$1\le j\le m$, and columns indexed by $E$, where for $e\in E_k$
+\[
+N_{(j,x),e}=
+\begin{cases}
+\sqrt{a_e}\,\bigl(\mathbf 1[v_e\in x]-\mathbf 1[u_e\in x]\bigr), & j=k,\\
+0, & j\ne k.
+\end{cases}
+\]
+It has $\sum_k r_k=r$ rows. The column of a loop of $G_k$ is zero, and
+parallel edges of $G_k$ have proportional columns. Write $N_B$ for the
+submatrix formed by the columns in $B$, and $N^{(k)}$ for the block with
+rows $(k,\cdot)$ and columns $E_k$. We claim that for every $B\subseteq E$
+with $|B|=r$,
+\begin{equation}\label{eq:tq-minors}
+\det(N_B)^2=
+\begin{cases} a^B, & B \text{ is a minimum-cost spanning tree},\\
+0,&\text{otherwise.}\end{cases}
+\end{equation}
+If $|B_k|\ne r_k$ for some $k$, then $|B_k|>r_k$ for some $k$, because
+$\sum_k|B_k|=r=\sum_k r_k$. The columns of $N_B$ in $B_k$ are supported on
+the $r_k$ rows of level $k$, so they are dependent and $\det N_B=0$;
+also (iii) fails. Otherwise $N_B$ is block diagonal with square blocks
+and $\det(N_B)^2=\prod_k\det\bigl(N^{(k)}_{B_k}\bigr)^2$. By Step 2 it
+remains to show, for $S\subseteq E_k$ with $|S|=r_k$, that
+$\det\bigl(N^{(k)}_S\bigr)^2$ is $a^S$ if $S$ is acyclic in $G_k$ and $0$
+otherwise.
+
+If $S$ contains a cycle of $G_k$ with edges $e_1,\dots,e_\ell$
+($\ell\ge 1$), then for suitable signs $\varepsilon_i=\pm1$ the vectors
+$\varepsilon_i a_{e_i}^{-1/2}N_{\cdot,e_i}$ telescope to zero around the
+cycle, so the determinant vanishes. If $S$ is acyclic, then $(V_k,S)$ is
+a forest with $|V_k|-r_k$ components, as many as $G_k$; so each of its
+trees spans a component of $G_k$ and contains exactly one vertex of $Z_k$.
+After the factors $\sqrt{a_e}$ are removed from the columns, the claim
+follows from this fact: if $(W,S)$ is a forest, $Z$ contains exactly one
+vertex of each tree, and $M$ is the $(W\setminus Z)\times S$ matrix whose
+column $e$ has entries $+1$ and $-1$ at the endpoints of $e$ lying in
+$W\setminus Z$ and zeros elsewhere, then $\det M=\pm1$. We use induction
+on $|S|$; the case $S=\varnothing$ is the empty determinant. Otherwise
+some tree has an edge, hence two leaves, hence a leaf $x\notin Z$. Row
+$x$ of $M$ has a single nonzero entry $\pm1$, at the unique edge $e$ at
+$x$. Expanding along it gives $\pm$ the determinant for the forest
+$(W\setminus\{x\},S\setminus\{e\})$ with the same $Z$.
+
+\smallskip\noindent\emph{Step 4: the kernel and the generating identity.}
+By Cauchy--Binet and \eqref{eq:tq-minors},
+$\det(NN^{\mathsf T})=\sum_{|B|=r}\det(N_B)^2=\sum_{B}a^B$, the sum over
+minimum-cost spanning trees. This is positive, since $G$ is connected.
+Hence $NN^{\mathsf T}$ is invertible, $N$ has rank $r$, and
+\begin{equation}\label{eq:tq-law}
+\Pr(T=B)=\det(N_B)^2/\det(NN^{\mathsf T})\qquad(|B|=r).
+\end{equation}
+Define
+\[
+K=N^{\mathsf T}(NN^{\mathsf T})^{-1}N .
+\]
+Then $K^{\mathsf T}=K$ and $K^2=K$. Since $KN^{\mathsf T}=N^{\mathsf T}$,
+the range of $K$ is $H:=N^{\mathsf T}(\mathbb R^r)$, the row space of $N$,
+of dimension $r$. So $K$ is the orthogonal projection onto $H$ and has
+rank $r$. Since $N$ and $NN^{\mathsf T}$ are block diagonal over the
+levels, $K_{ef}=0$ whenever $w_e\ne w_f$; if $r=0$ then $K=0$.
+
+Let $X=\operatorname{diag}(x_e)_{e\in E}$ with real $x_e$. Cauchy--Binet
+applied to $(NX)N^{\mathsf T}$, together with \eqref{eq:tq-law}, gives
+$\det(NXN^{\mathsf T})=\sum_{|B|=r}\det(N_B)^2\prod_{e\in B}x_e
+=\det(NN^{\mathsf T})\,\mathbb E\prod_{e\in T}x_e$. Therefore, by
+Sylvester's identity $\det(I_r+AB)=\det(I_E+BA)$ with
+$A=(NN^{\mathsf T})^{-1}N$ and $B=(X-I_E)N^{\mathsf T}$,
+\begin{equation}\label{eq:tq-gen}
+\mathbb E\prod_{e\in T}x_e
+=\det\bigl(I_r+(NN^{\mathsf T})^{-1}N(X-I_E)N^{\mathsf T}\bigr)
+=\det\bigl(I_E+(X-I_E)K\bigr).
+\end{equation}
+
+\smallskip\noindent\emph{Step 5: mixed events.}
+Let $I,J\subseteq E$ be disjoint and $F=I\cup J$. We claim
+\begin{equation}\label{eq:tq-mixed}
+\Pr(A_{I,J})
+=\det\begin{pmatrix}K_{II}&K_{IJ}\\-K_{JI}&I_J-K_{JJ}\end{pmatrix}
+=(-1)^{|J|}\det\bigl(K_{FF}-\Delta_J\bigr).
+\end{equation}
+In \eqref{eq:tq-gen} take $x_e=t$ for $e\in I$, $x_e=0$ for $e\in J$ and
+$x_e=1$ for $e\in R$. The left side becomes
+$\mathbb E\bigl[t^{|T\cap I|}\mathbf 1[T\cap J=\varnothing]\bigr]$, a
+polynomial in $t$ of degree at most $|I|$ whose coefficient of $t^{|I|}$
+is $\Pr(A_{I,J})$. On the right, the rows of $D=I_E+(X-I_E)K$ indexed by
+$R$ are rows of the identity, so $\det D=\det D_{FF}$. With $\delta_e$
+the unit row vector of $e$ in $\mathbb R^F$, row $i\in I$ of $D_{FF}$ is
+$(\delta_i-K_{iF})+tK_{iF}$ and row $j\in J$ is $\delta_j-K_{jF}$.
+Expanding by multilinearity in the rows of $I$, the coefficient of
+$t^{|I|}$ is the determinant with rows $K_{iF}$ $(i\in I)$ and
+$\delta_j-K_{jF}$ $(j\in J)$. Since \eqref{eq:tq-gen} holds for all real
+$t$, comparing coefficients gives the first expression in
+\eqref{eq:tq-mixed}; multiplying the rows of $J$ by $-1$ gives the
+second. No expansion over subsets of $J$ occurs. For $J=\varnothing$ and
+$I=S$ this is $\Pr(S\subseteq T)=\det K_{SS}$, which proves the lemma.
+
+\smallskip\noindent\emph{Step 6: conditioning by one block elimination.}
+Put $L=K_{FF}-\Delta_J$, a symmetric $F\times F$ matrix. By
+\eqref{eq:tq-mixed}, $\det L=(-1)^{|J|}\Pr(A_{I,J})$, so
+\[
+L\ \text{is invertible}\iff\Pr(A_{I,J})>0\iff
+\text{some minimum-cost spanning tree contains $I$ and avoids $J$.}
+\]
+This is exactly when the elimination below is legitimate, and exactly
+when the conditional law is defined. Equivalently, $K_{II}$ and
+$I_J-K_{JJ}$ are both invertible: then the columns of $N_I$ are
+independent and those of $N_{E\setminus J}$ span $\mathbb R^r$, so $I$
+extends inside $E\setminus J$ to a column basis, which is a tree in
+$A_{I,J}$ by \eqref{eq:tq-minors}; the converse is monotonicity.
+Moreover, for $I'\subseteq I$ and $J'\subseteq J$ the principal minor of
+$L$ on $I'\cup J'$ is $\pm\Pr(A_{I',J'})\neq0$, so the elimination may
+also be carried out one edge at a time, in any order, without pivoting.
+
+Assume $\Pr(A_{I,J})>0$ and define the Schur complement of the $F$-block
+in $K-\Delta_J$,
+\[
+K^{I,J}=K_{RR}-K_{RF}\,\bigl(K_{FF}-\Delta_J\bigr)^{-1}K_{FR}.
+\]
+That is: subtract $1$ from the diagonal entries of $K$ indexed by $J$ and
+eliminate the rows and columns of $F$. Let $S,S'\subseteq R$ be disjoint
+and $U=S\cup S'$. Applying \eqref{eq:tq-mixed} to
+$A_{I\cup S,J\cup S'}=A_{I,J}\cap A_{S,S'}$ and then the Schur complement
+formula for the block $L$,
+\begin{align*}
+\Pr(A_{I,J}\cap A_{S,S'})
+&=(-1)^{|J|+|S'|}\det\begin{pmatrix}L&K_{FU}\\K_{UF}&K_{UU}-\Delta_{S'}\end{pmatrix}\\
+&=(-1)^{|J|}\det L\cdot(-1)^{|S'|}
+  \det\bigl(K_{UU}-K_{UF}L^{-1}K_{FU}-\Delta_{S'}\bigr).
+\end{align*}
+Since $K_{UU}-K_{UF}L^{-1}K_{FU}=(K^{I,J})_{UU}$, dividing by
+$\Pr(A_{I,J})=(-1)^{|J|}\det L$ gives
+\begin{equation}\label{eq:tq-cond}
+\Pr(A_{S,S'}\mid A_{I,J})=(-1)^{|S'|}\det\bigl((K^{I,J})_{UU}-\Delta_{S'}\bigr),
+\qquad
+\Pr(S\subseteq T\mid A_{I,J})=\det (K^{I,J})_{SS}.
+\end{equation}
+Thus $K^{I,J}$ plays for the conditional law of $T\cap R$ the role that
+$K$ plays in \eqref{eq:tq-mixed}, and its entries come from $K$ by this
+single elimination.
+
+\smallskip\noindent\emph{Step 7: $K^{I,J}$ is an orthogonal projection of
+rank $r-|I|$.}
+Keep the assumption $\Pr(A_{I,J})>0$ and write vectors of $\mathbb R^E$
+as $h=(h_F,h_R)$. Recall $H=\{h:Kh=h\}$ and let
+\[
+H_I=\{h\in H:\ h_I=0\},\qquad H^{I,J}=\{h_R:\ h\in H_I\}\subseteq\mathbb R^R .
+\]
+\emph{(a) The range of $K^{I,J}$ lies in $H^{I,J}$.} Let
+$z\in\mathbb R^R$, $c=L^{-1}K_{FR}z$ and $h=K(-c,z)\in H$. Then
+$h_F=-K_{FF}c+K_{FR}z=(L-K_{FF})c=-\Delta_Jc$, so $h_I=0$, and
+$h_R=K_{RR}z-K_{RF}c=K^{I,J}z$.
+
+\emph{(b) $K^{I,J}$ fixes $H^{I,J}$.} Let $h\in H_I$, so
+$h_F=\Delta_Jh_F$. The $F$-rows of $Kh=h$ read
+$K_{FF}h_F+K_{FR}h_R=\Delta_Jh_F$, i.e.\ $K_{FR}h_R=-Lh_F$, and the
+$R$-rows read $K_{RR}h_R+K_{RF}h_F=h_R$. Hence
+$K^{I,J}h_R=K_{RR}h_R+K_{RF}h_F=h_R$.
+
+By (a) and (b), $(K^{I,J})^2=K^{I,J}$ and the range of $K^{I,J}$ is
+$H^{I,J}$. As $K$ and $L$ are symmetric, so is $K^{I,J}$. Hence $K^{I,J}$
+is the orthogonal projection of $\mathbb R^R$ onto $H^{I,J}$.
+
+\emph{(c) Rank.} The map $h\mapsto h_R$ is injective on $H_I$: if
+$h\in H_I$ and $h_R=0$, then $Lh_F=-K_{FR}h_R=0$ by (b), so $h_F=0$.
+Next, $H_I=\{N^{\mathsf T}u:\ N_I^{\mathsf T}u=0\}$ and $N^{\mathsf T}$ is
+injective. Since $\Pr(I\subseteq T)\ge\Pr(A_{I,J})>0$, $I$ lies in a
+minimum-cost spanning tree $B$, and $\det N_B\ne0$ by
+\eqref{eq:tq-minors}; so the columns of $N_I$ are independent and
+$\dim H_I=r-|I|$. Therefore
+$\operatorname{rank}K^{I,J}=\dim H^{I,J}=r-|I|$.
+
+Nothing above uses $R\neq\varnothing$. If $R=\varnothing$, then
+$\Pr(A_{I,J})>0$ forces $J=E\setminus I$ and $T=I$, so $|I|=r$;
+$K^{I,J}$ is the empty matrix, the projection of rank $0=r-|I|$ on the
+zero space, and \eqref{eq:tq-cond} reduces to the empty determinant $1$.
+For $I=J=\varnothing$ we recover $K^{\varnothing,\varnothing}=K$.
+\end{proof}

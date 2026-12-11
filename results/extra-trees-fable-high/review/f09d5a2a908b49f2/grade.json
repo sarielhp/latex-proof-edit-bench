@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "Summation by parts enforces prefix saturation for every optimum, and the two local-forest implications explicitly recover the support of the maximal minors. The mixed determinant, Schur update and idempotence calculation check out, including the empty graph. The proof repeats block and edge cases, re-proves an allowed determinant identity, and expands a long trace calculation where the conditional one-edge probabilities already give the trace. It needs another editing pass."
+}

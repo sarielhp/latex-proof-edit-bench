@@ -1,0 +1,13 @@
+{
+  "text": "\\begin{proof}\nFix $c$, write $h=|K_c|$, and let $V_q(c)$ be the event that $c$ is\nvisible in a $q$-sample.  Put $N=U\\setminus K_c$ and let $\\mathcal L$\nbe the family of subsets of $N$ containing at least one witness.\n\nLet $X$ be a $p$-sample of $N$, and obtain $Y$ by retaining each element\nof $X$ independently with probability $1/2$.  Thus $Y$ is a\n$(p/2)$-sample of $N$.  For each $A\\in\\mathcal L$, fix one witness\n$D_A\\subseteq A$, using a prescribed order.  In particular, a cell with\nmany witnesses is charged only once, through its chosen $D_A$.  Since\n$D_A\\subseteq Y$ implies $Y\\in\\mathcal L$,\n\\[\n \\Pr(Y\\in\\mathcal L)\n \\ge \\Pr(X\\in\\mathcal L,\\ D_X\\subseteq Y)\n =\\sum_{A\\in\\mathcal L}\\Pr(X=A)\\,2^{-|D_A|}\n \\ge 2^{-b}\\Pr(X\\in\\mathcal L).\n\\]\nAvoidance of $K_c$ is independent of the sample on $N$, so\n\\[\n \\Pr(V_p(c))=(1-p)^h\\Pr(X\\in\\mathcal L),\\qquad\n \\Pr(V_{p/2}(c))=(1-p/2)^h\\Pr(Y\\in\\mathcal L).\n\\]\nConsequently,\n\\[\n \\Pr(V_p(c))\\le\n 2^b\\left(\\frac{1-p}{1-p/2}\\right)^h\\Pr(V_{p/2}(c)).\n\\]\nThe ratio in parentheses is at most $1$.  Hence, for every $c$ with\n$h\\ge k$, we may replace $h$ by $k$.  Multiplying by $w_c$, summing over\nthese configurations, and then enlarging the right-hand sum to all\nconfigurations gives\n\\[\n {\\bf E}Z_p(k)\\le\n 2^b\\left(\\frac{1-p}{1-p/2}\\right)^k{\\bf E}Z_{p/2}(0).\n \\qedhere\n\\]\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "opencode",
+      "opencode-go/kimi-k3.1-pro",
+      "high"
+    ],
+    "started_utc": "2026-12-11 17:33:10 UTC",
+    "executable": "opencode",
+    "runner_seconds": 40.48
+  }
+}

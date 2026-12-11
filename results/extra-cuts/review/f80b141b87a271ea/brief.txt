@@ -1,0 +1,1 @@
+Replace the tables and cross-level uncrossing procedure with a direct proof. Justify both downstream uses, including recovery from the actual independently chosen cuts with unequal slab widths and extremality among minimizers with real coordinates. Do not change the algorithm's chosen cuts.

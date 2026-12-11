@@ -1,0 +1,64 @@
+\begin{proof}
+Any traversal gives nondecreasing segment parameters at the successive
+vertices, with the first parameter equal to $0$ and the last equal to
+$1$. The parameters at vertices $i$ and $j$ form a feasible pair in the
+definition of $M_{ij}$ whenever $i\le j$. Thus the right-hand side is a
+lower bound for $E$.
+
+Let $u$ be the right-hand side. For each $i$, the set
+\[
+S_i=\{t\in[0,1]:h_i(t)\le u\}
+\]
+is a closed interval $[\ell_i,r_i]$ by convexity and the bound
+$M_{ii}\le u$. For $i\le j$, the minimum defining $M_{ij}$ is attained
+on the compact triangle $0\le s\le t\le1$. Since $M_{ij}\le u$, there
+are $s\in S_i$ and $t\in S_j$ with $s\le t$, so $\ell_i\le r_j$.
+Assign the segment parameters
+\[
+t_j=\max_{0\le i\le j}\ell_i\quad(0\le j<n),
+\qquad t_n=1.
+\]
+For $j<n$, we have $\ell_j\le t_j\le r_j$. The endpoint tests give
+$t_0=\ell_0=0$ and $t_n\in S_n$. The parameters are nondecreasing.
+On each chain edge, traverse the edge and interpolate between its two
+assigned segment parameters using the same linear interpolation
+parameter. The difference vector then interpolates linearly between
+the two endpoint difference vectors. Convexity of the squared norm
+bounds the squared distance by $u$ throughout the edge. This gives a
+traversal of cost at most $u$ and proves the formula.
+
+If $A=B$, then $M_{ij}=\max\{h_i(0),h_j(0)\}$. Otherwise, put
+$d=B-A$, $a=\|d\|^2$, $b_k=\langle z_k-A,d\rangle$, and
+$c_k=\|z_k-A\|^2$. Then
+\[
+h_k(t)=at^2-2b_kt+c_k,\qquad
+p_k=\min\{1,\max\{0,b_k/a\}\}
+\]
+gives the minimizer $p_k$ of $h_k$ on $[0,1]$. If $p_i\le p_j$,
+the pair $(p_i,p_j)$ attains both individual minima, so
+$M_{ij}=\max\{h_i(p_i),h_j(p_j)\}$.
+
+Suppose $p_i>p_j$. For any feasible pair $(s,t)$, let
+$x=\max\{s,\min\{t,p_i\}\}$. This is the minimizer of $h_i$ on $[s,t]$,
+so $h_i(x)\le h_i(s)$. If $x=t$, then $h_j(x)=h_j(t)$. If $x<t$,
+then $x\ge p_i>p_j$, and $h_j$ is nondecreasing on $[p_j,1]$, so
+$h_j(x)\le h_j(t)$. Thus the feasible pair $(x,x)$ costs at most
+$(s,t)$, and
+\[
+M_{ij}=\min_{x\in[0,1]}\max\{h_i(x),h_j(x)\}.
+\]
+Evaluate this maximum at $0,1,p_i,p_j$ and also at
+\[
+x_*=\frac{c_j-c_i}{2(b_j-b_i)}
+\]
+if $b_i\ne b_j$ and $x_*\in[0,1]$. The answer is the smallest of
+these values. Indeed, $h_i-h_j$ is affine. If it is constant,
+including when the quadratics coincide, the maximum agrees with one
+quadratic on the whole interval. Otherwise, the only possible switch
+is at $x_*$. On each interval between the endpoints and any switch,
+the maximum agrees with one quadratic, whose minimum occurs at an
+interval endpoint or at its minimizer $p_i$ or $p_j$ on $[0,1]$.
+Coincident candidates and switches at endpoints merely repeat an
+evaluation. Hence each pair cost uses at most five candidate values
+and a constant number of arithmetic operations and comparisons.
+\end{proof}

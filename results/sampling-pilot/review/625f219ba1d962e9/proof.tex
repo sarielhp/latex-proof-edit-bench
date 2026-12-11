@@ -1,0 +1,62 @@
+\begin{proof}
+Fix $c\in\mathcal C$, put $m=|U\setminus K_c|$ and $h=|K_c|$, and let
+$L\subseteq 2^{U\setminus K_c}$ be the family of traces that contain a
+witness. A $q$-sample $S$ makes $c$ visible precisely when
+$S\cap(U\setminus K_c)\in L$ and $S\cap K_c=\varnothing$. Writing $\mu_q$
+for the product measure on $U\setminus K_c$ that keeps each point with
+probability $q$,
+\begin{equation}\label{eq:vis}
+ \Pr(c\ \mathrm{visible\ at}\ q)=(1-q)^h\,\mu_q(L).
+\end{equation}
+It remains to compare $\mu_p(L)$ with $\mu_{p/2}(L)$.
+
+Couple the two traces by thinning: draw $A\sim\mu_p$ and keep each element
+of $A$ with probability $1/2$; the survivor $B$ has law $\mu_{p/2}$. In
+weights, the pair $(A,B)$ with $B\subseteq A$ carries weight
+$\mu_p(A)2^{-|A|}$, and summing these weights over all $A\supseteq B$ gives
+$\mu_{p/2}(B)$: one first keeps each point with probability $p$ and then
+flips a fair coin on every retained point.
+
+Order the witnesses of $c$ in advance and, for $A\in L$, let $D_A$ be the
+first witness contained in $A$. The pair $(A,D_A)$ has its second entry in
+$L$ (since $D_A\subseteq A$ and $D_A$ is itself a witness) and carries
+weight $\mu_p(A)2^{-|D_A|}$. The pairs $(A,D_A)$, $A\in L$, are pairwise
+distinct, so the total weight of all pairs whose second entry lies in $L$
+is at least
+\[
+ \sum_{A\in L}\mu_p(A)\,2^{-|D_A|}\ \ge\ 2^{-b}\sum_{A\in L}\mu_p(A)\;=\;2^{-b}\,\mu_p(L),
+\]
+because every witness has size at most $b$. On the other hand that same
+total weight equals the full $\mu_{p/2}$-mass on $L$: summing all pair
+weights over a fixed second entry $B$ gives $\mu_{p/2}(B)$, so summing
+over $B\in L$ gives $\mu_{p/2}(L)$. Hence
+\[
+ \mu_{p/2}(L)\ \ge\ 2^{-b}\,\mu_p(L),\qquad\text{that is}\qquad \mu_p(L)\ \le\ 2^b\,\mu_{p/2}(L).
+\]
+Each trace is charged only once: even when $A$ contains several witnesses
+of $c$, we record just the first, $D_A$, and the argument uses only the
+single pair $(A,D_A)$, never the other witnesses inside $A$; the charge
+carried by $A$ therefore does not grow with the number of descriptions of
+the cell.
+
+Taking $q=p$ and $q=p/2$ in \eqref{eq:vis} and using
+$\mu_p(L)\le 2^b\,\mu_{p/2}(L)$,
+\[
+ \Pr(c\ \mathrm{visible\ at}\ p)
+ =(1-p)^h\mu_p(L)
+ \le 2^b\left(\frac{1-p}{1-p/2}\right)^h (1-p/2)^h\mu_{p/2}(L)
+ =2^b\left(\frac{1-p}{1-p/2}\right)^h\Pr(c\ \mathrm{visible\ at}\ p/2).
+\]
+Since $0<p<1$, the ratio $(1-p)/(1-p/2)$ lies in $(0,1)$, so for cells
+with $h\ge k$ we have
+$\bigl(\frac{1-p}{1-p/2}\bigr)^h\le\bigl(\frac{1-p}{1-p/2}\bigr)^k$.
+Multiplying by $w_c\ge0$ and summing over the cells counted by $Z_p(k)$,
+\[
+ \mathbf E Z_p(k)
+ \le 2^b\left(\frac{1-p}{1-p/2}\right)^k
+      \sum_{\substack{c\in\mathcal C\\ |K_c|\ge k}} w_c\,\Pr(c\ \mathrm{visible\ at}\ p/2)
+ \le 2^b\left(\frac{1-p}{1-p/2}\right)^k\mathbf E Z_{p/2}(0),
+\]
+the last inequality because the sum over $|K_c|\ge k$ is a sub-sum of the
+full expectation $\mathbf E Z_{p/2}(0)$. This proves the estimate.
+\end{proof}

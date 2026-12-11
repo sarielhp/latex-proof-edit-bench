@@ -1,0 +1,12 @@
+{
+  "requested": [
+    "opencode",
+    "opencode-go/qwen4-max",
+    "high"
+  ],
+  "started_utc": "2026-12-11 17:35:19 UTC",
+  "executable": "opencode",
+  "runner_seconds": 8.27,
+  "gate": "ok",
+  "length_ratio": 0.697986577181208
+}

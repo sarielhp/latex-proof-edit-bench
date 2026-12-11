@@ -1,0 +1,13 @@
+\begin{proof}
+Each component of $I_j$ contributes its two horizontal boundary edges
+across the slab, giving the first sum. At $x_j$ put $A=I_{j-1}$ and
+$B=I_j$. Away from the finitely many side endpoints, the vertical
+boundary consists exactly of levels covered on one side only, so its
+length is $|A\mathbin{\triangle}B|$.
+
+After all insertions the covered set is $A\cup B$: every rectangle at
+the event extends into at least one adjacent slab. During insertion
+coverage only grows, and during deletion it only shrinks. Hence
+$g_j+d_j=(|A\cup B|-|A|)+(|A\cup B|-|B|)=|A\mathbin{\triangle}B|$.
+Summing counts the entire boundary, including edges facing holes.
+\end{proof}

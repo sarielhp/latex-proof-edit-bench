@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is P_q = q^d(1-q)^h. The proof justifies it: D and K are disjoint, so the d+h membership events concern distinct elements, and the sample is independent. This gives the exact ratio 2^d((1-p)/(1-p/2))^h at p and p/2. It also works when D or K is empty. Both exponent directions are argued correctly. The base 2 is greater than 1, so d<=b gives 2^d<=2^b. The base t=(1-p)/(1-p/2) lies in (0,1), so h>=k gives t^h<=t^k. Multiplying the two nonnegative bounds and clearing the positive P_{p/2} gives the lemma under exactly the stated hypotheses. Both sum-over-samples enumerations and the binomial cancellations are gone, replaced by the single product formula, as the brief asks. Notation is introduced where it is first used, and the steps follow in order, so the proof is ready to paste."
+}

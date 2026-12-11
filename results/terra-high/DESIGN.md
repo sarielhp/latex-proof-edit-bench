@@ -1,0 +1,1 @@
+Compare Terra high on the same manuscripts, 600-second timeout, prompts and grading rubric as Sol. Count one attempt per common case and three on the original conditioned-tree case. The primary reviewer knows the model identity for this single-engine follow-up. Opus grades anonymously.

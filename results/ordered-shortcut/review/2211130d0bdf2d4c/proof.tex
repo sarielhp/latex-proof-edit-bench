@@ -1,0 +1,150 @@
+\begin{proof}
+Parameterize the polygonal chain on $[0,n]$ by
+$p(k+\lambda)=(1-\lambda)z_k+\lambda z_{k+1}$ for $0\le k<n$ and
+$0\le\lambda\le1$. An admissible traversal of the chain and the directed
+segment is a pair of continuous nondecreasing maps $\alpha:[0,1]\to[0,n]$ and
+$\beta:[0,1]\to[0,1]$ with $\alpha(0)=0$, $\alpha(1)=n$, $\beta(0)=0$, and
+$\beta(1)=1$, and its squared cost is
+$C(\alpha,\beta)=\max_{\tau\in[0,1]}\|p(\alpha(\tau))-q(\beta(\tau))\|^2$.
+Evaluating at $\tau=0$ and $\tau=1$ yields
+$C(\alpha,\beta)\ge\max\{h_0(0),h_n(1)\}$. By continuity of $\alpha$, each
+$i\in\{0,\ldots,n\}$ admits some $\tau_i\in[0,1]$ with $\alpha(\tau_i)=i$.
+For $0\le i<j\le n$, monotonicity of $\alpha$ rules out $\tau_i\ge\tau_j$
+(which would give $i=\alpha(\tau_i)\ge\alpha(\tau_j)=j$), so
+$\tau_0<\cdots<\tau_n$ and therefore
+$0\le\beta(\tau_0)\le\cdots\le\beta(\tau_n)\le1$. Hence, for every
+$0\le i\le j\le n$, the pair $(\beta(\tau_i),\beta(\tau_j))$ lies in the
+compact triangle $\Delta=\{(s,t)\in\mathbb R^2:0\le s\le t\le1\}$, giving
+\[
+ C(\alpha,\beta)\ge\max\{h_i(\beta(\tau_i)),h_j(\beta(\tau_j))\}\ge M_{ij}.
+\]
+Each $M_{ij}$ is attained on $\Delta$ by continuity, so with
+\[
+ u=\max\bigl(\{h_0(0),h_n(1)\}\cup\{M_{ij}:0\le i\le j\le n\}\bigr),
+\]
+every admissible traversal satisfies $C(\alpha,\beta)\ge u$.
+
+For the reverse bound, define $S_i=\{t\in[0,1]:h_i(t)\le u\}$ for
+$0\le i\le n$. Since $z_i-q(t)=(z_i-A)-t(B-A)$ is affine in $t$ and the squared
+Euclidean norm is continuous and convex, each $h_i$ is continuous and convex on
+$[0,1]$, so $S_i$ is a closed subinterval of $[0,1]$. Choosing $(s,t)\in\Delta$
+that attains $M_{ii}\le u$ gives $h_i(s)\le u$, so $S_i=[\ell_i,r_i]$ is
+nonempty with $0\le\ell_i\le r_i\le1$. From $h_0(0)\le u$ and $h_n(1)\le u$ we
+have $0\in S_0$ and $1\in S_n$, hence $\ell_0=0$ and $r_n=1$. Moreover, for any
+$0\le i\le j\le n$, choosing $(s,t)\in\Delta$ that attains $M_{ij}\le u$ gives
+$s\in S_i$ and $t\in S_j$, so $\ell_i\le s\le t\le r_j$. Set directly
+\[
+ t_k=\max_{0\le i\le k}\ell_i \quad (0\le k<n), \qquad t_n=1.
+\]
+Then $t_0=\ell_0=0$ and $t_n=1=r_n\in S_n$. For $0\le k<n$, clearly
+$\ell_k\le t_k$, while $\ell_i\le r_k$ for all $0\le i\le k$ gives
+$t_k\le r_k$; thus $t_k\in S_k$ and $h_k(t_k)\le u$. Furthermore,
+$t_k\le t_{k+1}$ for $0\le k<n-1$ because the maximum is taken over an
+expanding index set, and $t_{n-1}\le r_{n-1}\le1=t_n$, so
+$0=t_0\le t_1\le\cdots\le t_n=1$. Define $\alpha(\tau)=n\tau$ on $[0,1]$, and
+define $\beta:[0,1]\to[0,1]$ on each subinterval $[k/n,(k+1)/n]$ ($0\le k<n$)
+by
+\[
+ \beta\Bigl(\frac{k+\lambda}{n}\Bigr)=(1-\lambda)t_k+\lambda t_{k+1}
+ \qquad (0\le\lambda\le1).
+\]
+Adjacent pieces agree at $\beta(k/n)=t_k$, and $t_k\le t_{k+1}$ ensures that
+$\beta$ is continuous and nondecreasing with $\beta(0)=0$ and $\beta(1)=1$
+(pausing on the segment whenever $t_k=t_{k+1}$). For $\tau=(k+\lambda)/n$,
+affinity of $q$ gives
+\[
+ p(\alpha(\tau))-q(\beta(\tau))
+ =(1-\lambda)\bigl(z_k-q(t_k)\bigr)+\lambda\bigl(z_{k+1}-q(t_{k+1})\bigr),
+\]
+and convexity of $\|\cdot\|^2$ yields
+\[
+ \|p(\alpha(\tau))-q(\beta(\tau))\|^2
+ \le(1-\lambda)h_k(t_k)+\lambda h_{k+1}(t_{k+1})\le u.
+\]
+Hence $C(\alpha,\beta)\le u$, so the minimum squared cost is attained and
+equals $E=u$.
+
+To evaluate each $M_{ij}$ ($0\le i\le j\le n$) exactly in constant size without
+binary search or an optimization routine, put $v=B-A$ and $L^2=\|v\|^2$. If
+$A=B$ (a point segment, $L^2=0$), then $q(t)=A$ for all $t\in[0,1]$, so $h_i$
+and $h_j$ are constant and $M_{ij}=\max\{h_i(0),h_j(0)\}$, attained at $(0,0)$.
+
+Assume now that $A\ne B$, so $L^2>0$. For $k\in\{i,j\}$, let
+\[
+ c_k=\frac{\langle z_k-A,v\rangle}{L^2}, \qquad
+ d_k^2=\|z_k-A-c_k v\|^2
+\]
+be the projection parameter of $z_k$ onto the supporting line $t\mapsto A+tv$
+and the squared distance from $z_k$ to that line. Since $z_k-A-c_k v$ is
+orthogonal to $v$,
+\[
+ h_k(t)=\|(z_k-A-c_k v)+(c_k-t)v\|^2=d_k^2+L^2(t-c_k)^2
+ \quad (t\in\mathbb R).
+\]
+Thus $h_k$ is strictly decreasing on $(-\infty,c_k]$, strictly increasing on
+$[c_k,\infty)$, and uniquely minimized on $[0,1]$ at the clamped parameter
+$\bar c_k=\min\{\max\{c_k,0\},1\}\in[0,1]$, which equals an endpoint $0$ or $1$
+whenever $c_k$ falls on or beyond that end of the segment.
+
+If $\bar c_i\le\bar c_j$, a case covering $c_i<c_j$, coinciding projections
+$c_i=c_j$ (including $i=j$, whether $d_i^2=d_j^2$ or $d_i^2\ne d_j^2$), and
+endpoint ties with $c_i,c_j\le0$ ($\bar c_i=\bar c_j=0$) or $c_i,c_j\ge1$
+($\bar c_i=\bar c_j=1$), then $(\bar c_i,\bar c_j)\in\Delta$ while every
+$(s,t)\in\Delta$ satisfies $h_i(s)\ge h_i(\bar c_i)$ and
+$h_j(t)\ge h_j(\bar c_j)$, so $M_{ij}=\max\{h_i(\bar c_i),h_j(\bar c_j)\}$.
+
+If instead $\bar c_i>\bar c_j$, then $0\le\bar c_j<\bar c_i\le1$ implies
+$\bar c_j<1$ and $\bar c_i>0$, whence $c_j\le\max\{c_j,0\}=\bar c_j$ and
+$\bar c_i=\min\{c_i,1\}\le c_i$; in particular $c_i>c_j$ and
+$\langle z_i-z_j,v\rangle=L^2(c_i-c_j)>0$. Given any $(s,t)\in\Delta$, set
+$x=\min\{\max\{s,\bar c_j\},\bar c_i\}$, which lies in
+$[\bar c_j,\bar c_i]\subseteq[0,1]$ so $(x,x)\in\Delta$. If $s>\bar c_i$, then
+$x=\bar c_i$ minimizes $h_i$ on $[0,1]$, giving $h_i(x)\le h_i(s)$; if
+$s\le\bar c_i$, then $s\le x\le\bar c_i\le c_i$ and monotonicity of $h_i$ on
+$(-\infty,c_i]$ again gives $h_i(x)\le h_i(s)$. Likewise, if $t<\bar c_j$, then
+$s\le t<\bar c_j$ yields $x=\bar c_j$, minimizing $h_j$ on $[0,1]$ so
+$h_j(x)\le h_j(t)$; if $t\ge\bar c_j$, then
+$c_j\le\bar c_j\le x\le\max\{s,\bar c_j\}\le t$ and monotonicity of $h_j$ on
+$[c_j,\infty)$ gives $h_j(x)\le h_j(t)$. Consequently,
+\[
+ M_{ij}=\min_{x\in[\bar c_j,\bar c_i]}\max\{h_i(x),h_j(x)\}.
+\]
+On $[\bar c_j,\bar c_i]\subseteq[c_j,c_i]$, $h_i$ decreases strictly and $h_j$
+increases strictly. Moreover, on $\mathbb R$ the difference
+\[
+\begin{aligned}
+ h_i(x)-h_j(x)
+ &=\|z_i-A\|^2-\|z_j-A\|^2-2x\langle z_i-z_j,v\rangle\\
+ &=d_i^2-d_j^2+L^2\bigl(c_i^2-c_j^2-2x(c_i-c_j)\bigr)
+\end{aligned}
+\]
+is affine with negative slope $-2L^2(c_i-c_j)<0$, so $h_i$ and $h_j$ tie at the
+unique parameter
+\[
+ x^*=\frac{\|z_i-A\|^2-\|z_j-A\|^2}{2\langle z_i-z_j,v\rangle}
+ =\frac{c_i+c_j}{2}+\frac{d_i^2-d_j^2}{2L^2(c_i-c_j)},
+\]
+with $h_i(x)>h_j(x)$ for $x<x^*$ and $h_i(x)<h_j(x)$ for $x>x^*$ (the second
+term shifting $x^*$ from $(c_i+c_j)/2$ when the two vertices lie at different
+distances from the supporting line). Hence, on $[\bar c_j,\bar c_i]$: if
+$x^*\in[\bar c_j,\bar c_i]$, then $\max\{h_i(x),h_j(x)\}$ equals $h_i(x)$ on
+$[\bar c_j,x^*]$ and $h_j(x)$ on $[x^*,\bar c_i]$ and is minimized at $x^*$; if
+$x^*<\bar c_j$, it equals $h_j(x)$ on $[\bar c_j,\bar c_i]$ and is minimized at
+$\bar c_j$; and if $x^*>\bar c_i$, it equals $h_i(x)$ on $[\bar c_j,\bar c_i]$
+and is minimized at $\bar c_i$. With
+$\bar x=\min\{\max\{x^*,\bar c_j\},\bar c_i\}$, we therefore obtain in all
+cases
+\[
+ M_{ij}=\begin{cases}
+  \max\{h_i(0),h_j(0)\}, & A=B,\\[2pt]
+  \max\{h_i(\bar c_i),h_j(\bar c_j)\}, & A\ne B\text{ and }\bar c_i\le\bar c_j,\\[2pt]
+  \max\{h_i(\bar x),h_j(\bar x)\}, & A\ne B\text{ and }\bar c_i>\bar c_j.
+ \end{cases}
+\]
+Equivalently, since $\bar x\in\{\bar c_j,\bar c_i,x^*\}$, each $M_{ij}$ is the
+minimum of the candidate values $\max\{h_i(s),h_j(t)\}$ over an explicit list
+of at most four feasible pairs $(s,t)\in\Delta$: $\{(0,0)\}$ when $A=B$, and
+when $A\ne B$ the pairs $(\bar c_i,\bar c_i)$, $(\bar c_j,\bar c_j)$,
+$(\bar c_i,\bar c_j)$ if $\bar c_i\le\bar c_j$, and $(x^*,x^*)$ if $c_i\ne c_j$
+and $0\le x^*\le1$.
+\end{proof}

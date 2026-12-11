@@ -1,0 +1,230 @@
+\begin{proof}
+\emph{Notation.} Fix one order of $E$ and use it for the rows and columns
+of every submatrix. Principal minors do not depend on this order. For
+a matrix $L$ indexed by a set $F$ and $X,Y\subseteq F$, $L_{XY}$ is the
+submatrix with rows $X$ and columns $Y$. $\mathrm{Id}$ is an identity
+matrix, $u_e$ is the unit row vector at $e$, $\Delta_J$ is the diagonal
+matrix with entry $1$ at $e\in J$ and $0$ elsewhere, and
+$\mathbf 1[\cdot]$ is an indicator. For variables $(y_e)$ we write
+$Y=\mathrm{diag}(y_e)$ and $y^S=\prod_{e\in S}y_e$.
+
+\emph{Step 1: cost levels.} Let $c_1<\dots<c_q$ be the distinct values
+of $w$, and put $E_k=\{e:w_e=c_k\}$. For $1\le k\le q+1$ let
+$\mathcal P_k$ be the partition of $V$ into the vertex sets of the
+components of $(V,E_1\cup\dots\cup E_{k-1})$. Thus $\mathcal P_1$
+consists of singletons and $\mathcal P_{q+1}=\{V\}$. Let $H_k$ be the
+multigraph with vertex set $\mathcal P_k$ and edge set $E_k$. An edge
+$e$ with ends $u,v$ joins the blocks containing $u$ and $v$, and it is
+a loop of $H_k$ if they coincide (in particular, if $e$ is a loop of
+$G$). Edges keep their identities, so parallel edges of $G$, and edges
+that become parallel in $H_k$, stay distinct. The components of $H_k$
+are the blocks of $\mathcal P_{k+1}$. A \emph{spanning forest} of
+$H_k$ is an acyclic edge set that meets every component in a spanning
+tree. Every spanning forest has $r_k=|\mathcal P_k|-|\mathcal P_{k+1}|$
+edges, and $\sum_k r_k=|V|-1=r$. A set with a loop or with two parallel
+edges is not acyclic.
+
+\emph{Claim 1.} A set $T\subseteq E$ is a minimum-cost spanning tree if
+and only if $T\cap E_k$ is a spanning forest of $H_k$ for every $k$.
+
+We use Kruskal's theorem in this form: the minimum spanning trees are
+exactly the outputs of the greedy algorithm, over all orders of $E$ by
+nondecreasing cost. The greedy algorithm keeps an edge if and only if
+it closes no cycle with the edges already kept. Fix such an order. We
+show by induction that the set $F_{<k}$ kept after $E_1,\dots,E_{k-1}$
+is a forest whose components span the blocks of $\mathcal P_k$; this
+holds for $k=1$. Each component of $F_{<k}$ is a tree, and contracting
+the edges of a forest preserves acyclicity. Hence, for $B\subseteq E_k$,
+the set $F_{<k}\cup B$ is acyclic in $G$ if and only if $B$ is acyclic
+in $H_k$. So on $E_k$ the algorithm is the greedy algorithm on $H_k$.
+It keeps a maximal acyclic set $B_k$, that is, a spanning forest of
+$H_k$, and $F_{<k}\cup B_k$ spans the blocks of $\mathcal P_{k+1}$. So
+every output, and hence every minimum spanning tree, has the stated
+form. Conversely, let $B_k$ be a spanning forest of $H_k$ for each $k$,
+and list each $E_k$ with $B_k$ first. The algorithm keeps all of $B_k$,
+which is acyclic, and then rejects the rest of $E_k$, because $B_k$ is
+maximal. So $\bigcup_kB_k$ is an output, and therefore a minimum
+spanning tree. Consequently
+\[
+  Z:=\sum_{T\text{ min.\ sp.\ tree}}\ \prod_{e\in T}a_e
+   =\prod_{k=1}^q\ \sum_{B\text{ sp.\ forest of }H_k}\ \prod_{e\in B}a_e>0 ,
+\]
+since the connected graph $G$ has a spanning tree.
+
+\emph{Step 2: the matrix $N$.} In each component of $H_k$ choose a root
+node. Let $M_k$ be the reduced oriented incidence matrix of $H_k$:
+\begin{itemize}
+\item its rows are the $r_k$ non-root nodes and its columns are $E_k$;
+\item every non-loop edge gets an orientation, and its column has $+1$
+  in the row of its tail and $-1$ in the row of its head (an entry at a
+  root is dropped);
+\item the column of a loop of $H_k$ is zero.
+\end{itemize}
+
+\emph{Claim 2.} Let $F\subseteq E_k$ with $|F|=r_k$. Then
+$\det (M_k)_{\cdot F}=\pm1$ if $F$ is a spanning forest of $H_k$, and
+$\det (M_k)_{\cdot F}=0$ otherwise.
+
+Suppose $F$ contains a cycle. This covers a loop (a zero column) and
+two parallel edges (columns equal up to sign). The signed sum of the
+full incidence columns around the cycle vanishes, so the columns of
+$F$ are dependent and the determinant is $0$. Now suppose $F$ is
+acyclic. A component with $n_C$ nodes contains at most $n_C-1$ edges
+of $F$, and $\sum_C(n_C-1)=r_k=|F|$. Hence $F$ meets every component in
+a spanning tree. After permuting rows and columns, $(M_k)_{\cdot F}$ is
+block diagonal with one square block per component, namely the reduced
+incidence matrix of a tree. Such a block is empty (determinant $1$) if
+$n_C=1$. Otherwise the tree has a leaf other than the root. The row of
+that leaf has a single entry $\pm1$, in the column of its pendant edge.
+Expanding along this row leaves the reduced incidence matrix of the
+smaller tree with the same root. By induction the determinant is
+$\pm1$.
+
+Let $M$ be the $r\times E$ matrix whose block with the rows of $M_k$
+and the columns $E_k$ is $M_k$, with zeros elsewhere. Put $N=MD$, where
+$D=\mathrm{diag}(\sqrt{a_e})$.
+
+\emph{Claim 3.} For $|S|=r$ we have
+$\det(N_{\cdot S})^2=\prod_{e\in S}a_e\cdot
+\mathbf 1[S\text{ is a minimum spanning tree}]$.
+
+The columns of $E_k$ in $N$ are supported on $r_k$ rows. If
+$|S\cap E_k|>r_k$ for some $k$, these columns are dependent and the
+determinant is $0$. Otherwise $|S\cap E_k|=r_k$ for all $k$, because
+$\sum_k r_k=r=|S|$. Then $N_{\cdot S}$ is block diagonal with square
+blocks, and
+$\det(N_{\cdot S})^2=\prod_{e\in S}a_e\prod_k\det((M_k)_{\cdot S\cap
+E_k})^2$. Claims 1 and 2 now give the result.
+
+\emph{Step 3: the kernel.} Let $x\in\mathbb R^E$ and $X=\mathrm{diag}(x)$.
+We have $(NX)_{\cdot S}=N_{\cdot S}X_{SS}$, so Cauchy--Binet and
+Claim 3 give
+\[
+  \det(NXN^{\mathsf T})=\sum_{|S|=r}\det(N_{\cdot S})^2x^S
+  =Z\,\mathbb E\bigl[x^T\bigr].
+\]
+At $x=\mathbf 1$ this gives $\det(NN^{\mathsf T})=Z>0$, so
+$P=(NN^{\mathsf T})^{-1}$ exists. Define
+\[
+  K=N^{\mathsf T}PN,\qquad
+  K_{ef}=\sqrt{a_ea_f}\;m_e^{\mathsf T}\Bigl(\sum_{g\in E}a_g\,m_gm_g^{\mathsf T}\Bigr)^{-1}m_f ,
+\]
+where $m_e$ is the column of $M$ at $e$.
+
+The middle matrix is block diagonal; its block at level $k$ is the
+reduced weighted Laplacian of $H_k$. So $K_{ef}=0$ unless $e$ and $f$
+lie in the same level, and the row and column of $K$ at a loop of
+$H_k$ are zero. $K$ is real and symmetric. It is idempotent, since
+$K^2=N^{\mathsf T}P(NN^{\mathsf T})PN=K$. Its rank is
+$\operatorname{tr}K=\operatorname{tr}(PNN^{\mathsf T})=r$. Thus $K$ is
+the orthogonal projection of rank $r$ onto the row space of $N$.
+
+By Sylvester's identity $\det(\mathrm{Id}_r+AB)=\det(\mathrm{Id}_E+BA)$,
+applied with $A=N$ and $B=(X-\mathrm{Id})N^{\mathsf T}P$,
+\[
+  \mathbb E[x^T]=\det(NXN^{\mathsf T}P)
+  =\det\bigl(\mathrm{Id}_r+N(X-\mathrm{Id})N^{\mathsf T}P\bigr)
+  =\det\bigl(\mathrm{Id}_E+(X-\mathrm{Id})K\bigr).
+\]
+Substituting $x=\mathbf 1+y$ gives the polynomial identity
+\[
+  \mathbb E\textstyle\prod_{e\in T}(1+y_e)=\det(\mathrm{Id}+YK).
+  \tag{$\ast$}
+\]
+
+\emph{Step 4: kernels in general.} Let $T'$ be a random subset of a
+finite set $F$, and let $L$ be a real matrix indexed by $F$.
+
+(a) The $e$-th row of $\mathrm{Id}+YL$ is $u_e+y_eL_{e\cdot}$. Expand
+the determinant multilinearly in the rows. The term indexed by
+$S\subseteq F$ has rows $L_{e\cdot}$ for $e\in S$ and unit rows
+elsewhere. Expanding along the unit rows shows that this term equals
+$y^S\det L_{SS}$. So $\det(\mathrm{Id}+YL)=\sum_{S}y^S\det L_{SS}$.
+Also $\mathbb E\prod_{e\in T'}(1+y_e)=\sum_S y^S\Pr(S\subseteq T')$.
+Both sides are multiaffine polynomials, so comparing coefficients
+shows that $\Pr(S\subseteq T')=\det L_{SS}$ for all $S$ if and only if
+$\mathbb E\prod_{e\in T'}(1+y_e)=\det(\mathrm{Id}+YL)$. In that case we
+call $L$ a kernel of $T'$. By $(\ast)$, $K$ is a kernel of $T$; this
+proves the lemma.
+
+(b) \emph{Mixed events.} Let $I,J\subseteq F$ be disjoint, put
+$U=I\cup J$ and $R=F\setminus U$, and let $L$ be a kernel of $T'$. Set
+$y_e=0$ on $R$ and $y_e=-1$ on $J$, and keep $y_i$ free for $i\in I$.
+Then
+$\prod_{e\in T'}(1+y_e)=\mathbf 1[T'\cap J=\varnothing]\prod_{i\in T'\cap
+I}(1+y_i)$, whose coefficient of $y^I$ is $\mathbf 1[A_{I,J}]$. In
+$\det(\mathrm{Id}+YL)$ the rows indexed by $R$ are now unit rows.
+Expanding along them leaves the $U\times U$ determinant with rows
+$u_j-L_{jU}$ for $j\in J$ and $u_i+y_iL_{iU}$ for $i\in I$. Its
+coefficient of $y^I$ is obtained by replacing each row of $I$ with
+$L_{iU}$. Multiplying the $|J|$ rows of $J$ by $-1$ gives
+\[
+  \Pr(A_{I,J})=(-1)^{|J|}\det\bigl(L_{UU}-\Delta_J\bigr),
+  \tag{1}
+\]
+a single determinant of order $|I|+|J|$. Nothing is expanded over
+subsets of $J$. For $J=\varnothing$ this is $\det L_{II}$.
+
+(c) \emph{Conditional kernel.} Put $B=L_{UU}-\Delta_J$. By (1), $B$ is
+invertible if and only if $\Pr(A_{I,J})>0$. So the elimination below is
+legitimate exactly for events of positive probability; for $U=\varnothing$,
+$B$ is empty. In that case define
+\[
+  L^{I,J}=L_{RR}-L_{RU}\,B^{-1}L_{UR}.
+\]
+Let $S\subseteq R$. Apply (1) to $(I\cup S,J)$. The relevant matrix is
+$\begin{pmatrix}B&L_{US}\\ L_{SU}&L_{SS}\end{pmatrix}$, and by Schur
+complements its determinant is $\det B\cdot\det(L^{I,J}_{SS})$, since
+$L^{I,J}_{SS}=L_{SS}-L_{SU}B^{-1}L_{US}$. The sign factor $(-1)^{|J|}$
+is the same on both sides. Hence
+\[
+  \Pr(S\subseteq T'\mid A_{I,J})
+  =\frac{\Pr(A_{I\cup S,J})}{\Pr(A_{I,J})}=\det L^{I,J}_{SS}
+  \qquad(S\subseteq R).
+  \tag{2}
+\]
+So $L^{I,J}$, indexed by the original identities in $R$, is a kernel
+of $T'\cap R$ under the conditional law given $A_{I,J}$. It is
+computed from $L$ by one block elimination on $U$.
+
+(d) \emph{Projection and rank.} Suppose $L$ is symmetric and a kernel
+of $T'$ with $|T'|=m$ almost surely. Then (a) with all $y_e=t$ gives
+$\det(\mathrm{Id}+tL)=(1+t)^m$ for all real $t$. Write this as
+$\prod_i(1+t\lambda_i)=(1+t)^m$, where $\lambda_i$ are the eigenvalues
+of $L$. Comparing degrees and roots ($-1/\lambda_i$ for
+$\lambda_i\ne0$) shows that exactly $m$ eigenvalues are nonzero and
+that all of them equal $1$. By the spectral theorem, $L$ is an
+orthogonal projection of rank $m$. If $F=\varnothing$, the empty
+determinant $1$ forces $m=0$.
+
+\emph{Step 5: application.} Take $F=E$, $T'=T$ and $L=K$; then
+$|T|=r$. For $\Pr(A_{I,J})>0$, the matrix
+\[
+  K^{I,J}=K_{RR}-K_{RU}\bigl(K_{UU}-\Delta_J\bigr)^{-1}K_{UR}
+\]
+is symmetric, because $K$ and $\Delta_J$ are. On $A_{I,J}$ we have
+$T=I\sqcup(T\cap R)$, so $|T\cap R|=r-|I|$. By (2) and (d), $K^{I,J}$
+is an orthogonal projection of rank $r-|I|$ on $R$, and its principal
+minors are the conditional inclusion probabilities. If $R=\varnothing$,
+$K^{I,J}$ is the empty matrix, and (d) gives $|I|=r$, i.e.\ $T=I$.
+
+Ties, loops and parallel edges need no special case. Ties are absorbed
+into the levels. Loops of $H_k$, including loops of $G$, have zero rows
+and columns, so their inclusion probability is $0$. Parallel edges keep
+separate indices throughout.
+
+Finally, updates compose. Let $I',J'\subseteq R$ be disjoint, put
+$U'=I'\cup J'$ and $R'=R\setminus U'$, and let $\hat L=K-\Delta_{J\cup
+J'}$. The block of $\hat L$ on $U$ is $B=K_{UU}-\Delta_J$. Since
+$J'\subseteq R$, the Schur complement $\hat L/B$ on $R$ is
+$K^{I,J}-\Delta_{J'}$, because the shift only affects the $RR$ block.
+Its $U'$ block is $B'=K^{I,J}_{U'U'}-\Delta_{J'}$. By the quotient
+property of Schur complements,
+$(\hat L/B)/B'=\hat L/\hat L_{U\cup U',U\cup U'}$, and
+$\det\hat L_{U\cup U',U\cup U'}=\det B\det B'$. There is no shift on
+$R'$. So the left side is $(K^{I,J})^{I',J'}$ and the right side is
+$K^{I\cup I',J\cup J'}$. Both are defined exactly when
+$\Pr(A_{I\cup I',J\cup J'})>0$. Hence conditioning one step at a time
+gives the same kernel as conditioning all at once, and the graph never
+has to be rebuilt.
+\end{proof}

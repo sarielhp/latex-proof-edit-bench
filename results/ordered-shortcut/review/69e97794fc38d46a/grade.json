@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "The prefix maxima and a final pause give a valid traversal. Minimizing over t first gives a correct five-candidate formula, including the flat piece. Its long subdivision into local-minimum cases adds machinery that a two-interval argument would remove. The assertion that the clipped projection is at least the unclipped projection needs editing when the latter exceeds one. The affected interval is then a singleton, so the monotonicity and algorithm still hold."
+}

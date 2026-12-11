@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is the product formula P_q=q^d(1-q)^h. The proof justifies it correctly: membership of the elements of D∪K is independent, those elements carry every condition for the cell to appear, and the other |U|-d-h elements contribute total probability one. This silently uses that D and K are disjoint, which the setup guarantees. The exact identity P_p=2^d((1-p)/(1-p/2))^h P_{p/2} is checked factor by factor. Both exponent directions are explained. The base 2 exceeds 1, so d≤b gives 2^d≤2^b. The base (1-p)/(1-p/2) lies in (0,1) because 0<1-p<1-p/2, so h≥k gives the reverse inequality between the powers. Empty D or K causes no problem. Combining the two inequalities needs the remaining factors to be nonnegative. This is used without being stated, but it is immediate. Both enumerations are gone and replaced by the single product formula, as the brief asked. The proof reads cleanly, introduces notation where it is used, and is ready to paste."
+}

@@ -1,0 +1,13 @@
+{
+  "text": "\\begin{proof}\nWrite $h_j=\\min_{S\\subseteq V}H_j(S)$ and $X_t=\\{v:x_v\\ge t\\}$.\nFor $p,q\\in[0,L]$, the indicators ${\\bf1}_{\\{p\\ge t\\}}$ and\n${\\bf1}_{\\{q\\ge t\\}}$ differ on an interval of length $|p-q|$.\nApplying this identity to each term of $J$, and using\n$\\{v:b_v\\ge t\\}=B_j$ for $c_{j-1}<t\\le c_j$, gives\n\\[\n J(x)=\\sum_{j=1}^m\\int_{c_{j-1}}^{c_j}H_j(X_t)\\,dt\n \\ge \\sum_{j=1}^m d_j h_j .\n\\]\n\nNow let $S_j$ be any independently chosen minimizer of $H_j$ and set\n$y_v=\\sum_j d_j{\\bf1}_{S_j}(v)$. Since\n$b_v=\\sum_j d_j{\\bf1}_{B_j}(v)$, the triangle inequality applied\nto each difference $y_u-y_v$ and $y_v-b_v$ gives\n\\[\n J(y)\\le \\sum_{j=1}^m d_j H_j(S_j)=\\sum_{j=1}^m d_j h_j .\n\\]\nThus the stated minimum is attained by the algorithm's actual choices\nfor arbitrary slab widths.\n\nFor each $j$, let $I_j$ and $U_j$ be the intersection and union of\nall minimizers of $H_j$. Both minimize $H_j$. Indeed, for any $A,D\n\\subseteq V$, an edge crossed by both $A\\cup D$ and $A\\cap D$ must\nbe crossed by both $A$ and $D$, and an edge crossed by either output\nmust be crossed by at least one input. The vertex terms have the same\nsum before and after taking union and intersection, since at each\nvertex the two membership indicators are merely reordered. Hence\n\\[\n H_j(A\\cup D)+H_j(A\\cap D)\\le H_j(A)+H_j(D).\n\\]\nIf $A,D$ minimize $H_j$, both terms on the left must equal $h_j$.\nThe claim follows by iteration over the finite family of minimizers.\n\nFinally, for any real minimizer $x$, equality in the integral lower\nbound forces $H_j(X_t)=h_j$ for almost every $t$ in each slab.\nThus $I_j\\subseteq X_t\\subseteq U_j$ there almost everywhere.\nIntegrating the membership indicators and using\n$x_v=\\int_0^L{\\bf1}_{X_t}(v)\\,dt$ yields\n\\[\n \\sum_j d_j{\\bf1}_{I_j}(v)\\le x_v\\le\n \\sum_j d_j{\\bf1}_{U_j}(v)\\qquad(v\\in V).\n\\]\nBoth bounding vectors attain the minimum by the independent-choice\nargument, so they are the coordinatewise least and greatest real\nminimizers, respectively.\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "codex",
+      "gpt-6.2-astra",
+      "low"
+    ],
+    "started_utc": "2026-12-11 18:20:56 UTC",
+    "executable": "codex",
+    "runner_seconds": 18.32
+  }
+}

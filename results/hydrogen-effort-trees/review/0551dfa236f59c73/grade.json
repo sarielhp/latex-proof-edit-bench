@@ -1,0 +1,6 @@
+{
+  "math": 2,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "The all-optima characterization is only attributed to Kruskal. There is no exchange or prefix argument that puts every optimum in the support of the block minors. The long direct projection calculation does derive idempotence."
+}

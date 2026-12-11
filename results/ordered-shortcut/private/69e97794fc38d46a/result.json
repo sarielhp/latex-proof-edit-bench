@@ -1,0 +1,12 @@
+{
+  "requested": [
+    "opencode",
+    "litellm/lumen/glm-5.3",
+    "high"
+  ],
+  "started_utc": "2026-12-11 17:09:43 UTC",
+  "executable": "opencode",
+  "runner_seconds": 275.94,
+  "gate": "ok",
+  "length_ratio": 3.81640625
+}

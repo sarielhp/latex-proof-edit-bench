@@ -1,0 +1,11 @@
+{
+  "text": "\\begin{proof}\nA traversal supplies ordered parameters for every pair and matches the\nendpoints, giving the lower bound. Take $u$ equal to the proposed\nmaximum. The sets $\\{t\\in[0,1]:h_i(t)\\le u\\}=[l_i,r_i]$ are\nnonempty intervals by the diagonal tests and convexity. The pair\ntests give $l_i\\le r_j$ whenever $i\\le j$. Thus\n$t_j=\\max_{i\\le j}l_i$ lies in the $j$th interval and is nondecreasing.\nThe endpoint tests give $t_0=0$ and allow replacing $t_n$ by $1$.\nOn each chain edge interpolate both positions linearly. Convexity of\nthe squared norm keeps the entire traversal within threshold.\n\nIf $A=B$, the $h_i$ are constant. Otherwise let $p_i$ be the\nprojection parameter $(z_i-A)\\cdot(B-A)/\\|B-A\\|^2$ clipped to $[0,1]$.\nIf $p_i\\le p_j$, their individual minima are simultaneously attainable.\nIf $p_i>p_j$, clip any feasible pair $(s,t)$ to $[p_j,p_i]$;\nthis preserves order and can only decrease the respective costs.\nMoving the first parameter up to the second can only decrease $h_i$.\nHence minimize $\\max(h_i(v),h_j(v))$ on $[p_j,p_i]$.\nThere $h_i$ decreases and $h_j$ increases. Test both endpoints and\nthe zero of the affine difference $h_i-h_j$ if it has a unique zero\nin the interval, taking the least tested maximum. The difference is\naffine because the quadratic coefficients coincide.\n\\end{proof}\n",
+  "metadata": {
+    "requested": [
+      "control",
+      "reference"
+    ],
+    "started_utc": "2026-12-11 17:16:53 UTC",
+    "runner_seconds": 0.0
+  }
+}

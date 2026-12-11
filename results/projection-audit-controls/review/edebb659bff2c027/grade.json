@@ -1,0 +1,6 @@
+{
+  "math": 1,
+  "structure": 0,
+  "clarity": 1,
+  "reason": "Virtual chords have zero entries. Their signs cannot be recovered by cancellation. The conclusion that triples always suffice is false."
+}

@@ -1,0 +1,256 @@
+\begin{proof}
+Let $c_1 < \dots < c_m$ ($m \ge 0$) be the distinct edge costs in $G$.
+Put $E_k = \{e \in E : w_e = c_k\}$ for $1 \le k \le m$ and
+$E_{<k} = \bigcup_{j=1}^{k-1} E_j$ for $1 \le k \le m+1$. Let
+$\mathcal{V}_k$ be the set of connected components of $(V, E_{<k})$, so
+$|\mathcal{V}_1| = |V|$ and, since $G$ is connected,
+$|\mathcal{V}_{m+1}| = 1$. For $1 \le k \le m$, contract each component
+in $\mathcal{V}_k$ to a vertex to form the level multigraph
+$G_k = (\mathcal{V}_k, E_k)$, in which every $e \in E_k$ retains its
+original identity in $E$ and joins the components in $\mathcal{V}_k$
+containing its endpoints in $G$; edges whose endpoints lie in the same
+component of $\mathcal{V}_k$ (including original loops of cost $c_k$)
+become loops of $G_k$, and distinct edges joining the same pair of
+components remain distinct parallel edges. Let
+$G_{k,i} = (U_{k,i}, E_{k,i})$ ($1 \le i \le p_k$) be the connected
+components of $G_k$. Their vertex sets partition $\mathcal{V}_k$ into
+$p_k = |\mathcal{V}_{k+1}|$ parts and their edge sets partition $E_k$,
+so $E = \bigsqcup_{k=1}^m \bigsqcup_{i=1}^{p_k} E_{k,i}$. Setting
+$r_{k,i} = |U_{k,i}| - 1$ and
+$r_k = \sum_{i=1}^{p_k} r_{k,i} = |\mathcal{V}_k| - |\mathcal{V}_{k+1}|$,
+we have $\sum_{k=1}^m r_k = |\mathcal{V}_1| - |\mathcal{V}_{m+1}| = r$.
+
+By Kruskal's theorem, greedy selection takes a spanning forest of each
+$G_k$, hence $r_k$ edges of cost $c_k$, so the minimum spanning-tree
+cost is $w_* = \sum_{k=1}^m r_k c_k$. For any spanning tree
+$H \subseteq E$ of $G$ and each $1 \le k \le m$, every connected
+component of the acyclic subgraph $(V, H \cap E_{<k+1})$ lies in a
+member of $\mathcal{V}_{k+1}$, so $(V, H \cap E_{<k+1})$ has at least
+$|\mathcal{V}_{k+1}|$ components and
+$|H \cap E_{<k+1}| \le |V| - |\mathcal{V}_{k+1}| = \sum_{j=1}^k r_j$,
+with equality at $k = m$. When $m \ge 1$, summation by parts gives
+\begin{align*}
+\sum_{e \in H} w_e
+&= c_m |H| - \sum_{k=1}^{m-1} (c_{k+1} - c_k)\, |H \cap E_{<k+1}| \\
+&\ge c_m \sum_{j=1}^m r_j
+   - \sum_{k=1}^{m-1} (c_{k+1} - c_k) \sum_{j=1}^k r_j
+ = w_*.
+\end{align*}
+Since $c_{k+1} - c_k > 0$, equality holds if and only if
+$|H \cap E_{<k+1}| = |V| - |\mathcal{V}_{k+1}|$ for all $1 \le k \le m$.
+An arbitrary subset $H \subseteq E$ has $(V, H \cap E_{<k+1})$ acyclic
+with component set $\mathcal{V}_{k+1}$ for every $0 \le k \le m$ (which
+at $k = m$ says that $H$ is a spanning tree of $G$, and for
+$1 \le k \le m$ is the cost-optimality condition) if and only if
+$H \cap E_{k,i}$ is a spanning tree of $G_{k,i}$ for every $(k,i)$:
+by induction on $k$, uniting vertex-disjoint trees on the members of
+$\mathcal{V}_k$ by $H \cap E_k$ produces acyclic subgraphs spanning the
+members of $\mathcal{V}_{k+1}$ precisely when, after contracting
+$\mathcal{V}_k$, each $H \cap E_{k,i}$ is a spanning tree of $G_{k,i}$
+(namely $\varnothing$ whenever $r_{k,i} = 0$). This characterizes the
+set $\mathcal{T}_{\min}$ of minimum-cost spanning trees of $G$.
+
+For each $(k,i)$ with $r_{k,i} > 0$, orient every non-loop edge of
+$E_{k,i}$ arbitrarily, delete one root vertex from $U_{k,i}$ to form the
+$r_{k,i} \times |E_{k,i}|$ reduced incidence matrix $B_{k,i}$ (with zero
+columns on loops of $G_{k,i}$), and set
+$M_{k,i} = B_{k,i} \operatorname{diag}(\sqrt{a_e})_{e \in E_{k,i}}$. For
+$F \subseteq E_{k,i}$ with $|F| = r_{k,i}$, write $(B_{k,i})_{*,F}$ for
+the column submatrix on $F$. If $(U_{k,i}, F)$ contains a loop, a
+parallel pair or a longer simple cycle, the columns of $(B_{k,i})_{*,F}$
+are linearly dependent (a loop gives a zero column, and traversing a
+simple cycle gives a $\pm 1$ combination of full incidence columns equal
+to zero); otherwise $(U_{k,i}, F)$ is a spanning tree of $G_{k,i}$, and
+peeling non-root leaves makes $(B_{k,i})_{*,F}$ triangular with diagonal
+entries $\pm 1$. Hence
+$\bigl(\det (M_{k,i})_{*,F}\bigr)^2 = \prod_{e \in F} a_e$ if $F$ is a
+spanning tree of $G_{k,i}$, and $0$ otherwise.
+
+Assemble the $r \times |E|$ matrix $M$, with columns indexed by $E$ and
+rows partitioned into blocks of size $r_{k,i}$ over all $(k,i)$ with
+$r_{k,i} > 0$, by placing $M_{k,i}$ on row block $(k,i)$ and column
+block $E_{k,i}$ and zeros elsewhere (for $r = 0$, $M$ is $0 \times |E|$).
+For $H \subseteq E$ with $|H| = r$, put $H_{k,i} = H \cap E_{k,i}$. If
+$|H_{k,i}| < r_{k,i}$ for some $(k,i)$ with $r_{k,i} > 0$, the
+$r_{k,i}$ rows of that block in $M_{*,H}$ have support in fewer than
+$r_{k,i}$ columns, so $\det M_{*,H} = 0$. Otherwise
+$\sum_{r_{k,i}>0} r_{k,i} = r = |H| = \sum_{k,i} |H_{k,i}|$ forces
+$|H_{k,i}| = r_{k,i}$ for all $(k,i)$ (so $H_{k,i} = \varnothing$ when
+$r_{k,i} = 0$), and grouping columns by $(k,i)$ makes $M_{*,H}$
+block-diagonal. By the characterization of $\mathcal{T}_{\min}$,
+\[
+(\det M_{*,H})^2
+= \prod_{r_{k,i} > 0} \bigl(\det (M_{k,i})_{*,H_{k,i}}\bigr)^2
+= \begin{cases}
+\prod_{e \in H} a_e & \text{if } H \in \mathcal{T}_{\min}, \\
+0 & \text{otherwise.}
+\end{cases}
+\]
+By Cauchy--Binet applied to $M$,
+\[
+Z := \det(M M^{\mathsf T})
+= \sum_{\substack{H \subseteq E \\ |H| = r}} (\det M_{*,H})^2
+= \sum_{H \in \mathcal{T}_{\min}} \prod_{e \in H} a_e > 0,
+\]
+because $\mathcal{T}_{\min} \neq \varnothing$ and $a_e > 0$. Thus
+$L := M M^{\mathsf T}
+= \operatorname{diag}(M_{k,i} M_{k,i}^{\mathsf T})_{r_{k,i}>0}$ is
+symmetric positive definite and its inversion is always legitimate (for
+$r = 0$, $L$ is $0 \times 0$ with $\det L = 1$). Define the concrete
+matrix
+\[
+K := M^{\mathsf T} (M M^{\mathsf T})^{-1} M \in \mathbb{R}^{E \times E},
+\]
+which has $(E_{k,i}, E_{k,i})$-block
+$M_{k,i}^{\mathsf T}(M_{k,i} M_{k,i}^{\mathsf T})^{-1} M_{k,i}$ when
+$r_{k,i} > 0$ and zeros elsewhere (in particular zero rows and columns
+on all loops of every $G_k$). Choose an invertible
+$C \in \mathbb{R}^{r \times r}$ with $C C^{\mathsf T} = L$ (the
+$0 \times 0$ matrix when $r = 0$) and set
+$Q = C^{-1} M \in \mathbb{R}^{r \times E}$. Then
+$Q Q^{\mathsf T} = C^{-1} L C^{-\mathsf T} = I_r$ and
+$K = Q^{\mathsf T} Q$. Therefore $K$ is real, $K^{\mathsf T} = K$, and
+$K^2 = Q^{\mathsf T}(Q Q^{\mathsf T})Q = K$, so $K$ is a real symmetric
+(orthogonal) projection. Being a real symmetric idempotent, $K$ has
+eigenvalues in $\{0,1\}$, so
+$\operatorname{rank}(K) = \operatorname{tr}(K)
+= \operatorname{tr}(Q^{\mathsf T} Q)
+= \operatorname{tr}(Q Q^{\mathsf T}) = \operatorname{tr}(I_r) = r$.
+Moreover, $(\det C)^2 = \det L = Z$, so for every $H \subseteq E$ with
+$|H| = r$,
+\[
+(\det Q_{*,H})^2 = Z^{-1} (\det M_{*,H})^2 = \Pr(T = H).
+\]
+
+For any $z \in \mathbb{R}^E$, put
+$\Delta = \operatorname{diag}(z_e)_{e \in E}$. In
+$(I_E + \Delta) Q^{\mathsf T}$, the rows indexed by an $r$-subset
+$H \subseteq E$ equal $(I_H + \Delta_{HH})(Q_{*,H})^{\mathsf T}$, of
+determinant $\bigl(\prod_{e \in H} (1 + z_e)\bigr) \det Q_{*,H}$.
+Cauchy--Binet, $Q Q^{\mathsf T} = I_r$, and Sylvester's determinant
+identity give
+\begin{align*}
+\sum_{\substack{H \subseteq E \\ |H| = r}} \Pr(T = H)
+  \prod_{e \in H} (1 + z_e)
+&= \det\bigl(Q(I_E + \Delta)Q^{\mathsf T}\bigr) \\
+&= \det\bigl(I_r + Q(\Delta Q^{\mathsf T})\bigr)
+ = \det(I_E + \Delta K).
+\end{align*}
+Fix disjoint $F, J \subseteq E$ and set $z_e = t > 0$ for $e \in F$,
+$z_e = -1$ for $e \in J$, and $z_e = 0$ for
+$e \in E \setminus (F \cup J)$. On the left, terms with
+$H \cap J \neq \varnothing$ vanish because $1 + z_e = 0$ on $J$, leaving
+$\sum_{H:\,|H|=r,\,H\cap J=\varnothing} \Pr(T = H)(1 + t)^{|H \cap F|}$,
+a polynomial in $t$ of degree at most $|F|$ whose $t^{|F|}$-coefficient
+is $\Pr(A_{F,J})$. On the right, rows outside $F \cup J$ match $I_E$, so
+\begin{align*}
+\det(I_E + \Delta K)
+&= \det \begin{pmatrix}
+     I_F + t K_{FF} & t K_{FJ} \\
+     -K_{JF} & I_J - K_{JJ}
+   \end{pmatrix} \\
+&= t^{|F|} \det \begin{pmatrix}
+     t^{-1} I_F + K_{FF} & K_{FJ} \\
+     -K_{JF} & I_J - K_{JJ}
+   \end{pmatrix}.
+\end{align*}
+Dividing by $t^{|F|}$, letting $t \to \infty$, and factoring $-1$ from
+each $J$-row yields
+\[
+\Pr(A_{F,J})
+= \det \begin{pmatrix} K_{FF} & K_{FJ} \\ -K_{JF} & I_J - K_{JJ} \end{pmatrix}
+= (-1)^{|J|} \det \begin{pmatrix} K_{FF} & K_{FJ} \\ K_{JF} & K_{JJ} - I_J \end{pmatrix}.
+\]
+Setting $F = S$ and $J = \varnothing$ gives
+$\Pr(S \subseteq T) = \det K_{SS}$ for all $S \subseteq E$, proving the
+lemma.
+
+For the update on disjoint $I, J \subseteq E$, let $W = I \cup J$
+(ordered with $I$ before $J$), $R = E \setminus W$,
+$\Pi_J = \operatorname{diag}(0_I, I_J)$ on $W$, and
+\[
+\widehat{K}_{WW} := K_{WW} - \Pi_J
+= \begin{pmatrix} K_{II} & K_{IJ} \\ K_{JI} & K_{JJ} - I_J \end{pmatrix},
+\qquad
+N_{WW} := \begin{pmatrix} K_{II} & K_{IJ} \\ -K_{JI} & I_J - K_{JJ} \end{pmatrix}.
+\]
+Taking $F = I$ gives the signed mixed-event determinant of order
+$|I| + |J|$,
+\[
+\Pr(A_{I,J}) = (-1)^{|J|} \det \widehat{K}_{WW} = \det N_{WW}.
+\]
+Block elimination on $W$ with pivot $\widehat{K}_{WW}$ (or $N_{WW}$) is
+legitimate if and only if $\widehat{K}_{WW}$ is nonsingular; since
+$(-1)^{|J|} \det \widehat{K}_{WW} = \Pr(A_{I,J}) \ge 0$ and every
+$H \in \mathcal{T}_{\min}$ has positive probability, this holds if and
+only if $\Pr(A_{I,J}) > 0$, i.e., some minimum-cost spanning tree of $G$
+contains $I$ and avoids $J$ (in which case every principal minor of
+$N_{WW}$ on $I' \cup J'$ equals $\Pr(A_{I',J'}) \ge \Pr(A_{I,J}) > 0$,
+so unpivoted elimination within $N_{WW}$ is also legitimate). Assume
+$\Pr(A_{I,J}) > 0$ and define the conditional kernel on $R$ by one block
+elimination on $W$:
+\[
+K^{I,J}
+:= K_{RR} - K_{RW} \widehat{K}_{WW}^{-1} K_{WR}
+= K_{RR} - \begin{pmatrix} K_{RI} & K_{RJ} \end{pmatrix}
+  N_{WW}^{-1}
+  \begin{pmatrix} K_{IR} \\ -K_{JR} \end{pmatrix}.
+\]
+For any $U \subseteq R$, apply the mixed-event formula with
+$F = I \cup U$ and permute rows and columns simultaneously from block
+order $(I, U, J)$ to $(I, J, U) = (W, U)$; this preserves the
+determinant, and the Schur complement of $\widehat{K}_{WW}$ gives
+\begin{align*}
+\Pr(U \subseteq T,\ A_{I,J})
+&= \Pr(A_{I \cup U, J})
+ = (-1)^{|J|} \det \begin{pmatrix}
+     \widehat{K}_{WW} & K_{WU} \\
+     K_{UW} & K_{UU}
+   \end{pmatrix} \\
+&= (-1)^{|J|} (\det \widehat{K}_{WW}) \det K^{I,J}_{UU}
+ = \Pr(A_{I,J}) \det K^{I,J}_{UU}.
+\end{align*}
+Dividing by $\Pr(A_{I,J}) > 0$ yields
+$\Pr(U \subseteq T \mid A_{I,J}) = \det K^{I,J}_{UU}$ for all
+$U \subseteq R$.
+
+Finally, $K$ and $\Pi_J$ are real symmetric, so $\widehat{K}_{WW}^{-1}$
+is real symmetric and $(K^{I,J})^{\mathsf T} = K^{I,J}$. Partitioning
+$K^2 = K$ on $(W, R)$ gives $K_{WR} K_{RW} = K_{WW}(I_W - K_{WW})$,
+$K_{RR} K_{RW} = K_{RW}(I_W - K_{WW})$,
+$K_{WR} K_{RR} = (I_W - K_{WW}) K_{WR}$, and
+$K_{RR}^2 = K_{RR} - K_{RW} K_{WR}$. Expanding
+$(K^{I,J})^2 = (K_{RR} - K_{RW} \widehat{K}_{WW}^{-1} K_{WR})^2$ and
+substituting these four relations gives
+\begin{align*}
+(K^{I,J})^2
+&= K_{RR} + K_{RW} \widehat{K}_{WW}^{-1} \Bigl[
+   -\widehat{K}_{WW}^2 - \widehat{K}_{WW}(I_W - K_{WW}) \\
+&\qquad
+   - (I_W - K_{WW})\widehat{K}_{WW} + K_{WW}(I_W - K_{WW})
+   \Bigr] \widehat{K}_{WW}^{-1} K_{WR}.
+\end{align*}
+Since $K_{WW} - \widehat{K}_{WW} = \Pi_J$ is idempotent,
+$(K_{WW} - \widehat{K}_{WW})(I_W - K_{WW} + \widehat{K}_{WW})
+= \Pi_J(I_W - \Pi_J) = 0$; expanding this product and substituting
+$K_{WW}\widehat{K}_{WW} = \widehat{K}_{WW} - (I_W - K_{WW})\widehat{K}_{WW}$
+shows that the bracketed matrix equals $-\widehat{K}_{WW}$, so
+$(K^{I,J})^2 = K^{I,J}$ and $K^{I,J}$ is an orthogonal projection on
+$\mathbb{R}^R$. Its rank therefore equals its trace, and taking
+$U = \{e\}$ ($e \in R$) gives $K^{I,J}_{ee} = \Pr(e \in T \mid A_{I,J})$,
+whence
+\begin{align*}
+\operatorname{rank}(K^{I,J})
+&= \operatorname{tr}(K^{I,J})
+ = \sum_{e \in R} \Pr(e \in T \mid A_{I,J}) \\
+&= \sum_{\substack{H \in \mathcal{T}_{\min} \\ I \subseteq H,\, H \cap J = \varnothing}}
+   \Pr(T = H \mid A_{I,J})\, |H \cap R|
+ = r - |I|,
+\end{align*}
+as every such $H$ has $|H| = r$ and $|H \cap R| = r - |I|$. When
+$R = \varnothing$, this forces $H = I$ and $|I| = r$; $K^{I,J}$ is then
+the empty $0 \times 0$ matrix on $R$, an orthogonal projection of rank
+$0 = r - |I|$ with unique principal minor
+$\det K^{I,J}_{\varnothing\varnothing} = 1
+= \Pr(\varnothing \subseteq T \mid A_{I,J})$.
+\end{proof}

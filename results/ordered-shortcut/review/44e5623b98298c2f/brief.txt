@@ -1,0 +1,1 @@
+Replace the dynamic-program discussion by a direct construction. Complete the implementation argument after the lemma: derive an exact constant-size evaluation of each pair cost, without binary search or a call to an optimization routine. Cover point segments, ties, and endpoints.

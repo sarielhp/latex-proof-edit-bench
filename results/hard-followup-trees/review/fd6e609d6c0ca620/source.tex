@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+
+\begin{document}
+Let $G=(V,E)$ be a finite connected undirected multigraph, with loops
+allowed, edge costs $w_e\in\mathbb R$ and activities $a_e>0$.
+A random tree $T$ is drawn from the minimum-cost spanning trees, with
+probability proportional to $\prod_{e\in T}a_e$.
+Put $r=|V|-1$. For disjoint $I,J\subseteq E$ write
+$A_{I,J}=\{I\subseteq T,\ T\cap J=\varnothing\}$ and
+$R=E\setminus(I\cup J)$. Indices always denote original edge identities.
+An empty determinant and an empty product are one. We may use Kruskal's
+theorem, Cauchy--Binet, Sylvester's determinant identity and Schur
+complements.
+\begin{lemma}\label{lem:tree-queries}
+One can precompute a real symmetric projection $K$ of rank $r$, indexed
+by $E$, such that $\Pr(S\subseteq T)=\det K_{SS}$ for all $S\subseteq E$.
+\end{lemma}
+% BEGIN EDIT
+\begin{proof}
+List all subsets of $E$ of size $r$. From each subset discard the
+record if an edge closes a cycle, or if two vertices lie in distinct
+components when all edges have been inserted. Record the sum of the
+costs of the accepted edges on the remaining records. Cross out every
+record with sum greater than the least recorded sum. In a new column
+write the product of the selected edge activities, and sum this
+column. To answer a containment query, make another copy of the
+table, cross out records missing a prescribed edge, and divide the
+new column sum by the old one.
+
+To compress the first table, at each cost level contract the
+components formed by all strictly cheaper edges. In every connected
+component of the resulting level graph, orient its edges and delete
+one row of the incidence matrix. Give an edge column the multiplier
+$\sqrt{a_e}$. The full-size minors of this matrix vanish on cycles
+and on disconnected selections; on a spanning tree their squares
+are the products in the activity column. Concatenate these matrices
+on disjoint row and column blocks, leaving zero columns for loops.
+Kruskal's theorem allows compatible choices of local trees at all
+levels; these recover the minimum trees. Row normalization gives a
+matrix $Q$ with orthonormal rows. Its maximal minors have the same
+squared ratios as the records in the table, so $K=Q^{\mathsf T}Q$
+represents the tree law on complete trees.
+
+For a shorter query one could again enumerate all completions, adding
+the squared minors for the complete records. To handle forced absent
+edges, one could make an alternating-sum worksheet indexed by all of
+their subsets, and repeat the computation for every mixed event.
+A conditional query can be answered by dividing two such worksheet
+totals whenever the earlier event has positive probability.
+\end{proof}
+% END EDIT
+In the update routine we need one determinant of order $|I|+|J|$ for
+$\Pr(A_{I,J})$ and, for a positive-probability event, a single matrix
+$K^{I,J}$ on $R$ whose principal minors give all conditional inclusion
+probabilities. The routine needs the entries from $K$ by just one
+block elimination on the queried edges, without expanding over absent
+subsets or rebuilding the graph. It uses $K^{I,J}$ as an orthogonal
+projection of rank $r-|I|$ on $R$, including when $R$ is empty.
+
+\end{document}

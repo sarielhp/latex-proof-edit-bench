@@ -1,0 +1,74 @@
+\begin{proof}
+Write \(p_i=p(\{i\})\) and \(p_{ij}=p(\{i,j\})\). The report gives
+\(K_{ii}=p_i\) and \(K_{ij}^{\,2}=p_ip_j-p_{ij}\), so it determines the
+support graph \(G\) and all entry magnitudes. For an edge set \(F\) of
+\(G\), put \(\sigma(F)=\prod_{ij\in F}\operatorname{sgn}(K_{ij})\).
+Then \(\sigma(F\mathbin{\triangle}F')=\sigma(F)\sigma(F')\).
+
+Let \(C\) be a chordless cycle of length \(k\). In the determinant on
+\(V(C)\), each contributing permutation consists of fixed points and
+transpositions along a matching, or traverses the whole cycle in one
+of its two orientations. Hence
+\[
+ p(V(C))=
+ \sum_{\substack{M\subseteq E(C)\\ M\text{ a matching}}}
+ (-1)^{|M|}\prod_{ij\in M}K_{ij}^{\,2}
+ \prod_{i\in V(C)\setminus V(M)}p_i
+ +2(-1)^{k-1}\sigma(E(C))\prod_{ij\in E(C)}|K_{ij}|,
+\]
+where \(V(M)\) is the set of matched vertices. The last product is
+nonzero, so this minor determines the cycle sign. In particular, the
+report gives every triangle sign.
+
+Chordless cycles span the cycle space: a chord splits a cycle into
+two shorter cycles whose symmetric difference is the original cycle.
+Thus a basis of the triangle span extends to a cycle-space basis by
+adding \(b-d\) chordless cycles, chosen from \(G\) alone. Probe the
+vertex set of each added cycle. Multiplying basis signs now gives the
+sign of every cycle.
+
+Choose a spanning forest of \(G\). Starting at a root in each component,
+conjugate \(K\) by a diagonal matrix of vertex signs so that all forest
+edges are positive. Each edge outside the forest then has the sign of
+the cycle it forms with the forest path between its endpoints. This
+recovers the conjugated matrix, with zeros off the support and the
+reported values on the diagonal, including at isolated vertices.
+Conjugation preserves every principal minor, so the recovered matrix
+gives every \(p(S)\). Inclusion--exclusion gives the labeled law.
+
+To see why the report alone can fail, use labels \(1,\ldots,8\) and set
+\[
+ H=\frac12\begin{pmatrix}
+ 1&1&1&1\\
+ 1&1&-1&-1\\
+ 1&-1&1&-1\\
+ 1&-1&-1&1
+ \end{pmatrix},
+ \qquad
+ P(U)=\frac12\begin{pmatrix}I_4&U\\ U^{\mathsf T}&I_4\end{pmatrix}.
+\]
+Let \(H'\) be \(H\) with rows \(2\) and \(3\) exchanged. Both \(H\)
+and \(H'\) are orthogonal, so block multiplication shows that \(P(H)\)
+and \(P(H')\) are rational symmetric projections. They have the same
+diagonal and entry magnitudes, and their common support graph is
+bipartite. Every minor of order at most three therefore has only
+matching terms, so their reports agree. On the fixed set
+\(S=\{1,2,5,6\}\), let \(B\) be the upper left \(2\times2\) block of
+\(U\). Block elimination gives
+\[
+ \det P(U)_{SS}=2^{-4}\det(I_2-B^{\mathsf T}B).
+\]
+For \(H\), all entries of \(B\) are \(1/2\), so \(B^{\mathsf T}B\)
+has eigenvalue \(1\) and the minor is zero. For \(H'\),
+\(B^{\mathsf T}B=I_2/2\), giving the minor \(1/64\).
+
+Finally, the report determines \(r=\operatorname{tr}K=|T|\) almost
+surely. If \(r\le3\), then for every \(r\)-set \(A\) the report gives
+\(\Pr(T=A)=p(A)\). If \(n-r\le3\), then for every \((n-r)\)-set \(A\),
+\[
+ \Pr(T^c=A)=\Pr(A\subseteq T^c)
+ =\sum_{B\subseteq A}(-1)^{|B|}p(B),
+\]
+which again determines the law. For \(n\le7\) at least one of these
+cases holds, so eight labels are minimal.
+\end{proof}

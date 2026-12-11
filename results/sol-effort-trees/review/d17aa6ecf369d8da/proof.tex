@@ -1,0 +1,106 @@
+\begin{proof}
+At each distinct cost, contract the components formed by all strictly
+cheaper edges and retain the edges of that cost, with their original
+identities. In each connected component of this level graph, orient
+the nonloop edges, delete one row of the incidence matrix, and
+multiply the column of edge $e$ by $\sqrt{a_e}$. Form a matrix $B$
+from these blocks on disjoint row and column sets, with zero columns
+for loops, including those created by contraction. Parallel edges
+have separate columns. A square minor using all rows of a block is
+zero unless its columns form a spanning tree of that component.
+Indeed, a cycle gives dependent columns, and a disconnected selection
+leaves a component whose incidence rows sum to zero and whose rows
+were all retained. For a tree the unweighted minor has determinant
+$\pm1$ by successive expansion at leaves other than the vertex whose
+row was deleted. Thus the squared weighted minor is the product of
+the selected activities.
+
+Write $c_1<\cdots<c_m$ for the distinct costs and let $k_i$ be the
+number of components of the graph on $V$ with edges of cost at most
+$c_i$. Put $k_0=|V|$. The blocks at level $i$ have $k_{i-1}-k_i$
+rows in total, so $B$ has $r$ rows. Every spanning tree has at most
+$|V|-k_i$ edges of cost at most $c_i$, and Kruskal's algorithm
+attains all these bounds simultaneously. For $m\ge1$, if $n_i$
+denotes these prefix counts for a tree, its cost is
+\[
+c_m r-\sum_{i=1}^{m-1}(c_{i+1}-c_i)n_i.
+\]
+Hence every minimum tree attains every prefix bound. Its prefix
+forest spans each component at that level, so after contracting the
+preceding prefix components its edges at the current level form a
+tree in each level component. Conversely, choosing such local trees
+joins the preceding components without cycles and spans each new
+component, inductively attaining every prefix bound and producing a
+minimum tree. If there are no cost levels, connectedness gives the
+empty tree. Consequently, the nonzero maximal minors of $B$ are
+exactly those indexed by minimum trees, and their squares are the
+corresponding activity products.
+
+In particular $B$ has full row rank. Set
+\[
+Q=(BB^{\mathsf T})^{-1/2}B,\qquad
+K=Q^{\mathsf T}Q=B^{\mathsf T}(BB^{\mathsf T})^{-1}B,
+\]
+with empty row matrices understood when $r=0$. Since
+$QQ^{\mathsf T}=I_r$, the matrix $K$ is a symmetric projection of
+rank $r$. Left multiplication changes every squared maximal minor
+by the same factor, and Cauchy--Binet gives
+$\sum_{|U|=r}\det(Q_{:,U})^2=1$. Thus for edge indeterminates $z_e$,
+Cauchy--Binet and Sylvester's identity give
+\[
+\mathbb E\prod_{e\in T}z_e
+=\det\!\bigl(Q\operatorname{diag}(z)Q^{\mathsf T}\bigr)
+=\det\!\bigl(I_{|E|}+\operatorname{diag}(z-1)K\bigr).
+\]
+Substituting $z_e=1+x_e$ and taking the coefficient of
+$\prod_{e\in S}x_e$ gives $\Pr(S\subseteq T)=\det K_{SS}$.
+On the determinant side, row multilinearity selects the $K$ rows
+on $S$ and the identity rows elsewhere.
+
+For a mixed event, put $M=I\cup J$, let $P_J$ be the diagonal
+matrix on $M$ with ones on $J$ and zeros on $I$, and set
+$H=K_{MM}-P_J$. Set $z_j=0$ on $J$, set $z_e=1+x_e$ on $R$,
+and take the coefficient of $\prod_{i\in I}z_i$. The resulting
+polynomial is
+\[
+\mathbb E\!\left[\mathbf 1_{A_{I,J}}
+                  \prod_{e\in T\cap R}(1+x_e)\right]
+=(-1)^{|J|}
+\det\begin{pmatrix}
+H & K_{MR}\\
+D K_{RM} & I_{|R|}+D K_{RR}
+\end{pmatrix},
+\qquad D=\operatorname{diag}(x_e:e\in R).
+\]
+Indeed, the coefficient selects the $K$ row on each index in $I$,
+while each row on $J$ is an identity row minus a $K$ row, from which
+a factor of $-1$ is extracted. Setting $D=0$ gives the signed
+mixed-event determinant
+\[
+\Pr(A_{I,J})=(-1)^{|J|}\det H.
+\]
+Elimination on $H$ is legitimate exactly when this probability is
+positive, equivalently when $H$ is invertible, with the empty block
+allowed. In that case a single Schur complement and division by the
+event probability give the conditional polynomial
+\[
+\det\!\bigl(I_{|R|}+D K^{I,J}\bigr),
+\qquad
+K^{I,J}=K_{RR}-K_{RM}H^{-1}K_{MR}.
+\]
+Taking coefficients by row multilinearity again gives every
+conditional inclusion probability as the corresponding principal
+minor of $K^{I,J}$.
+
+Finally, $K^{I,J}$ is real symmetric. On the event $A_{I,J}$,
+exactly $r-|I|$ edges of the tree lie in $R$. Setting all $x_e=t$
+therefore gives
+\[
+\det\!\bigl(I_{|R|}+t K^{I,J}\bigr)=(1+t)^{r-|I|}.
+\]
+By the spectral theorem, every nonzero eigenvalue contributes a
+linear factor, so the nonzero eigenvalues are all one and their
+number is $r-|I|$. This proves that $K^{I,J}$ is an orthogonal
+projection of the stated rank, also when $R$ is empty, in which
+case positivity forces $r=|I|$.
+\end{proof}

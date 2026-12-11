@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 2,
+  "reason": "The disjoint conditioning events and the selected witness give a correct survival bound, including for overlapping witnesses; the two independent conflict factors give the exact ratio. One explicit sum over traces remains, but it is short and the argument reads coherently."
+}

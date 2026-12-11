@@ -1,0 +1,1 @@
+Replace the worksheets with a compact proof and an executable coefficient rule, through cubic order even when earlier coefficients tie. Justify the strict counting certificate and the little-o remainder for each ordered eigenvalue. You may use spectral projections, inertia under congruence, and norm estimates for finite matrices.

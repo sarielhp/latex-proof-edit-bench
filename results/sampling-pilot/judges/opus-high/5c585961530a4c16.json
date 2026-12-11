@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is correct. The proof picks the first witness D*(X) of the p-sample before thinning. Given X, that witness survives with probability 2^{-|D*(X)|} >= 2^{-b}, which gives pi_{p/2} >= E[1{X has a witness} 2^{-|D*|}] >= 2^{-b} pi_p. This compares on the event that at least one witness exists, so a cell with many witnesses is charged once. The proof never sums probabilities over individual witnesses. The conflict factor is exact because K_c and U_c are disjoint and independent. The direction of the bound is justified: the ratio is below 1 and h >= k. Nonnegative weights justify enlarging the sum to E Z_{p/2}(0). Empty witness families (pi = 0) and empty witnesses (2^0 = 1) cause no division by zero. The subset tables are replaced by a thinning coupling, and both sources of loss (2^b and the conflict ratio) are kept. A minor wording issue: the proof calls a sample X 'visible', but visibility is defined for configurations, not samples. This does not affect correctness, and the proof is otherwise ready to paste."
+}

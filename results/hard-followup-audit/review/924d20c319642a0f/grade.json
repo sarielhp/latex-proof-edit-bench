@@ -1,0 +1,6 @@
+{
+  "math": 2,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The probe construction and the eight-label fixture work. The minimality proof incorrectly says replacing u2 by an outside common neighbor w shortens the original L-cycle to length L-1. It still has L vertices, so the claimed contradiction does not exclude L >= 5. A rank/complement argument would prove the missing lower bound."
+}

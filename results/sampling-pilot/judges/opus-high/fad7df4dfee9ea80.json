@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is coupling by thinning. A p-sample S of U\\K_c is thinned by a fair coin to get a (p/2)-sample T. On the event E_p, one witness D is chosen from S by a fixed order, so the selection happens before thinning. Given S, D survives with probability 2^{-|D|} ≥ 2^{-b}, so Pr(E_{p/2}) ≥ 2^{-b} Pr(E_p). This compares probabilities on the event of having at least one witness, not on a sum over witnesses. That is why a cell with many witnesses is charged only once, and the proof says so explicitly. Empty witness families and empty witnesses need no special case: Pr(E_p)=0 in the first, and 2^0=1 in the second. Independence on K_c gives the exact factor (1-q)^h. The proof shows 0<ρ<1, which justifies replacing ρ^h with ρ^k when h ≥ k. Linearity of expectation and w_c ≥ 0 justify enlarging the right-hand sum to all configurations. The subset tables are gone, and both sources of loss remain: 2^b from thinning and ρ^k from conflicts. Two minor wording issues: Pr(D⊆T) is written although D is only defined on E_p (it means Pr(E_p and D⊆T)), and the sentence 'occurs once for each pair (S,T)' is awkward. Neither leaves a gap."
+}

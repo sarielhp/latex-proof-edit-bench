@@ -1,0 +1,11 @@
+{
+  "text": "\\begin{proof}\nFix a squared threshold $u$. Any traversal induces times at which the\nchain visits its successive vertices. Reading the corresponding segment\nparameters gives one feasible ordered pair in the defining triangle\nfor each $M_{ij}$, and the endpoints must be matched as stated.\n\nFor the converse, define $S_i=\\{t\\in[0,1]:h_i(t)\\le u\\}$.\nThese are closed intervals by convexity, and they are nonempty if\n$M_{ii}\\le u$. A dynamic program stores the set of possible parameters\nat each vertex. At vertex zero only parameter zero is available,\nassuming the endpoint test passes. If the set stored at the preceding\nvertex has minimum $r$, the set at the next interior vertex is its\ninterval $S_i$ intersected with $[r,1]$. Indeed every such parameter\ncan be reached by moving linearly on the chain edge and linearly between\nthe two assigned segment parameters: the difference vectors interpolate\nlinearly, and the squared norm is convex. Conversely parameters smaller\nthan $r$ cannot follow any preceding choice.\n\nFor an interior vertex, writing $\\ell_i$ and $u_i$ for the ends of\n$S_i$, the successive minima are thus obtained by starting at zero\nand taking maxima with $\\ell_i$. If the first empty state occurs at\nvertex $j$, its upper endpoint $u_j$ is below an earlier minimum.\nThat minimum was zero or was attained by some $\\ell_i$ with $i<j$.\nThe zero case is impossible; the other case excludes any ordered pair\nfrom $S_i,S_j$, contradicting $M_{ij}\\le u$. At the final vertex\nparameter one is available by its endpoint test. This gives a traversal\nof cost at most $u$ and hence the formula.\n\\end{proof}\n",
+  "metadata": {
+    "requested": [
+      "control",
+      "draft"
+    ],
+    "started_utc": "2026-12-11 17:16:52 UTC",
+    "runner_seconds": 0.0
+  }
+}

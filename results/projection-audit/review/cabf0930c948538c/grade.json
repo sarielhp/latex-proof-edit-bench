@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The induced-cycle determinant and forest switching give the reconstruction. Orthogonal blocks realize distinct four-label probabilities, and complement inclusion-exclusion proves eight is minimal."
+}

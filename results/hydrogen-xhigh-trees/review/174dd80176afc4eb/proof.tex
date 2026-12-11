@@ -1,0 +1,157 @@
+\begin{proof}
+Let $\mathcal{T}_{\min}$ be the set of minimum-cost spanning trees of $G$, and put
+\[
+Z = \sum_{T \in \mathcal{T}_{\min}} \prod_{e \in T} a_e.
+\]
+Since $G$ is connected and $a_e > 0$ for every $e \in E$, we have $\mathcal{T}_{\min} \neq \varnothing$ and $Z > 0$.
+
+Let $c_1 < c_2 < \dots < c_m$ be the distinct edge costs in $E$ (with $m=0$ if $E=\varnothing$). For each cost level $c \in \{c_1,\dots,c_m\}$, set
+\[
+E_{<c} = \{e \in E : w_e < c\}, \qquad E_c = \{e \in E : w_e = c\}, \qquad E_{\le c} = E_{<c} \cup E_c,
+\]
+and write $G_{<c} = (V, E_{<c})$ and $G_{\le c} = (V, E_{\le c})$. Let $H_c$ be the multigraph whose vertex set $V(H_c)$ consists of the connected components of $G_{<c}$ and whose edge set is $E_c$ (retaining original edge identities in $E$), where each $e \in E_c$ joins the components of $G_{<c}$ containing its endpoints in $G$. Any edge $e \in E_c$ whose endpoints lie in the same component of $G_{<c}$ (including every loop of $G$ of cost $c$) becomes a loop in $H_c$, while edges of $E_c$ joining the same pair of components remain distinct parallel edges indexed by their original identities.
+
+We first claim that a subset $T \subseteq E$ lies in $\mathcal{T}_{\min}$ if and only if for every cost level $c$, $T \cap E_c$ is a spanning forest of $H_c$ (meaning the disjoint union of one spanning tree in each connected component of $H_c$). When $m = 0$, $G$ has $|V|=1$ and $E=\varnothing$, so $T=\varnothing$ is the unique spanning tree and the claim holds vacuously. Assume $m \ge 1$. Note first that $T \in \mathcal{T}_{\min}$ if and only if $T \cap E_{\le c}$ is a spanning forest of $G_{\le c}$ for every cost level $c$ (taking $c = c_m$ forces $T$ to span $G_{\le c_m} = G$). Indeed, if $T \in \mathcal{T}_{\min}$ and $T \cap E_{\le c}$ failed to span $G_{\le c}$ for some $c$, then some $e \in E_{\le c} \setminus T$ would join distinct components of $(V, T \cap E_{\le c})$; the unique cycle in $T \cup \{e\}$ would contain an edge $f \in T \setminus E_{\le c}$ with $w_f > c \ge w_e$, making $(T \setminus \{f\}) \cup \{e\}$ a spanning tree of strictly smaller cost. Conversely, if $T \cap E_{\le c}$ is a spanning forest of $G_{\le c}$ for all $c$, order $E$ by nondecreasing cost, breaking ties at each level $c$ by placing $T \cap E_c$ before $E_c \setminus T$. By induction on the levels, when Kruskal's algorithm reaches level $c$, its accepted edges form a spanning forest of $G_{<c}$, whose connected components agree with those of $(V, T \cap E_{<c})$; it therefore accepts all edges of $T \cap E_c$ (which span $G_{\le c}$ acyclically) and rejects all edges of $E_c \setminus T$. Thus Kruskal's algorithm outputs $T$, so $T \in \mathcal{T}_{\min}$ by Kruskal's theorem. Finally, proceeding through $c_1, \dots, c_m$, once $T \cap E_{<c}$ is a spanning forest of $G_{<c}$, its connected components are the vertices of $H_c$; contracting them turns $(V, (T \cap E_{<c}) \cup F_c)$ for $F_c \subseteq E_c$ into $(V(H_c), F_c)$, so $(T \cap E_{<c}) \cup F_c$ is a spanning forest of $G_{\le c}$ if and only if $F_c$ is a spanning forest of $H_c$. This proves the characterization.
+
+For each cost level $c$ and each connected component $H_{c,i}$ of $H_c$, let $v_{c,i} = |V(H_{c,i})| \ge 1$. Orient each non-loop edge $e \in E(H_{c,i})$ arbitrarily from tail $u_e$ to head $v_e$, choose a vertex $v_0 \in V(H_{c,i})$, and let $B_{c,i} \in \mathbb{R}^{(v_{c,i}-1) \times E(H_{c,i})}$ be the reduced oriented incidence matrix with rows indexed by $V(H_{c,i}) \setminus \{v_0\}$ and columns indexed by $E(H_{c,i})$: column $e$ has entry $+1$ in row $v_e$ (if $v_e \neq v_0$), $-1$ in row $u_e$ (if $u_e \neq v_0$), and $0$ elsewhere. Every loop of $H_{c,i}$ receives a zero column, and when $v_{c,i}=1$ the matrix $B_{c,i}$ has $0$ rows. For any $U \subseteq E(H_{c,i})$ with $|U| = v_{c,i} - 1$, we have $\det (B_{c,i})_{*,U} = \pm 1$ if $U$ is a spanning tree of $H_{c,i}$ and $0$ otherwise: for $v_{c,i}=1$ this is the empty determinant $1$; for $v_{c,i} \ge 2$ and $U$ a spanning tree, induction on $v_{c,i}$ expanding along a row corresponding to a leaf of $U$ distinct from $v_0$ yields $\pm 1$; and if $U$ is not a spanning tree, then $(V(H_{c,i}), U)$ must be disconnected (any connected graph on $v_{c,i}$ vertices contains a spanning tree of size $v_{c,i}-1$), so some component of $(V(H_{c,i}), U)$ misses $v_0$ and the corresponding rows of $(B_{c,i})_{*,U}$ sum to zero.
+
+Let $\kappa(\cdot)$ denote the number of connected components. Since $\sum_i v_{c,i} = \kappa(G_{<c})$ and $H_c$ has $\kappa(G_{\le c})$ components, the total number of rows across all blocks $(c,i)$ is
+\[
+\sum_{c,i} (v_{c,i} - 1)
+= \sum_{j=1}^m \bigl(\kappa(G_{<c_j}) - \kappa(G_{\le c_j})\bigr)
+= \kappa(G_{<c_1}) - \kappa(G_{\le c_m})
+= |V| - 1 = r,
+\]
+which also gives $0 = r$ when $m = 0$. Since $E = \bigsqcup_{c,i} E(H_{c,i})$, form the block-diagonal matrices
+\[
+B = \bigoplus_{c,i} B_{c,i} \in \mathbb{R}^{r \times E}, \qquad
+D = \operatorname{diag}(a_e : e \in E) \in \mathbb{R}^{E \times E}, \qquad
+M = B D^{1/2} \in \mathbb{R}^{r \times E},
+\]
+where the rows of $B$ and $M$ are indexed by $\bigsqcup_{c,i} (V(H_{c,i}) \setminus \{v_0^{(c,i)}\})$ and columns by $E$, with zero entries outside matching blocks $(c,i)$. For any $T \subseteq E$ with $|T|=r$, write $T_{c,i} = T \cap E(H_{c,i})$. If $|T_{c,i}| \neq v_{c,i} - 1$ for some $(c,i)$, then $\sum_{c,i} |T_{c,i}| = r = \sum_{c,i} (v_{c,i}-1)$ forces $|T_{c',i'}| < v_{c',i'}-1$ for some $(c',i')$; the $v_{c',i'}-1$ rows of block $(c',i')$ in $M_{*,T}$ are supported solely on the $|T_{c',i'}|$ columns of $T_{c',i'}$, hence are linearly dependent, giving $\det M_{*,T} = 0$. Otherwise $|T_{c,i}| = v_{c,i}-1$ for every $(c,i)$, so $M_{*,T}$ is block-diagonal with square diagonal blocks $(B_{c,i})_{*, T_{c,i}} \operatorname{diag}(\sqrt{a_e} : e \in T_{c,i})$ (empty $0 \times 0$ blocks when $v_{c,i}=1$ contribute factor $1$). Thus
+\[
+(\det M_{*,T})^2
+= \prod_{c,i} \bigl(\det (B_{c,i})_{*, T_{c,i}}\bigr)^2 \prod_{e \in T_{c,i}} a_e
+= \begin{cases}
+\displaystyle \prod_{e \in T} a_e & \text{if } T \in \mathcal{T}_{\min}, \\[8pt]
+0 & \text{otherwise.}
+\end{cases}
+\]
+
+By Cauchy--Binet applied to $M M^{\mathsf T} = B D B^{\mathsf T} \in \mathbb{R}^{r \times r}$,
+\[
+\det(M M^{\mathsf T}) = \sum_{\substack{T \subseteq E \\ |T|=r}} (\det M_{*,T})^2 = \sum_{T \in \mathcal{T}_{\min}} \prod_{e \in T} a_e = Z > 0.
+\]
+Hence $M M^{\mathsf T}$ is symmetric positive definite (invertible; when $r=0$ it is the empty $0 \times 0$ matrix of determinant $1$), and $\operatorname{rank}(M) = r$. Define the concrete $E \times E$ matrix
+\[
+K = M^{\mathsf T} (M M^{\mathsf T})^{-1} M = D^{1/2} B^{\mathsf T} (B D B^{\mathsf T})^{-1} B D^{1/2}.
+\]
+Clearly $K^{\mathsf T} = K$, and
+\[
+K^2 = M^{\mathsf T} (M M^{\mathsf T})^{-1} (M M^{\mathsf T}) (M M^{\mathsf T})^{-1} M = M^{\mathsf T} (M M^{\mathsf T})^{-1} M = K,
+\]
+so $K$ is a real symmetric (orthogonal) projection. Furthermore, $K = M^{\mathsf T} (M M^{\mathsf T})^{-1} M$ gives $\operatorname{im}(K) \subseteq \operatorname{im}(M^{\mathsf T})$, while $K M^{\mathsf T} = M^{\mathsf T}$ gives the reverse inclusion; thus $\operatorname{im}(K) = \operatorname{im}(M^{\mathsf T})$ and $\operatorname{rank}(K) = \operatorname{rank}(M^{\mathsf T}) = r$.
+
+Next, let $I, J \subseteq E$ be disjoint and $R = E \setminus (I \cup J)$. Since $E = I \sqcup J \sqcup R$, for any $t \in \mathbb{R}$ we have
+\[
+M_{*,R} M_{*,R}^{\mathsf T} + t \, M_{*,I} M_{*,I}^{\mathsf T}
+= M M^{\mathsf T} + M_{*, I \cup J} \begin{pmatrix} (t-1) I_I & 0 \\ 0 & -I_J \end{pmatrix} M_{*, I \cup J}^{\mathsf T}.
+\]
+Factoring out $M M^{\mathsf T}$ and applying Sylvester's determinant identity $\det(I_r + A B) = \det(I_{|I|+|J|} + B A)$ with $A = (M M^{\mathsf T})^{-1} M_{*, I \cup J}$ and $B = \operatorname{diag}\bigl((t-1)I_I, -I_J\bigr) M_{*, I \cup J}^{\mathsf T}$ yields
+\[
+\begin{aligned}
+\det\bigl(M_{*,R} M_{*,R}^{\mathsf T} + t \, M_{*,I} M_{*,I}^{\mathsf T}\bigr)
+&= \det(M M^{\mathsf T}) \det\bigl(I_{I \cup J} + B A\bigr) \\
+&= Z \, \det\left( I_{I \cup J} + \begin{pmatrix} (t-1) I_I & 0 \\ 0 & -I_J \end{pmatrix} K_{I \cup J, I \cup J} \right) \\
+&= Z \, \det\left( \begin{pmatrix} I_I - K_{II} & -K_{IJ} \\ -K_{JI} & I_J - K_{JJ} \end{pmatrix} + t \begin{pmatrix} K_{II} & K_{IJ} \\ 0 & 0 \end{pmatrix} \right).
+\end{aligned}
+\]
+By multilinearity of the determinant in its first $|I|$ rows while the last $|J|$ rows are independent of $t$, this is a polynomial in $t$ of degree at most $|I|$ whose coefficient of $t^{|I|}$ is $Z \, \det P_{I,J}$, where
+\[
+P_{I,J} = \begin{pmatrix} K_{II} & K_{IJ} \\ -K_{JI} & I_J - K_{JJ} \end{pmatrix}.
+\]
+On the other hand, writing
+\[
+M_{*,R} M_{*,R}^{\mathsf T} + t \, M_{*,I} M_{*,I}^{\mathsf T}
+= \begin{pmatrix} M_{*,R} & t M_{*,I} \end{pmatrix} \begin{pmatrix} M_{*,R}^{\mathsf T} \\ M_{*,I}^{\mathsf T} \end{pmatrix},
+\]
+Cauchy--Binet (noting that both sides vanish if $|R \cup I| < r$) gives
+\[
+\det\bigl(M_{*,R} M_{*,R}^{\mathsf T} + t \, M_{*,I} M_{*,I}^{\mathsf T}\bigr)
+= \sum_{\substack{T \subseteq R \cup I \\ |T|=r}} t^{|T \cap I|} (\det M_{*,T})^2.
+\]
+Here $|T \cap I| \le |I|$ with equality if and only if $I \subseteq T$ (and $T \subseteq R \cup I = E \setminus J$, i.e., $T \cap J = \varnothing$). Equating coefficients of $t^{|I|}$ and dividing by $Z > 0$ gives the signed mixed-event determinant identity
+\[
+\Pr(A_{I,J})
+= \det P_{I,J}
+= \det \begin{pmatrix} K_{II} & K_{IJ} \\ -K_{JI} & I_J - K_{JJ} \end{pmatrix}
+= (-1)^{|J|} \det \widetilde{P}_{I,J},
+\]
+where
+\[
+\widetilde{P}_{I,J} = \begin{pmatrix} K_{II} & K_{IJ} \\ K_{JI} & K_{JJ} - I_J \end{pmatrix}
+\]
+is the real symmetric matrix obtained by negating the $|J|$ rows of $P_{I,J}$ indexed by $J$. Setting $I = S$ and $J = \varnothing$ yields $\Pr(S \subseteq T) = \det K_{SS}$ for all $S \subseteq E$, establishing Lemma~\ref{lem:tree-queries}.
+
+Finally, consider the block elimination on the $(I \cup J)$-block of the symmetric matrix
+\[
+\begin{pmatrix}
+\widetilde{P}_{I,J} & K_{I \cup J, R} \\
+K_{R, I \cup J} & K_{RR}
+\end{pmatrix}.
+\]
+This elimination is legitimate if and only if the pivot block $\widetilde{P}_{I,J}$ (equivalently $P_{I,J}$) is invertible; since $\Pr(A_{I,J}) = \det P_{I,J} = (-1)^{|J|} \det \widetilde{P}_{I,J}$, this holds if and only if $\Pr(A_{I,J}) > 0$. (In the boundary cases, if $I \cup J = \varnothing$ then $\widetilde{P}_{\varnothing,\varnothing}$ is the empty $0 \times 0$ matrix of determinant $1 = \Pr(A_{\varnothing,\varnothing}) > 0$ and elimination leaves $K^{\varnothing,\varnothing} = K$; if $R = \varnothing$ and $\Pr(A_{I,J}) > 0$, then $\widetilde{P}_{I,J}$ is invertible of order $|E|$ and elimination leaves the empty $0 \times 0$ matrix on $R = \varnothing$.)
+
+Assume $\Pr(A_{I,J}) > 0$ and define the conditional kernel on $R$ by the Schur complement
+\[
+K^{I,J}
+= K_{RR} - K_{R, I \cup J} \widetilde{P}_{I,J}^{-1} K_{I \cup J, R}
+= K_{RR} - \begin{pmatrix} K_{RI} & K_{RJ} \end{pmatrix}
+\begin{pmatrix} K_{II} & K_{IJ} \\ K_{JI} & K_{JJ} - I_J \end{pmatrix}^{-1}
+\begin{pmatrix} K_{IR} \\ K_{JR} \end{pmatrix}
+\]
+(equivalently $K_{RR} - \begin{pmatrix} K_{RI} & K_{RJ} \end{pmatrix} P_{I,J}^{-1} \begin{pmatrix} K_{IR} \\ -K_{JR} \end{pmatrix}$, since $\widetilde{P}_{I,J} = \Sigma P_{I,J}$ and $K_{I \cup J, R} = \Sigma \begin{pmatrix} K_{IR} \\ -K_{JR} \end{pmatrix}$ for $\Sigma = \operatorname{diag}(I_I, -I_J)$). For any $S \subseteq R$, we have $\{S \subseteq T\} \cap A_{I,J} = A_{I \cup S, J}$ with $I \cup S$ and $J$ disjoint. If $S = \varnothing$, then $\Pr(\varnothing \subseteq T \mid A_{I,J}) = 1 = \det\bigl((K^{I,J})_{\varnothing\varnothing}\bigr)$. If $S \neq \varnothing$ (so $R \neq \varnothing$), ordering $(I \cup S) \cup J$ as $I, S, J$ in the mixed-event determinant identity and then exchanging the $S$ and $J$ block-rows and block-columns simultaneously (which preserves the determinant) gives
+\[
+\Pr(A_{I \cup S, J})
+= (-1)^{|J|} \det \begin{pmatrix} K_{II} & K_{IS} & K_{IJ} \\ K_{SI} & K_{SS} & K_{SJ} \\ K_{JI} & K_{JS} & K_{JJ} - I_J \end{pmatrix}
+= (-1)^{|J|} \det \begin{pmatrix} \widetilde{P}_{I,J} & K_{I \cup J, S} \\ K_{S, I \cup J} & K_{SS} \end{pmatrix}.
+\]
+Taking the Schur complement of $\widetilde{P}_{I,J}$ yields
+\[
+\Pr(A_{I \cup S, J})
+= (-1)^{|J|} \det(\widetilde{P}_{I,J}) \det\bigl(K_{SS} - K_{S, I \cup J} \widetilde{P}_{I,J}^{-1} K_{I \cup J, S}\bigr)
+= \Pr(A_{I,J}) \det\bigl((K^{I,J})_{SS}\bigr),
+\]
+so dividing by $\Pr(A_{I,J}) > 0$ gives $\Pr(S \subseteq T \mid A_{I,J}) = \det\bigl((K^{I,J})_{SS}\bigr)$ for all $S \subseteq R$.
+
+It remains to verify that $K^{I,J}$ is an orthogonal projection of rank $r - |I|$ on $R$. Symmetry $(K^{I,J})^{\mathsf T} = K^{I,J}$ is immediate from the symmetry of $K_{RR}$ and $\widetilde{P}_{I,J}$ together with $K_{R, I \cup J} = K_{I \cup J, R}^{\mathsf T}$. For idempotence, if $R = \varnothing$ then $(K^{I,J})^2 = K^{I,J}$ trivially, and if $I \cup J = \varnothing$ then $K^{\varnothing,\varnothing} = K$ already satisfies $K^2 = K$. Suppose $R \neq \varnothing$ and $I \cup J \neq \varnothing$. For any $y \in \mathbb{R}^R$, set $z = K^{I,J} y$ and $\begin{pmatrix} u \\ v \end{pmatrix} = -\widetilde{P}_{I,J}^{-1} K_{I \cup J, R} y \in \mathbb{R}^I \times \mathbb{R}^J$ (omitting the $I$- or $J$-block if $I=\varnothing$ or $J=\varnothing$). By definition of $u, v, z$,
+\[
+\begin{pmatrix}
+K_{II} & K_{IJ} & K_{IR} \\
+K_{JI} & K_{JJ} - I_J & K_{JR} \\
+K_{RI} & K_{RJ} & K_{RR}
+\end{pmatrix}
+\begin{pmatrix} u \\ v \\ y \end{pmatrix}
+= \begin{pmatrix} 0 \\ 0 \\ z \end{pmatrix},
+\]
+which in $(I, J, R)$ block coordinates on $\mathbb{R}^E$ reads $K(u, v, y)^{\mathsf T} = (0, v, z)^{\mathsf T}$. Applying $K$ and using $K^2 = K$ gives $K(0, v, z)^{\mathsf T} = (0, v, z)^{\mathsf T}$, or equivalently
+\[
+\begin{pmatrix}
+K_{II} & K_{IJ} & K_{IR} \\
+K_{JI} & K_{JJ} - I_J & K_{JR} \\
+K_{RI} & K_{RJ} & K_{RR}
+\end{pmatrix}
+\begin{pmatrix} 0 \\ v \\ z \end{pmatrix}
+= \begin{pmatrix} 0 \\ 0 \\ z \end{pmatrix}.
+\]
+The first two block rows yield $(0, v)^{\mathsf T} = -\widetilde{P}_{I,J}^{-1} K_{I \cup J, R} z$, and substituting into the third gives $K^{I,J} z = z$. Thus $(K^{I,J})^2 y = K^{I,J} y$ for all $y \in \mathbb{R}^R$, so $K^{I,J}$ is a real symmetric (orthogonal) projection on $R$. Finally, on the positive-probability event $A_{I,J}$, we have $I \subseteq T \subseteq E \setminus J = I \sqcup R$ and $|T| = r$, so $|T \cap R| = r - |I|$ identically on $A_{I,J}$ (in particular, if $R = \varnothing$ then $T = I$, forcing $|I| = r$ and matching the rank $0 = r - |I|$ of the empty $0 \times 0$ matrix). Since any real symmetric idempotent matrix has eigenvalues in $\{0,1\}$, its rank equals its trace; applying the conditional minor formula to each singleton $S = \{e\}$ ($e \in R$) gives
+\[
+\operatorname{rank}(K^{I,J})
+= \operatorname{tr}(K^{I,J})
+= \sum_{e \in R} (K^{I,J})_{ee}
+= \sum_{e \in R} \Pr(e \in T \mid A_{I,J})
+= \mathbb{E}\bigl[|T \cap R| \mid A_{I,J}\bigr]
+= r - |I|.
+\]
+This establishes both the lemma and all properties of the update routine.
+\end{proof}

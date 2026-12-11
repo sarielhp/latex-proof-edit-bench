@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The cost-count identity and the induction on contracted forests cover both directions. The signed determinant, conditional Schur complement and block identities give the projection and its rank. In the deficient-block argument the number of nonzero columns is at most the selected count because a selected loop can be zero; this only strengthens the stated rank bound."
+}

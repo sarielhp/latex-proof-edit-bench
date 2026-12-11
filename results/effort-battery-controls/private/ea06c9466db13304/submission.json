@@ -1,0 +1,11 @@
+{
+  "text": "\\begin{proof}\nProbe at $z=\\lambda+t\\alpha+t^2\\beta+t^3 g$. At each stage\neliminate a separated complementary block by symmetric Schur\ncomplement: congruence adds its negative inertia to that of the\nremaining block. Compress all products below to the indicated spaces.\nLet $P$ project onto the $\\lambda$-space of $A_0$, $Q=1-P$,\n$L=(Q(A_0-\\lambda)Q)^{-1}$ on $Q$, and $X=PA_1Q$, $Y=PA_2Q$.\nThe first residual, divided by $t>0$, is\n\\[\n B-\\alpha+t(C-\\beta)+t^2(D-g)+o(t^2),\n\\]\nwhere on $P$\n\\[\n B=PA_1P,\\quad C=PA_2P-XLX^*,\\qquad\n D=PA_3P-YLX^*-XLY^*+XLQ(A_1-\\alpha)QLX^* .\n\\]\nIndeed the eliminated inverse is\n$L-tLQ(A_1-\\alpha)QL+O(t^2)$; the off-diagonal block starts at $tX$.\n\nTake $U$ to be the $\\alpha$-projection of $B$ and $V=P-U$.\nEliminating $V$ and dividing the residual once more by $t$ gives\n$UCU-\\beta+t(F-g)+o(t)$ on $U$, where\n\\[\n F=UDU-UCV\\bigl(V(B-\\alpha)V\\bigr)^{-1}VCU .\n\\]\nHere the cross term before division starts at $t^2$, so only the\nleading inverse is needed. Let $W$ project in $U$ onto the\n$\\beta$-space of $UCU$. Eliminating $U-W$ and dividing by $t$\nleaves $WFW-g+o(1)$ on $W$: its cross term before division is\n$O(t^2)$. Thus the coefficient rule branches successively over\n$\\lambda$ of $A_0$, $\\alpha$ of $B$, $\\beta$ of $UCU$, and\n$\\gamma$ of $WFW$, keeping final multiplicities.\n\nFor $g$ outside the final spectrum, every separated block has for\nsmall $t$ the inertia of its invertible leading term. The accumulated\nnegative count is exactly the number of records lexicographically\nbelow $(\\lambda,\\alpha,\\beta,g)$, since earlier eigenspaces contribute\ntheir full dimensions. Probe just below and just above each distinct\n$\\gamma$ and then let the probe offsets shrink. The ordered eigenvalues\nin its multiplicity block are thereby squeezed to the claimed\n$o(t^3)$ accuracy.\n\\end{proof}\n",
+  "metadata": {
+    "requested": [
+      "control",
+      "reference"
+    ],
+    "started_utc": "2026-12-11 18:01:04 UTC",
+    "runner_seconds": 0.0
+  }
+}

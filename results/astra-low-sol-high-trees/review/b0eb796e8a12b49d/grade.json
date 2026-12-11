@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Summation by parts expresses excess weight as a sum of positive prefix deficits. This proves necessity for every optimum, and the induction gives sufficiency. Coefficient extraction, the mixed pivot and the conditional size polynomial close the determinant claims."
+}

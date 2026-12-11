@@ -1,0 +1,102 @@
+\begin{proof}
+Parametrize the chain by $P(x)=z_k+(x-k)(z_{k+1}-z_k)$ for
+$k\le x\le k+1$, $0\le k<n$. A traversal is a pair of continuous
+nondecreasing maps $\alpha\colon[0,1]\to[0,n]$ and
+$\beta\colon[0,1]\to[0,1]$ with $\alpha(0)=\beta(0)=0$,
+$\alpha(1)=n$, and $\beta(1)=1$. Its cost is
+$\max_{\tau}\|P(\alpha(\tau))-q(\beta(\tau))\|^2$, and $E$ is the least
+such cost. Let $R$ denote the right-hand side of the claimed formula.
+
+\emph{$E\ge R$.} Fix a traversal of cost $c$. At $\tau=0$ and $\tau=1$
+we get $h_0(0)\le c$ and $h_n(1)\le c$. For $0\le i\le n$, the set
+$\alpha^{-1}(i)$ is nonempty by the intermediate value theorem and
+closed. Let $\tau_i$ be its least element. Since $\alpha$ is
+nondecreasing, $\tau_0\le\tau_1\le\cdots\le\tau_n$. Hence the numbers
+$t_i=\beta(\tau_i)$ are nondecreasing, and $h_i(t_i)\le c$. For
+$i\le j$, the pair $(s,t)=(t_i,t_j)$ satisfies $0\le s\le t\le1$. Thus
+$M_{ij}\le\max\{h_i(t_i),h_j(t_j)\}\le c$. It follows that $R\le c$ for
+every traversal, and so $R\le E$.
+
+\emph{$E\le R$.} Put $u=R$ and $S_i=\{t\in[0,1]:h_i(t)\le u\}$. Each
+$h_i$ is a convex quadratic in $t$, so $S_i$ is a closed interval or
+empty. Taking $s=t$ in the definition shows that
+$M_{ii}=\min_{[0,1]}h_i$. Since $M_{ii}\le u$, the set $S_i$ is
+nonempty; write $S_i=[\ell_i,r_i]$. As $h_0(0)\le u$, we have
+$\ell_0=0$. If $k\le i$, then $M_{ki}\le u$ gives $s\le t$ with
+$s\in S_k$ and $t\in S_i$, so $\ell_k\le s\le t\le r_i$. Define
+\[
+ t_i=\max_{0\le k\le i}\ell_k \qquad(0\le i\le n).
+\]
+Then $t_0=0$ and $t_0\le t_1\le\cdots\le t_n$. Moreover
+$\ell_i\le t_i\le r_i$, so $h_i(t_i)\le u$ for every $i$.
+
+Now traverse each edge as follows. For $\lambda\in[0,1]$, move from
+$z_i$ to $z_{i+1}$ along the chain and from $t_i$ to $t_{i+1}$ along
+the segment, both linearly in $\lambda$. Since $q$ is affine, the
+difference vector is
+\[
+ (1-\lambda)\bigl(z_i-q(t_i)\bigr)+\lambda\bigl(z_{i+1}-q(t_{i+1})\bigr).
+\]
+The squared norm is convex, so the squared distance is at most
+$\max\{h_i(t_i),h_{i+1}(t_{i+1})\}\le u$. This holds also when
+$z_i=z_{i+1}$ or $t_i=t_{i+1}$. Finally, pause at $z_n$ while the
+segment parameter moves from $t_n$ to $1$. By convexity of $h_n$, the
+cost of this last piece is at most $\max\{h_n(t_n),h_n(1)\}\le u$.
+Concatenating these pieces gives a traversal from $(z_0,q(0))$ to
+$(z_n,q(1))$ of cost at most $u$. Hence $E\le R$, which proves the
+lemma.
+
+\emph{Evaluation of $M_{ij}$.} Let $L=\|B-A\|$. If $L>0$, put
+$p_i=\langle z_i-A,B-A\rangle/L^2$. Then
+$h_i(t)=L^2(t-p_i)^2+\bigl(\|z_i-A\|^2-L^2p_i^2\bigr)$. Let
+$c_i=\min\{1,\max\{0,p_i\}\}$ be the clamped projection parameter. If
+$L=0$, that is, if the segment is a point, $h_i$ is constant; put
+$c_i=0$. In both cases $c_i$ minimizes $h_i$ on $[0,1]$. Furthermore,
+$h_i$ is nonincreasing on $[0,c_i]$ and nondecreasing on $[c_i,1]$.
+Both $h_i$ and $h_j$ have leading coefficient $L^2$, so
+\[
+ \varphi(t)=h_i(t)-h_j(t)
+ =\|z_i-A\|^2-\|z_j-A\|^2-2t\,\langle z_i-z_j,B-A\rangle
+\]
+is affine. Fix $i\le j$.
+
+\emph{Case $c_i\le c_j$.} This case includes $i=j$, coinciding
+projections, and $L=0$. The pair $(c_i,c_j)$ is feasible and minimizes
+each term separately. Hence $M_{ij}=\max\{h_i(c_i),h_j(c_j)\}$.
+
+\emph{Case $c_i>c_j$.} Here $L>0$. We first show that the minimum is
+attained with $s=t\in[c_j,c_i]$. Take any $0\le s\le t\le1$. We find
+$r\in[c_j,c_i]$ with $h_i(r)\le h_i(s)$ and $h_j(r)\le h_j(t)$.
+\begin{itemize}
+\item If $t\le c_j$, take $r=c_j$. Then $s\le r\le c_i$, so
+ $h_i(r)\le h_i(s)$.
+\item If $s\ge c_i$, take $r=c_i$. Then $c_j\le r\le t$, so
+ $h_j(r)\le h_j(t)$.
+\item Otherwise $s<c_i$ and $t>c_j$. Then
+ $\max\{s,c_j\}\le\min\{t,c_i\}$, and any $r$ between these two
+ numbers works by the monotonicity just stated.
+\end{itemize}
+Hence $M_{ij}=\min_{c_j\le r\le c_i}\max\{h_i(r),h_j(r)\}$. On this
+interval $h_i$ is nonincreasing and $h_j$ is nondecreasing, and
+$\varphi$ is affine and nonincreasing. Three subcases remain.
+\begin{itemize}
+\item If $\varphi(c_j)\le0$, then $\varphi\le0$ throughout the
+ interval. The maximum equals $h_j$, and $M_{ij}=h_j(c_j)$.
+\item If $\varphi(c_i)\ge0$, then $\varphi\ge0$ throughout. The maximum
+ equals $h_i$, and $M_{ij}=h_i(c_i)$.
+\item Otherwise $\varphi(c_j)>0>\varphi(c_i)$. Then
+ $\langle z_i-z_j,B-A\rangle\neq0$, and $\varphi$ has the unique zero
+ \[
+  r^*=\frac{\|z_i-A\|^2-\|z_j-A\|^2}{2\langle z_i-z_j,B-A\rangle}
+  \in(c_j,c_i).
+ \]
+ For $r\le r^*$ the maximum is $h_i(r)\ge h_i(r^*)$. For $r\ge r^*$ it
+ is $h_j(r)\ge h_j(r^*)$. Hence $M_{ij}=h_i(r^*)=h_j(r^*)$.
+\end{itemize}
+In every case $M_{ij}$ is one of the explicit values $h_i(c_i)$,
+$h_j(c_j)$, $\max\{h_i(c_i),h_j(c_j)\}$, or $h_i(r^*)$. Each is
+computed exactly with $O(1)$ arithmetic operations and comparisons, at
+most one division by a quantity shown to be nonzero, and no square
+roots. Together with the lemma, $E$ is the maximum of $h_0(0)$,
+$h_n(1)$, and these $O(n^2)$ values.
+\end{proof}

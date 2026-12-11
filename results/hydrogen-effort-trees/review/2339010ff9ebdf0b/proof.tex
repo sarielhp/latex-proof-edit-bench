@@ -1,0 +1,108 @@
+\begin{proof}
+If $|V|=1$, then $r=0$, every edge is a loop, $T=\varnothing$ is the unique spanning tree, and $K=0_{E\times E}$ is a symmetric projection of rank $0$ whose principal minors equal $1$ on $\varnothing$ and $0$ otherwise, matching $\Pr(S\subseteq T)$; the update formulas below also hold trivially since $I\subseteq T$ forces $I=\varnothing$ whenever $\Pr(A_{I,J})>0$. Assume henceforth that $r=|V|-1\ge 1$.
+
+Let $c_1<\dots<c_m$ be the distinct edge costs in $G$. For each $k\in\{1,\dots,m\}$, set $E_k=\{e\in E : w_e=c_k\}$ and $E_{<k}=\{e\in E : w_e<c_k\}$, and let $H_k$ be the multigraph obtained from $(V,E_k)$ by contracting each connected component of $(V,E_{<k})$ to a single vertex while retaining all edges of $E_k$ with their original identities in $E$. Edges of $E_k$ whose endpoints lie in the same component of $(V,E_{<k})$ (including loops of $G$) become loops in $H_k$, and edges becoming parallel after contraction remain distinct edges indexed by $E$. Writing $c(\cdot)$ for the number of connected components, contracting the components of $(V,E_{<k})$ turns $(V,E_{<k+1})$ into $H_k$. By Kruskal's theorem, a spanning tree $T$ of $G$ has minimum cost if and only if $|T\cap E_{<k+1}|=|V|-c(E_{<k+1})$ for every $k$, which inductively holds if and only if $T\cap E_k$ is a spanning forest of $H_k$ for every $k$—that is, $T\cap E(C)$ is a spanning tree of each connected component $C$ of $H_k$.
+
+For each level $k$ and each connected component $C$ of $H_k$, orient the non-loop edges of $C$, form its $|V(C)|\times|E(C)|$ signed vertex--edge incidence matrix (with a zero column for every loop in $C$), and delete one row to obtain a reduced incidence matrix $D_{k,C}$ of size $r_{k,C}\times|E(C)|$, where $r_{k,C}=|V(C)|-1$. Multiply each column $e\in E(C)$ of $D_{k,C}$ by $\sqrt{a_e}$ to obtain $B_{k,C}$. For any $F\subseteq E(C)$ of size $r_{k,C}$, $\det (D_{k,C})_{*,F}$ vanishes if $F$ contains a loop or cycle (its columns are linearly dependent) and equals $\pm 1$ if $F$ is a spanning tree of $C$ (by eliminating leaves recursively); hence $(\det (B_{k,C})_{*,F})^2=\prod_{e\in F}a_e$ if $F$ is a spanning tree of $C$ and $0$ otherwise.
+
+Since the sets $E(C)$ partition $E$, we may form the block-diagonal matrix $B=\bigoplus_{k,C} B_{k,C}$ with columns indexed by $E$. Its number of rows is $\sum_{k,C}r_{k,C}=\sum_{k=1}^m\big(c(E_{<k})-c(E_{<k+1})\big)=|V|-1=r$, as $G$ is connected. For any $T\subseteq E$ of size $r$, $B_{*,T}$ is block-diagonal with blocks $(B_{k,C})_{*,T\cap E(C)}$; if $|T\cap E(C)|\neq r_{k,C}$ for some $(k,C)$, then some block has fewer columns than rows and $\det B_{*,T}=0$, whereas otherwise
+\[
+(\det B_{*,T})^2 = \prod_{k,C}\bigl(\det (B_{k,C})_{*,T\cap E(C)}\bigr)^2 =
+\begin{cases}
+\displaystyle\prod_{e\in T} a_e & \text{if } T\in\mathcal{T}_{\min},\\
+0 & \text{otherwise},
+\end{cases}
+\]
+where $\mathcal{T}_{\min}$ is the set of minimum-cost spanning trees of $G$. Since $G$ is connected, $\mathcal{T}_{\min}\neq\varnothing$, and $a_e>0$ for all $e\in E$, Cauchy--Binet gives
+\[
+Z := \det(BB^{\mathsf T}) = \sum_{\substack{T\subseteq E\\ |T|=r}}(\det B_{*,T})^2 = \sum_{T\in\mathcal{T}_{\min}}\prod_{e\in T}a_e > 0.
+\]
+Thus $BB^{\mathsf T}$ is symmetric positive definite and invertible. Define the $|E|\times|E|$ matrix
+\[
+K := B^{\mathsf T}(BB^{\mathsf T})^{-1}B.
+\]
+Clearly $K^{\mathsf T}=K$ and $K^2 = B^{\mathsf T}(BB^{\mathsf T})^{-1}(BB^{\mathsf T})(BB^{\mathsf T})^{-1}B = K$, so $K$ is a real symmetric orthogonal projection. Its rank is $\operatorname{tr}(K) = \operatorname{tr}\big((BB^{\mathsf T})^{-1}BB^{\mathsf T}\big) = \operatorname{tr}(I_r) = r$.
+
+To derive the query identity, let $t=(t_e)_{e\in E}$ be indeterminates. By Cauchy--Binet,
+\[
+\det\bigl(B\operatorname{diag}(1+t)B^{\mathsf T}\bigr)
+= \sum_{\substack{T\subseteq E\\ |T|=r}} (\det B_{*,T})^2\prod_{e\in T}(1+t_e)
+= Z \sum_{T\in\mathcal{T}_{\min}} \Pr(T)\prod_{e\in T}(1+t_e)
+= Z \sum_{S\subseteq E} \Pr(S\subseteq T)\prod_{e\in S}t_e.
+\]
+On the other hand, writing $B\operatorname{diag}(1+t)B^{\mathsf T} = (BB^{\mathsf T})\bigl(I_r + (BB^{\mathsf T})^{-1}B\operatorname{diag}(t)B^{\mathsf T}\bigr)$ and applying Sylvester's determinant identity $\det(I_r+UV)=\det(I_E+VU)$ with $U=(BB^{\mathsf T})^{-1}B$ and $V=\operatorname{diag}(t)B^{\mathsf T}$ gives
+\[
+\det\bigl(B\operatorname{diag}(1+t)B^{\mathsf T}\bigr)
+= Z\det\bigl(I_E+\operatorname{diag}(t)K\bigr)
+= Z \sum_{S\subseteq E} (\det K_{SS})\prod_{e\in S}t_e,
+\]
+where the second equality expands the determinant by multilinearity in the rows of $I_E+\operatorname{diag}(t)K$. Dividing by $Z>0$ yields the polynomial identity
+\begin{equation}\label{eq:gf-det}
+\sum_{T\in\mathcal{T}_{\min}}\Pr(T)\prod_{e\in T}(1+t_e)
+= \det\bigl(I_E+\operatorname{diag}(t)K\bigr)
+= \sum_{S\subseteq E}(\det K_{SS})\prod_{e\in S}t_e.
+\end{equation}
+Comparing coefficients of $\prod_{e\in S}t_e$ gives $\Pr(S\subseteq T)=\det K_{SS}$ for all $S\subseteq E$, proving Lemma~\ref{lem:tree-queries}.
+
+Now let $I,J\subseteq E$ be disjoint, put $C=I\cup J$ and $R=E\setminus C$, and set $t_e=-1$ for $e\in J$ and $t_e=0$ for $e\in R$ in~\eqref{eq:gf-det}, leaving $(t_e)_{e\in I}$ free. On the left-hand side of~\eqref{eq:gf-det}, $\prod_{e\in T}(1+t_e)$ vanishes whenever $T\cap J\neq\varnothing$ and equals $\prod_{e\in T\cap I}(1+t_e)$ whenever $T\cap J=\varnothing$, so the coefficient of $\prod_{e\in I}t_e$ is $\sum_{T\in A_{I,J}}\Pr(T)=\Pr(A_{I,J})$. On the right-hand side, the rows indexed by $R$ are standard basis vectors, so expanding along $R$ reduces $\det(I_E+\operatorname{diag}(t)K)$ to
+\[
+\det\begin{pmatrix}
+I_I+\operatorname{diag}(t_I)K_{II} & \operatorname{diag}(t_I)K_{IJ}\\
+-K_{JI} & I_J-K_{JJ}
+\end{pmatrix}.
+\]
+Extracting the coefficient of $\prod_{e\in I}t_e$ by multilinearity in the $I$-rows gives the signed mixed-event determinant of order $|I|+|J|$:
+\[
+\Pr(A_{I,J}) = \det M, \qquad
+M := \begin{pmatrix} K_{II} & K_{IJ} \\ -K_{JI} & I_J-K_{JJ} \end{pmatrix}
+= \begin{pmatrix} I_I & 0 \\ 0 & -I_J \end{pmatrix} H, \qquad
+H := \begin{pmatrix} K_{II} & K_{IJ} \\ K_{JI} & K_{JJ}-I_J \end{pmatrix}.
+\]
+Because $\det M = (-1)^{|J|}\det H = \Pr(A_{I,J})$, block elimination on the queried block $C=I\cup J$ is legitimate (i.e., $M$ and $H$ are invertible) if and only if $\Pr(A_{I,J})>0$.
+
+Assume $\Pr(A_{I,J})>0$, and define the conditional kernel $K^{I,J}$ on $R$ by the Schur complement
+\[
+K^{I,J} := K_{RR} - K_{RC}H^{-1}K_{CR}
+= K_{RR} - \begin{pmatrix} K_{RI} & K_{RJ} \end{pmatrix}
+\begin{pmatrix} K_{II} & K_{IJ} \\ K_{JI} & K_{JJ}-I_J \end{pmatrix}^{-1}
+\begin{pmatrix} K_{IR} \\ K_{JR} \end{pmatrix},
+\]
+taking $K^{I,J}$ to be the empty $0\times 0$ matrix when $R=\varnothing$. For any $S\subseteq R$, the sets $I,S,J$ are pairwise disjoint; applying the mixed-event formula to $A_{I\cup S,J}$ and taking the Schur complement of $M$ gives
+\[
+\Pr(A_{I\cup S,J})
+= \det\begin{pmatrix}
+K_{SS} & K_{SI} & K_{SJ}\\
+K_{IS} & K_{II} & K_{IJ}\\
+-K_{JS} & -K_{JI} & I_J-K_{JJ}
+\end{pmatrix}
+= \det(M)\det\!\left(K_{SS} - \begin{pmatrix} K_{SI} & K_{SJ} \end{pmatrix} M^{-1} \begin{pmatrix} K_{IS} \\ -K_{JS} \end{pmatrix}\right).
+\]
+Since $M=\operatorname{diag}(I_I,-I_J)H$ and $\begin{pmatrix}K_{IS}\\ -K_{JS}\end{pmatrix}=\operatorname{diag}(I_I,-I_J)\begin{pmatrix}K_{IS}\\ K_{JS}\end{pmatrix}$, we have $M^{-1}\begin{pmatrix}K_{IS}\\ -K_{JS}\end{pmatrix}=H^{-1}\begin{pmatrix}K_{IS}\\ K_{JS}\end{pmatrix}$. Dividing by $\Pr(A_{I,J})=\det(M)>0$ yields
+\[
+\Pr(S\subseteq T\mid A_{I,J}) = \frac{\Pr(A_{I\cup S,J})}{\Pr(A_{I,J})} = \det (K^{I,J})_{SS} \qquad \text{for all } S\subseteq R.
+\]
+
+Finally, we verify that $K^{I,J}$ is an orthogonal projection of rank $r-|I|$ on $R$. When $R=\varnothing$, $\Pr(A_{I,J})>0$ forces $T=I$ on $A_{I,J}$, so $|I|=r$ and the empty matrix $K^{I,J}$ is trivially symmetric and idempotent of rank $0=r-|I|$. For $R\neq\varnothing$, symmetry $(K^{I,J})^{\mathsf T}=K^{I,J}$ follows immediately from $K^{\mathsf T}=K$ and $H^{\mathsf T}=H$. To check idempotence, write $E_I=\operatorname{diag}(I_I,0_J)$ and $E_J=\operatorname{diag}(0_I,I_J)$ on $C$, so $E_I+E_J=I_C$, $E_JE_I=0$, $H=K_{CC}-E_J$, and $I_C-K_{CC}=E_I-H$. From $K^2=K$ we obtain
+\[
+K_{RR}^2 = K_{RR}-K_{RC}K_{CR},\quad
+K_{RR}K_{RC} = K_{RC}(I_C-K_{CC}),\quad
+K_{CR}K_{RR} = (I_C-K_{CC})K_{CR},\quad
+K_{CR}K_{RC} = K_{CC}(I_C-K_{CC}).
+\]
+Expanding $(K^{I,J})^2=(K_{RR}-K_{RC}H^{-1}K_{CR})^2$ and substituting these four identities gives
+\[
+(K^{I,J})^2 = K_{RR} - K_{RC}H^{-1}XH^{-1}K_{CR},
+\]
+where
+\begin{align*}
+X &= H^2 + H(I_C-K_{CC}) + (I_C-K_{CC})H - K_{CC}(I_C-K_{CC})\\
+  &= (H+I_C-K_{CC})H + (H-K_{CC})(I_C-K_{CC})
+   = E_IH - E_J(E_I-H) = (E_I+E_J)H = H.
+\end{align*}
+Thus $H^{-1}XH^{-1}=H^{-1}$ and $(K^{I,J})^2=K^{I,J}$. Because $K^{I,J}$ is a real symmetric projection, its rank equals its trace:
+\[
+\operatorname{rank}(K^{I,J}) = \operatorname{tr}(K^{I,J}) = \sum_{e\in R}(K^{I,J})_{ee}
+= \sum_{e\in R}\Pr(e\in T\mid A_{I,J}) = \mathbb{E}\bigl[|T\cap R|\mid A_{I,J}\bigr] = r-|I|,
+\]
+since $|T|=r$, $I\subseteq T$, and $T\cap J=\varnothing$ on $A_{I,J}$.
+\end{proof}

@@ -1,0 +1,48 @@
+\begin{proof}
+Write \(h_j=\min_{S\subseteq V}H_j(S)\) and \(X_t=\{v:x_v\ge t\}\).
+For \(p,q\in[0,L]\), the indicators of \(p\ge t\) and \(q\ge t\)
+differ on an interval of length \(|p-q|\). Since
+\(\{v:b_v\ge t\}=B_j\) for \(c_{j-1}<t\le c_j\), applying this
+identity to each term of \(J\) gives
+\[
+ J(x)=\sum_{j=1}^m\int_{c_{j-1}}^{c_j}H_j(X_t)\,dt
+ \ge \sum_{j=1}^m d_jh_j .
+\]
+Equality holds precisely when, in each slab, \(X_t\) minimizes \(H_j\)
+for almost every \(t\).
+
+Now let \(S_j\) be any independently chosen minimizer of \(H_j\), and
+set \(y_v=\sum_j d_j{\bf1}_{S_j}(v)\). Since
+\(b_v=\sum_j d_j{\bf1}_{B_j}(v)\), the triangle inequality gives
+\[
+ \begin{aligned}
+ |y_u-y_v|&\le\sum_j d_j
+   |{\bf1}_{S_j}(u)-{\bf1}_{S_j}(v)|,\\
+ |y_v-b_v|&\le\sum_j d_j
+   |{\bf1}_{S_j}(v)-{\bf1}_{B_j}(v)|.
+ \end{aligned}
+\]
+Multiplying by the nonnegative weights and summing yields
+\(J(y)\le\sum_j d_jH_j(S_j)=\sum_j d_jh_j\).
+Thus the chosen cuts attain the lower bound with their given slab widths.
+
+For each \(j\), the edge cut function is submodular and the vertex
+term is modular. Hence for any two minimizers \(A,C\) of \(H_j\),
+\[
+ H_j(A\cap C)+H_j(A\cup C)\le H_j(A)+H_j(C)=2h_j.
+\]
+Both terms on the left are at least \(h_j\), so both sets minimize
+\(H_j\). By finiteness, the intersection \(I_j\) and the union \(U_j\)
+of all its minimizers are themselves minimizers. For any real minimizer
+\(x\) of \(J\), the equality condition above gives
+\(I_j\subseteq X_t\subseteq U_j\) for almost every \(t\) in slab \(j\).
+Integrating the corresponding indicators gives, for every \(v\),
+\[
+ \sum_j d_j{\bf1}_{I_j}(v)
+ \le x_v=\int_0^L{\bf1}_{X_t}(v)\,dt
+ \le \sum_j d_j{\bf1}_{U_j}(v).
+\]
+Both bounding vectors attain the minimum by the independent-cut
+construction, so they are the coordinatewise least and greatest
+real minimizers, respectively.
+\end{proof}

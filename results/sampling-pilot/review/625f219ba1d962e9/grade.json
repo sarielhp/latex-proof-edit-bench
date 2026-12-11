@@ -1,0 +1,6 @@
+{
+  "math": 2,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "The proof gives the exact pair (A,D_A) weight mu_p(A)·2^{-|D_A|}. Its true weight is mu_p(A)·2^{-|A|}. For a two-element A and singleton witness these factors are 1/4 and 1/2. Only the full event D_A contained in the retained set has the larger probability. Thus the displayed lower bound does not follow from the counted pairs."
+}

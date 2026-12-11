@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Each induced cycle contributes just two sign-sensitive determinant terms, so extending the triangle basis spends exactly the claimed probe budget. The forest gauge recovers the law, fixed size gives the sharp lower bound, and the column-swapped rational projections give 0 and 1/64 on the named labels."
+}

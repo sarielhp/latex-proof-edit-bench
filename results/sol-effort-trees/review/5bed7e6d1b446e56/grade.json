@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The prefix identity and contraction equivalence characterize all optima. The polynomial identity in two diagonal variables includes both kinds of constraints in one update and the spectral argument proves the required rank."
+}

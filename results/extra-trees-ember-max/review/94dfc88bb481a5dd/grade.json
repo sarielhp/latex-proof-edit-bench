@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The first paragraph asserts the all-optima characterization by Kruskal without proving its converse. A prefix edge joining two components of an alleged optimum's prefix forest would create a cycle with a dearer edge; this exchange is missing. The rest correctly derives the signed determinant, one elimination and an idempotence identity that justifies the rank calculation."
+}

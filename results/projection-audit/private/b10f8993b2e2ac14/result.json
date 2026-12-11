@@ -1,0 +1,12 @@
+{
+  "requested": [
+    "codex",
+    "gpt-6.2-astra",
+    "high"
+  ],
+  "started_utc": "2026-12-11 18:05:45 UTC",
+  "executable": "codex",
+  "runner_seconds": 35.08,
+  "gate": "ok",
+  "length_ratio": 3.062937062937063
+}

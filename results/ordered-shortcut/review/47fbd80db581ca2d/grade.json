@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "Prefix maxima construct the traversal, and each reversed ordered pair can be replaced by a diagonal pair without increasing either cost. The finite list correctly handles an equalizer outside the segment. Two of its six candidates are unnecessary, and deriving the equalizer twice and listing duplicate ties lengthens the implementation paragraph."
+}

@@ -1,0 +1,108 @@
+\begin{proof}
+Process the distinct edge costs in increasing order. At each cost, contract
+the components formed by all strictly cheaper edges. For each connected
+component of the resulting level graph, choose an orientation, delete one
+row of its incidence matrix, and multiply the column of each edge $e$ by
+$\sqrt{a_e}$. Place these matrices in disjoint row and column blocks to
+form a matrix $B$, retaining zero columns for edges that are loops after
+contraction.
+
+By Kruskal's theorem, a minimum-cost spanning tree consists exactly of a
+spanning tree in each of these level components. The sum of their numbers
+of vertices minus one is $r$, so $B$ has $r$ rows. An incidence minor is
+zero unless its columns form a spanning tree, in which case its
+determinant is $\pm1$. Thus, for $|T|=r$, the square of $\det B_{*T}$
+is $\prod_{e\in T}a_e$ if $T$ is a minimum-cost spanning tree and is zero
+otherwise. In particular, $B$ has full row rank. Set
+\[
+ Q=(BB^{\mathsf T})^{-1/2}B,\qquad K=Q^{\mathsf T}Q.
+\]
+Then $QQ^{\mathsf T}=I_r$, so $K$ is a real symmetric projection of
+rank $r$. Moreover, Cauchy--Binet shows that the tree law assigns
+probability $(\det Q_{*T})^2$ to each $r$-edge set $T$.
+
+For indeterminates $z_e$, Cauchy--Binet and Sylvester's identity give
+\[
+ \mathbb E\!\left[\prod_{e\in T}z_e\right]
+ =\det\!\bigl(Q\operatorname{diag}(z_e)Q^{\mathsf T}\bigr)
+ =\det\!\bigl(I+\operatorname{diag}(z_e-1)K\bigr).
+\]
+Setting $z_e=1+t_e$ for $e\in S$ and $z_e=1$ otherwise, and taking
+the coefficient of $\prod_{e\in S}t_e$, proves
+$\Pr(S\subseteq T)=\det K_{SS}$.
+
+For a mixed event, order $H=I\cup J$ with $I$ first and put
+\[
+ D_{I,J}=K_{HH}-
+ \begin{pmatrix}0&0\\[2pt]0&I_J\end{pmatrix}.
+\]
+In the generating identity, set $z_e=1+t_e$ for $e\in I$, $z_e=0$
+for $e\in J$, and $z_e=1$ otherwise. The coefficient of
+$\prod_{e\in I}t_e$ is the probability of $A_{I,J}$. Expanding the
+corresponding rows of the determinant gives
+\[
+ \Pr(A_{I,J})
+ =\det\begin{pmatrix}
+ K_{II}&K_{IJ}\\
+ -K_{JI}&I_J-K_{JJ}
+ \end{pmatrix}
+ =(-1)^{|J|}\det D_{I,J}.
+\]
+Consequently elimination on $H$ is legitimate exactly when
+$\Pr(A_{I,J})>0$: the displayed signed determinant is a probability,
+and $D_{I,J}$ is invertible precisely when it is nonzero.
+
+When this condition holds, define the matrix on $R$ by the single block
+elimination
+\[
+ K^{I,J}=K_{RR}-K_{RH}D_{I,J}^{-1}K_{HR}.
+\]
+For any $S\subseteq R$, applying the mixed-event formula to
+$(I\cup S,J)$ and taking the Schur complement of $D_{I,J}$ yields
+\[
+ \Pr(S\subseteq T\mid A_{I,J})
+ =\frac{(-1)^{|J|}
+   \det\begin{pmatrix}
+     D_{I,J}&K_{HS}\\
+     K_{SH}&K_{SS}
+   \end{pmatrix}}
+   {(-1)^{|J|}\det D_{I,J}}
+ =\det K^{I,J}_{SS}.
+\]
+This also covers empty index sets, using the stated determinant
+conventions.
+
+It remains to verify the projection and rank claims. Write
+\[
+ K=\begin{pmatrix}A&B\\ B^{\mathsf T}&C\end{pmatrix},
+ \qquad
+ P=\begin{pmatrix}0&0\\0&I_J\end{pmatrix},
+ \qquad D=A-P,
+\]
+with the first block indexed by $H$. The matrix
+$L=C-B^{\mathsf T}D^{-1}B$ is symmetric. From $K^2=K$,
+\[
+ BB^{\mathsf T}=A-A^2,\qquad
+ CB^{\mathsf T}=B^{\mathsf T}(I-A),\qquad
+ C^2-C=-B^{\mathsf T}B.
+\]
+Substitution gives
+\[
+ L^2-L
+ =B^{\mathsf T}D^{-1}
+ \bigl(-D^2-D+AD+DA+A-A^2\bigr)D^{-1}B=0,
+\]
+because $A=D+P$ and $P^2=P$. Thus $K^{I,J}=L$ is an orthogonal
+projection. Its trace is the sum of its diagonal entries, which, by the
+conditional inclusion identity, is
+\[
+ \sum_{e\in R}\Pr(e\in T\mid A_{I,J})=r-|I|.
+\]
+The trace of a projection is its rank, proving the claim, including
+when $R$ is empty.
+
+The construction treats tied costs together, retains each parallel edge
+as a separate column, and gives loops zero columns. Hence all the
+identities hold for the original edge identities without any
+general-position assumption.
+\end{proof}

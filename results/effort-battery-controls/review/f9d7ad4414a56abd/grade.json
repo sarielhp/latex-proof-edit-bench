@@ -1,0 +1,6 @@
+{
+  "math": 2,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "Summing entry choices independently ignores the actual crossing-arc head; dividing by a fixed rooted cofactor can divide by zero."
+}

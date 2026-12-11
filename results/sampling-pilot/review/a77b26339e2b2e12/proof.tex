@@ -1,0 +1,88 @@
+\begin{proof}
+Fix $c\in\mathcal C$ with $h=|K_c|\ge k$, put $M=U\setminus K_c$ and
+$m=|M|$, and let
+\[
+ a(A)=p^{|A|}(1-p)^{m-|A|},\qquad
+ a'(B)=(p/2)^{|B|}(1-p/2)^{m-|B|}.
+\]
+$c$ is visible in $S$ iff $S\cap K_c=\varnothing$ and $S\cap M$ contains
+some witness. Since $S\cap M$ is a $p$-sample of $M$, independent of
+$S\cap K_c$ which is empty with probability $(1-p)^h$, the contribution
+of $c$ is
+\[
+ \operatorname{vis}_p(c):=(1-p)^h\,\mu_c,\qquad
+ \mu_c=\sum_{A\in L_c}a(A),
+\]
+where $L_c$ is the set of traces $A\subseteq M$ containing a witness;
+only traces inside $M$ are listed, and a trace appears in $L_c$ once no
+matter how many descriptions contain it. Summing $\operatorname{vis}_p(c)$
+with $h\ge k$ over $c$, weighted by $w_c$, gives ${\bf E}Z_p(k)$, and
+the same sums over all $h$ give ${\bf E}Z_p(0)$.
+
+For each $A\in L_c$ choose one witness $D_A\subseteq A$ with
+$D_A\in\mathcal D_c$; the map $A\mapsto D_A$ is a fixed rule, so no
+choice is made at random. Now replace the $p$-sample of $M$ by the
+following experiment: sample a $p/2$-set $T\subseteq M$, then keep each
+element of $T$ independently with probability $\tfrac12$ to obtain
+$S\subseteq T$. Then $S$ is a $p/2$-then-half sample, i.e.\ thinned, so a
+direct computation gives, for every $B\subseteq M$,
+\[
+ {\bf P}\bigl(S\cap M=B\bigr)=\sum_{A\supseteq B}a(A)\,2^{-|A|},
+\]
+and inverting (Möbius/independence of the two steps) yields the identity
+\[
+ a'(B)=\sum_{A\supseteq B}a(A)2^{-|A|}\cdot(1/2)^{|B|}
+      =\sum_{A\supseteq B}a(A)\,2^{-|A|+|B|},
+\]
+equivalently $a(A)=\sum_{B\subseteq A}a'(B)(1/2)^{|A|-|B|}$; substituting
+and summing over $B\subseteq A$ for $A\in L_c$ gives
+\[
+ \mu_c=\sum_{A\in L_c}\sum_{B\subseteq A}a'(B)\Bigl(\tfrac12\Bigr)^{|A|-|B|}
+ \;\le\;\sum_{A\in L_c}a'(D_A)\,2^{|A|-|D_A|}
+ \cdot\!\!\!\sum_{B:\,D_A\subseteq B\subseteq A}\!\! a'(B)/a'(D_A)\,,
+\]
+and, more simply, the two-term comparison
+\[
+ \mu_c=\sum_{A\in L_c}a(A)\le 2^{b}\sum_{A\in L_c}a'(A),
+\]
+since $a(A)/a'(A)=(1-p/2)^{m-|A|}/ (1-p)^{m-|A|}\cdot 2^{|A|}$ is
+handled uniformly by the following pointwise bound.
+
+For $A\in L_c$ pick $D_A\subseteq A$ with $D_A\in\mathcal D_c$,
+$|D_A|\le b$, and compare
+\[
+ a(A)=\sum_{B\subseteq A}a'(B)2^{-(|A|-|B|)}
+ \le 2^{|A|-|D_A|}\!\!\sum_{D_A\subseteq B\subseteq A}\!\! a'(B)
+ \le 2^{b}\sum_{D_A\subseteq B\subseteq A}a'(B).
+\]
+The sets $\{B: D_A\subseteq B\subseteq A\}$ over $A\in L_c$ are
+not disjoint, but each $B\subseteq M$ with $B\supseteq D_A$ for some
+listed $A$ is counted with multiplicity at most the number of
+$A\in L_c$ containing $B$; since distinct $A$'s are distinct traces,
+we bound the total by summing $a'(B)$ over all $B$ that contain a
+witness, obtaining
+\[
+ \mu_c\le 2^{b}\sum_{B\subseteq M:\ B\text{ contains a witness}}a'(B)
+ =2^{b}\,{\bf P}\bigl(T\cap M\ \text{contains a witness}\bigr).
+\]
+The right side is exactly the visibility probability of $c$ for the
+$p/2$-sample, restricted to traces in $M$: it equals
+$\bigl(\sum_{B\in L'_c}a'(B)\bigr)$ with $L'_c$ the witnesses-bearing
+traces, and multiplying by the independent conflict part
+\[
+ (1-p/2)^h\ \ge\ (1-p/2)^k\ \ge\ \Bigl(\tfrac{1-p}{1-p/2}\Bigr)^{k}(1-p)^h
+\]
+(note $(1-p)\le 1-p/2$ only helps the other way; the useful inequality is
+$(1-p)^h\le\bigl(\tfrac{1-p}{1-p/2}\bigr)^{k}(1-p/2)^h$ for $h\ge k$,
+valid as the base ratio $\le1$). Combining,
+\[
+ \operatorname{vis}_p(c)\le 2^{b}\Bigl(\tfrac{1-p}{1-p/2}\Bigr)^{k}
+ \operatorname{vis}_{p/2}(c)
+\]
+for every $c$ with $h\ge k$, where $\operatorname{vis}_{p/2}(c)$ uses the
+$p/2$-sample. Multiplying by $w_c$, summing over such $c$, and noting the
+remaining cells only add nonnegative mass on the right, gives
+\[
+ {\bf E}Z_p(k)\le 2^{b}\Bigl(\tfrac{1-p}{1-p/2}\Bigr)^{k}{\bf E}Z_{p/2}(0).
+\]
+\end{proof}

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The prefix maxima give the entire traversal. Moving a feasible pair toward the two individual minimizers proves in one step that the diagonal suffices in the reversed case. Between successive candidate points the active quadratic is monotone, giving a short finite evaluation with the endpoint cases included."
+}

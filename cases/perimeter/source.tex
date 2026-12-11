@@ -1,0 +1,45 @@
+Let $P$ be a nonempty union of finitely many closed, axis-parallel
+rectangles of positive width and height. Write $x_1<\cdots<x_m$ for
+their distinct vertical side coordinates. In slab $(x_j,x_{j+1})$ the
+vertical section is the interval union $I_j$ with $s_j$ connected
+components. Put $I_0=I_m=\varnothing$ and let $|I|$ denote length.
+At $x_j$ a sweep inserts all starting rectangles before deleting all
+ending ones, maintaining coverage multiplicities. Let $g_j$ and $d_j$
+be the sums of the individual increases and decreases in covered length,
+respectively (both reported as nonnegative quantities).
+\begin{lemma}\label{lem:sweep}
+The length of $\partial P$, including hole boundaries, is
+\[
+ 2\sum_{j=1}^{m-1}s_j(x_{j+1}-x_j)+\sum_{j=1}^m(g_j+d_j).
+\]
+\end{lemma}
+% BEGIN EDIT
+\begin{proof}
+Draw horizontal lines through all horizontal sides and vertical lines
+through all vertical sides. In an open slab the union occupies a fixed
+set of horizontal strips. Mark each transition from an empty strip to
+an occupied strip and each transition back again, starting and ending
+with the exterior strip empty. A maximal run gives two transitions.
+Each transition contributes one slab width. The maximal runs are
+exactly the section components because the rectangles are closed and
+have positive height.
+
+For the other orientation take one open interval between successive
+horizontal grid lines on the event line. If it is covered just on the
+left, there is at least one ending rectangle covering it and there
+can be no starting or continuing rectangle there. The last deletion
+to uncover it incurs its length. If covered just on the right, there
+is no ending or continuing rectangle there and the first insertion
+to cover it incurs its length. If covered on neither side there is
+nothing to record. Now suppose it is covered on both sides. If some
+rectangle continues across the line, the interval is covered throughout
+the updates. If no rectangle continues, there must be both a starting
+and an ending rectangle there. The starting one is present before the
+ending one is removed, so coverage never drops to zero. In neither
+subcase is a change recorded. The one-sided intervals are precisely
+the vertical boundary up to grid vertices. Adding horizontal and
+vertical contributions counts all segments, and the finitely many
+grid vertices have zero length.
+\end{proof}
+% END EDIT
+The implementation uses the update ordering in Lemma~\ref{lem:sweep}.

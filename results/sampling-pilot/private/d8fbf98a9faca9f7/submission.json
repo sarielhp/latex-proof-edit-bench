@@ -1,0 +1,12 @@
+{
+  "text": "\n\\begin{proof}\nFor each configuration $c$, let $A_c$ be the event that the sample avoids $K_c$ and contains a witness from $\\mathcal D_c$.\nThen $\\mathbb E Z_p(k)=\\sum_c w_c\\,\\mathbb P_p(A_c\\land |K_c|\\ge k)$.\nIf $|K_c|\\ge k$ then $\\mathbb P_p(A_c)\\le (1-p)^{|K_c|}\\mathbb P_p(\\text{witness}\\mid\\text{avoid})$.\nCondition on avoidance; the non‑conflicting elements are sampled independently with probability $p$.\nThe event “contains a witness” is monotone and has a witness of size at most $b$.\nBy the standard coupling (retain each $p$‑sample element with probability $1/2$ to obtain a $p/2$‑sample),\n$\\mathbb P_p(\\text{witness}\\mid\\text{avoid})\\le 2^b\\,\\mathbb P_{p/2}(\\text{witness}\\mid\\text{avoid})$.\nHence\n$\\mathbb P_p(A_c)\\le 2^b\\bigl(\\frac{1-p}{1-p/2}\\bigr)^{|K_c|}\\mathbb P_{p/2}(A_c)$.\nSince the ratio $\\frac{1-p}{1-p/2}\\le1$, for $|K_c|\\ge k$ we replace the exponent by $k$.\nSumming over $c$ and using $\\mathbb E Z_{p/2}(0)=\\sum_c w_c\\,\\mathbb P_{p/2}(A_c)$ gives the claimed bound.\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "opencode",
+      "litellm/lumen/nemotron-3-super-120b-a12b"
+    ],
+    "started_utc": "2026-12-11 17:33:10 UTC",
+    "executable": "opencode",
+    "runner_seconds": 42.85
+  }
+}

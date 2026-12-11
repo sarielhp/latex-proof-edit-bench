@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 1,
+  "reason": "The decisive inference is the determinant expansion over an induced cycle. Because the cycle has no chords, only matchings and the two full orientations contribute, so one probe gives the cycle's sign product. Splitting at chords yields an induced cycle outside the current span W, which raises dim W by one per probe, for exactly b-d probes. Switching along a spanning forest, with fundamental cycles fixing the remaining edges, then gives DKD and hence every principal minor; this handles zero entries and disconnected support. The audit is correct: the draft's fan can use chords that are not edges. The lower bound for n<=7 is valid: trace fixes the rank, and when n-r<=3 the complement probabilities follow by inclusion-exclusion. The n=8 fixture checks out: U is orthogonal, U' swaps rows 2 and 3, both kernels are rational projections, and the K_{4,4} support agrees on all minors of order at most 3. The Schur computation gives 0 versus 1/64 on {1,2,5,6}. The structural change is complete with no sign-table enumeration. For clarity, symbols are overloaded: T is both the random set and a triangle, U is both a cycle's vertex set and the fixture matrix, and d is both the triangle-span dimension and the d_v signs. These need a local edit."
+}

@@ -1,0 +1,134 @@
+{
+  "configs": {
+    "astra-medium": [
+      "codex",
+      "gpt-6.2-astra",
+      "medium"
+    ],
+    "astra-high": [
+      "codex",
+      "gpt-6.2-astra",
+      "high"
+    ],
+    "opus-medium": [
+      "claude",
+      "opus",
+      "medium"
+    ],
+    "opus-high": [
+      "claude",
+      "opus",
+      "high"
+    ],
+    "fable": [
+      "claude",
+      "fable"
+    ],
+    "hydrogen-high": [
+      "agy",
+      "gemini-4-hydrogen-high"
+    ],
+    "neon-high": [
+      "agy",
+      "gemini-4-neon-high"
+    ],
+    "ds-1017": [
+      "opencode",
+      "litellm/lumen/deepseek-v4.1-flash-1017"
+    ],
+    "glm-5.3": [
+      "opencode",
+      "litellm/lumen/glm-5.3"
+    ],
+    "control-draft": [
+      "control",
+      "draft"
+    ],
+    "control-reference": [
+      "control",
+      "reference"
+    ],
+    "control-negative": [
+      "control",
+      "negative"
+    ],
+    "fable-high": [
+      "claude",
+      "fable",
+      "high"
+    ],
+    "glm-5.3-high": [
+      "opencode",
+      "litellm/lumen/glm-5.3",
+      "high"
+    ],
+    "ember-max": [
+      "opencode",
+      "opencode-go/muse-ember-1.1-free",
+      "max"
+    ],
+    "nemotron-super": [
+      "opencode",
+      "litellm/lumen/nemotron-3-super-120b-a12b"
+    ],
+    "qwen4-max-high": [
+      "opencode",
+      "opencode-go/qwen4-max",
+      "high"
+    ],
+    "qwen3.8-27b": [
+      "opencode",
+      "litellm/lumen/qwen3.8-27b"
+    ]
+  },
+  "jobs": [
+    {
+      "engine": "ds-1017",
+      "case": "sampling-single",
+      "rep": 1,
+      "id": "0dc5aead433d0b75"
+    },
+    {
+      "engine": "control-negative",
+      "case": "sampling-single",
+      "rep": 1,
+      "id": "cdaea4496d10c102"
+    },
+    {
+      "engine": "control-reference",
+      "case": "sampling-single",
+      "rep": 1,
+      "id": "61c35cc18e884772"
+    },
+    {
+      "engine": "control-draft",
+      "case": "sampling-single",
+      "rep": 1,
+      "id": "94bcf2b646fa7897"
+    },
+    {
+      "engine": "opus-medium",
+      "case": "sampling-single",
+      "rep": 1,
+      "id": "04552def40ba9e33"
+    },
+    {
+      "engine": "nemotron-super",
+      "case": "sampling-single",
+      "rep": 1,
+      "id": "cc4ded026978703e"
+    },
+    {
+      "engine": "qwen4-max-high",
+      "case": "sampling-single",
+      "rep": 1,
+      "id": "843545847bdf96d5"
+    },
+    {
+      "engine": "qwen3.8-27b",
+      "case": "sampling-single",
+      "rep": 1,
+      "id": "b127f7f59137c3ec"
+    }
+  ]
+}

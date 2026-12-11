@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is choosing a witness before thinning. For a fixed c, the proof thins a p-sample A of U\\K_c to a p/2-sample B. When A contains a witness, it fixes the first one D in a fixed order. Given A, D survives with probability 2^{-|D|} >= 2^{-b}, so Pr(B contains a witness) >= 2^{-b} Pr(A contains a witness). This compares the at-least-one-witness events directly. It does not add up separate witness probabilities, so a cell with many witnesses is charged once, as the brief asks. The argument also holds without division when a witness is empty (factor 1) or when the witness family is empty (both sides are 0). Avoiding the conflicts is independent of containing a witness, because witnesses lie outside K_c. That gives exactly the factor ((1-p)/(1-p/2))^h. Since this ratio is in (0,1), h >= k lets the proof replace h by k. Summing with nonnegative weights finishes the proof. Nonnegativity also justifies dropping the threshold on the right, though the proof cites it only briefly. The subset tables are gone, and both sources of loss remain: 2^b from thinning and the conflict ratio. Notation is introduced where it is used, and the proof is ready to paste."
+}

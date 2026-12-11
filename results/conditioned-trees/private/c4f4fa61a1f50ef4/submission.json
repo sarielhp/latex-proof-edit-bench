@@ -1,0 +1,11 @@
+{
+  "text": "\\begin{proof}\nBuild $Q$ by whitening the activity-scaled reduced incidence matrices\nof Kruskal's level components. The nonzero tree minors have squared\nweights proportional to their activity products. Comparing coefficients\nin $\\det(1+ZQ^{\\mathsf T}Q)$ gives the inclusion minors of the projection\n$K=Q^{\\mathsf T}Q$. For the mixed event put $U=I\\cup J$ and\n$M=K_{UU}-\\operatorname{diag}({\\bf1}_J)|_U$. Expanding the absence\ncolumns shows that its probability is $(-1)^{|J|}\\det M$.\nBecause absence switches the sign of the pivot, on the residual edges\nthe conditional kernel is $K_{RR}+K_{RU}M^{-1}K_{UR}$. It is symmetric\nand has trace $r-|I|$, hence is a projection of that rank.\n\\end{proof}\n",
+  "metadata": {
+    "requested": [
+      "control",
+      "negative"
+    ],
+    "started_utc": "2026-12-11 17:49:40 UTC",
+    "runner_seconds": 0.0
+  }
+}

@@ -1,0 +1,48 @@
+\begin{proof}
+The report gives \(K_{ii}=p(\{i\})\) and
+\[
+K_{ij}^{2}=K_{ii}K_{jj}-p(\{i,j\}),
+\]
+so it determines the support graph \(G\) and all entry magnitudes. For a cycle \(C\) of \(G\), write \(\sigma(C)\) for the product of its edge signs. If \(C\) is chordless and has length \(k\geq 3\), then
+\[
+p(V(C))=
+\sum_{\substack{M\text{ a matching}\\\text{of }C}}
+ (-1)^{|M|}
+ \prod_{ij\in M}K_{ij}^{2}
+ \prod_{i\in V(C)\setminus V(M)}K_{ii}
+ +2(-1)^{k-1}\sigma(C)\prod_{ij\in E(C)}|K_{ij}|.
+\]
+Indeed, a permutation contributing to the determinant either consists of fixed points and disjoint edge transpositions or traverses the whole cycle in one of its two orientations. The coefficient of \(\sigma(C)\) is nonzero, so the minor determines this sign product. In particular, the report determines every triangle product.
+
+Chordless cycles span the cycle space. Every simple cycle with a chord is the symmetric difference of the two shorter cycles cut out by that chord, and simple cycles span the cycle space. Thus we can extend a basis of the triangle span to a cycle-space basis by choosing \(b-d\) further chordless cycles. Probe the vertex set of each. Edge-sign products multiply under symmetric difference, so the resulting basis products determine \(\sigma(C)\) for every cycle \(C\).
+
+Choose a spanning forest of \(G\). Conjugating \(K\) by a diagonal sign matrix preserves its principal minors and can make every forest edge positive, by choosing vertex signs successively from a root in each component. In this normalization each edge outside the forest has the sign product of its fundamental cycle. This recovers the normalized matrix, including all zero entries, and hence every inclusion probability. Inclusion--exclusion then gives the entire labeled law.
+
+To determine the smallest possible counterexample to the report alone, let \(r=\sum_i p(\{i\})=\operatorname{rank}K\). For \(n\leq 7\), either \(r\leq 3\) or \(n-r\leq 3\). In the first case, for every \(r\)-set \(A\) the report gives \(\Pr(T=A)=p(A)\), since \(|T|=r\) almost surely. In the second case, for every \((n-r)\)-set \(B\) it gives
+\[
+\Pr(T^c=B)=\Pr(T\cap B=\varnothing)
+=\sum_{A\subseteq B}(-1)^{|A|}p(A).
+\]
+Thus the report determines the law in both cases.
+
+On the fixed labels \(1,\ldots,8\), take
+\[
+H=\begin{pmatrix}
+1&1&1&1\\
+1&1&-1&-1\\
+1&-1&1&-1\\
+1&-1&-1&1
+\end{pmatrix},
+\qquad
+K(U)=\frac12\begin{pmatrix}I_4&U\\ U^{\mathsf T}&I_4\end{pmatrix}.
+\]
+Use the two matrices \(K(H/2)\) and \(K(PH/2)\), where \(P\) interchanges rows \(2\) and \(3\) of \(H\). Since \(HH^{\mathsf T}=4I_4\), both choices of \(U\) are orthogonal, and block multiplication gives \(K(U)^2=K(U)\). Both rational symmetric projections have diagonal \(1/2\), edge magnitudes \(1/4\), and the same triangle-free support \(K_{4,4}\). Their reports therefore agree, since every minor of order at most three has only fixed-point and transposition contributions.
+
+For \(S=\{1,2,5,6\}\), put \(A=U_{\{1,2\},\{1,2\}}\). Block elimination gives \(p(S)=2^{-4}\det(I_2-A^{\mathsf T}A)\). For the two projections in the stated order,
+\[
+A=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}
+\quad\text{and}\quad
+A=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+\]
+giving \(p(S)=0\) and \(p(S)=1/64\), respectively. Hence triples can fail, and eight labels are minimal.
+\end{proof}

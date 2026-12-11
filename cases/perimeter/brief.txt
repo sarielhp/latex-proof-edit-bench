@@ -1,0 +1,1 @@
+Replace the grid-cell case split by an argument about whole sections. Explain why the actual update ordering computes the boundary term even at ties.

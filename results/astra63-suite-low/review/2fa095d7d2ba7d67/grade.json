@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Selecting a witness after observing the first sample and before thinning handles arbitrary overlaps without multiplicity. Disjoint conflict coordinates factor exactly, and shrinking the exponent then extending the nonnegative weighted sum proves the claim directly."
+}

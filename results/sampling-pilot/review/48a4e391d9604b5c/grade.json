@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "One witness selected conditional on A suffices to compare the two witness events, even when witnesses overlap. The second paragraph restores the independent conflict factor, applies the correct exponent monotonicity and extends the weighted sum. Both paragraphs can be used as written."
+}

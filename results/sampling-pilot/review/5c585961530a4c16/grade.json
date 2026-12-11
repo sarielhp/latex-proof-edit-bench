@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The independent half-coins and the displayed joint survival bound establish the exact comparison. The prose incorrectly assigns 2^(-|D|) to each element; each survives with probability one half, and only their joint survival has the displayed probability. Fix that sentence and shorten the repeated explanation of the first witness."
+}

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The proof states the equality criterion at the integral lower bound, obtains a matching upper bound term by term for the actual cuts and uses that same criterion for every real minimizer. The displayed extremal bounds and their attainment complete both downstream claims."
+}

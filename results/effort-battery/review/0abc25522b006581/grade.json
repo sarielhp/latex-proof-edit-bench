@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The mid-batch root gives the closed section even for zero net change, while two queries on the negative-net intervals recover the intersection. The minimum-relative histogram survives arbitrary signed shifts and its merge never needs a discarded bin. Both sweeps have the promised complexity."
+}

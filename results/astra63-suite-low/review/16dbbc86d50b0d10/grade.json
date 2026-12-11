@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "A common threshold integral proves the lower bound and the extremal sandwich for every real minimizer. The triangle inequality handles precisely the independently chosen sets, and submodularity supplies the extremal choices. No replacement of cuts or separate endpoint analysis is needed."
+}

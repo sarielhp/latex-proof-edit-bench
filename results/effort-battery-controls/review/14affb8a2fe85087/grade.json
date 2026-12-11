@@ -1,0 +1,6 @@
+{
+  "math": 2,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The cubic compression omits coupling to other first-order slopes; the two-by-two tied zeroth-order example in the rubric gives a nonzero missing term."
+}

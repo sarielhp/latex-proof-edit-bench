@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The signed pivot and conditional trace are correct, and the listed projection block identities give a route to idempotence. The claim that all minimum trees arise from local spanning trees is attributed to Kruskal without the prefix or exchange argument required for an arbitrary optimum. The row-rank count and the inclusion-minor expansion are also terse."
+}

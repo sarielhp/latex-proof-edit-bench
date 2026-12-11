@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "The exchange argument gives the missing all-optima converse and the signed Schur update is derived. The stated dichotomy for a nonminimum r-set is false: it can take the correct number of edges in every block while taking a cycle inside one block. The earlier local minor calculation repairs this omitted third case. Two successive orthogonal-basis decompositions also obscure the update."
+}

@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Favor an arbitrary optimum within each tie. The first greedy edge outside that tree would exchange against a strictly dearer edge on its tree path, so all optima really occur. Row coefficients then give the mixed-event determinant with the correct signs. One Schur complement gives every conditional minor, and the conditional size polynomial gives idempotence and rank together."
+}

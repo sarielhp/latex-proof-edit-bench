@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 2,
+  "clarity": 1,
+  "reason": "Both directions of the level argument describe trees produced by Kruskal. Nothing proves that an arbitrary optimum spans every cost prefix, so the passage from these local choices to the entire random-tree law is unsupported. A prefix-edge exchange supplies the missing converse. The signed query and two-step projection-rank argument are sound."
+}

@@ -1,0 +1,58 @@
+\begin{proof}
+Let $R$ be an independent $p$-sample of $U$, and form $R'\subseteq R$ by
+retaining each element of $R$ independently with probability $1/2$.
+Then each element of $U$ lies in $R'$ independently with probability
+$p/2$, so $R'$ is an independent $(p/2)$-sample of $U$.
+
+Fix a configuration $c\in\mathcal C$ with $|K_c|\ge k$. For any
+$S\subseteq U$, let $E_c(S)$ be the condition that $S$ contains some
+witness in $\mathcal D_c$. Since every witness in $\mathcal D_c$ lies in
+$U\setminus K_c$, the condition $E_c(S)$ depends only on $S\setminus K_c$,
+which is independent of $S\cap K_c$ in an independent $q$-sample $S$ of
+$U$. Thus
+\[
+ \Pr[c\text{ is visible in }S]
+ = \Pr[S\cap K_c=\emptyset]\Pr[E_c(S)]
+ = (1-q)^{|K_c|}\Pr[E_c(S)].
+\]
+
+Fix an ordering of $\mathcal D_c$, and for each $A\subseteq U$
+satisfying $E_c(A)$, let $D(A)\in\mathcal D_c$ be the first witness
+contained in $A$. Conditioned on $R=A$, each element of $A$ is retained
+in $R'$ independently with probability $1/2$; since $|D(A)|\le b$, we
+have $\Pr[D(A)\subseteq R'\mid R=A]=2^{-|D(A)|}\ge 2^{-b}$. Because
+$D(A)\subseteq R'$ implies $E_c(R')$, we obtain
+$\Pr[E_c(R')\mid R=A]\ge 2^{-b}$, and averaging over $R$ gives
+\[
+ \Pr[E_c(R')]
+ \ge \sum_{A:\,E_c(A)} \Pr[R=A]\Pr[E_c(R')\mid R=A]
+ \ge 2^{-b}\Pr[E_c(R)].
+\]
+Notice why a configuration $c$ with many witnesses in $\mathcal D_c$ is
+charged only once: for each outcome $A$ satisfying $E_c(A)$, we commit
+to a single witness $D(A)$ instead of summing over all witnesses in $A$,
+and $D(A)\subseteq R'$ implies the single event $E_c(R')$. Consequently,
+an outcome $R'$ containing multiple witnesses is counted only once in
+$\Pr[E_c(R')]$ (and $c$ is charged only once in $Z_{p/2}(0)$),
+regardless of $|\mathcal D_c|$.
+
+Since $0<p<1$, we have $0<\frac{1-p}{1-p/2}<1$, so $|K_c|\ge k$ yields
+$\left(\frac{1-p}{1-p/2}\right)^{|K_c|}\le\left(\frac{1-p}{1-p/2}\right)^k$.
+Using the visibility identity for $q=p$ and $q=p/2$, we find
+\begin{align*}
+ \Pr[c\text{ is visible in }R]
+ &= (1-p)^{|K_c|}\Pr[E_c(R)] \\
+ &\le 2^b\left(\frac{1-p}{1-p/2}\right)^{|K_c|}(1-p/2)^{|K_c|}\Pr[E_c(R')] \\
+ &\le 2^b\left(\frac{1-p}{1-p/2}\right)^k\Pr[c\text{ is visible in }R'].
+\end{align*}
+Multiplying by $w_c\ge 0$, summing over all $c\in\mathcal C$ with
+$|K_c|\ge k$, extending the right-hand sum to all $c\in\mathcal C$,
+and applying linearity of expectation gives
+\begin{align*}
+ {\bf E}Z_p(k)
+ &= \sum_{c\in\mathcal C:\,|K_c|\ge k} w_c\Pr[c\text{ is visible in }R] \\
+ &\le 2^b\left(\frac{1-p}{1-p/2}\right)^k
+      \sum_{c\in\mathcal C} w_c\Pr[c\text{ is visible in }R'] \\
+ &= 2^b\left(\frac{1-p}{1-p/2}\right)^k{\bf E}Z_{p/2}(0). \qedhere
+\end{align*}
+\end{proof}

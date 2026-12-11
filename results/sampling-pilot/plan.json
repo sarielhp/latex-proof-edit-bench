@@ -1,0 +1,205 @@
+{
+  "configs": {
+    "astra-medium": [
+      "codex",
+      "gpt-6.2-astra",
+      "medium"
+    ],
+    "astra-high": [
+      "codex",
+      "gpt-6.2-astra",
+      "high"
+    ],
+    "opus-medium": [
+      "claude",
+      "opus",
+      "medium"
+    ],
+    "opus-high": [
+      "claude",
+      "opus",
+      "high"
+    ],
+    "fable": [
+      "claude",
+      "fable"
+    ],
+    "hydrogen-high": [
+      "agy",
+      "gemini-4-hydrogen-high"
+    ],
+    "neon-high": [
+      "agy",
+      "gemini-4-neon-high"
+    ],
+    "ds-1017": [
+      "opencode",
+      "litellm/lumen/deepseek-v4.1-flash-1017"
+    ],
+    "glm-5.3": [
+      "opencode",
+      "litellm/lumen/glm-5.3"
+    ],
+    "fable-high": [
+      "claude",
+      "fable",
+      "high"
+    ],
+    "glm-5.3-high": [
+      "opencode",
+      "litellm/lumen/glm-5.3",
+      "high"
+    ],
+    "ember-max": [
+      "opencode",
+      "opencode-go/muse-ember-1.1-free",
+      "max"
+    ],
+    "carbon-high": [
+      "agy",
+      "gemini-4-carbon-high"
+    ],
+    "carbon-medium": [
+      "agy",
+      "gemini-4-carbon-medium"
+    ],
+    "qwen4-35b-high": [
+      "opencode",
+      "litellm/lumen/qwen4-35b-a3b",
+      "high"
+    ],
+    "qwen3.8-27b": [
+      "opencode",
+      "litellm/lumen/qwen3.8-27b"
+    ],
+    "qwen4-max-high": [
+      "opencode",
+      "opencode-go/qwen4-max",
+      "high"
+    ],
+    "kimi-k3.1-pro-high": [
+      "opencode",
+      "opencode-go/kimi-k3.1-pro",
+      "high"
+    ],
+    "nemotron-super": [
+      "opencode",
+      "litellm/lumen/nemotron-3-super-120b-a12b"
+    ],
+    "glm-5.4-high": [
+      "opencode",
+      "opencode-go/glm-5.4",
+      "high"
+    ]
+  },
+  "jobs": [
+    {
+      "engine": "opus-high",
+      "case": "sampling",
+      "rep": 1,
+      "id": "c2b6f7819f04ba38"
+    },
+    {
+      "engine": "neon-high",
+      "case": "sampling",
+      "rep": 1,
+      "id": "9358dda193068c4e"
+    },
+    {
+      "engine": "astra-high",
+      "case": "sampling",
+      "rep": 1,
+      "id": "2ec64f18757f589c"
+    },
+    {
+      "engine": "ds-1017",
+      "case": "sampling",
+      "rep": 1,
+      "id": "a77b26339e2b2e12"
+    },
+    {
+      "engine": "fable-high",
+      "case": "sampling",
+      "rep": 1,
+      "id": "3d17d3e267474045"
+    },
+    {
+      "engine": "astra-medium",
+      "case": "sampling",
+      "rep": 1,
+      "id": "48a4e391d9604b5c"
+    },
+    {
+      "engine": "glm-5.3-high",
+      "case": "sampling",
+      "rep": 1,
+      "id": "5c585961530a4c16"
+    },
+    {
+      "engine": "ember-max",
+      "case": "sampling",
+      "rep": 1,
+      "id": "e8cc9c1316283795"
+    },
+    {
+      "engine": "carbon-high",
+      "case": "sampling",
+      "rep": 1,
+      "id": "352e2a480c0d03a7"
+    },
+    {
+      "engine": "carbon-medium",
+      "case": "sampling",
+      "rep": 1,
+      "id": "df614830804eea2e"
+    },
+    {
+      "engine": "hydrogen-high",
+      "case": "sampling",
+      "rep": 1,
+      "id": "dc92622e358191b5"
+    },
+    {
+      "engine": "opus-medium",
+      "case": "sampling",
+      "rep": 1,
+      "id": "64ecb78825987937"
+    },
+    {
+      "engine": "qwen4-35b-high",
+      "case": "sampling",
+      "rep": 1,
+      "id": "83d976f9a19a63f2"
+    },
+    {
+      "engine": "qwen3.8-27b",
+      "case": "sampling",
+      "rep": 1,
+      "id": "625f219ba1d962e9"
+    },
+    {
+      "engine": "qwen4-max-high",
+      "case": "sampling",
+      "rep": 1,
+      "id": "6d861f502ab54231"
+    },
+    {
+      "engine": "kimi-k3.1-pro-high",
+      "case": "sampling",
+      "rep": 1,
+      "id": "7935daf3e888dfcc"
+    },
+    {
+      "engine": "nemotron-super",
+      "case": "sampling",
+      "rep": 1,
+      "id": "d8fbf98a9faca9f7"
+    },
+    {
+      "engine": "glm-5.4-high",
+      "case": "sampling",
+      "rep": 1,
+      "id": "fad7df4dfee9ea80"
+    }
+  ]
+}

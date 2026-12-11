@@ -1,0 +1,13 @@
+{
+  "text": "\\begin{proof}\nFix $c\\in\\mathcal C$, and write $K=K_c$, $V=U\\setminus K$, $h=|K_c|$ and $w=w_c$. If $h<k$, then $c$ contributes $0$ to $Z_p(k)$ and the claimed bound for this $c$ is trivial. Assume $h\\ge k$.\n\nFix an ordering of $\\mathcal D_c$ in advance. For $A\\subseteq V$ containing a witness, let $D(A)$ be the first witness in this ordering contained in $A$; thus $|D(A)|\\le b$. Only this one canonical witness will be used below, however many witnesses $A$ may contain, so $c$ is charged only once.\n\nLet $X$ be an independent $p$-sample of $V$, and let $Y\\subseteq X$ be obtained by retaining each element of $V$ independently with probability $1/2$ given its presence in $X$. Then $Y$ is an independent $p/2$-sample of $V$. Conditional on $X$, if $X$ contains a witness then $Y$ contains the fixed witness $D(X)$ with probability $2^{-|D(X)|}\\ge 2^{-b}$, since all elements of $D(X)$ must be retained. On this event $Y$ is visible on $V$. Hence\n\\[\n\\Pr_{p/2}(Y\\text{ visible on }V)\n\\ge \\mathbf E\\!\\left[\\mathbf 1_{\\{X\\text{ visible on }V\\}}2^{-|D(X)|}\\right]\n\\ge 2^{-b}\\Pr_p(X\\text{ visible on }V).\n\\]\n\nThe conflict and nonconflict parts are independent, and visibility in a $q$-sample requires both avoiding $K$, with probability $(1-q)^h$, and visibility on $V$. Therefore the contribution of $c$ satisfies\n\\begin{align*}\nw(1-p)^h\\Pr_p(X\\text{ visible on }V)\n&\\le 2^b w(1-p)^h\\Pr_{p/2}(Y\\text{ visible on }V)\\\\\n&=2^b\\left(\\frac{1-p}{1-p/2}\\right)^h\n   w(1-p/2)^h\\Pr_{p/2}(Y\\text{ visible on }V).\n\\end{align*}\nSince $0<\\frac{1-p}{1-p/2}<1$ and $h\\ge k$, the ratio to the power $h$ is at most the ratio to the power $k$. Thus this contribution is at most\n\\[\n2^b\\left(\\frac{1-p}{1-p/2}\\right)^k\n\\mathbf E\\bigl[w\\,\\mathbf 1_{\\{c\\text{ visible in the }p/2\\text{-sample}\\}}\\bigr].\n\\]\nSumming over all $c\\in\\mathcal C$ gives the lemma.\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "opencode",
+      "opencode-go/muse-ember-1.1-free",
+      "max"
+    ],
+    "started_utc": "2026-12-11 17:06:58 UTC",
+    "executable": "opencode",
+    "runner_seconds": 26.13
+  }
+}

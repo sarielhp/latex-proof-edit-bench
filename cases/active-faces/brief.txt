@@ -1,0 +1,1 @@
+Give a compact certificate-first proof suitable for the later enumeration. You may invoke conic Carathéodory. Explain the geometric alternative behind necessity in enough detail to cover lower-dimensional feasible sets.

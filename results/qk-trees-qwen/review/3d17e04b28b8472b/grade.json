@@ -1,0 +1,6 @@
+{
+  "math": 1,
+  "structure": 2,
+  "clarity": 0,
+  "reason": "The proposed kernel omits the square-root activity factors on either side of the inverse weighted Laplacian. For a single mandatory edge of activity two it gives diagonal 1/2 instead of 1. Even for unit weights the proposed mixed determinant uses I+K_JJ for exclusion: excluding a mandatory edge would have probability two. The conditional formula ends in an ellipsis."
+}

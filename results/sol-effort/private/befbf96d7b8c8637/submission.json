@@ -1,0 +1,13 @@
+{
+  "text": "\\begin{proof}\nFix $c\\in\\mathcal C$ with $h=|K_c|\\ge k$. Let $A$ be an independent\n$p$-sample of $U\\setminus K_c$, and obtain $B$ by retaining each element\nof $A$ independently with probability $1/2$. Then $B$ is an independent\n$p/2$-sample of $U\\setminus K_c$.\n\nWhenever $A$ contains a witness, choose the first one in a fixed ordering\nof $\\mathcal D_c$. Conditional on $A$, this witness survives in $B$ with\nprobability at least $2^{-b}$. Thus\n\\[\n\\Pr(B\\text{ contains a witness})\\ge\n2^{-b}\\Pr(A\\text{ contains a witness}).\n\\]\nContainment of at least one witness is a single event for the cell, so\nits weight is counted only once even when several witnesses are present.\n\nLet $V_q(c)$ denote the probability that $c$ is visible in a $q$-sample.\nAvoiding $K_c$ is independent of the sample on $U\\setminus K_c$ and has\nprobability $(1-q)^h$. Hence\n\\[\nV_p(c)\\le\n2^b\\left(\\frac{1-p}{1-p/2}\\right)^h V_{p/2}(c)\n\\le\n2^b\\left(\\frac{1-p}{1-p/2}\\right)^k V_{p/2}(c),\n\\]\nsince the ratio is less than one. Multiplying by $w_c$ and summing\nover $|K_c|\\ge k$, then extending the sum on the right to all of\n$\\mathcal C$ using nonnegativity, gives the claim by linearity of\nexpectation.\n\\end{proof}",
+  "metadata": {
+    "requested": [
+      "codex",
+      "gpt-6.2-sol",
+      "medium"
+    ],
+    "started_utc": "2026-12-11 18:31:43 UTC",
+    "executable": "codex",
+    "runner_seconds": 10.57
+  }
+}

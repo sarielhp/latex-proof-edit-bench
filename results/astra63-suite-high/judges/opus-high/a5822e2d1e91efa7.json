@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is the coupling. The proof picks one witness, the first in a fixed order, contained in the p-sample S, and does this before thinning. Conditional on S, that witness survives the thinning with probability at least 2^{-b}. This gives Pr(H_c(T)) ≥ 2^{-b} Pr(H_c(S)) on the event that some witness is present, rather than by adding up probabilities of individual witnesses. That is why a configuration with many witnesses is counted only once, as the brief asks. Witnesses lie outside K_c, so avoiding K_c is independent of containing a witness at both rates. This gives the exact factor ((1-p)/(1-p/2))^h, and the proof notes the direction that matters: the ratio is below one, so h ≥ k allows replacing h by k. Multiplying by the weights w_c ≥ 0 and extending the right-hand sum to all of C finishes the proof. Nonnegativity is used here only implicitly, but it is a stated hypothesis. Empty witnesses and empty witness families work with no division. The subset tables are gone, and the two sources of loss (2^b from thinning and the conflict ratio) both remain. The proof can be pasted as is, with notation introduced where it is used."
+}

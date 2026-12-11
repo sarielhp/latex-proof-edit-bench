@@ -1,0 +1,12 @@
+\begin{proof}
+Draw the full grid of side coordinates. Mark every open two-dimensional
+cell with its depth. For a vertical grid interval, make a separate
+list of all rectangles that contain its midpoint. Count these,
+count again just to its left, and count again just to its right.
+If the middle count falls short of $k$, cross out the interval.
+Otherwise put the lengths in three columns according as both, one,
+or neither of the open neighboring cells are marked. Discard the first
+column and keep the other two. Repeat the exercise for horizontal
+intervals. Grid vertices have zero length. In this notation the kept
+columns sum to the claimed section differences.
+\end{proof}

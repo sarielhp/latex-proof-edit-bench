@@ -1,0 +1,110 @@
+\begin{proof}
+For any $x\in[0,L]^V$ and $t\in(0,L)$, write $U_t(x)=\{v\in V:x_v>t\}$.
+Because $V$ is finite, $t\mapsto U_t(x)$ changes only at the
+coordinates $x_v$, so it is piecewise constant on $(0,L)$ with
+finitely many jumps. Using the identities
+$\alpha=\int_0^L{\bf1}_{[0,\alpha)}(t)\,dt$ and
+$|\alpha-\beta|=\int_0^L|{\bf1}_{[0,\alpha)}(t)-{\bf1}_{[0,\beta)}(t)|\,dt$
+for $\alpha,\beta\in[0,L]$, together with
+${\bf1}_{[0,x_v)}(t)={\bf1}_{U_t(x)}(v)$ for $t\in(0,L)$, we obtain
+\[
+ J(x)=\sum_{uv\in F}w_{uv}\int_0^L|{\bf1}_{U_t(x)}(u)-{\bf1}_{U_t(x)}(v)|\,dt
+      +\sum_{v\in V}a_v\int_0^L|{\bf1}_{U_t(x)}(v)-{\bf1}_{[0,b_v)}(t)|\,dt.
+\]
+Since $b_v\in\{c_0,\ldots,c_m\}$ and $c_0<c_1<\cdots<c_m$, for each
+$j\in\{1,\ldots,m\}$ and $t\in(c_{j-1},c_j)$ we have $t<b_v$ if and
+only if $b_v\ge c_j$, so ${\bf1}_{[0,b_v)}(t)={\bf1}_{B_j}(v)$.
+Splitting the integrals over $(0,L)$ across the slabs $(c_{j-1},c_j)$
+($1\le j\le m$) and exchanging finite summation with integration gives
+\[
+ J(x)=\sum_{j=1}^m\int_{c_{j-1}}^{c_j}H_j(U_t(x))\,dt.
+\]
+Since $H_j(U_t(x))\ge\min_S H_j(S)$ on $(c_{j-1},c_j)$ and
+$c_j-c_{j-1}=d_j>0$, every $x\in[0,L]^V$ satisfies
+$J(x)\ge\sum_{j=1}^m d_j\min_S H_j(S)$.
+
+Conversely, for any subsets $S_1,\ldots,S_m\subseteq V$, define
+$x\in[0,L]^V$ by $x_v=\sum_{j=1}^m d_j{\bf1}_{S_j}(v)$ (note that
+$0\le x_v\le\sum_{j=1}^m d_j=c_m-c_0=L$ since $d_j>0$). If $b_v=c_r$
+($0\le r\le m$), then $v\in B_j$ for $1\le j\le r$ and $v\notin B_j$ for
+$j>r$, so $b_v=\sum_{j=1}^m d_j{\bf1}_{B_j}(v)$. Because
+$w_{uv},a_v\ge0$ and $d_j>0$, the triangle inequality gives
+\begin{align*}
+ |x_u-x_v|&=\Bigl|\sum_{j=1}^m d_j\bigl({\bf1}_{S_j}(u)-{\bf1}_{S_j}(v)\bigr)\Bigr|
+           \le\sum_{j=1}^m d_j|{\bf1}_{S_j}(u)-{\bf1}_{S_j}(v)|,\\
+ |x_v-b_v|&=\Bigl|\sum_{j=1}^m d_j\bigl({\bf1}_{S_j}(v)-{\bf1}_{B_j}(v)\bigr)\Bigr|
+           \le\sum_{j=1}^m d_j|{\bf1}_{S_j}(v)-{\bf1}_{B_j}(v)|,
+\end{align*}
+and hence $J(x)\le\sum_{j=1}^m d_j H_j(S_j)$. Choosing $S_j$ to
+minimize $H_j$ independently at each level $j$ yields
+$J(x)\le\sum_{j=1}^m d_j\min_S H_j(S)$. Combined with the lower bound,
+this proves Lemma~\ref{lem:cuts} and shows that
+$x_v=\sum_{j=1}^m d_j{\bf1}_{S_j}(v)$ minimizes $J$ for arbitrary
+levelwise minimizers $S_1,\ldots,S_m$, even when they are not nested and
+the slab widths $d_j$ are unequal.
+
+Finally, we verify the extremality of the levelwise intersections and
+unions. Fix $j\in\{1,\ldots,m\}$ and subsets $S,T\subseteq V$. For each
+$v\in V$, the numbers ${\bf1}_{S\cup T}(v)$ and ${\bf1}_{S\cap T}(v)$
+are ${\bf1}_S(v)$ and ${\bf1}_T(v)$ in some order, so
+\[
+ |{\bf1}_{S\cup T}(v)-{\bf1}_{B_j}(v)|+|{\bf1}_{S\cap T}(v)-{\bf1}_{B_j}(v)|
+ =|{\bf1}_S(v)-{\bf1}_{B_j}(v)|+|{\bf1}_T(v)-{\bf1}_{B_j}(v)|.
+\]
+For each edge $uv\in F$, if either ${\bf1}_S\le{\bf1}_T$ at both $u$
+and $v$ or ${\bf1}_S\ge{\bf1}_T$ at both $u$ and $v$, then on $\{u,v\}$
+one of ${\bf1}_{S\cup T},{\bf1}_{S\cap T}$ equals ${\bf1}_S$ and the
+other equals ${\bf1}_T$, giving equality in the edge term; otherwise one
+endpoint lies in $S\setminus T$ and the other in $T\setminus S$, so
+both belong to $S\cup T$ and neither belongs to $S\cap T$, whence
+\[
+ |{\bf1}_{S\cup T}(u)-{\bf1}_{S\cup T}(v)|+|{\bf1}_{S\cap T}(u)-{\bf1}_{S\cap T}(v)|
+ =0\le 2=|{\bf1}_S(u)-{\bf1}_S(v)|+|{\bf1}_T(u)-{\bf1}_T(v)|.
+\]
+Multiplying by $w_{uv}\ge0$ and $a_v\ge0$ and summing yields the
+submodularity inequality
+\[
+ H_j(S\cup T)+H_j(S\cap T)\le H_j(S)+H_j(T).
+\]
+If $S$ and $T$ both belong to the collection $\mathcal{M}_j$ of
+minimizers of $H_j$, then
+\[
+ 2\min_R H_j(R)\le H_j(S\cup T)+H_j(S\cap T)\le H_j(S)+H_j(T)=2\min_R H_j(R),
+\]
+so $S\cup T,S\cap T\in\mathcal{M}_j$. Since $2^V$ is finite and
+nonempty, $\mathcal{M}_j$ is finite and nonempty, and induction shows
+that both $S_j^-=\bigcap_{S\in\mathcal{M}_j}S$ and
+$S_j^+=\bigcup_{S\in\mathcal{M}_j}S$ lie in $\mathcal{M}_j$.
+
+By the recovery bound above, the vectors $x^-,x^+\in[0,L]^V$ given by
+$x^-_v=\sum_{j=1}^m d_j{\bf1}_{S_j^-}(v)$ and
+$x^+_v=\sum_{j=1}^m d_j{\bf1}_{S_j^+}(v)$ minimize $J$. Now let
+$y\in[0,L]^V$ be any real minimizer of $J$. By the integral
+representation of $J(y)$,
+\[
+ \sum_{j=1}^m\int_{c_{j-1}}^{c_j}\bigl(H_j(U_t(y))-\min_S H_j(S)\bigr)\,dt
+ =J(y)-\sum_{j=1}^m d_j\min_S H_j(S)=0.
+\]
+Since each integral in this sum is nonnegative, each vanishes. Fix
+$j\in\{1,\ldots,m\}$ and $t\in(c_{j-1},c_j)$, and choose $\delta>0$
+small enough that $(t,t+\delta)\subseteq(c_{j-1},c_j)\setminus\{y_w:w\in V\}$.
+For every $s\in(t,t+\delta)$ and $w\in V$, we have $y_w>s$ if and only
+if $y_w>t$, so $U_s(y)=U_t(y)$. Hence the nonnegative integrand
+$s\mapsto H_j(U_s(y))-\min_S H_j(S)$ is constant on $(t,t+\delta)$ with
+value $H_j(U_t(y))-\min_S H_j(S)$; because its integral over
+$(c_{j-1},c_j)$ is zero, this constant must be zero, so
+$U_t(y)\in\mathcal{M}_j$ for every $t\in(c_{j-1},c_j)$. Therefore
+$S_j^-\subseteq U_t(y)\subseteq S_j^+$, meaning
+${\bf1}_{S_j^-}(v)\le{\bf1}_{U_t(y)}(v)\le{\bf1}_{S_j^+}(v)$ for every
+$v\in V$ and $t\in(c_{j-1},c_j)$. Integrating over $t\in(c_{j-1},c_j)$
+and summing over $j=1,\ldots,m$ yields
+\[
+ x^-_v=\sum_{j=1}^m d_j{\bf1}_{S_j^-}(v)
+      \le\sum_{j=1}^m\int_{c_{j-1}}^{c_j}{\bf1}_{U_t(y)}(v)\,dt
+      =\int_0^L{\bf1}_{[0,y_v)}(t)\,dt
+      =y_v
+      \le\sum_{j=1}^m d_j{\bf1}_{S_j^+}(v)=x^+_v.
+\]
+Thus $x^-$ and $x^+$ are the coordinatewise least and greatest among all
+real minimizers of $J$.
+\end{proof}

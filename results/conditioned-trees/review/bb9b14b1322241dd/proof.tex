@@ -1,0 +1,39 @@
+\begin{proof}
+At each distinct cost, contract the components of the subgraph of all strictly cheaper edges and retain the edges of the current cost, each with its original identity. In each connected component \(C\) of this level graph, orient the edges, form the incidence matrix, and delete one vertex row. A loop has zero column, including a loop created by contraction. Multiply each edge column by \(\sqrt{a_e}\), and assemble the resulting matrices into a block diagonal matrix \(B\) with columns indexed by \(E\). Each block contributes \(|V(C)|-1\) rows, exactly the decrease in the number of components due to that block. These decreases sum to \(r\), since \(G\) is connected.
+
+By Kruskal's theorem, the minimum trees are precisely the unions of one spanning tree from each block. Indeed, at each cost Kruskal selects a maximal forest of the level graph, and any prescribed local trees can be selected by placing their edges first within each tie. The contracted components at the next cost are independent of this ordering. In an unweighted reduced incidence matrix, the determinant on a tree is \(\pm1\), by successively expanding at a leaf other than the deleted vertex. Every other selection of \(|V(C)|-1\) edges contains a cycle and has dependent columns. This includes loops and cycles of two parallel edges. Thus \(B\) has full row rank. For \(|F|=r\), the minor \(B_{:,F}\) is singular if any block receives fewer columns than rows, and otherwise its determinant factors over the square blocks. Consequently \(\det(B_{:,F})^2\) equals \(\prod_{e\in F}a_e\) on minimum trees and vanishes elsewhere.
+
+Set \(Q=(BB^{\mathsf T})^{-1/2}B\) and \(K=Q^{\mathsf T}Q\), using the empty row matrix when \(r=0\). Since \(QQ^{\mathsf T}=\mathrm{Id}_r\), \(K\) is the orthogonal projection onto the row space of \(Q\), of rank \(r\). For \(Z=\operatorname{diag}(z_e:e\in E)\), Cauchy--Binet gives the normalized generating polynomial
+\[
+ \mathbb E\prod_{e\in T}z_e
+ =\frac{\det(BZB^{\mathsf T})}{\det(BB^{\mathsf T})}
+ =\det(QZQ^{\mathsf T})
+ =\det\!\bigl(\mathrm{Id}_E+(Z-\mathrm{Id}_E)K\bigr),
+\]
+where the last equality follows from Sylvester's identity.
+
+Write \(D=I\cup J\) and let \(P_J\) be the diagonal matrix on \(D\) with ones on \(J\) and zeros elsewhere. To obtain \(\Pr(A_{I,J})\), take the coefficient of \(z_i\) for each \(i\in I\), set \(z_j=0\) for \(j\in J\), and set the remaining variables to one. By row multilinearity these operations select rows of \(K\) on \(I\), of \(\mathrm{Id}_E-K\) on \(J\), and of the identity elsewhere. Expanding along the identity rows and extracting a minus sign from each row in \(J\) gives
+\[
+ M=K_{DD}-P_J,\qquad \Pr(A_{I,J})=(-1)^{|J|}\det M .
+\]
+In particular, \(I=S\) and \(J=\varnothing\) give the asserted inclusion probabilities.
+
+The queried block \(M\) is invertible exactly when \(A_{I,J}\) has positive probability. In that case, for every \(S\subseteq R\), the same identity with \(I\cup S\) in place of \(I\) gives
+\[
+ \Pr(S\subseteq T\mid A_{I,J})
+ =\frac{1}{\det M}
+   \det\begin{pmatrix}M&K_{DS}\\ K_{SD}&K_{SS}\end{pmatrix}
+ =\det (K^{I,J})_{SS},\qquad
+ K^{I,J}=K_{RR}-K_{RD}M^{-1}K_{DR}.
+\]
+Thus one block elimination gives the entire conditional kernel, with the correction term zero for empty \(D\).
+
+Finally, \(L=K^{I,J}\) is symmetric. On \(A_{I,J}\) there are exactly \(r-|I|\) selected edges in \(R\). Expanding by principal minors and using the conditional inclusion identity yields
+\[
+ \det(\mathrm{Id}_R+tL)
+ =\sum_{S\subseteq R}t^{|S|}\Pr(S\subseteq T\mid A_{I,J})
+ =\mathbb E\bigl[(1+t)^{|T\cap R|}\mid A_{I,J}\bigr]
+ =(1+t)^{r-|I|}.
+\]
+By the spectral theorem the left side is the product of \(1+t\lambda\) over the eigenvalues of \(L\). Hence every nonzero eigenvalue is one, with \(r-|I|\) such eigenvalues counted with multiplicity. This proves that \(L\) is an orthogonal projection of the stated rank, also when \(R\) is empty.
+\end{proof}

@@ -1,0 +1,6 @@
+{
+  "math": 2,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The threshold sets of an arbitrary weighted sum need not recover the independently selected cuts. With levels 0,1,4, a free connected component and empty then full cuts, the output is the constant 3, whose threshold sets differ from the inputs. The optimal constant 2 also refutes the claim that every real minimizer is returned."
+}

@@ -1,0 +1,26 @@
+\begin{proof}
+Fix \(c\in\mathcal C\) and write \(h=|K_c|\). Draw a \(p\)-sample \(A\) of
+\(U\setminus K_c\), then retain each element of \(A\) independently with
+probability \(1/2\) to obtain a \(p/2\)-sample \(B\). Let \(H(S)\) denote
+the event that \(S\) contains a witness for \(c\). Whenever \(H(A)\) holds,
+choose the first witness \(D\subseteq A\) in a fixed ordering of
+\(\mathcal D_c\). Conditional on \(A\), this witness survives in \(B\) with
+probability \(2^{-|D|}\ge 2^{-b}\). Thus
+\[
+\Pr(H(B))\ge 2^{-b}\Pr(H(A)).
+\]
+Each realization of \(A\) containing a witness contributes only once to
+this bound, regardless of how many witnesses it contains.
+
+Write \(P_q(c)\) for the probability that \(c\) is visible in a
+\(q\)-sample. Avoiding \(K_c\) has probability \((1-q)^h\) and is
+independent of containing a witness. Hence
+\[
+P_p(c)=(1-p)^h\Pr(H(A))
+\le 2^b\left(\frac{1-p}{1-p/2}\right)^h P_{p/2}(c).
+\]
+The ratio is less than one, so for \(h\ge k\) we may replace \(h\) by
+\(k\) on the right. Multiplying by \(w_c\), summing over \(c\) with
+\(|K_c|\ge k\), and extending the right-hand sum to all \(c\) by
+nonnegativity gives the claim by linearity of expectation.
+\end{proof}

@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The conditional generating determinant and its size specialization prove the one-block query, idempotence and rank cleanly. The level paragraph only says the forest spans each processed component and that tie ordering realizes local choices. It never shows why an arbitrary optimum satisfies that prefix property; adding a prefix edge and exchanging a dearer tree edge is the missing direction."
+}

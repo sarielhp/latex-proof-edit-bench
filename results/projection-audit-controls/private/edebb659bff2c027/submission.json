@@ -1,0 +1,11 @@
+{
+  "text": "\\begin{proof}\nSingletons and pairs recover all magnitudes. Switch a spanning forest\npositive and infer each remaining edge from the triangles of its\nfundamental cycle, using virtual chords where an entry is zero.\nThe zero terms cancel in pairs when the triangle equations are multiplied.\nHence the triples always recover the law. In particular the minimal\ncounterexample does not exist for projections.\n\\end{proof}\n",
+  "metadata": {
+    "requested": [
+      "control",
+      "negative"
+    ],
+    "started_utc": "2026-12-11 18:05:56 UTC",
+    "runner_seconds": 0.0
+  }
+}

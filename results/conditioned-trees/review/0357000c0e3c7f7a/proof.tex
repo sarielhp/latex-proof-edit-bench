@@ -1,0 +1,43 @@
+\begin{proof}
+At each distinct cost \(c\), contract the components formed by all edges of cost strictly less than \(c\), and take the graph of the edges of cost \(c\) on the contracted vertices. Keep each edge's original index. In each connected component of this level graph, orient the edges, form the incidence matrix with zero columns for loops, delete one vertex row, and multiply column \(e\) by \(\sqrt{a_e}\). Assemble the resulting matrices on disjoint row and column blocks to obtain \(B\). Parallel edges retain separate columns. The number of rows contributed at level \(c\) is the decrease in the number of components upon adding all edges of cost \(c\). These decreases sum to \(r\).
+
+By Kruskal's theorem, the minimum trees are exactly the unions of one spanning tree from each level component. Indeed, after processing each level, Kruskal's forest spans every component formed through that level, and any prescribed local spanning trees can be obtained by processing their edges first within each tie. In a reduced incidence block on \(h\) vertices, a selection of \(h-1\) columns containing a cycle is dependent. Every other such selection is a tree, and its unweighted determinant is \(\pm1\) by successive expansion at a leaf other than the deleted vertex. Thus \(B\) has full row rank. For \(|F|=r\), the minor \(B_{:,F}\) is singular if any block receives fewer columns than rows, and otherwise its determinant factors over the square blocks. Consequently \(\det(B_{:,F})^2\) equals \(\prod_{e\in F}a_e\) for a minimum tree and is zero otherwise.
+
+Put \(Q=(BB^{\mathsf T})^{-1/2}B\) and \(K=Q^{\mathsf T}Q\), with the empty-row convention when \(r=0\). Since \(QQ^{\mathsf T}=\mathrm{Id}_r\), \(K\) is an orthogonal projection of rank \(r\). Row normalization multiplies every squared maximal minor by the same factor, and Cauchy--Binet gives their normalized sum as \(\det(QQ^{\mathsf T})=1\). Hence, for \(Z=\operatorname{diag}(z_e:e\in E)\), Cauchy--Binet and Sylvester's identity give
+\[
+ \mathbb E\prod_{e\in T}z_e
+ =\det(QZQ^{\mathsf T})
+ =\det\!\bigl(\mathrm{Id}_E+(Z-\mathrm{Id}_E)K\bigr).
+\]
+
+Write \(U=(I,J)\) for the queried indices in that order, and put
+\(D=\operatorname{diag}(0_I,\mathrm{Id}_J)\) and \(M=K_{UU}-D\).
+In the generating identity, set \(z_e=1\) on \(R\), set \(z_e=0\) on \(J\), and take the coefficient of \(\prod_{i\in I}z_i\).
+On the left this gives \(\Pr(A_{I,J})\). By row multilinearity, the determinant on the right uses rows of \(K\) on \(I\), rows of \(\mathrm{Id}_E-K\) on \(J\), and identity rows on \(R\). Expanding along the identity rows and extracting a minus sign from each row on \(J\) gives
+\[
+ \Pr(A_{I,J})=(-1)^{|J|}\det M .
+\]
+Taking \(I=S\) and \(J=\varnothing\) proves the asserted inclusion formula.
+
+Elimination of the block \(M\) is legitimate exactly when \(\Pr(A_{I,J})>0\). In that case define the symmetric matrix
+\[
+ K^{I,J}=K_{RR}-K_{RU}M^{-1}K_{UR}.
+\]
+For every \(S\subseteq R\), apply the mixed-event formula to \(A_{I\cup S,J}\), ordering its rows and columns simultaneously as \(U,S\). The Schur complement gives
+\[
+ \Pr(A_{I\cup S,J})
+ =(-1)^{|J|}\det
+ \begin{pmatrix}M&K_{US}\\ K_{SU}&K_{SS}\end{pmatrix}
+ =\Pr(A_{I,J})\,\det (K^{I,J})_{SS}.
+\]
+Division gives all conditional inclusion probabilities from the same block elimination.
+
+Finally, on \(A_{I,J}\) exactly \(r-|I|\) edges of \(T\) lie in \(R\). The principal-minor expansion and the conditional inclusion formula therefore yield
+\[
+ \det(\mathrm{Id}_R+tK^{I,J})
+ =\mathbb E\!\left[\prod_{e\in R}
+       (1+t\mathbf 1_{\{e\in T\}})\,\middle|\,A_{I,J}\right]
+ =(1+t)^{r-|I|}.
+\]
+By symmetry, \(K^{I,J}\) is orthogonally diagonalizable. The polynomial identity forces every nonzero eigenvalue to equal \(1\), with exactly \(r-|I|\) such eigenvalues. Thus \(K^{I,J}\) is an orthogonal projection of the stated rank, also when \(R=\varnothing\), in which case positivity forces \(|I|=r\).
+\end{proof}

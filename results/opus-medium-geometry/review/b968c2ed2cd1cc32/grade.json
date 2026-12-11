@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The prefix construction and endpoint pause realize the bound. In the reversed case the monotone comparison gives a valid bracket and exact crossing with endpoint checks. A shorter diagonal argument would streamline the evaluation. The repaired projection formula compiles."
+}

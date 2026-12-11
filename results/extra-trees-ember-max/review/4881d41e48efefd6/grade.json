@@ -1,0 +1,6 @@
+{
+  "math": 3,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "The signed lower block is carried through the Schur complement and the algebra proves idempotence before computing trace. The starting law still assumes the unproved converse that every optimum arises from a greedy tie ordering. As stated its first set characterization even permits adding an inactive loop, since it only checks intersections with the active blocks; the later determinant discussion excludes such edges."
+}

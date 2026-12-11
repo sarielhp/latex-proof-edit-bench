@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The key step is the conditional selection before thinning. On H(A), the proof fixes the first witness D ⊆ A, and that witness survives the 1/2-thinning with conditional probability 2^{-|D|} ≥ 2^{-b}. Survival of D implies H(B), so Pr(H(B)) ≥ 2^{-b}Pr(H(A)). Because this compares events directly and never sums individual witness probabilities, a sample with many witnesses is charged only once, and the proof says so. Empty witnesses give 2^0 = 1, and an empty witness family makes both sides zero, so neither case divides by zero. Because K_c and U\\K_c are disjoint, conflict avoidance is independent of the witness event. This gives the exact (1-p)^h/(1-p/2)^h factor. The ratio is below one, so h ≥ k allows replacing h by k in the right direction. Nonnegative weights justify summing over all c on the right. The subset tables are gone, and both sources of loss remain: the 2^b thinning loss and the conflict ratio. Notation is introduced where it is used, and the text can be pasted as is."
+}

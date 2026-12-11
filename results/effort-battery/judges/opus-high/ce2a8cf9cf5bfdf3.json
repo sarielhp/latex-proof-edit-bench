@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The decisive step is the Schur-complement probe at h = λ + tα + t²β + t³c. The submission expands the inverse of the separated block as R − tR(A₁−α)R + O(t²). That puts the shift correction A₁R(A₁−α)RA₁ into D_α, which gives t − t² − t³ for A₀ = diag(0,1), A₁ = [[1,1],[1,0]]. At the second elimination it includes the slope coupling −CSC over the other α-eigenspaces of B, so the lower cubic coefficient is −1/2 for A₀ = 0, A₁ = diag(0,2), A₂ off-diagonal 1. The off-diagonal orders and remainder orders are checked at each stage: tEC(P−E) + O(t²) at the second, and an O(t²) correction at the third. Congruence and division by t > 0 add up the negative inertias. Because each eliminated block has an invertible limit, the strict count is exactly the number of lexicographically lower records, with multiplicities. Probing at γ ± ε then squeezes the k-th ordered eigenvalue to within εt³, including repeated γ, which gives the o(t³) remainder. The coefficient rule is basis-independent and uses inverses only on separated complements. The worksheet machinery is fully replaced. Minor point: the proof never states that the leading diagonal blocks E(B−α)E and F(ECE−β)F vanish. The divisions by t rely on this, but it follows directly from the spectral projections."
+}

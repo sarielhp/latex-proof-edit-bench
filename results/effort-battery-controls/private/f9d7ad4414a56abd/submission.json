@@ -1,0 +1,11 @@
+{
+  "text": "\\begin{proof}\nThe slacks and the excess entries of each certified set have\nnonnegative cost; they all vanish in a minimum tree. Contract the\nchildren at each node, retaining tight crossing arcs with their\noriginal activities. Use the directed matrix-tree formula at the\nroot child, multiply its cofactor by the partition functions of\nthe children, and recurse. A nonroot child's entry can be summed\nover all its vertices before choosing the quotient arcs, since\nall choices concern edges internal to that child. A single inverse\nof the Laplacian with the first row and column removed gives the\nother cofactor ratios. Reverse differentiation then recovers all\narc inclusion probabilities.\n\\end{proof}\n",
+  "metadata": {
+    "requested": [
+      "control",
+      "negative"
+    ],
+    "started_utc": "2026-12-11 18:01:04 UTC",
+    "runner_seconds": 0.0
+  }
+}

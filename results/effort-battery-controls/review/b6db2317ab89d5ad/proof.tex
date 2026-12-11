@@ -1,0 +1,11 @@
+\begin{proof}
+On an event line the depth peaks after all starts, so both neighboring
+sections lie in $C$. Points of $C$ interior on both sides contribute
+nothing; all other points contribute their length. Grid vertices have
+zero length. In a sweep insert starts then remove ends, reporting the
+increases and decreases in threshold-covered length. Their sum is the
+vertical boundary since each change marks a boundary crossing.
+A standard coverage tree tracking the first $k$ levels handles each
+side in $O(k\log n)$ time and $O(kn)$ space; transpose for horizontal
+boundary.
+\end{proof}

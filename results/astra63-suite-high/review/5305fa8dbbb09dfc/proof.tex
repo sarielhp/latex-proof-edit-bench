@@ -1,0 +1,84 @@
+\begin{proof}
+The report determines the diagonal entries and the magnitudes of all
+off-diagonal entries, since
+\[
+K_{ii}=p(\{i\}),\qquad K_{ij}^2=K_{ii}K_{jj}-p(\{i,j\}).
+\]
+Thus it determines the support graph $G$. For each edge $ij$ of $G$,
+write $\sigma_{ij}=\operatorname{sgn}K_{ij}$. The product of the
+edge signs over an edge set is multiplicative under symmetric
+difference, since each repeated sign squares to one.
+
+For a chordless cycle $C$ of length $k\ge3$, the determinant expansion
+of $p(V(C))$ has just two terms involving permutation cycles of length
+at least three, one for each orientation of $C$. Their sum is
+\[
+2(-1)^{k-1}\prod_{ij\in E(C)}K_{ij}.
+\]
+All other terms involve only diagonal entries and squares of edge
+entries. Hence $p(V(C))$ determines the sign product around $C$,
+since every factor in the displayed product is nonzero. In particular,
+the report gives all triangle products.
+
+Every cycle with a chord is the symmetric difference of two shorter
+cycles obtained by splitting along the chord. Thus the chordless
+cycles span the cycle space. Choose $d$ triangles forming a basis of
+the triangle span and extend them to a cycle-space basis with $b-d$
+chordless cycles. Probe the vertex set of each added cycle. By
+multiplicativity, the resulting basis products determine the sign
+product around every cycle.
+
+Conjugating $K$ by a diagonal matrix with entries in $\{1,-1\}$
+preserves all principal minors. Choose these entries successively
+from a root in each component so that all edges of a spanning forest
+have positive signs. Each remaining edge then has the sign product
+of the unique cycle it forms with the forest. This reconstructs the
+conjugated matrix, with zero entries off the support and isolated
+vertices requiring no sign choices. Its principal minors give all
+inclusion probabilities, which determine the law by inclusion-exclusion.
+
+The report alone need not suffice: a missing chord can prevent the
+proposed subdivision into triangles. The smallest counterexample has
+$n=8$. Indeed, the report determines $r=\operatorname{tr}K=|T|$
+almost surely. If $r\le3$, then $\Pr(T=A)=p(A)$ for every $r$-set
+$A$. If $n-r\le3$, then for every $(n-r)$-set $B$,
+\[
+\Pr(T^c=B)=\Pr(T\cap B=\varnothing)
+=\sum_{S\subseteq B}(-1)^{|S|}p(S).
+\]
+These cases cover every $n\le7$.
+
+On labels $1,\ldots,8$, let
+\[
+H=\begin{pmatrix}
+1&1&1&1\\
+1&1&-1&-1\\
+1&-1&1&-1\\
+1&-1&-1&1
+\end{pmatrix},
+\qquad
+H'=\begin{pmatrix}
+1&1&1&1\\
+1&-1&1&-1\\
+1&1&-1&-1\\
+1&-1&-1&1
+\end{pmatrix},
+\qquad
+K(M)=\frac14\begin{pmatrix}2I_4&M\\ M^{\mathsf T}&2I_4\end{pmatrix}.
+\]
+For $M=H,H'$, we have $MM^{\mathsf T}=M^{\mathsf T}M=4I_4$,
+so block multiplication gives $K(M)^2=K(M)$. These two rational
+symmetric projections have identical diagonals and entry magnitudes,
+and their common support is bipartite. Hence their reports agree.
+For the fixed set $A=\{1,2,5,6\}$, let $D$ be the upper-left
+$2\times2$ block of $M$. Taking a Schur complement gives
+\[
+\det K(M)_{AA}
+=\frac1{16}\det\!\left(I_2-\frac14D^{\mathsf T}D\right)
+=\begin{cases}
+0 & \text{if }M=H,\\
+1/64 & \text{if }M=H'.
+\end{cases}
+\]
+Thus the two labeled laws differ.
+\end{proof}

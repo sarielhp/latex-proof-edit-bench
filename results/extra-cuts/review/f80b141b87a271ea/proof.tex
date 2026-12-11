@@ -1,0 +1,74 @@
+\begin{proof}
+For $S\subseteq V$ we write ${\bf1}_S$ for its indicator function.
+
+\emph{Lower bound.}
+Every pair of reals $p,q\in[0,L]$ satisfies
+\[
+ |p-q|=\int_0^L\bigl|{\bf1}[p>t]-{\bf1}[q>t]\bigr|\,dt ,
+\]
+because the integrand equals $1$ exactly when $\min(p,q)\le t<\max(p,q)$.
+Let $x\in[0,L]^V$, and for $t\in[0,L]$ put $U_t=\{v: x_v>t\}$.
+Each datum $b_v$ is a label. Hence, for $t\in(c_{j-1},c_j)$, we have
+$b_v>t$ if and only if $b_v\ge c_j$, which says that ${\bf1}[b_v>t]={\bf1}_{B_j}(v)$.
+Apply the identity above to every term of $J$ and split $[0,L]$ into the slabs $(c_{j-1},c_j)$. This gives
+\begin{equation}\label{eq:layer}
+ J(x)=\sum_{j=1}^m\int_{c_{j-1}}^{c_j}H_j(U_t)\,dt
+     \;\ge\;\sum_{j=1}^m d_j\min_S H_j(S).
+\end{equation}
+
+\emph{Upper bound, for arbitrary minimizers.}
+For each $j$ let $S_j$ be \emph{any} minimizer of $H_j$. We do not assume that the sets $S_j$ are nested. Put
+$x_v=\sum_{j=1}^m d_j{\bf1}_{S_j}(v)$. Then $0\le x_v\le\sum_j d_j=L$.
+Suppose $b_v=c_i$. Then $v\in B_j$ exactly when $j\le i$, so
+$b_v=\sum_{j\le i}d_j=\sum_{j=1}^m d_j{\bf1}_{B_j}(v)$.
+Every $d_j$ is positive, so the triangle inequality gives
+\[
+ |x_u-x_v|\le\sum_{j=1}^m d_j\bigl|{\bf1}_{S_j}(u)-{\bf1}_{S_j}(v)\bigr|,
+ \qquad
+ |x_v-b_v|\le\sum_{j=1}^m d_j\bigl|{\bf1}_{S_j}(v)-{\bf1}_{B_j}(v)\bigr|.
+\]
+Multiply by $w_{uv}\ge0$ and by $a_v\ge0$, and then sum. The result is
+$J(x)\le\sum_j d_jH_j(S_j)=\sum_j d_j\min_S H_j(S)$.
+Together with \eqref{eq:layer}, this proves the lemma.
+
+The argument used no relation between different levels and no assumption on the widths $d_j$. It therefore also shows the following.
+\emph{For any minimizers $S_j$ of $H_j$, chosen independently, and any positive slab widths, the vector
+$\sum_j d_j{\bf1}_{S_j}$ minimizes $J$.}
+In particular, this holds for the vector returned by the implementation.
+
+\emph{Extreme minimizers.}
+First, each $H_j$ is submodular. Take sets $A,B$ and an edge $uv$, and write
+$f(S)=|{\bf1}_S(u)-{\bf1}_S(v)|$.
+\begin{itemize}
+\item The sets $A\cup B$ and $A\cap B$ cannot both separate $u$ from $v$. If $u\in A\cup B$, then $u$ lies in at least one of $A$ and $B$. If also $v\notin A\cup B$, then $v$ lies in neither, so $v\notin A\cap B$. In that case $A\cap B$ contains $v$ only if $u$ is also excluded, and so on symmetrically; in every case at most one of the two sets separates the endpoints.
+\item If $A\cup B$ contains exactly one endpoint, then the set among $A,B$ that contains it separates $u$ from $v$.
+\item If $A\cap B$ contains exactly one endpoint, then some set among $A,B$ omits the other endpoint, and that set separates $u$ from $v$.
+\end{itemize}
+Hence $f(A\cup B)+f(A\cap B)\le f(A)+f(B)$.
+Each vertex term is modular. For $\beta\in\{0,1\}$ we have
+$|{\bf1}_S(v)-\beta|=\beta+(1-2\beta){\bf1}_S(v)$, and
+${\bf1}_{A\cup B}+{\bf1}_{A\cap B}={\bf1}_A+{\bf1}_B$.
+Now suppose $A$ and $B$ both minimize $H_j$. Then
+\[
+H_j(A\cup B)+H_j(A\cap B)\le 2\min H_j,
+\]
+and each term on the left is at least $\min H_j$. So both $A\cup B$ and $A\cap B$ are minimizers. There are finitely many minimizers, so the intersection $S_j^-$ of all of them and the union $S_j^+$ of all of them are again minimizers. Put
+\[
+x^\pm=\sum_j d_j{\bf1}_{S_j^\pm}.
+\]
+By the previous paragraph, both $x^-$ and $x^+$ minimize $J$.
+
+Next let $y\in[0,L]^V$ be any real minimizer of $J$, and put $U_t=\{v:y_v>t\}$.
+Equality holds in \eqref{eq:layer}, and each integrand is at least $\min H_j$. So $H_j(U_t)=\min H_j$ for almost every $t\in(c_{j-1},c_j)$.
+
+The set $U_t$ is constant on each half-open interval $[\alpha,\beta)$ between consecutive distinct values in $\{0,L\}\cup\{y_v\}$. Suppose such an interval meets the open slab $(c_{j-1},c_j)$ at a point $p$. Then the intersection contains $[p,\min(\beta,c_j))$, which has positive length. It follows that $U_t$ minimizes $H_j$ for \emph{every} $t\in(c_{j-1},c_j)$. Hence $S_j^-\subseteq U_t\subseteq S_j^+$ for all such $t$.
+
+Fix a vertex $v$.
+\begin{itemize}
+\item Suppose $v\in S_j^-$. Then $y_v>t$ for all $t\in(c_{j-1},c_j)$, so $y_v\ge c_j$. Let $k$ be the largest $j$ with $v\in S_j^-$. Then
+$x^-_v\le\sum_{j\le k}d_j=c_k\le y_v$. If no such $j$ exists, then $x^-_v=0\le y_v$.
+\item Suppose $v\notin S_j^+$. Then $y_v\le t$ for all $t\in(c_{j-1},c_j)$, so $y_v\le c_{j-1}$. Let $k$ be the smallest $j$ with $v\notin S_j^+$. Then
+$x^+_v\ge\sum_{j<k}d_j=c_{k-1}\ge y_v$. If no such $j$ exists, then $x^+_v=L\ge y_v$.
+\end{itemize}
+Thus $x^-\le y\le x^+$ coordinatewise for every real minimizer $y$ of $J$. Since $x^-$ and $x^+$ are themselves minimizers, they are the least and the greatest real minimizers of $J$.
+\end{proof}

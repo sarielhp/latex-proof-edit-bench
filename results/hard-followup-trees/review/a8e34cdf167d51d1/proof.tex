@@ -1,0 +1,260 @@
+\begin{proof}
+\emph{Conventions.} Put $n=|V|$, so $r=n-1$. Fix a total order of $E$;
+every index set is listed in this order. For $Y\subseteq E$ let
+$a^Y=\prod_{e\in Y}a_e$. If $M$ has columns indexed by (a superset of)
+$X$, then $M[X]$ is the column submatrix on $X$. For $N$ indexed by
+$E\times E$ and $Y,Z\subseteq E$, $N_{YZ}$ is the submatrix on rows $Y$
+and columns $Z$; principal minors $\det N_{YY}$ do not depend on the
+order. $\Pi_J$ is the diagonal $0/1$ matrix with $(\Pi_J)_{ee}=1$ iff
+$e\in J$, restricted to whatever index set is in use, and
+$\mathbf 1[\cdot]$ is the indicator. For a multigraph on a vertex set
+$U$ and an edge set $F$, $c(U,F)$ is the number of components of
+$(U,F)$. A cycle may have length one (a loop) or two (two parallel
+edges). Always $|F|\ge |U|-c(U,F)$, with equality iff $F$ is a forest.
+A \emph{spanning forest} of a multigraph $H$ on $U$ is a forest $F$
+with $c(U,F)=c(H)$. Equivalently, it is a forest with $|U|-c(H)$ edges.
+
+\smallskip\noindent\emph{Step 1: levels (Kruskal's theorem).}
+Let $\gamma_1<\dots<\gamma_m$ be the distinct values of $w$. Let
+$E_k=\{e:w_e=\gamma_k\}$, let $E_{<k}$ and $E_{\le k}$ be the obvious
+unions, and let $\kappa_k=c(V,E_{\le k})$. Then $\kappa_0=n$ and
+$\kappa_m=1$. Let $G_k$ be the multigraph whose vertex set $V_k$ is the
+set of components of $(V,E_{<k})$, so $|V_k|=\kappa_{k-1}$. Its edge
+set is $E_k$, keeping identities, and an edge $e$ with ends $u,v$ gets
+the ends $[u],[v]$. Thus $e$ is a loop of $G_k$ iff $[u]=[v]$; in
+particular every loop of $G$ is a loop of its level graph. Put
+$r_k=\kappa_{k-1}-\kappa_k$, so that $\sum_k r_k=n-1=r$.
+
+\emph{(1.1)} Let $F\subseteq E_{<k}$ be a spanning forest of
+$(V,E_{<k})$ and let $X\subseteq E_k$. Each class $[u]\in V_k$ is
+spanned by a tree of $F$, and each edge of $F$ lies inside one class.
+So a walk in $(V,F\cup X)$ becomes, after deleting its $F$-edges, a
+walk in $(V_k,X)$. Conversely, a walk in $(V_k,X)$ lifts by joining
+consecutive $X$-edges with $F$-paths inside classes. Hence
+$c(V,F\cup X)=c(V_k,X)$. Since $|F|=n-\kappa_{k-1}=n-|V_k|$, we have
+$|F\cup X|=n-c(V,F\cup X)$ iff $|X|=|V_k|-c(V_k,X)$. So $F\cup X$ is a
+forest iff $X$ is a forest of $G_k$. Taking $X=E_k$, and noting that
+$F$ has the components of $E_{<k}$, gives
+$c(G_k)=c(V,F\cup E_k)=c(V,E_{\le k})=\kappa_k$. Therefore $F\cup X$ is
+a spanning forest of $(V,E_{\le k})$ iff $X$ is a spanning forest of
+$G_k$. Every spanning forest of $G_k$ has $|V_k|-c(G_k)=r_k$ edges.
+
+\emph{(1.2)} Let $T$ be a spanning tree and $t_k=|T\cap E_{\le k}|$,
+with $t_0=0$ and $t_m=r$. Since $T\cap E_{\le k}$ is a forest of
+$(V,E_{\le k})$, we have $t_k=n-c(V,T\cap E_{\le k})\le n-\kappa_k$.
+Equality holds iff $T\cap E_{\le k}$ is a spanning forest of
+$(V,E_{\le k})$. Summation by parts gives
+\[
+  w(T)=\sum_{k=1}^m\gamma_k(t_k-t_{k-1})
+  =\gamma_m r-\sum_{k=1}^{m-1}(\gamma_{k+1}-\gamma_k)\,t_k
+  \;\ge\;\gamma_m r-\sum_{k=1}^{m-1}(\gamma_{k+1}-\gamma_k)(n-\kappa_k).
+\]
+Because $\gamma_{k+1}>\gamma_k$, equality holds iff, for every $k$,
+$T\cap E_{\le k}$ is a spanning forest of $(V,E_{\le k})$.
+
+Call this condition (E). We claim:
+\begin{equation}\label{eq:levels}
+  T\subseteq E \text{ is a minimum-cost spanning tree}
+  \iff T\cap E_k \text{ is a spanning forest of } G_k
+  \text{ for } k=1,\dots,m .
+\end{equation}
+Suppose first that each $T\cap E_k$ is a spanning forest of $G_k$.
+Apply (1.1) by induction on $k$, with $F=T\cap E_{<k}$ (empty for
+$k=1$). This shows that $T\cap E_{\le k}$ is a spanning forest of
+$(V,E_{\le k})$ for every $k$. At $k=m$, where $\kappa_m=1$, $T$ is a
+spanning tree satisfying (E). Every multigraph has a spanning forest,
+so such $T$ exist. Hence the lower bound is the minimum cost, and the
+minimum-cost trees are exactly the spanning trees satisfying (E).
+Conversely, if $T$ is a minimum-cost tree, then (E) holds. Applying
+(1.1) with $F=T\cap E_{<k}$ and $X=T\cap E_k$ shows that $T\cap E_k$ is
+a spanning forest of $G_k$. In particular, ties inside a level are
+unrestricted, and loops of any $G_k$ never lie in $T$.
+
+\smallskip\noindent\emph{Step 2: a concrete matrix.}
+For each $k$ and each $e\in E_k$, fix an ordered pair $(h(e),t(e))$ of
+its ends in $G_k$, with $h(e)=t(e)$ for loops of $G_k$. Let
+$D_k\in\mathbb R^{V_k\times E_k}$ with
+$(D_k)_{ve}=\mathbf 1[v=h(e)]-\mathbf 1[v=t(e)]$. Loop columns are
+zero, and parallel edges keep separate columns. Choose one root in
+each component of $G_k$ and delete the root rows. This gives
+$B_k\in\mathbb R^{r_k\times E_k}$, since $|V_k|-c(G_k)=r_k$.
+
+\emph{(2.1)} For $X\subseteq E_k$ with $|X|=r_k$, $\det B_k[X]=\pm1$ if
+$X$ is a spanning forest of $G_k$, and $\det B_k[X]=0$ otherwise.
+Suppose first that $X$ is not a forest. Then it contains a closed
+trail $v_0,e_1,v_1,\dots,e_p,v_p=v_0$ with distinct edges, where
+$p\ge1$. Choose $\varepsilon_s=\pm1$ so that column $e_s$ of $D_k$,
+times $\varepsilon_s$, equals $\mathbf 1_{v_s}-\mathbf 1_{v_{s-1}}$.
+For a loop both sides are $0$. The sum over $s$ telescopes to $0$, and
+deleting rows keeps this nontrivial dependency, so the determinant
+is $0$. Suppose instead that $X$ is a forest. Then
+$c(V_k,X)=|V_k|-r_k=c(G_k)$, so $X$ is spanning, and each component of
+$(V_k,X)$ contains exactly one root. Now induct on $|X|$, for any
+forest whose components each contain one root. If $X=\varnothing$, the
+determinant is empty and equals $1$. Otherwise some component has at
+least two vertices, hence at least two leaves, so it has a non-root
+leaf $v$. Row $v$ has a single nonzero entry, $\pm1$, in the column of
+the unique edge $f\in X$ at $v$. Expanding along row $v$ leaves the
+matrix of the rooted forest $X\setminus f$ on $V_k\setminus\{v\}$.
+
+Let $M_k=B_k\operatorname{diag}(\sqrt{a_e})_{e\in E_k}$. Let
+$B\in\mathbb R^{r\times E}$ have the row blocks of $B_1,\dots,B_m$,
+with block $M_k$ in the rows of level $k$ and columns $E_k$, and
+zeros elsewhere.
+
+\emph{(2.2)} For $|X|=r$, $\det(B[X])^2=a^X$ if $X$ is a minimum-cost
+spanning tree, and $\det(B[X])^2=0$ otherwise. If
+$|X\cap E_k|<r_k$ for some $k$, then the $r_k$ rows of level $k$ in
+$B[X]$ are supported on fewer than $r_k$ columns. They are therefore
+dependent, so the determinant is $0$; and by \eqref{eq:levels} $X$ is
+not a minimum tree. Otherwise $|X\cap E_k|=r_k$ for every $k$, because
+$\sum_k|X\cap E_k|=r=\sum_k r_k$. Up to a column permutation, $B[X]$
+is then block diagonal with blocks $M_k[X\cap E_k]$. By (2.1),
+\[
+  \det(B[X])^2=\prod_k a^{X\cap E_k}\,
+  \mathbf 1[X\cap E_k\text{ spans } G_k]
+  =a^X\,\mathbf 1[X\text{ is a minimum tree}],
+\]
+where the last step uses \eqref{eq:levels}.
+
+\smallskip\noindent\emph{Step 3: the kernel.}
+By Cauchy--Binet and (2.2),
+$\det(BB^{\mathsf T})=\sum_{|X|=r}\det(B[X])^2=\sum_{T}a^T=:Z$, where the
+sum runs over the minimum-cost trees. Since $G$ is connected and
+$a>0$, $Z>0$, so the positive semidefinite matrix $BB^{\mathsf T}$ is
+positive definite. Set
+\[
+  Q=(BB^{\mathsf T})^{-1/2}B,\qquad
+  K=Q^{\mathsf T}Q=B^{\mathsf T}(BB^{\mathsf T})^{-1}B .
+\]
+Here $BB^{\mathsf T}$ is block diagonal over the levels. Its blocks
+$M_kM_k^{\mathsf T}=B_k\operatorname{diag}(a)B_k^{\mathsf T}$ are the
+reduced weighted Laplacians of the $G_k$. So $K$ is block diagonal
+over $E=\bigsqcup_k E_k$, with blocks
+$M_k^{\mathsf T}(M_kM_k^{\mathsf T})^{-1}M_k$.
+
+We have $QQ^{\mathsf T}=I_r$, and $K$ is real symmetric. Moreover
+$K^2=Q^{\mathsf T}(QQ^{\mathsf T})Q=K$ and
+$\operatorname{rank}K=\operatorname{rank}Q=r=\operatorname{tr}K$. Also
+$\det Q[X]=\det(BB^{\mathsf T})^{-1/2}\det B[X]$, so
+$\Pr(T=X)=a^X\mathbf 1[\cdot]/Z=\det(Q[X])^2$ for every $|X|=r$. If
+$r=0$, then $Q$ is empty, $K=0$, and all of this holds trivially.
+
+\smallskip\noindent\emph{Step 4: the signed mixed-event determinant.}
+Let $I,J\subseteq E$ be disjoint, and let $L=I\cup J$. We show
+\begin{equation}\label{eq:mixed}
+  \Pr(A_{I,J})=(-1)^{|J|}\det\,(K-\Pi_J)_{LL}.
+\end{equation}
+For $z\in\mathbb R^E$, let $Z=\operatorname{diag}(z)$ and
+$z^X=\prod_{e\in X}z_e$. By Cauchy--Binet,
+$\det(QZQ^{\mathsf T})=\sum_{|X|=r}\det Q[X]\cdot z^X\det Q[X]$.
+Since $QZQ^{\mathsf T}=I_r+Q(Z-I_E)Q^{\mathsf T}$, Sylvester's identity
+$\det(I_r+UW)=\det(I_E+WU)$ gives
+\[
+  \sum_{|X|=r}\Pr(T=X)\,z^X=\det\bigl(I_E+(Z-I_E)K\bigr).
+\]
+Set $z_e=1$ for $e\in R$ and $z_e=0$ for $e\in J$, leaving $z_i$ free
+for $i\in I$. The rows indexed by $R$ become unit rows. So the
+right-hand side equals $\det(I_L+(Z_{L}-I_L)K_{LL})$. In this matrix,
+row $j\in J$ is $(I_L-K_{LL})_{j\cdot}$, and row $i\in I$ is
+$(I_L-K_{LL})_{i\cdot}+z_iK_{iL}$. Each $z_i$ occurs only in row $i$,
+so the coefficient of $\prod_{i\in I}z_i$ is the determinant whose
+rows are $K_{iL}$ for $i\in I$ and $(I_L-K_{LL})_{jL}$ for $j\in J$.
+These are the rows of $(K-\Pi_J)_{LL}$, with the $J$-rows negated.
+So the coefficient is $(-1)^{|J|}\det(K-\Pi_J)_{LL}$. On the left-hand
+side the polynomial is
+$\sum_{X\cap J=\varnothing}\Pr(T=X)\prod_{i\in I\cap X}z_i$, and the
+coefficient of $\prod_{i\in I}z_i$ is
+$\sum_{X\supseteq I,\,X\cap J=\varnothing}\Pr(T=X)=\Pr(A_{I,J})$. The
+two polynomials agree on $\mathbb R^I$, so these coefficients are
+equal. Taking $J=\varnothing$ and $I=S$ proves the lemma:
+$\Pr(S\subseteq T)=\det K_{SS}$.
+
+Formula \eqref{eq:mixed} is a single determinant of order $|I|+|J|$,
+with no expansion over subsets of $J$. All indices are original edges.
+If $e$ is a loop of its level graph, then column $e$ of $B$ is zero,
+so $K_{e\cdot}=0$ and $\Pr(e\in T)=0$. If $e,f$ are parallel in $G_k$,
+then $B[\{e,f\}]$ has rank at most $1$, so
+$\det K_{\{e,f\}\{e,f\}}=0$. Both agree with \eqref{eq:levels}.
+
+\smallskip\noindent\emph{Step 5: elimination and the conditional
+kernel.} Let $A=(K-\Pi_J)_{LL}=K_{LL}-\Pi_J$, a symmetric matrix. By
+\eqref{eq:mixed}, $\det A=(-1)^{|J|}\Pr(A_{I,J})$. Hence block
+elimination on $L$ is legitimate, that is, $A$ is invertible,
+\emph{exactly when} $\Pr(A_{I,J})>0$. This is precisely the case in
+which conditioning on $A_{I,J}$ is defined. For $L=\varnothing$ we get
+$\det A=1$. In that case define
+\[
+  K^{I,J}=K_{RR}-K_{RL}A^{-1}K_{LR}\in\mathbb R^{R\times R}.
+\]
+This is the Schur complement of $A$ in $K-\Pi_J$, because $\Pi_J$
+vanishes on $R\times R$ and on $L\times R$. It is indexed by the
+original edges of $R$.
+
+\emph{(5.1) Query identity.} Let $I',J'\subseteq R$ be disjoint and
+$L'=I'\cup J'$. Put $N=K-\Pi_{J\cup J'}$. Then $N_{LL}=A$,
+$N_{L'L}=K_{L'L}$ and $N_{L'L'}=K_{L'L'}-\Pi_{J'}$. Hence
+$N_{L'L'}-N_{L'L}A^{-1}N_{LL'}=(K^{I,J}-\Pi_{J'})_{L'L'}$, and Schur's
+determinant formula gives
+$\det N_{L\cup L',L\cup L'}=\det A\cdot\det(K^{I,J}-\Pi_{J'})_{L'L'}$.
+Applying \eqref{eq:mixed} to $(I\cup I',J\cup J')$ and using
+$A_{I,J}\cap A_{I',J'}=A_{I\cup I',J\cup J'}$, we get
+\[
+  \Pr(A_{I',J'}\mid A_{I,J})
+  =\frac{(-1)^{|J|+|J'|}\det N_{L\cup L',L\cup L'}}{(-1)^{|J|}\det A}
+  =(-1)^{|J'|}\det\,(K^{I,J}-\Pi_{J'})_{L'L'} .
+\]
+With $J'=\varnothing$, $\Pr(S\subseteq T\mid A_{I,J})=\det K^{I,J}_{SS}$
+for every $S\subseteq R$. For a general $S\subseteq E$, the
+conditional probability is $0$ if $S\cap J\neq\varnothing$, and
+$\det K^{I,J}_{S\setminus I,S\setminus I}$ otherwise.
+
+\emph{(5.2) Projection and rank.} Write $C=K_{LL}$, $H=K_{LR}$,
+$D=K_{RR}$ and $\Pi=\Pi_J$ on $L$. Then $A=C-\Pi$ and
+$P:=K^{I,J}=D-H^{\mathsf T}A^{-1}H$, which is symmetric. The blocks of
+$K^2=K$ give
+\[
+  C-C^2=HH^{\mathsf T},\qquad HD=(I-C)H,\qquad D-D^2=H^{\mathsf T}H .
+\]
+Using $DH^{\mathsf T}=H^{\mathsf T}(I-C)$, we obtain
+$P^2-P=H^{\mathsf T}\Phi H$, where
+\[
+  \Phi=A^{-1}-I-(I-C)A^{-1}-A^{-1}(I-C)+A^{-1}C(I-C)A^{-1}.
+\]
+Substitute $C=A+\Pi$ and use $\Pi^2=\Pi$. This gives
+$A(I-C)=A-A^2-A\Pi$, $(I-C)A=A-A^2-\Pi A$ and
+$C(I-C)=A-A^2-A\Pi-\Pi A$. Hence
+$A\Phi A=A-A^2-A(I-C)-(I-C)A+C(I-C)=0$, so $\Phi=0$ and $P^2=P$.
+
+For the trace,
+$\operatorname{tr}(H^{\mathsf T}A^{-1}H)=\operatorname{tr}(A^{-1}C(I-C))$
+and $A^{-1}C(I-C)=I-A-\Pi-A^{-1}\Pi A$. Its trace is therefore
+$|L|-(\operatorname{tr}C-|J|)-2|J|=|I|-\operatorname{tr}C$. It follows
+that $\operatorname{tr}P=\operatorname{tr}D+\operatorname{tr}C-|I|
+=\operatorname{tr}K-|I|=r-|I|$. A symmetric idempotent is the
+orthogonal projection onto its column space, and its rank equals its
+trace. So $K^{I,J}$ is an orthogonal projection on $\mathbb R^R$ of
+rank $r-|I|$. When $R=\varnothing$, the same computation reads
+$0=r-|I|$. Indeed, $T=I$ on $A_{I,J}$ and $\Pr(A_{I,J})>0$, so $I$ is a
+tree. The empty matrix is the projection of rank $0$, and (5.1) holds
+with empty determinants.
+
+\smallskip\noindent\emph{Step 6: updates.} Suppose also that
+$\Pr(A_{I\cup I',J\cup J'})>0$. By (5.1),
+$(K^{I,J}-\Pi_{J'})_{L'L'}$ is invertible, so elimination on $L'$ is
+legitimate. Let $R'=R\setminus L'$. Use the quotient formula for
+Schur complements with the blocks $L,L',R'$ of $N$: eliminating
+$L\cup L'$ at once is the same as eliminating $L$ and then $L'$. Since
+$\Pi_{J'}$ vanishes on $R'\times R'$ and on $L'\times R'$, this gives
+\[
+  K^{I\cup I',J\cup J'}
+  =K^{I,J}_{R'R'}-K^{I,J}_{R'L'}
+   \bigl((K^{I,J}-\Pi_{J'})_{L'L'}\bigr)^{-1}K^{I,J}_{L'R'} ,
+\]
+and the probability updates multiplicatively:
+$\Pr(A_{I\cup I',J\cup J'})=\Pr(A_{I,J})\cdot(-1)^{|J'|}
+\det(K^{I,J}-\Pi_{J'})_{L'L'}$. Thus the routine treats $K^{I,J}$
+exactly as it treats $K$, with $(E,r)$ replaced by $(R,r-|I|)$. Every
+step uses one block elimination on the queried edges, without
+expanding over absent subsets or rebuilding $G$.
+\end{proof}

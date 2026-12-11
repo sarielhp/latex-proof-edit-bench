@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "Summation by parts and the contraction induction establish both directions for nonempty edge sets. The later rank-zero paragraph explicitly gives K=0, which also covers the edgeless graph. The signed elimination and idempotence argument work. State the rank-zero observation before the display involving the last cost. On re-reading after seeing the independent grade, I accepted that later paragraph and revised math from 3 to 4."
+}

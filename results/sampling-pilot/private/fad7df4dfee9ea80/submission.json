@@ -1,0 +1,13 @@
+{
+  "text": "```latex\n\\begin{proof}\nFix $c\\in\\mathcal C$ and write $h=|K_c|$. Let $V_q(c)$ be the event that $c$ is\nvisible in a $q$-sample of $U$, and let $E_q$ be the event that a $q$-sample of\n$U\\setminus K_c$ contains a witness. Avoiding $K_c$ depends only on the sample\nrestricted to $K_c$, so\n\\[\n \\Pr(V_q(c))=(1-q)^h\\,\\Pr(E_q).\n\\]\n\nWe compare $\\Pr(E_p)$ with $\\Pr(E_{p/2})$. Sample $S\\subseteq U\\setminus K_c$ by\nkeeping each element independently with probability $p$. Then thin $S$: keep each\nelement of $S$ independently with probability $1/2$, and call the result $T$.\nEach element of $U\\setminus K_c$ lies in $T$ with probability $p/2$,\nindependently of the others, so $T$ is a $p/2$-sample of $U\\setminus K_c$.\n\nSuppose $S$ contains a witness. Fix an order on $\\mathcal D_c$ in advance and let\n$D$ be the first witness with $D\\subseteq S$, so that each $S$ is assigned one\nwitness. Conditional on $S$, every element of $D$ survives the thinning with\nprobability $2^{-|D|}\\ge 2^{-b}$, and in that case $T$ contains a witness.\nHence\n\\[\n \\Pr(E_{p/2})=\\Pr(T\\text{ contains a witness})\n \\ge \\Pr(D\\subseteq T)\\ge 2^{-b}\\,\\Pr(E_p).\n\\]\nThe event that $T$ contains a witness occurs once for each pair $(S,T)$, however\nmany witnesses $S$ contains. The thinning only has to preserve the single\nwitness $D$, so the loss $2^{-b}$ is paid once per sample and not once per\nwitness.\n\nSet $\\rho=\\frac{1-p}{1-p/2}$. Combining the two displays gives\n\\[\n \\Pr(V_p(c))=(1-p)^h\\Pr(E_p)\n \\le 2^b\\rho^h\\,\\Pr(V_{p/2}(c)).\n\\]\nSince $0<p<1$ we have $0<1-p<1-p/2$, so $0<\\rho<1$. For $h\\ge k$ this gives\n$\\Pr(V_p(c))\\le 2^b\\rho^k\\,\\Pr(V_{p/2}(c))$.\n\nFinally, $Z_q(k)=\\sum_{c:\\,|K_c|\\ge k} w_c\\mathbf{1}_{V_q(c)}$. By linearity of\nexpectation and the last estimate,\n\\[\n \\mathbf{E}Z_p(k)\n \\le 2^b\\rho^k\\sum_{c:\\,|K_c|\\ge k} w_c\\,\\Pr(V_{p/2}(c))\n \\le 2^b\\rho^k\\,\\mathbf{E}Z_{p/2}(0),\n\\]\nwhere the second inequality enlarges the sum to all of $\\mathcal C$, which is\nallowed because $w_c\\ge0$.\n\\end{proof}\n```",
+  "metadata": {
+    "requested": [
+      "opencode",
+      "opencode-go/glm-5.4",
+      "high"
+    ],
+    "started_utc": "2026-12-11 17:33:10 UTC",
+    "executable": "opencode",
+    "runner_seconds": 98.41
+  }
+}

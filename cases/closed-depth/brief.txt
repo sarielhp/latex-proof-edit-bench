@@ -1,0 +1,1 @@
+Replace the grid table by a section proof and derive the stated implementable bounds. Specify what coverage data are stored, how to query the required length through a batch of simultaneous starts and ends, and how signed batched updates preserve the data invariant. Include boundary filaments.

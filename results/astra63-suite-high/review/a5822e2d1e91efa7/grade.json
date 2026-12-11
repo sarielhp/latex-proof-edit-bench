@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "The fixed-order choice of one surviving candidate yields the required lower bound on the event of at least one witness. Independence from conflict coordinates gives the exact avoidance ratio, with the exponent and nonnegative weight sum in the right direction."
+}

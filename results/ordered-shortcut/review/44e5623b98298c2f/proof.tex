@@ -1,0 +1,159 @@
+\begin{proof}
+Set $u=\max\bigl(\{h_0(0),h_n(1)\}\cup\{M_{ij}:0\le i\le j\le n\}\bigr)$.
+Any traversal of squared cost $c$ matches $z_0$ with $q(0)$ at the start
+and $z_n$ with $q(1)$ at the end, so $h_0(0)\le c$ and $h_n(1)\le c$.
+Because the chain is traversed continuously from $z_0$ to $z_n$ in
+order, there are nondecreasing traversal times at which it visits
+$z_0,\ldots,z_n$ successively; the corresponding segment parameters
+satisfy $0\le s_0\le s_1\le\cdots\le s_n\le1$ and $h_i(s_i)\le c$ for
+each $i$. For all $0\le i\le j\le n$, the pair $(s_i,s_j)$ is feasible
+in the definition of $M_{ij}$, so
+$M_{ij}\le\max\{h_i(s_i),h_j(s_j)\}\le c$. Taking the infimum over all
+traversals yields $E\ge u$.
+
+For the reverse inequality, set $S_i=\{t\in[0,1]:h_i(t)\le u\}$ for
+each $0\le i\le n$. Because $q$ is affine and $\|\cdot\|^2$ is
+continuous and convex on $\mathbb{R}^2$, each $h_i$ is continuous and
+convex on $[0,1]$, so each $S_i$ is a closed interval. For all
+$0\le i\le j\le n$, the continuous function
+$(s,t)\mapsto\max\{h_i(s),h_j(t)\}$ attains its minimum $M_{ij}\le u$ on
+the compact triangle $\{(s,t)\in\mathbb{R}^2:0\le s\le t\le1\}$. In
+particular, $M_{ii}\le u$ implies that $S_i$ is nonempty, so we may
+write $S_i=[\ell_i,r_i]$ with $0\le\ell_i\le r_i\le1$. Since
+$h_0(0)\le u$ and $h_n(1)\le u$, we have $0\in S_0$ and $1\in S_n$,
+whence $\ell_0=0$ and $r_n=1$. Moreover, for all $0\le i\le j\le n$, an
+attaining pair $(s,t)$ for $M_{ij}$ satisfies $s\in S_i$, $t\in S_j$,
+and $s\le t$, which gives
+\[
+ \ell_i\le s\le t\le r_j.
+\]
+Define directly
+\[
+ t_k=\max_{0\le i\le k}\ell_i \quad (0\le k\le n-1),
+ \qquad t_n=1.
+\]
+Then $t_0=\ell_0=0$, the sequence $t_0,\ldots,t_{n-1}$ is nondecreasing,
+and $t_{n-1}\le1=t_n$ since every $\ell_i\le1$, so
+$0=t_0\le t_1\le\cdots\le t_n=1$. For each $0\le k\le n-1$, we have
+$\ell_k\le t_k$, and since $\ell_i\le r_k$ for all $0\le i\le k$, we
+also have $t_k\le r_k$; hence $t_k\in S_k$, and $t_n=1\in S_n$. Thus
+$h_k(t_k)\le u$ for all $0\le k\le n$.
+
+Now traverse the chain and segment in $n$ consecutive pieces: on the
+$k$-th piece ($1\le k\le n$), as $\alpha$ runs from $0$ to $1$, match
+$(1-\alpha)z_{k-1}+\alpha z_k$ with
+$q\bigl((1-\alpha)t_{k-1}+\alpha t_k\bigr)$. Since
+$0=t_0\le t_1\le\cdots\le t_n=1$, these pieces join into a continuous,
+order-preserving traversal from $(z_0,q(0))$ to $(z_n,q(1))$, pausing
+on the segment wherever $t_{k-1}=t_k$. Because $q$ is affine,
+\[
+ (1-\alpha)z_{k-1}+\alpha z_k
+ -q\bigl((1-\alpha)t_{k-1}+\alpha t_k\bigr)
+ =(1-\alpha)\bigl(z_{k-1}-q(t_{k-1})\bigr)
+  +\alpha\bigl(z_k-q(t_k)\bigr),
+\]
+so convexity of $\|\cdot\|^2$ gives
+\[
+ \bigl\|(1-\alpha)z_{k-1}+\alpha z_k
+ -q\bigl((1-\alpha)t_{k-1}+\alpha t_k\bigr)\bigr\|^2
+ \le(1-\alpha)h_{k-1}(t_{k-1})+\alpha h_k(t_k)\le u.
+\]
+Hence $E\le u$, establishing the identity.
+
+We next derive an exact constant-size evaluation of $M_{ij}$ for any
+$0\le i\le j\le n$. Let $v=B-A$ and $L=\|v\|^2$. If $A=B$ (so $L=0$),
+then $q(t)=A$ for all $t\in[0,1]$, both $h_i$ and $h_j$ are constant on
+$[0,1]$, and $M_{ij}=\max\{h_i(0),h_j(0)\}$, attained at $(0,0)$.
+
+Assume now that $A\ne B$, so $L>0$, and extend $q(t)=A+tv$ and
+$h_k(t)=\|z_k-q(t)\|^2$ to all $t\in\mathbb{R}$. For $k\in\{i,j\}$, set
+\[
+ t_k^*=\frac{\langle z_k-A,v\rangle}{L},
+ \qquad
+ d_k^2=h_k(t_k^*)=\|z_k-q(t_k^*)\|^2.
+\]
+Since $\langle z_k-q(t_k^*),v\rangle=0$, the Pythagorean identity gives
+$h_k(t)=d_k^2+L(t-t_k^*)^2$ for all $t\in\mathbb{R}$. Because $L>0$,
+$h_k$ is strictly decreasing on $(-\infty,t_k^*]$ and strictly
+increasing on $[t_k^*,\infty)$. Its unique minimizer on $[0,1]$ is
+therefore the clamped projection parameter
+\[
+ \bar t_k=\min\{1,\max\{0,t_k^*\}\},
+\]
+with $h_k$ strictly decreasing on $[0,\bar t_k]$ and strictly
+increasing on $[\bar t_k,1]$.
+
+If $\bar t_i\le\bar t_j$---which covers ordered projections, coinciding
+projections $t_i^*=t_j^*$ (including $i=j$), and ties where both
+projections fall below $0$ or both above $1$---then $(\bar t_i,\bar t_j)$
+is feasible and attains the componentwise lower bound
+$\max\{h_i(s),h_j(t)\}\ge\max\{h_i(\bar t_i),h_j(\bar t_j)\}$ valid for
+all $0\le s\le t\le1$. Hence
+\[
+ M_{ij}=\max\{h_i(\bar t_i),h_j(\bar t_j)\}.
+\]
+
+Otherwise $\bar t_j<\bar t_i$. Then $0\le\bar t_j<\bar t_i\le1$, so
+$\bar t_j<1$ implies $t_j^*\le\bar t_j$ and $\bar t_i>0$ implies
+$\bar t_i\le t_i^*$; thus
+$t_j^*\le\bar t_j<\bar t_i\le t_i^*$, and in particular $t_i^*-t_j^*>0$.
+Given any feasible pair $0\le s\le t\le1$, set
+$\tau=\min\{\bar t_i,\max\{\bar t_j,s\}\}\in[\bar t_j,\bar t_i]$. We
+claim that $h_i(\tau)\le h_i(s)$ and $h_j(\tau)\le h_j(t)$:
+\begin{itemize}
+\item If $s\le\bar t_j$, then $s\le\tau=\bar t_j<\bar t_i$, so
+$h_i(\tau)\le h_i(s)$ since $h_i$ is decreasing on $[0,\bar t_i]$; if
+$\bar t_j<s\le\bar t_i$, then $\tau=s$; if $s>\bar t_i$, then
+$\tau=\bar t_i$ minimizes $h_i$ on $[0,1]$.
+\item If $\tau=\bar t_j$, then $\tau$ minimizes $h_j$ on $[0,1]$;
+otherwise $\bar t_j<\tau\le s\le t$, so $h_j(\tau)\le h_j(t)$ since
+$h_j$ is increasing on $[\bar t_j,1]$.
+\end{itemize}
+Because every diagonal pair $(\tau,\tau)$ with
+$\tau\in[\bar t_j,\bar t_i]$ is feasible, it follows that
+\[
+ M_{ij}=\min_{\tau\in[\bar t_j,\bar t_i]}\max\{h_i(\tau),h_j(\tau)\}.
+\]
+On $[\bar t_j,\bar t_i]$, $h_i$ is strictly decreasing and $h_j$ is
+strictly increasing. Moreover, the quadratic terms $L\tau^2$ cancel in
+their difference:
+\begin{align*}
+ h_j(\tau)-h_i(\tau)
+ &=d_j^2-d_i^2+L(t_i^*-t_j^*)(2\tau-t_i^*-t_j^*)\\
+ &=2\langle z_i-z_j,v\rangle\,\tau+\|z_j-A\|^2-\|z_i-A\|^2.
+\end{align*}
+Since $\langle z_i-z_j,v\rangle=L(t_i^*-t_j^*)>0$, this affine function
+is strictly increasing on $\mathbb{R}$ and has the unique real root
+\[
+ \tau^*=\frac{t_i^*+t_j^*}{2}+\frac{d_i^2-d_j^2}{2L(t_i^*-t_j^*)}
+ =\frac{\|z_i-A\|^2-\|z_j-A\|^2}{2\langle z_i-z_j,v\rangle},
+\]
+which accounts for unequal distances $d_i,d_j$ from the supporting line.
+Set $\bar\tau=\min\{\bar t_i,\max\{\bar t_j,\tau^*\}\}\in[\bar t_j,\bar t_i]$.
+\begin{itemize}
+\item If $\tau^*\le\bar t_j$, then $\bar\tau=\bar t_j$ and
+$h_j(\tau)\ge h_i(\tau)$ on $[\bar t_j,\bar t_i]$, so
+$\max\{h_i(\tau),h_j(\tau)\}=h_j(\tau)$ is minimized on
+$[\bar t_j,\bar t_i]$ uniquely at $\tau=\bar t_j$, with value
+$h_j(\bar t_j)=\max\{h_i(\bar\tau),h_j(\bar\tau)\}$.
+\item If $\tau^*\ge\bar t_i$, then $\bar\tau=\bar t_i$ and
+$h_i(\tau)\ge h_j(\tau)$ on $[\bar t_j,\bar t_i]$, so
+$\max\{h_i(\tau),h_j(\tau)\}=h_i(\tau)$ is minimized on
+$[\bar t_j,\bar t_i]$ uniquely at $\tau=\bar t_i$, with value
+$h_i(\bar t_i)=\max\{h_i(\bar\tau),h_j(\bar\tau)\}$.
+\item If $\bar t_j<\tau^*<\bar t_i$, then $\bar\tau=\tau^*$; the
+maximum equals $h_i(\tau)$ on $[\bar t_j,\tau^*]$ (strictly decreasing)
+and $h_j(\tau)$ on $[\tau^*,\bar t_i]$ (strictly increasing), so it is
+minimized uniquely at $\tau=\tau^*$, with value
+$h_i(\tau^*)=h_j(\tau^*)=\max\{h_i(\bar\tau),h_j(\bar\tau)\}$.
+\end{itemize}
+In all three regimes---including ties $\tau^*=\bar t_j$ or
+$\tau^*=\bar t_i$ and endpoint cases $\bar t_j=0$ or $\bar t_i=1$---we
+obtain $M_{ij}=\max\{h_i(\bar\tau),h_j(\bar\tau)\}$. Equivalently,
+$M_{ij}$ is the minimum of $\max\{h_i(s),h_j(t)\}$ over the
+constant-size list of explicitly computable feasible pairs consisting of
+$(0,0)$ when $A=B$, and, when $A\ne B$, of $(\bar t_i,\bar t_j)$ if
+$\bar t_i\le\bar t_j$, together with $(\bar t_j,\bar t_j)$,
+$(\bar t_i,\bar t_i)$, and $(\tau^*,\tau^*)$ whenever
+$\bar t_j<\tau^*<\bar t_i$.
+\end{proof}

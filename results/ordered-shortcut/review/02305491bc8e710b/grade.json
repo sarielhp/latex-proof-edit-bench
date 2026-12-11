@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "Optimizing the earlier parameter first produces a quadratic followed by a constant. The four-candidate formula handles both pieces and admits the affine root only on the correct interval. The extra names for the clipped projection and objective could be merged. The claim that no pauses occur should be deleted: equal consecutive parameters pause the segment, which the lemma permits."
+}

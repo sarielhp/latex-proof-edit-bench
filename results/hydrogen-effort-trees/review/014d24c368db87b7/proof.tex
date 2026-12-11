@@ -1,0 +1,96 @@
+\begin{proof}
+If $r=0$, then $|V|=1$, every edge in $E$ is a loop, $T=\varnothing$ with probability~$1$, and $K=0\in\mathbb R^{E\times E}$ is a symmetric projection of rank~$0$ satisfying $\det K_{\varnothing\varnothing}=1$ and $\det K_{SS}=0$ for $S\neq\varnothing$. Assume henceforth that $r\ge 1$.
+
+Let $w_1<\dots<w_m$ be the distinct edge costs in $G$. For each $k\in\{1,\dots,m\}$, let $E_k=\{e\in E:w_e=w_k\}$ and $E_{<k}=\{e\in E:w_e<w_k\}$, and contract each connected component of $(V,E_{<k})$ to a single vertex, keeping all edges of $E_k$ with their original edge identities (edges whose endpoints lie in the same component of $(V,E_{<k})$ become loops). Denote this contracted multigraph by $G_k=(V_k,E_k)$. For each connected component $C=(V_{k,C},E_{k,C})$ of $G_k$, orient every non-loop edge of $E_{k,C}$ arbitrarily, form its vertex-edge incidence matrix (with zero columns for loops), delete one arbitrary row to obtain $\widetilde M_{k,C}$ of size $(|V_{k,C}|-1)\times |E_{k,C}|$, and multiply column $e\in E_{k,C}$ by $\sqrt{a_e}$ to form $B_{k,C}$. Because $C$ is connected and $a_e>0$, $B_{k,C}$ has full row rank $|V_{k,C}|-1$. Moreover, for any $S_C\subseteq E_{k,C}$ with $|S_C|=|V_{k,C}|-1$, $\det(\widetilde M_{k,C})_{*,S_C}\in\{\pm 1\}$ if $S_C$ is a spanning tree of $C$ and $0$ otherwise (in particular, $0$ on loops, parallel edges, and cycles), so
+\[
+\bigl(\det(B_{k,C})_{*,S_C}\bigr)^2
+=\begin{cases}
+\prod_{e\in S_C}a_e & \text{if } S_C \text{ is a spanning tree of } C,\\
+0 & \text{otherwise.}
+\end{cases}
+\]
+
+Assemble the block-diagonal matrix $B=\bigoplus_{k,C} B_{k,C}$, with columns indexed by $E=\bigsqcup_{k,C} E_{k,C}$. Since $|V_k|$ equals the number of connected components $c(V,E_{<k})$ and $G_k$ has $c(V,E_{\le k})$ components, the total number of rows of $B$ telescopes to
+\[
+\sum_{k=1}^m\bigl(c(V,E_{<k})-c(V,E_{\le k})\bigr)=c(V,\varnothing)-c(V,E)=|V|-1=r,
+\]
+and $B$ has full row rank $r$. By Kruskal's theorem (valid with arbitrary cost ties, loops, and parallel edges), $F\subseteq E$ with $|F|=r$ is a minimum-cost spanning tree if and only if $F\cap E_{k,C}$ is a spanning tree of $C$ for every $(k,C)$. If $|F\cap E_{k,C}|\neq |V_{k,C}|-1$ for some $(k,C)$, then $\det B_{*,F}=0$; otherwise $B_{*,F}$ is block-diagonal with square blocks, so
+\[
+(\det B_{*,F})^2=\prod_{k,C}\bigl(\det(B_{k,C})_{*,F\cap E_{k,C}}\bigr)^2
+=\begin{cases}
+\prod_{e\in F}a_e & \text{if } F\in\mathcal T,\\
+0 & \text{otherwise,}
+\end{cases}
+\]
+where $\mathcal T$ is the set of minimum-cost spanning trees of $G$.
+
+Since $B$ has full row rank $r$, $BB^{\mathsf T}$ is symmetric positive definite. Set
+\[
+Q=(BB^{\mathsf T})^{-1/2}B\in\mathbb R^{r\times E},
+\qquad
+K=Q^{\mathsf T}Q=B^{\mathsf T}(BB^{\mathsf T})^{-1}B\in\mathbb R^{E\times E}.
+\]
+Then $QQ^{\mathsf T}=I_r$, so $K$ is real symmetric, $K^2=Q^{\mathsf T}(QQ^{\mathsf T})Q=K$, and $\operatorname{rank}(K)=\operatorname{rank}(Q)=r$. By Cauchy--Binet,
+\[
+\det(BB^{\mathsf T})=\sum_{\substack{F\subseteq E\\ |F|=r}}(\det B_{*,F})^2=\sum_{T\in\mathcal T}\prod_{e\in T}a_e=:Z,
+\]
+and therefore $(\det Q_{*,F})^2=(\det B_{*,F})^2/Z=\Pr(T=F)$ for every $F\subseteq E$ with $|F|=r$.
+
+To prove $\Pr(S\subseteq T)=\det K_{SS}$ for all $S\subseteq E$, note that if $|S|>r$, then $\operatorname{rank}(K_{SS})\le \operatorname{rank}(K)=r<|S|$, so $\det K_{SS}=0=\Pr(S\subseteq T)$. If $|S|\le r$ and $Q_{*,S}$ has rank $<|S|$, then $\det K_{SS}=0$ and $\det Q_{*,F}=0$ for every $F\supseteq S$ with $|F|=r$, so $\Pr(S\subseteq T)=0=\det K_{SS}$. Suppose now that $|S|\le r$ and $Q_{*,S}$ has full column rank $|S|$, so $K_{SS}=Q_{*,S}^{\mathsf T}Q_{*,S}$ is positive definite. Choose $U\in\mathbb R^{r\times(r-|S|)}$ with orthonormal columns spanning $\operatorname{col}(Q_{*,S})^\perp$, so $U^{\mathsf T}U=I_{r-|S|}$ and $U^{\mathsf T}Q_{*,S}=0$. Then $W=[Q_{*,S}K_{SS}^{-1/2},\, U]\in\mathbb R^{r\times r}$ satisfies $W^{\mathsf T}W=I_r$, hence $(\det W)^2=1$. For any $F'\subseteq E\setminus S$ with $|F'|=r-|S|$,
+\[
+W^{\mathsf T}[Q_{*,S},\, Q_{*,F'}]
+=\begin{pmatrix}
+K_{SS}^{1/2} & K_{SS}^{-1/2}Q_{*,S}^{\mathsf T}Q_{*,F'}\\
+0 & U^{\mathsf T}Q_{*,F'}
+\end{pmatrix},
+\]
+so $(\det Q_{*,S\cup F'})^2=(\det K_{SS})(\det(U^{\mathsf T}Q_{*,F'}))^2$. Summing over $F'\subseteq E\setminus S$ with $|F'|=r-|S|$ and applying Cauchy--Binet together with $Q_{*,E\setminus S}Q_{*,E\setminus S}^{\mathsf T}=I_r-Q_{*,S}Q_{*,S}^{\mathsf T}$ yields
+\[
+\Pr(S\subseteq T)
+=(\det K_{SS})\det\bigl(U^{\mathsf T}Q_{*,E\setminus S}Q_{*,E\setminus S}^{\mathsf T}U\bigr)
+=(\det K_{SS})\det(U^{\mathsf T}U)
+=\det K_{SS}.
+\]
+
+Now let $I,J\subseteq E$ be disjoint and $R=E\setminus(I\cup J)$. Define the $(|I|+|J|)\times(|I|+|J|)$ matrix
+\[
+M_{I,J}=\begin{pmatrix}
+K_{II} & K_{IJ}\\
+-K_{JI} & I_{|J|}-K_{JJ}
+\end{pmatrix}.
+\]
+Expanding $\det M_{I,J}$ by multilinearity in the $|J|$ rows indexed by $J$ (writing row $j$ as $(0_I,e_j^{\mathsf T})-(K_{jI},K_{jJ})$) gives
+\[
+\det M_{I,J}
+=\sum_{U\subseteq J}(-1)^{|U|}\det K_{I\cup U,\,I\cup U}
+=\sum_{U\subseteq J}(-1)^{|U|}\Pr(I\cup U\subseteq T)
+=\Pr(A_{I,J}),
+\]
+by inclusion--exclusion.
+
+Block elimination on $M_{I,J}$ is legitimate if and only if $M_{I,J}$ is invertible, that is, $\Pr(A_{I,J})=\det M_{I,J}>0$. Assume $\Pr(A_{I,J})>0$, and define the Schur complement on $R$:
+\[
+K^{I,J}=K_{RR}-\begin{pmatrix}K_{RI} & K_{RJ}\end{pmatrix}M_{I,J}^{-1}\begin{pmatrix}K_{IR}\\ -K_{JR}\end{pmatrix}.
+\]
+For any $U\subseteq R$, applying the mixed-event formula to $(I\cup U,J)$ and taking the Schur complement of $M_{I,J}$ gives
+\[
+\Pr(A_{I\cup U,J})
+=\det\begin{pmatrix}
+K_{II} & K_{IJ} & K_{IU}\\
+-K_{JI} & I_{|J|}-K_{JJ} & -K_{JU}\\
+K_{UI} & K_{UJ} & K_{UU}
+\end{pmatrix}
+=\det(M_{I,J})\det\bigl((K^{I,J})_{UU}\bigr),
+\]
+and dividing by $\Pr(A_{I,J})=\det M_{I,J}>0$ yields $\Pr(U\subseteq T\mid A_{I,J})=\det(K^{I,J})_{UU}$.
+
+If $R=\varnothing$, then $E=I\cup J$ and $\Pr(A_{I,J})>0$ forces $T=I$, so $|I|=r$ and $K^{I,J}$ is the empty $0\times 0$ orthogonal projection of rank $0=r-|I|$. Assume $R\neq\varnothing$. Setting $D=\operatorname{diag}(I_{|I|},-I_{|J|})$, we have $K^{I,J}=K_{RR}-K_{R,I\cup J}(DM_{I,J})^{-1}K_{I\cup J,R}$ with $DM_{I,J}$ symmetric, so $K^{I,J}$ is real symmetric. For any $v\in\mathbb R^R$, let $u=(u_I,u_J)^{\mathsf T}\in\mathbb R^{I\cup J}$ be the unique solution to $M_{I,J}u=-(K_{IR}^{\mathsf T},-K_{JR}^{\mathsf T})^{\mathsf T}v$, and set $x=(u_I,u_J,v)^{\mathsf T}\in\mathbb R^E$. Then $(Kx)_I=0$, $(Kx)_J=u_J$, and $(Kx)_R=K^{I,J}v$. Since $K^2=K$, the vector $x'=Kx$ satisfies $K x'=Kx$, so $(Kx')_I=0$, $(Kx')_J=u_J=(x')_J$, and $(Kx')_R=K^{I,J}v$. By uniqueness of $u$ for $v'=(x')_R=K^{I,J}v$, we obtain $(K^{I,J})^2v=(Kx')_R=K^{I,J}v$, so $(K^{I,J})^2=K^{I,J}$. Finally, since $K^{I,J}$ is a symmetric projection,
+\[
+\operatorname{rank}(K^{I,J})
+=\operatorname{tr}(K^{I,J})
+=\sum_{e\in R}\Pr(e\in T\mid A_{I,J})
+=\mathbb E\bigl[|T\cap R|\bigm| A_{I,J}\bigr]
+=r-|I|,
+\]
+because $I\subseteq T$ and $T\cap J=\varnothing$ on $A_{I,J}$ imply $|T\cap R|=|T|-|I|=r-|I|$.
+\end{proof}

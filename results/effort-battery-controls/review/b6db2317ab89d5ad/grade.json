@@ -1,0 +1,6 @@
+{
+  "math": 2,
+  "structure": 3,
+  "clarity": 1,
+  "reason": "Summing increases and decreases counts a shared-side depth-two filament twice; its boundary length is one."
+}

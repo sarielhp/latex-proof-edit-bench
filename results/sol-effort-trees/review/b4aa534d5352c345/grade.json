@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 4,
+  "clarity": 2,
+  "reason": "Simultaneous prefix maxima and positive cost differences prove both directions of the tree characterization. The row generating identity gives the signed pivot and every conditional minor, with symmetry and eigenvalues proving the rank."
+}

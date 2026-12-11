@@ -1,0 +1,6 @@
+{
+  "math": 4,
+  "structure": 3,
+  "clarity": 2,
+  "reason": "One witness is chosen before thinning. Its conditional survival gives the comparison even if many witnesses occur. The proof cleanly separates the conflict factor, and the nonnegative sum is correct. The rate calculation and last display repeat details that a tighter edit could absorb."
+}
