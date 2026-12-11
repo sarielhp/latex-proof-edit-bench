@@ -6,7 +6,7 @@
   <title>Reviews · LaTeX Proof Editing Benchmark</title>
   <meta name="color-scheme" content="dark">
   <link href="style.css?theme=dark" rel="stylesheet">
-  <script src="site.js" defer></script>
+  <script src="site.js?sort=grader" defer></script>
 </head>
 <body>
   <header><nav><a href="index.html">Overview</a> <a href="ranking.html">Rankings</a> <a href="tests.html">Tests</a> <a href="models.html">Models</a> <a href="reviews.html" aria-current="page">Reviews</a> <a href="guide.html">Run tests</a> <a href="cases.html">Add a case</a> <a href="data.html">Data</a> <a href="https://github.com/sarielhp/latex-proof-edit-bench">GitHub ↗</a></nav></header>
@@ -211,17 +211,17 @@
 </tbody>
 </table></div>
 <h2 id="rankings-by-case">Rankings by case</h2>
-<p>Rank uses pass count, then mean total score. A mathematical gap gives zero overall. An edit can earn partial credit for a correct proof and still miss the structural pass threshold. Each case compares only the participating engines.</p>
+<p>Within each case, rank uses mean points across the scheduled attempts. Equal means share a rank. Pass counts are shown separately. A mathematical gap gives zero overall. An edit can earn partial credit for a correct proof and still miss the structural pass threshold. Each case compares only the participating engines.</p>
 <h3 id="closed-depth">closed-depth</h3>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
 <th>Engine</th>
-<th style="text-align: right;">Original rank</th>
+<th style="text-align: right;">Astra rank</th>
 <th style="text-align: right;">Opus rank</th>
-<th style="text-align: right;">Original passes</th>
+<th style="text-align: right;">Astra passes</th>
 <th style="text-align: right;">Opus passes</th>
-<th style="text-align: right;">Original mean /10</th>
+<th style="text-align: right;">Astra mean /10</th>
 <th style="text-align: right;">Opus mean /10</th>
 </tr>
 </thead>
@@ -301,11 +301,11 @@
 <thead>
 <tr>
 <th>Engine</th>
-<th style="text-align: right;">Original rank</th>
+<th style="text-align: right;">Astra rank</th>
 <th style="text-align: right;">Opus rank</th>
-<th style="text-align: right;">Original passes</th>
+<th style="text-align: right;">Astra passes</th>
 <th style="text-align: right;">Opus passes</th>
-<th style="text-align: right;">Original mean /10</th>
+<th style="text-align: right;">Astra mean /10</th>
 <th style="text-align: right;">Opus mean /10</th>
 </tr>
 </thead>
@@ -330,7 +330,7 @@
 </tr>
 <tr>
 <td>fable-high</td>
-<td style="text-align: right;">13</td>
+<td style="text-align: right;">9</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">3</td>
@@ -375,7 +375,7 @@
 </tr>
 <tr>
 <td>hydrogen-xhigh</td>
-<td style="text-align: right;">10</td>
+<td style="text-align: right;">11</td>
 <td style="text-align: right;">8</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">3</td>
@@ -402,7 +402,7 @@
 </tr>
 <tr>
 <td>astra-6.3-low</td>
-<td style="text-align: right;">9</td>
+<td style="text-align: right;">10</td>
 <td style="text-align: right;">11</td>
 <td style="text-align: right;">2</td>
 <td style="text-align: right;">2</td>
@@ -420,7 +420,7 @@
 </tr>
 <tr>
 <td>astra-high</td>
-<td style="text-align: right;">11</td>
+<td style="text-align: right;">12</td>
 <td style="text-align: right;">13</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
@@ -429,7 +429,7 @@
 </tr>
 <tr>
 <td>hydrogen-high</td>
-<td style="text-align: right;">12</td>
+<td style="text-align: right;">13</td>
 <td style="text-align: right;">13</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
@@ -914,11 +914,11 @@
 <thead>
 <tr>
 <th>Engine</th>
-<th style="text-align: right;">Original rank</th>
+<th style="text-align: right;">Astra rank</th>
 <th style="text-align: right;">Opus rank</th>
-<th style="text-align: right;">Original passes</th>
+<th style="text-align: right;">Astra passes</th>
 <th style="text-align: right;">Opus passes</th>
-<th style="text-align: right;">Original mean /10</th>
+<th style="text-align: right;">Astra mean /10</th>
 <th style="text-align: right;">Opus mean /10</th>
 </tr>
 </thead>
@@ -972,11 +972,11 @@
 <thead>
 <tr>
 <th>Engine</th>
-<th style="text-align: right;">Original rank</th>
+<th style="text-align: right;">Astra rank</th>
 <th style="text-align: right;">Opus rank</th>
-<th style="text-align: right;">Original passes</th>
+<th style="text-align: right;">Astra passes</th>
 <th style="text-align: right;">Opus passes</th>
-<th style="text-align: right;">Original mean /10</th>
+<th style="text-align: right;">Astra mean /10</th>
 <th style="text-align: right;">Opus mean /10</th>
 </tr>
 </thead>
@@ -1330,11 +1330,11 @@
 <thead>
 <tr>
 <th>Engine</th>
-<th style="text-align: right;">Original rank</th>
+<th style="text-align: right;">Astra rank</th>
 <th style="text-align: right;">Opus rank</th>
-<th style="text-align: right;">Original passes</th>
+<th style="text-align: right;">Astra passes</th>
 <th style="text-align: right;">Opus passes</th>
-<th style="text-align: right;">Original mean /10</th>
+<th style="text-align: right;">Astra mean /10</th>
 <th style="text-align: right;">Opus mean /10</th>
 </tr>
 </thead>
@@ -1412,11 +1412,11 @@
 <thead>
 <tr>
 <th>Engine</th>
-<th style="text-align: right;">Original rank</th>
+<th style="text-align: right;">Astra rank</th>
 <th style="text-align: right;">Opus rank</th>
-<th style="text-align: right;">Original passes</th>
+<th style="text-align: right;">Astra passes</th>
 <th style="text-align: right;">Opus passes</th>
-<th style="text-align: right;">Original mean /10</th>
+<th style="text-align: right;">Astra mean /10</th>
 <th style="text-align: right;">Opus mean /10</th>
 </tr>
 </thead>
@@ -1800,15 +1800,33 @@
 <thead>
 <tr>
 <th>Engine</th>
-<th style="text-align: right;">Original rank</th>
+<th style="text-align: right;">Astra rank</th>
 <th style="text-align: right;">Opus rank</th>
-<th style="text-align: right;">Original passes</th>
+<th style="text-align: right;">Astra passes</th>
 <th style="text-align: right;">Opus passes</th>
-<th style="text-align: right;">Original mean /10</th>
+<th style="text-align: right;">Astra mean /10</th>
 <th style="text-align: right;">Opus mean /10</th>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>astra-6.3-high</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10.00</td>
+<td style="text-align: right;">10.00</td>
+</tr>
+<tr>
+<td>astra-6.3-low</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10.00</td>
+<td style="text-align: right;">10.00</td>
+</tr>
 <tr>
 <td>astra-high</td>
 <td style="text-align: right;">1</td>
@@ -1828,27 +1846,9 @@
 <td style="text-align: right;">10.00</td>
 </tr>
 <tr>
-<td>astra-6.3-high</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">10.00</td>
-<td style="text-align: right;">10.00</td>
-</tr>
-<tr>
-<td>astra-6.3-low</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">10.00</td>
-<td style="text-align: right;">10.00</td>
-</tr>
-<tr>
 <td>carbon-high</td>
 <td style="text-align: right;">6</td>
-<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">8.00</td>
@@ -1856,8 +1856,8 @@
 </tr>
 <tr>
 <td>sol-low</td>
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">1</td>
 <td style="text-align: right;">10.00</td>
@@ -2002,11 +2002,11 @@
 <thead>
 <tr>
 <th>Engine</th>
-<th style="text-align: right;">Original rank</th>
+<th style="text-align: right;">Astra rank</th>
 <th style="text-align: right;">Opus rank</th>
-<th style="text-align: right;">Original passes</th>
+<th style="text-align: right;">Astra passes</th>
 <th style="text-align: right;">Opus passes</th>
-<th style="text-align: right;">Original mean /10</th>
+<th style="text-align: right;">Astra mean /10</th>
 <th style="text-align: right;">Opus mean /10</th>
 </tr>
 </thead>
@@ -2220,7 +2220,7 @@
 </tr>
 <tr>
 <td>qwen4-max-high</td>
-<td style="text-align: right;">25</td>
+<td style="text-align: right;">18</td>
 <td style="text-align: right;">24</td>
 <td style="text-align: right;">0</td>
 <td style="text-align: right;">1</td>
@@ -2450,11 +2450,11 @@
 <thead>
 <tr>
 <th>Engine</th>
-<th style="text-align: right;">Original rank</th>
+<th style="text-align: right;">Astra rank</th>
 <th style="text-align: right;">Opus rank</th>
-<th style="text-align: right;">Original passes</th>
+<th style="text-align: right;">Astra passes</th>
 <th style="text-align: right;">Opus passes</th>
-<th style="text-align: right;">Original mean /10</th>
+<th style="text-align: right;">Astra mean /10</th>
 <th style="text-align: right;">Opus mean /10</th>
 </tr>
 </thead>
@@ -2553,11 +2553,11 @@
 <thead>
 <tr>
 <th>Engine</th>
-<th style="text-align: right;">Original rank</th>
+<th style="text-align: right;">Astra rank</th>
 <th style="text-align: right;">Opus rank</th>
-<th style="text-align: right;">Original passes</th>
+<th style="text-align: right;">Astra passes</th>
 <th style="text-align: right;">Opus passes</th>
-<th style="text-align: right;">Original mean /10</th>
+<th style="text-align: right;">Astra mean /10</th>
 <th style="text-align: right;">Opus mean /10</th>
 </tr>
 </thead>

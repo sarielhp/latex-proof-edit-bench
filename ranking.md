@@ -1,6 +1,6 @@
 # Proof-editing ranking
 
-[Sort by either grader](https://sarielhp.github.io/latex-proof-edit-bench/ranking.html) · [Tests](TESTS.md) · [Models](MODELS.md) · [Coverage](#how-far-the-ranking-reaches) · [Per-case scores](opus-grading.md#rankings-by-case) · [CSV](results/scores.csv) · [Reproduce the ranking](results/README.md#reproduce-the-tables)
+[Ranked by Astra](https://sarielhp.github.io/latex-proof-edit-bench/ranking.html#sorting) · [Ranked by Opus](https://sarielhp.github.io/latex-proof-edit-bench/ranking.html?grader=opus#sorting) · [Tests](TESTS.md) · [Models](MODELS.md) · [Coverage](#how-far-the-ranking-reaches) · [Per-case scores](opus-grading.md#rankings-by-case) · [CSV](results/scores.csv) · [Reproduce the ranking](results/README.md#reproduce-the-tables)
 
 > [!NOTE]
 > **Scope.** This initial benchmark tests one proof at a time. It does not yet cover rewriting a long, complex argument that spans several interdependent lemmas and theorems. If there’s enough interest, we’ll add such cases.
@@ -9,9 +9,9 @@
 
 **Astra 6.3 high and Sol 6.2 medium earned 60/60 from both graders.** Sol low and high each finished one point behind under Astra and tied for first under Opus.
 
-GPT-6.3 Astra helped design the tests and supplied the primary grades through Codex, so its editorial preferences may affect the results. Across the 21 settings below, the two rankings have a Spearman correlation of **0.70** using average ranks for ties. Opus high independently agreed on [160 of 179 pass decisions](opus-grading.md) across all trials.
+GPT-6.3 Astra helped design the tests and supplied the primary grades through Codex, so its editorial preferences may affect the results. Across the 21 settings below, the two rankings have a Spearman correlation of **0.86** using average ranks for ties. Opus high independently agreed on [160 of 179 pass decisions](opus-grading.md) across all trials.
 
-December 2026 · 21 settings with complete results · 6 edits per setting. Each grader ranks by passes, then points out of 60. Equal results share a rank. Astra 6.3 and Opus high graded the edits independently. Both are AI graders. A mathematical gap earns zero. A correct proof can still fail if it leaves the requested reorganization undone.
+December 2026 · 21 settings with complete results · 6 edits per setting. **Rank is determined by total points out of 60.** Equal totals share a rank. Pass counts show how often the model met the full editing brief. Astra 6.3 and Opus high graded the edits independently. Both are AI graders. A mathematical gap earns zero. A correct proof can still fail if it leaves the requested reorganization undone.
 
 | Astra rank | Model and effort | Astra passes | Astra points | Opus rank | Opus passes | Opus points |
 |---:|:---|---:|---:|---:|---:|---:|
@@ -19,28 +19,30 @@ December 2026 · 21 settings with complete results · 6 edits per setting. Each 
 | 1 | Sol 6.2 medium | 6/6 | 60 | 1 | 6/6 | 60 |
 | 3 | Sol 6.2 high | 6/6 | 59 | 1 | 6/6 | 60 |
 | 3 | Sol 6.2 low | 6/6 | 59 | 1 | 6/6 | 60 |
+| 5 | Astra 6.3 low | 5/6 | 50 | 11 | 5/6 | 50 |
 | 5 | Carbon medium | 6/6 | 50 | 1 | 6/6 | 60 |
-| 6 | Carbon high | 6/6 | 49 | 7 | 6/6 | 59 |
-| 6 | Neon high | 6/6 | 49 | 8 | 6/6 | 58 |
-| 8 | Astra 6.3 low | 5/6 | 50 | 11 | 5/6 | 50 |
+| 7 | Carbon high | 6/6 | 49 | 7 | 6/6 | 59 |
+| 7 | Neon high | 6/6 | 49 | 8 | 6/6 | 58 |
 | 9 | Opus high | 5/6 | 47.5 | 10 | 6/6 | 57.5 |
-| 10 | Astra 6.2 high | 4/6 | 40 | 12 | 4/6 | 40 |
-| 11 | Hydrogen xhigh | 4/6 | 39 | 8 | 6/6 | 58 |
-| 12 | Hydrogen high | 4/6 | 33 | 12 | 4/6 | 40 |
-| 13 | Astra 6.2 low | 3/6 | 30 | 15 | 3/6 | 30 |
-| 13 | Astra 6.2 medium | 3/6 | 30 | 15 | 3/6 | 30 |
-| 15 | Hydrogen low | 3/6 | 28 | 19 | 2/6 | 20 |
-| 15 | Kimi K3.1 Pro high | 3/6 | 28 | 19 | 2/6 | 20 |
-| 17 | Terra 6.1 high | 3/6 | 26 | 19 | 2/6 | 20 |
-| 18 | Ember max | 3/6 | 24 | 15 | 3/6 | 30 |
+| 10 | Fable high | 1/6 | 44 | 1 | 6/6 | 60 |
+| 11 | Astra 6.2 high | 4/6 | 40 | 12 | 4/6 | 40 |
+| 12 | Hydrogen xhigh | 4/6 | 39 | 8 | 6/6 | 58 |
+| 13 | Hydrogen high | 4/6 | 33 | 12 | 4/6 | 40 |
+| 14 | Astra 6.2 low | 3/6 | 30 | 15 | 3/6 | 30 |
+| 14 | Astra 6.2 medium | 3/6 | 30 | 15 | 3/6 | 30 |
+| 16 | Hydrogen low | 3/6 | 28 | 19 | 2/6 | 20 |
+| 16 | Kimi K3.1 Pro high | 3/6 | 28 | 19 | 2/6 | 20 |
+| 18 | Terra 6.1 high | 3/6 | 26 | 19 | 2/6 | 20 |
 | 19 | Hydrogen medium | 2/6 | 25 | 15 | 3/6 | 30 |
-| 20 | Opus medium | 2/6 | 22.5 | 14 | 4/6 | 39.5 |
-| 21 | Fable high | 1/6 | 44 | 1 | 6/6 | 60 |
+| 20 | Ember max | 3/6 | 24 | 15 | 3/6 | 30 |
+| 21 | Opus medium | 2/6 | 22.5 | 14 | 4/6 | 39.5 |
 
 
 The six edits cover [sampling](cases/sampling), [geometry](cases/ordered-shortcut), [graph cuts](cases/crossing-cuts), and **three attempts on the same [tree manuscript](cases/conditioned-trees)**. Seven settings have [partial coverage](#how-far-the-ranking-reaches). The [projection audit](ranking.md#astra-63-and-sol-on-five-shared-manuscripts) is a separate challenge.
 
-**Why does Fable move from last to joint first?** Both graders accepted its mathematics on all six edits. Codex judged five rewrites insufficiently reorganized. Opus accepted those edits. Passes outrank total points, so that editorial disagreement has a large effect. [Inspect the reviews](opus-grading.md#pass-decisions-that-changed)
+**Why Fable ranks 10th under Astra and joint 1st under Opus.** Both graders accepted the mathematics in all six proofs. Astra gave Fable 9 on sampling and 7 on each of the other five edits. Those five earned 2/4 for structure, below the 3/4 pass threshold. Opus gave every edit 10. [Compare the reviews](opus-grading.md#pass-decisions-that-changed)
+
+**Ranking method.** We switched from counting passes first to ranking by points after reviewing these results. The original rule put Fable last because it passed once. Points retain partial credit for correct but incomplete rewrites. The individual grades and pass thresholds are the same under both rules. [Original comparison](https://github.com/sarielhp/latex-proof-edit-bench/blob/8c8f5842860722e1707fb98f55a9228ff20382b4/ranking.md)
 
 
 [Download all anonymous model proofs and a blank grading ballot](results/blind-review.zip). Each case folder contains the frozen brief, manuscript and rubric. Each submission folder contains the original returned text, the evaluated LaTeX and a PDF when compilation succeeded. For mechanically repaired proofs it also contains the extracted original and a repair note. The ballot uses the same anonymous IDs as the trial records.
@@ -119,9 +121,9 @@ Two Qwen tree submissions gave wrong conditional probabilities. One ignores excl
 | Setting | Graph cuts out of 10, primary / Opus | Tree scores in attempt order, primary / Opus | Rank on six core edits, primary / Opus |
 |---|---:|---|---:|
 | Qwen4 35B high | 8 / 9 | unavailable, 0, 0 / unavailable, 0, 0 | incomplete |
-| Kimi K3.1 Pro high | 10 / 10 | 0, 0, 0 / 0, 0, 0 | 15 / 19 |
+| Kimi K3.1 Pro high | 10 / 10 | 0, 0, 0 / 0, 0, 0 | 16 / 19 |
 
-The ranking compares 21 settings with six returned core edits. Three attempts use the same tree manuscript. Rank uses passes first, then points. The primary reviewer could infer some identities from timing and single-model runs. Opus received anonymous proofs independently.
+The ranking compares 21 settings with six returned core edits. Three attempts use the same tree manuscript. Rank uses the sum of all six scores. The primary reviewer could infer some identities from timing and single-model runs. Opus received anonymous proofs independently.
 
 The standard-budget Qwen tree slot that produced no proof exhausted the OpenCode limit on three calls. Each call ended after three 32,000-token reasoning segments with zero answer tokens. It has no mathematical score. The separate maximum-budget trial requested 262,144 output tokens and allowed 1,800 seconds. It produced a compilable proof in 401 seconds. Both graders scored it 0/10. Its mixed-event formula assigns probability one to excluding a mandatory edge. The larger allowance produced an answer on this attempt, but the comparison also changed the deadline and used a fresh draw. The elapsed time was within the original 600 seconds. [Maximum-budget proof](results/qwen-max-output-trees/review/9ba62d9801c122c1/proof.tex)
 
@@ -260,7 +262,7 @@ In the six-engine follow-up, Kimi K3.1 Pro led on sampling with 9/10. Lumen Qwen
 | 10 | [Muse Ember 1.1 max · OpenCode Go](results/sampling-pilot/review/e8cc9c1316283795/paper.pdf) · [TeX](results/sampling-pilot/review/e8cc9c1316283795/proof.tex) · [raw](results/sampling-pilot/private/e8cc9c1316283795/submission.json) | 4 | 3 | 1 | 8 | +2% | [pass](results/sampling-pilot/review/e8cc9c1316283795/grade.json) |
 | 10 | [Opus medium](results/sampling-pilot/review/64ecb78825987937/paper.pdf) · [TeX](results/sampling-pilot/review/64ecb78825987937/proof.tex) · [raw](results/sampling-pilot/private/64ecb78825987937/submission.json) | 4 | 3 | 1 | 8 | +20% | [pass](results/sampling-pilot/review/64ecb78825987937/grade.json) |
 | 10 | [Qwen4 35B-A3B high · Lumen](results/sampling-pilot/review/83d976f9a19a63f2/paper.pdf) · [TeX](results/sampling-pilot/review/83d976f9a19a63f2/proof.tex) · [raw](results/sampling-pilot/private/83d976f9a19a63f2/submission.json) | 4 | 3 | 1 | 8 | +1% | [pass](results/sampling-pilot/review/83d976f9a19a63f2/grade.json) |
-| 15 | [Qwen4 Max high · OpenCode Go](results/sampling-pilot/review/6d861f502ab54231/paper.pdf) · [TeX](results/sampling-pilot/review/6d861f502ab54231/proof.tex) · [raw](results/sampling-pilot/private/6d861f502ab54231/submission.json) | 4 | 2 | 2 | 8 | +8% | [edit incomplete](results/sampling-pilot/review/6d861f502ab54231/grade.json) |
+| 10 | [Qwen4 Max high · OpenCode Go](results/sampling-pilot/review/6d861f502ab54231/paper.pdf) · [TeX](results/sampling-pilot/review/6d861f502ab54231/proof.tex) · [raw](results/sampling-pilot/private/6d861f502ab54231/submission.json) | 4 | 2 | 2 | 8 | +8% | [edit incomplete](results/sampling-pilot/review/6d861f502ab54231/grade.json) |
 | 16 | [DeepSeek 4.1 Flash 1017](results/sampling-pilot/review/a77b26339e2b2e12/paper.pdf) · [TeX](results/sampling-pilot/review/a77b26339e2b2e12/proof.tex) · [raw](results/sampling-pilot/private/a77b26339e2b2e12/submission.json) | 1 | 0 | 0 | 0 | +79% | [math gap](results/sampling-pilot/review/a77b26339e2b2e12/grade.json) |
 | 16 | [Nemotron 3 Super 120B-A12B · Lumen](results/sampling-pilot/review/d8fbf98a9faca9f7/paper.pdf) · [TeX](results/sampling-pilot/review/d8fbf98a9faca9f7/proof.tex) · [raw](results/sampling-pilot/private/d8fbf98a9faca9f7/submission.json) | 3 | 3 | 1 | 0 | -54% | [math gap](results/sampling-pilot/review/d8fbf98a9faca9f7/grade.json) |
 | 16 | [Qwen3.8 27B · Lumen](results/sampling-pilot/review/625f219ba1d962e9/paper.pdf) · [TeX](results/sampling-pilot/review/625f219ba1d962e9/proof.tex) · [raw](results/sampling-pilot/private/625f219ba1d962e9/submission.json) | 2 | 2 | 1 | 0 | +55% | [math gap](results/sampling-pilot/review/625f219ba1d962e9/grade.json) |

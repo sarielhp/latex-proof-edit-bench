@@ -40,7 +40,6 @@ def content(source)
     markdown = markdown.split('<!-- overview -->', 2).fetch(1)
   elsif source == 'ranking.md'
     markdown.sub!('# Proof-editing ranking', '# Model rankings')
-    markdown.sub!(/\[Sort by either grader\]\([^)]+\) · /, '')
   end
   format = source == 'ranking.md' ? 'gfm-tex_math_dollars' : 'gfm'
   html, status = Open3.capture2('pandoc', '-f', format, '-t', 'html5', '--wrap=none', '--math-method=mathml', stdin_data: markdown)
@@ -53,7 +52,7 @@ def content(source)
     html.sub!('<div class="scroll"', <<~HTML.chomp)
       <div hidden id="sorting">
         <label for="grader">Sort by</label>
-        <select id="grader"><option value="0">Astra rank</option><option value="4">Opus rank</option></select>
+        <select id="grader"><option value="astra">Astra rank</option><option value="opus">Opus rank</option></select>
         <a href="#how-far-the-ranking-reaches">All 28 settings ↓</a>
       </div>
       <div id="ranking" class="scroll"
@@ -68,7 +67,8 @@ def hero
       <div>
         <h1>LaTeX Proof Editing Benchmark</h1>
         <p>Which AI models can reliably rewrite mathematical proofs, and where do they fail?</p>
-        <a class="button" href="ranking.html">View model rankings &nbsp; →</a>
+        <a class="button" href="ranking.html">Ranked by Astra</a>
+        <a class="button" href="ranking.html?grader=opus#sorting">Ranked by Opus</a>
       </div>
       <aside>
         <div class="label">A proof edit &nbsp; / &nbsp; <span>Bézout identity</span></div>
@@ -97,7 +97,7 @@ PAGES.each do |source, (file, title)|
       <title>#{title} · LaTeX Proof Editing Benchmark</title>
       <meta name="color-scheme" content="dark">
       <link href="style.css?theme=dark" rel="stylesheet">
-      <script src="site.js" defer></script>
+      <script src="site.js?sort=grader" defer></script>
     </head>
     <body>
       <header><nav>#{nav.join(' ')} <a href="#{REPO}">GitHub ↗</a></nav></header>

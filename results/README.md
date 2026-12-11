@@ -31,7 +31,7 @@ ruby tools/scores.rb | diff - results/scores.csv
 
 The first command uses the primary grade stored in the manual entry field. In this snapshot Codex performed that review. The second uses a fresh Opus high assessment of each anonymous submission recorded during the experiment. Both commands read saved files offline. The third command prints the matched leaderboard from the CSV. The last command recalculates the CSV from all plans and grading records and prints any differences. Ruby’s CSV library is required for export.
 
-To reproduce the six-edit comparison, filter out controls, exclude the maximum-budget diagnostic, and select sampling, ordered-shortcut, crossing-cuts, and conditioned-trees. Retain profiles with one grade on each of the first three and three tree grades. For each grader, order by pass count then total score, keeping ties. A missing grade has an empty score. Each mathematical failure earns zero. A correct proof can miss the editing threshold. The projection audit is separate.
+To reproduce the six-edit comparison, filter out controls, exclude the maximum-budget diagnostic, and select sampling, ordered-shortcut, crossing-cuts, and conditioned-trees. Retain profiles with one grade on each of the first three and three tree grades. For each grader, sum the six scores and rank by descending total, giving equal totals the same rank. Count passes separately. A missing grade has an empty score. Each mathematical failure earns zero. A correct proof can miss the editing threshold. The projection audit is separate.
 
 ## Regrade anonymously
 

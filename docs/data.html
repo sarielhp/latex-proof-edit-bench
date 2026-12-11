@@ -6,7 +6,7 @@
   <title>Data · LaTeX Proof Editing Benchmark</title>
   <meta name="color-scheme" content="dark">
   <link href="style.css?theme=dark" rel="stylesheet">
-  <script src="site.js" defer></script>
+  <script src="site.js?sort=grader" defer></script>
 </head>
 <body>
   <header><nav><a href="index.html">Overview</a> <a href="ranking.html">Rankings</a> <a href="tests.html">Tests</a> <a href="models.html">Models</a> <a href="reviews.html">Reviews</a> <a href="guide.html">Run tests</a> <a href="cases.html">Add a case</a> <a href="data.html" aria-current="page">Data</a> <a href="https://github.com/sarielhp/latex-proof-edit-bench">GitHub ↗</a></nav></header>
@@ -28,7 +28,7 @@
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> tools/leaderboard.rb</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> tools/scores.rb <span class="kw">|</span> <span class="fu">diff</span> <span class="at">-</span> results/scores.csv</span></code></pre></div>
 <p>The first command uses the primary grade stored in the manual entry field. In this snapshot Codex performed that review. The second uses a fresh Opus high assessment of each anonymous submission recorded during the experiment. Both commands read saved files offline. The third command prints the matched leaderboard from the CSV. The last command recalculates the CSV from all plans and grading records and prints any differences. Ruby’s CSV library is required for export.</p>
-<p>To reproduce the six-edit comparison, filter out controls, exclude the maximum-budget diagnostic, and select sampling, ordered-shortcut, crossing-cuts, and conditioned-trees. Retain profiles with one grade on each of the first three and three tree grades. For each grader, order by pass count then total score, keeping ties. A missing grade has an empty score. Each mathematical failure earns zero. A correct proof can miss the editing threshold. The projection audit is separate.</p>
+<p>To reproduce the six-edit comparison, filter out controls, exclude the maximum-budget diagnostic, and select sampling, ordered-shortcut, crossing-cuts, and conditioned-trees. Retain profiles with one grade on each of the first three and three tree grades. For each grader, sum the six scores and rank by descending total, giving equal totals the same rank. Count passes separately. A missing grade has an empty score. Each mathematical failure earns zero. A correct proof can miss the editing threshold. The projection audit is separate.</p>
 <h2 id="regrade-anonymously">Regrade anonymously</h2>
 <p>Download and unpack the ballot before consulting the identity key. Use the case manuscript and rubric with <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/grading.txt">the scoring instructions</a>. Enter one row per submission in <code>ballot.csv</code>. Each folder includes the evaluated proof, raw response, and PDF. Two mechanical corrections also include the original proof and repair note. The anonymized ID joins the ballot to the CSV after review.</p>
 <p>The published grade files are historical observations. Use a new trial directory under <code>runs/</code> to collect more answers. The model names are requested selectors. Provider aliases, effort settings, and CLI behavior can change over time.</p>

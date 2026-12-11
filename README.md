@@ -1,6 +1,6 @@
 # LaTeX Proof Editing Benchmark
 
-**[View the model rankings →](ranking.md)** · [Tests and best outputs](TESTS.md) · [Models tested](MODELS.md) · [Website](https://sarielhp.github.io/latex-proof-edit-bench/)
+**[Ranked by Astra](ranking.md) · [Ranked by Opus](https://sarielhp.github.io/latex-proof-edit-bench/ranking.html?grader=opus#sorting)** · [Tests and best outputs](TESTS.md) · [Models tested](MODELS.md) · [Website](https://sarielhp.github.io/latex-proof-edit-bench/)
 
 **Which AI models can reliably rewrite mathematical proofs, and where do they fail?**
 

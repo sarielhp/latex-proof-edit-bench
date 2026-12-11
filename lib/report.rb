@@ -35,11 +35,11 @@ module Report
         [[job.fetch('case'), job.fetch('rep')], outcome(trial, job, grader)]
       end
     end
-    puts "Grader #{grader}. Each case has equal weight. A proof with a mathematical gap scores zero."
+    puts "Grader #{grader}. Ranked by total points with equal weight per case. A proof with a mathematical gap scores zero."
     puts "engine\tpasses/planned\tmean /10\tmissing\tmean cut on passes\tper-case mean /10"
     order = scores.sort_by do |model, rows|
       vals = rows.values
-      [vals.any? { |s, _| s.nil? } ? 1 : 0, -vals.count { |_, state| state == 'pass' }, -vals.sum { |s, _| s || 0 }, model]
+      [vals.any? { |score, _| score.nil? } ? 1 : 0, -vals.sum { |score, _| score || 0 }, model]
     end
     order.each do |model, rows|
       values = rows.values

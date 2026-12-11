@@ -32,8 +32,8 @@ groups = rows.group_by { |row| row['engine'] }.select { |_, entries| complete?(e
 abort 'No complete comparisons for both graders' if groups.empty?
 scores = GRADERS.map { |grader| groups.transform_values { |entries| score(entries, grader) } }
 ranks = scores.map do |by_engine|
-  ordered = by_engine.values.sort.reverse
-  by_engine.transform_values { |value| ordered.index(value) + 1 }
+  ordered = by_engine.values.map(&:last).sort.reverse
+  by_engine.transform_values { |_, points| ordered.index(points) + 1 }
 end
 
 puts '| Astra rank | Model and effort | Astra passes | Astra points | Opus rank | Opus passes | Opus points |'

@@ -65,11 +65,11 @@ Opus gave the expected verdict on 30/30 controls. Repeated controls are included
 
 ## Rankings by case
 
-Rank uses pass count, then mean total score. A mathematical gap gives zero overall. An edit can earn partial credit for a correct proof and still miss the structural pass threshold. Each case compares only the participating engines.
+Within each case, rank uses mean points across the scheduled attempts. Equal means share a rank. Pass counts are shown separately. A mathematical gap gives zero overall. An edit can earn partial credit for a correct proof and still miss the structural pass threshold. Each case compares only the participating engines.
 
 ### closed-depth
 
-| Engine | Original rank | Opus rank | Original passes | Opus passes | Original mean /10 | Opus mean /10 |
+| Engine | Astra rank | Opus rank | Astra passes | Opus passes | Astra mean /10 | Opus mean /10 |
 |---|---:|---:|---:|---:|---:|---:|
 | astra-high | 1 | 1 | 3 | 3 | 10.00 | 10.00 |
 | astra-medium | 1 | 1 | 3 | 3 | 10.00 | 10.00 |
@@ -89,22 +89,22 @@ Qwen4 35B high returned two of the three planned tree proofs. The third slot pro
 
 The separate maximum-output diagnostic is documented in [the ranking](ranking.md).
 
-| Engine | Original rank | Opus rank | Original passes | Opus passes | Original mean /10 | Opus mean /10 |
+| Engine | Astra rank | Opus rank | Astra passes | Opus passes | Astra mean /10 | Opus mean /10 |
 |---|---:|---:|---:|---:|---:|---:|
 | astra-6.3-high | 1 | 1 | 3 | 3 | 10.00 | 10.00 |
 | carbon-medium | 5 | 1 | 3 | 3 | 8.33 | 10.00 |
-| fable-high | 13 | 1 | 0 | 3 | 7.00 | 10.00 |
+| fable-high | 9 | 1 | 0 | 3 | 7.00 | 10.00 |
 | sol-high | 1 | 1 | 3 | 3 | 10.00 | 10.00 |
 | sol-low | 1 | 1 | 3 | 3 | 10.00 | 10.00 |
 | sol-medium | 1 | 1 | 3 | 3 | 10.00 | 10.00 |
 | carbon-high | 6 | 7 | 3 | 3 | 8.00 | 9.67 |
-| hydrogen-xhigh | 10 | 8 | 2 | 3 | 5.33 | 9.33 |
+| hydrogen-xhigh | 11 | 8 | 2 | 3 | 5.33 | 9.33 |
 | neon-high | 6 | 8 | 3 | 3 | 8.00 | 9.33 |
 | opus-high | 8 | 10 | 3 | 3 | 7.83 | 9.17 |
-| astra-6.3-low | 9 | 11 | 2 | 2 | 6.67 | 6.67 |
+| astra-6.3-low | 10 | 11 | 2 | 2 | 6.67 | 6.67 |
 | opus-medium | 14 | 11 | 0 | 2 | 2.33 | 6.67 |
-| astra-high | 11 | 13 | 1 | 1 | 3.33 | 3.33 |
-| hydrogen-high | 12 | 13 | 1 | 1 | 2.67 | 3.33 |
+| astra-high | 12 | 13 | 1 | 1 | 3.33 | 3.33 |
+| hydrogen-high | 13 | 13 | 1 | 1 | 2.67 | 3.33 |
 | astra-low | 15 | 15 | 0 | 0 | 0.00 | 0.00 |
 | astra-medium | 15 | 15 | 0 | 0 | 0.00 | 0.00 |
 | ember-max | 15 | 15 | 0 | 0 | 0.00 | 0.00 |
@@ -184,7 +184,7 @@ The separate maximum-output diagnostic is documented in [the ranking](ranking.md
 
 ### conditioned-trees-explicit
 
-| Engine | Original rank | Opus rank | Original passes | Opus passes | Original mean /10 | Opus mean /10 |
+| Engine | Astra rank | Opus rank | Astra passes | Opus passes | Astra mean /10 | Opus mean /10 |
 |---|---:|---:|---:|---:|---:|---:|
 | astra-high | 1 | 1 | 1 | 1 | 10.00 | 10.00 |
 | astra-medium | 1 | 1 | 1 | 1 | 10.00 | 10.00 |
@@ -196,7 +196,7 @@ The separate maximum-output diagnostic is documented in [the ranking](ranking.md
 
 ### crossing-cuts
 
-| Engine | Original rank | Opus rank | Original passes | Opus passes | Original mean /10 | Opus mean /10 |
+| Engine | Astra rank | Opus rank | Astra passes | Opus passes | Astra mean /10 | Opus mean /10 |
 |---|---:|---:|---:|---:|---:|---:|
 | astra-6.3-high | 1 | 1 | 1 | 1 | 10.00 | 10.00 |
 | astra-6.3-low | 1 | 1 | 1 | 1 | 10.00 | 10.00 |
@@ -248,7 +248,7 @@ The separate maximum-output diagnostic is documented in [the ranking](ranking.md
 
 ### laminar-branchings
 
-| Engine | Original rank | Opus rank | Original passes | Opus passes | Original mean /10 | Opus mean /10 |
+| Engine | Astra rank | Opus rank | Astra passes | Opus passes | Astra mean /10 | Opus mean /10 |
 |---|---:|---:|---:|---:|---:|---:|
 | astra-high | 1 | 1 | 3 | 3 | 10.00 | 10.00 |
 | astra-medium | 1 | 1 | 3 | 3 | 10.00 | 10.00 |
@@ -264,7 +264,7 @@ The separate maximum-output diagnostic is documented in [the ranking](ranking.md
 
 ### ordered-shortcut
 
-| Engine | Original rank | Opus rank | Original passes | Opus passes | Original mean /10 | Opus mean /10 |
+| Engine | Astra rank | Opus rank | Astra passes | Opus passes | Astra mean /10 | Opus mean /10 |
 |---|---:|---:|---:|---:|---:|---:|
 | astra-6.3-high | 1 | 1 | 1 | 1 | 10.00 | 10.00 |
 | astra-6.3-low | 1 | 1 | 1 | 1 | 10.00 | 10.00 |
@@ -320,14 +320,14 @@ The separate maximum-output diagnostic is documented in [the ranking](ranking.md
 
 ### projection-audit
 
-| Engine | Original rank | Opus rank | Original passes | Opus passes | Original mean /10 | Opus mean /10 |
+| Engine | Astra rank | Opus rank | Astra passes | Opus passes | Astra mean /10 | Opus mean /10 |
 |---|---:|---:|---:|---:|---:|---:|
+| astra-6.3-high | 1 | 1 | 1 | 1 | 10.00 | 10.00 |
+| astra-6.3-low | 1 | 1 | 1 | 1 | 10.00 | 10.00 |
 | astra-high | 1 | 1 | 3 | 3 | 10.00 | 10.00 |
 | astra-medium | 1 | 1 | 3 | 3 | 10.00 | 10.00 |
-| astra-6.3-high | 3 | 3 | 1 | 1 | 10.00 | 10.00 |
-| astra-6.3-low | 3 | 3 | 1 | 1 | 10.00 | 10.00 |
-| carbon-high | 6 | 3 | 1 | 1 | 8.00 | 10.00 |
-| sol-low | 3 | 3 | 1 | 1 | 10.00 | 10.00 |
+| carbon-high | 6 | 1 | 1 | 1 | 8.00 | 10.00 |
+| sol-low | 1 | 1 | 1 | 1 | 10.00 | 10.00 |
 | hydrogen-xhigh | 6 | 7 | 1 | 1 | 8.00 | 9.00 |
 | neon-high | 6 | 7 | 1 | 1 | 8.00 | 9.00 |
 | opus-high | 9 | 7 | 0 | 1 | 7.00 | 9.00 |
@@ -352,7 +352,7 @@ The separate maximum-output diagnostic is documented in [the ranking](ranking.md
 
 ### sampling
 
-| Engine | Original rank | Opus rank | Original passes | Opus passes | Original mean /10 | Opus mean /10 |
+| Engine | Astra rank | Opus rank | Astra passes | Opus passes | Astra mean /10 | Opus mean /10 |
 |---|---:|---:|---:|---:|---:|---:|
 | astra-6.3-high | 1 | 1 | 1 | 1 | 10.00 | 10.00 |
 | astra-6.3-low | 1 | 1 | 1 | 1 | 10.00 | 10.00 |
@@ -377,7 +377,7 @@ The separate maximum-output diagnostic is documented in [the ranking](ranking.md
 | sol-high | 1 | 1 | 1 | 1 | 10.00 | 10.00 |
 | sol-low | 1 | 1 | 1 | 1 | 10.00 | 10.00 |
 | sol-medium | 1 | 1 | 1 | 1 | 10.00 | 10.00 |
-| qwen4-max-high | 25 | 24 | 0 | 1 | 8.00 | 9.00 |
+| qwen4-max-high | 18 | 24 | 0 | 1 | 8.00 | 9.00 |
 | ds-1017 | 26 | 25 | 0 | 0 | 0.00 | 0.00 |
 | nemotron-super | 26 | 25 | 0 | 0 | 0.00 | 0.00 |
 | qwen3.8-27b | 26 | 25 | 0 | 0 | 0.00 | 0.00 |
@@ -416,7 +416,7 @@ The separate maximum-output diagnostic is documented in [the ranking](ranking.md
 
 ### sampling-single
 
-| Engine | Original rank | Opus rank | Original passes | Opus passes | Original mean /10 | Opus mean /10 |
+| Engine | Astra rank | Opus rank | Astra passes | Opus passes | Astra mean /10 | Opus mean /10 |
 |---|---:|---:|---:|---:|---:|---:|
 | opus-medium | 2 | 1 | 1 | 1 | 9.00 | 10.00 |
 | qwen3.8-27b | 2 | 1 | 1 | 1 | 9.00 | 10.00 |
@@ -434,7 +434,7 @@ The separate maximum-output diagnostic is documented in [the ranking](ranking.md
 
 ### spectral-jets
 
-| Engine | Original rank | Opus rank | Original passes | Opus passes | Original mean /10 | Opus mean /10 |
+| Engine | Astra rank | Opus rank | Astra passes | Opus passes | Astra mean /10 | Opus mean /10 |
 |---|---:|---:|---:|---:|---:|---:|
 | astra-high | 1 | 1 | 3 | 3 | 10.00 | 10.00 |
 | astra-medium | 1 | 1 | 3 | 3 | 10.00 | 10.00 |
