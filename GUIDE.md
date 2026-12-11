@@ -1,6 +1,32 @@
 # Running LaTeX Proof Edit Bench
 
-[Rankings](ranking.md) · [Case catalog](#what-the-cases-ask) · [Add a case](CONTRIBUTING.md) · [Results archive](results/README.md)
+[Rankings](ranking.md) · [Test catalog](TESTS.md) · [Models](MODELS.md) · [Add a case](CONTRIBUTING.md) · [Results archive](results/README.md)
+
+## Try it offline
+
+Use Ruby 3.3+, GNU `timeout`, and pdfLaTeX with `amsmath`, `amssymb`, and `amsthm`. On Debian or Ubuntu the TeX packages are in `texlive-latex-base`, `texlive-latex-recommended`, and `texlive-fonts-recommended`. Run these commands from the repository root.
+
+```sh
+ruby tools/cases.rb check bezout
+ruby bench.rb init runs/demo --cases bezout --engines control-draft,control-negative,control-reference
+ruby bench.rb run runs/demo
+ruby bench.rb report results/astra63-trees --grader opus-high
+```
+
+The first three commands validate and compile three local examples. Open the three PDFs under `runs/demo/review/` and try grading them before looking at `runs/demo/plan.json`. The last command reads a published trial and should show three passes. You can do all of this without a model account.
+
+## Compare models
+
+Choose profiles from [engines.json](engines.json) that your installed CLIs support. The example uses Codex for two edits and Claude for two independent grades. Live calls send the relevant text to your providers and use quota.
+
+```sh
+ruby bench.rb init runs/first --cases sampling --engines astra-6.3-low,astra-6.3-high
+ruby bench.rb run runs/first
+ruby bench.rb judge runs/first --grader opus-high
+ruby bench.rb report runs/first --grader opus-high
+```
+
+For manual grading, skip `judge`, fill in each `review/<id>/grade.json` using [grading.txt](grading.txt), and run `ruby bench.rb report runs/first`. See [scoring and repairs](#scores-and-close-calls) for the grading rules.
 
 ## Choose a runner
 
@@ -30,7 +56,7 @@ ruby bench.rb judge runs/pilot --grader opus-high
 ruby bench.rb report runs/pilot --grader opus-high
 ~~~
 
-This schedules 12 paid-or-quota-using editor calls and 18 local controls. Automated grading can add up to 30 calls. To grade by hand, fill the anonymous grade.json files under runs/pilot/review using grading.txt, then run the report without a grader option. Give reviewers only review/ and grading.txt. Each successful compilation supplies paper.pdf with the theorem, proof and downstream text. plan.json contains the identity key.
+This schedules 12 paid-or-quota-using model calls and 18 local controls. Automated grading can add up to 30 calls. To grade by hand, fill the anonymous grade.json files under runs/pilot/review using grading.txt, then run the report without a grader option. Give reviewers only review/ and grading.txt. Each successful compilation supplies paper.pdf with the theorem, proof and downstream text. plan.json contains the identity key.
 
 The pilot tests the proposed DeepSeek/Neon ordering. Check where they actually differ and whether the grader catches the controls. Freeze the pass rule before inspecting the rest. The recorded geometry challenge used ordered-shortcut as a held-out task. Use fresh excerpts when evaluating future model revisions. The following command creates a two-case run across the original roster.
 
@@ -41,9 +67,27 @@ ruby bench.rb init runs/heldout \
 ruby bench.rb run runs/heldout
 ~~~
 
-That run schedules 54 editor calls. Grade it with the same procedure used in the pilot. For a close decision, add several independent excerpts from your own papers. Three repetitions of one lemma still provide evidence about only one lemma. Keep the public warm-up out of the competitive mean by selecting cases explicitly.
+That run schedules 54 model calls. Grade it with the same procedure used in the pilot. For a close decision, add several independent excerpts from your own papers. Three repetitions of one lemma still provide evidence about only one lemma. Keep the public warm-up out of the competitive mean by selecting cases explicitly.
 
 ## What the cases ask
+
+### A one-line edit
+
+The [warm-up manuscript](cases/bezout/source.tex) takes a paragraph to prove that the coordinates $u_n=21n+4$ and $v_n=14n+3$ are coprime. It rules out 2, then 7, then every other prime. The brief asks for a direct certificate.
+
+```latex
+\begin{proof}
+Every common divisor divides $3v_n-2u_n=1$.
+\end{proof}
+```
+
+A tempting alternative says the two residues modulo seven are different. That argument also compiles. The pair 4 and 10 shows why it fails. The [grading rubric](cases/bezout/rubric.txt) allows other correct simplifications.
+
+For a harder example, compare two edits of the [conditioned spanning trees proof](cases/conditioned-trees). The [passing edit](results/astra63-trees/review/b8cc62a27550bafe/proof.tex) accounts for every optimum. The [other edit](results/astra63-low-trees/review/28eda1909f7d465a/proof.tex) gets the conditional determinant right but [leaves a gap in the argument](results/astra63-low-trees/review/28eda1909f7d465a/grade.json).
+
+### Tasks and common errors
+
+[Inputs, prompts, and best outputs](TESTS.md)
 
 | Case | Edit | A persuasive-looking failure |
 |---|---|---|
@@ -79,7 +123,7 @@ Reviewers assign mathematical correctness (0–4), structural improvement (0–4
 
 The report orders complete runs by number of passes, then by mean score. Each case has equal weight because the trial fixes the same repetition count throughout. It prints per-case means, failures and mean length reduction on passing edits. Incomplete profiles have a pending mean. Paired wins, ties and losses compare per-case mean scores and show the number of fully paired cases. A case-by-engine pass table flags observed ceilings, floors and incomplete cases. These are descriptive counts for this suite.
 
-For editors tied at the top, the duel command prepares a fresh anonymous A/B ballot for each matching case and repetition where both passed. Its grader option selects the grades used for eligibility. A human casts the preference.
+For models tied at the top, the duel command prepares a fresh anonymous A/B ballot for each matching case and repetition where both passed. Its grader option selects the grades used for eligibility. A human casts the preference.
 
 ~~~sh
 ruby bench.rb duel runs/heldout --pair astra-high,neon-high --grader opus-high
@@ -101,7 +145,7 @@ The six-engine follow-up uses Qwen4 35B-A3B at high effort on Lumen and the prov
 
 For a second editorial review, open the anonymous proofs in a trial's `review/<id>/` directory. It contains the candidate's `proof.tex`, the compiled `paper.pdf` when available, and the frozen brief, manuscript, reference and rubric. Open `grade.json` to see the original score after recording your judgment. The candidate's complete returned text is under the `text` key of `private/<id>/submission.json`. Use `plan.json` to reveal model identities. The [ranking](ranking.md) links the LaTeX, raw response and grade for each submission.
 
-Each trial snapshots the selected manuscript files, candidate prompts, rubric and engine mapping. Jobs run one at a time in shuffled order with fresh temporary working directories. Each prompt instructs the editor to work from the supplied text. Claude disables tools, Codex disables shell execution and web search, and the OpenCode adapter requests denied tool permissions. agy uses plan/sandbox mode. Local CLI and account settings can still affect runs; the temporary working directory is not an access-control boundary. For a sealed evaluation, make only the editor input accessible in the runner account. Record CLI versions and use dated model IDs when available. The requested profile, timestamp and runtime are stored privately; the Claude adapter also records returned model-usage keys. Display aliases alone cannot attest a server-side revision.
+Each trial snapshots the selected manuscript files, candidate prompts, rubric and engine mapping. Jobs run one at a time in shuffled order with fresh temporary working directories. Each prompt instructs the model to work from the supplied text. Claude disables tools, Codex disables shell execution and web search, and the OpenCode adapter requests denied tool permissions. agy uses plan/sandbox mode. Local CLI and account settings can still affect runs; the temporary working directory is not an access-control boundary. For a sealed evaluation, make only the model input accessible in the runner account. Record CLI versions and use dated model IDs when available. The requested profile, timestamp and runtime are stored privately; the Claude adapter also records returned model-usage keys. Display aliases alone cannot attest a server-side revision.
 
 The candidate sees the draft, brief and preamble. Graders receive the draft, brief, obligations, a reference and the anonymous submission. The report uses exactly one grading source at a time. Each private job directory contains its raw submission or error. A runner failure returns exit status 2, and the next run retries missing jobs. An invalid model-judge response is retryable. Each trial has an exclusive writer lock.
 

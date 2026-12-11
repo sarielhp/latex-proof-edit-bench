@@ -7,6 +7,8 @@ REPO = 'https://github.com/sarielhp/latex-proof-edit-bench'
 PAGES = {
   'README.md' => ['index.html', 'Overview'],
   'ranking.md' => ['ranking.html', 'Rankings'],
+  'TESTS.md' => ['tests.html', 'Tests'],
+  'MODELS.md' => ['models.html', 'Models'],
   'opus-grading.md' => ['reviews.html', 'Reviews'],
   'GUIDE.md' => ['guide.html', 'Run tests'],
   'CONTRIBUTING.md' => ['cases.html', 'Add a case'],
@@ -76,7 +78,7 @@ def hero
         <div class="math">3<i>v</i> − 2<i>u</i> = 1. &nbsp; □</div>
       </aside>
     </section>
-    <div class="facts">13 cases &nbsp; · &nbsp; 28 editor settings &nbsp; · &nbsp; 179 graded submissions</div>
+    <div class="facts"><a href="tests.html">13 tests</a> &nbsp; · &nbsp; <a href="models.html">18 models</a> &nbsp; · &nbsp; 179 graded submissions</div>
   HTML
 end
 

@@ -1,6 +1,6 @@
 # Add a proof-editing case
 
-A case starts with an existing argument. Give the editor a reason to reorganize it and give the reviewer something concrete to check. The strongest cases include a later sentence that actually uses the new argument.
+A case starts with an existing argument. Give the model a reason to reorganize it and give the reviewer something concrete to check. The strongest cases include a later sentence that actually uses the new argument.
 
 ## 1. Make a working copy
 
@@ -22,14 +22,14 @@ ruby bench.rb init runs/private --suite local-suite --cases my-lemma --engines c
 ruby bench.rb run runs/private
 ```
 
-Edit the files before initializing a real trial. Local controls run offline. A live editor receives the excerpt, preamble, and brief. A hosted judge also receives the reference, rubric, and submission.
+Edit the files before initializing a real trial. Local controls run offline. A live model receives the excerpt, preamble, and brief. A hosted judge also receives the reference, rubric, and submission.
 
 ## 2. Write the five files
 
 | File | Reader | Contents |
 |---|---|---|
-| [source.tex](cases/bezout/source.tex) | Editor and grader | Definitions, statement, one marked draft proof, and later uses |
-| [brief.txt](cases/bezout/brief.txt) | Editor and grader | What the rewrite should accomplish and any permitted standard facts |
+| [source.tex](cases/bezout/source.tex) | Model and grader | Definitions, statement, one marked draft proof, and later uses |
+| [brief.txt](cases/bezout/brief.txt) | Model and grader | What the rewrite should accomplish and any permitted standard facts |
 | [reference.tex](cases/bezout/reference.tex) | Grader | One complete replacement proof |
 | [rubric.txt](cases/bezout/rubric.txt) | Grader | Required reasoning, acceptable alternatives, and a test for a tempting error |
 | [negative.tex](cases/bezout/negative.tex) | Calibration | A plausible, compilable proof with a specific mathematical flaw |
@@ -115,10 +115,10 @@ ruby bench.rb init runs/comparison --cases my-lemma --engines astra-6.3-low,astr
 ruby bench.rb run runs/comparison
 ```
 
-Choose profiles you have access to. This example uses six live editor calls. Each trial snapshots its inputs at initialization. To try an updated brief, initialize a fresh directory. Use the same timeout and number of attempts for each editor. Report the attempts and missing responses together.
+Choose profiles you have access to. This example uses six live model calls. Each trial snapshots its inputs at initialization. To try an updated brief, initialize a fresh directory. Use the same timeout and number of attempts for each model. Report the attempts and missing responses together.
 
 ## Contribute upstream
 
 Submit the five case files, a short note on the source and permission to share it, and the decisive failure example. Keep private manuscripts, credentials, and provider logs out of the contribution. Use a new case name for a changed mathematical task so the historical scores stay interpretable.
 
-Run `ruby tools/cases.rb check` and `ruby test/bench_test.rb` before submitting. For a new editor that uses an existing CLI, copy [engines.json](engines.json) to `engines.local.json`, add a profile, and pass `--config engines.local.json` at initialization. For another CLI, see [the adapter](lib/model.rb) and [offline stand-ins](test/bench_test.rb).
+Run `ruby tools/cases.rb check` and `ruby test/bench_test.rb` before submitting. For a new model that uses an existing CLI, copy [engines.json](engines.json) to `engines.local.json`, add a profile, and pass `--config engines.local.json` at initialization. For another CLI, see [the adapter](lib/model.rb) and [offline stand-ins](test/bench_test.rb).

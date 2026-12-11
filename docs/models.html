@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Models · LaTeX Proof Edit Bench</title>
+  <link href="style.css" rel="stylesheet">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header><nav><a href="index.html">Overview</a> <a href="ranking.html">Rankings</a> <a href="tests.html">Tests</a> <a href="models.html" aria-current="page">Models</a> <a href="reviews.html">Reviews</a> <a href="guide.html">Run tests</a> <a href="cases.html">Add a case</a> <a href="data.html">Data</a> <a href="https://github.com/sarielhp/latex-proof-edit-bench">GitHub ↗</a></nav></header>
+  <main>
+    <article><h1 id="models-tested">Models tested</h1>
+<p><a href="ranking.html">Rankings</a> · <a href="tests.html">Test catalog</a> · <a href="reviews.html#rankings-by-case">Scores by case</a> · <a href="guide.html#choose-a-runner">Runner setup</a></p>
+<p>The December 2026 trials covered <strong>18 models at 28 model and effort settings</strong>. Select a model name for its technical documentation, release announcement, or model card. Each profile is a key in <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/engines.json">engines.json</a>. Use it with <code>--engines</code> when starting a trial.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model information</th>
+<th>Access route</th>
+<th>Profiles tested</th>
+<th style="text-align: right;">Graded proofs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI GPT-6.3 Astra</a></td>
+<td>Codex</td>
+<td><code>astra-6.3-low</code>, <code>astra-6.3-high</code></td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td><a href="https://openai.com/index/introducing-gpt-6-2-astra-sol/">OpenAI GPT-6.2 Astra</a></td>
+<td>Codex</td>
+<td><code>astra-low</code>, <code>astra-medium</code>, <code>astra-high</code></td>
+<td style="text-align: right;">44</td>
+</tr>
+<tr>
+<td><a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol">OpenAI GPT-6.2 Sol</a></td>
+<td>Codex</td>
+<td><code>sol-low</code>, <code>sol-medium</code>, <code>sol-high</code></td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td><a href="https://developers.openai.com/api/docs/models/gpt-6.1-terra">OpenAI GPT-6.1 Terra</a></td>
+<td>Codex</td>
+<td><code>terra-high</code></td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td><a href="https://www.anthropic.com/claude-opus-5-5">Anthropic Claude Opus 5.5</a></td>
+<td>Claude Code</td>
+<td><code>opus-medium</code>, <code>opus-high</code></td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td><a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Anthropic Claude Fable 5.2</a></td>
+<td>Claude Code</td>
+<td><code>fable-high</code></td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td><a href="https://docs.cloud.google.com/gemini/platform/models/gemini/4-hydrogen">Google Gemini 4 Hydrogen</a></td>
+<td>Antigravity</td>
+<td><code>hydrogen-low</code>, <code>hydrogen-medium</code>, <code>hydrogen-high</code>, <code>hydrogen-xhigh</code></td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td><a href="https://docs.cloud.google.com/gemini/platform/models/gemini/4-carbon">Google Gemini 4 Carbon</a></td>
+<td>Antigravity</td>
+<td><code>carbon-medium</code>, <code>carbon-high</code></td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td><a href="https://docs.cloud.google.com/gemini/platform/models/gemini/4-neon">Google Gemini 4 Neon</a></td>
+<td>Antigravity</td>
+<td><code>neon-high</code></td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017">DeepSeek V4.1 Flash 1017</a></td>
+<td>Lumen</td>
+<td><code>ds-1017</code></td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/zai-org/GLM-5.3">Z.ai GLM-5.3</a></td>
+<td>Lumen</td>
+<td><code>glm-5.3-high</code></td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><a href="https://z.ai/blog/glm-5.4?lang=en">Z.ai GLM-5.4</a></td>
+<td>OpenCode Go</td>
+<td><code>glm-5.4-high</code></td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><a href="https://www.kimi.com/en/blog/kimi-k3-1-pro">Moonshot Kimi K3.1 Pro</a></td>
+<td>OpenCode Go</td>
+<td><code>kimi-k3.1-pro-high</code></td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td><a href="https://models.opencode.ai/models/meta/muse-ember-1.1/">Meta Muse Ember 1.1</a></td>
+<td>OpenCode Go</td>
+<td><code>ember-max</code></td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td><a href="https://build.nvidia.com/nvidia/nemotron-3-super-120b-a12b/build">NVIDIA Nemotron 3 Super 120B A12B</a></td>
+<td>Lumen</td>
+<td><code>nemotron-super</code></td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen3.8-27B</a></td>
+<td>Lumen</td>
+<td><code>qwen3.8-27b</code></td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a></td>
+<td>Lumen</td>
+<td><code>qwen4-35b-high</code></td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td><a href="https://qwen.ai/blog/qwen4-max">Qwen4 Max</a></td>
+<td>OpenCode Go</td>
+<td><code>qwen4-max-high</code></td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reading-the-profile-names">Reading the profile names</h2>
+<p>The table counts 178 standard submissions. A <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/qwen-max-output-trees/DESIGN.md">separate Qwen4-35B-A3B trial</a> used <code>qwen4-35b-high-262k</code> on Lumen and supplied the 179th proof. One standard Qwen tree slot produced no submission. The <a href="ranking.html#how-far-the-ranking-reaches">coverage table</a> shows which tasks each setting received.</p>
+<p>Lumen and OpenCode Go both ran through OpenCode. DeepSeek, Nemotron, and Qwen3.8 used provider defaults for effort. The other profile names include their requested effort. The Ember profile used the Go selector <code>opencode-go/muse-ember-1.1-free</code>. Its link goes to OpenCode’s model directory.</p>
+<p>Claude Code reported <code>claude-opus-5-5</code> and <code>claude-fable-5-2</code> for the corresponding model submissions. Other names identify the selectors requested in the trial records. Provider aliases may point to different revisions over time. The <a href="https://github.com/sarielhp/latex-proof-edit-bench/raw/main/results/scores.csv">CSV</a> retains the original profile keys for joining scores to trial records.</p>
+</article>
+  </main>
+  <footer>LaTeX Proof Edit Bench &nbsp; · &nbsp; <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/MODELS.md">Source on GitHub</a></footer>
+</body>
+</html>

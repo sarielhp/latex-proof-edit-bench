@@ -8,7 +8,7 @@
   <script src="site.js" defer></script>
 </head>
 <body>
-  <header><nav><a href="index.html" aria-current="page">Overview</a> <a href="ranking.html">Rankings</a> <a href="reviews.html">Reviews</a> <a href="guide.html">Run tests</a> <a href="cases.html">Add a case</a> <a href="data.html">Data</a> <a href="https://github.com/sarielhp/latex-proof-edit-bench">GitHub ↗</a></nav></header>
+  <header><nav><a href="index.html" aria-current="page">Overview</a> <a href="ranking.html">Rankings</a> <a href="tests.html">Tests</a> <a href="models.html">Models</a> <a href="reviews.html">Reviews</a> <a href="guide.html">Run tests</a> <a href="cases.html">Add a case</a> <a href="data.html">Data</a> <a href="https://github.com/sarielhp/latex-proof-edit-bench">GitHub ↗</a></nav></header>
   <main>
     <section class="hero">
   <div>
@@ -24,47 +24,13 @@
     <div class="math">3<i>v</i> − 2<i>u</i> = 1. &nbsp; □</div>
   </aside>
 </section>
-<div class="facts">13 cases &nbsp; · &nbsp; 28 editor settings &nbsp; · &nbsp; 179 graded submissions</div>
-<article><p>Editing mathematical manuscripts is one of the most useful applications of large language models (LLMs), especially when AI generated the first draft. You can ask an LLM to replace a page of case analysis with a single argument, bring the main idea to the front, or reorganize a proof so the next lemma follows immediately.</p>
-<p>A rewrite can read better and still be wrong. In one of our tests, several editors showed how to construct <strong>an</strong> optimal spanning tree. The next paragraph needed a proof that the construction covers <strong>every</strong> optimal spanning tree. Without that step, the calculation can leave out trees that should count, even though the LaTeX compiles perfectly.</p>
-<p>LaTeX Proof Edit Bench gives each AI editor a manuscript excerpt, a marked proof, and a specific editing request. The harness inserts the rewrite into the paper and compiles it. Reviewers check the mathematics, including what later arguments rely on, and score how much the edit improves the proof’s structure and clarity. <strong>A mathematical gap earns zero.</strong></p>
-<p><a href="#try-it-offline">Try it offline</a> · <a href="#compare-editors">Compare editors</a> · <a href="cases.html">Add a case</a> · <a href="guide.html#what-the-cases-ask">Browse 13 tests</a></p>
-<h2 id="a-one-line-edit">A one-line edit</h2>
-<p>The <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/bezout/source.tex">warm-up manuscript</a> takes a paragraph to prove that the coordinates <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>n</mi></msub><mo>=</mo><mn>21</mn><mi>n</mi><mo>+</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">u_n=21n+4</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>n</mi></msub><mo>=</mo><mn>14</mn><mi>n</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">v_n=14n+3</annotation></semantics></math> are coprime. It rules out 2, then 7, then every other prime. The brief asks for a direct certificate.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode latex"><code class="sourceCode latex"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">proof</span>}</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>Every common divisor divides <span class="ss">$3v_n-2u_n=1$</span>.</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">proof</span>}</span></code></pre></div>
-<p>A tempting alternative says the two residues modulo seven are different. That argument also compiles. The pair 4 and 10 shows why it fails. The <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/bezout/rubric.txt">grading rubric</a> allows other correct simplifications.</p>
-<p>For a harder example, compare two edits of the <a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/conditioned-trees">conditioned spanning trees proof</a>. The <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-trees/review/b8cc62a27550bafe/proof.tex">passing edit</a> accounts for every optimum. The <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-low-trees/review/28eda1909f7d465a/proof.tex">other edit</a> gets the conditional determinant right but <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-low-trees/review/28eda1909f7d465a/grade.json">leaves a gap in the argument</a>.</p>
-<h2 id="try-it-offline">Try it offline</h2>
-<p>Use Ruby 3.3+, GNU <code>timeout</code>, and pdfLaTeX with <code>amsmath</code>, <code>amssymb</code>, and <code>amsthm</code>. On Debian or Ubuntu the TeX packages are in <code>texlive-latex-base</code>, <code>texlive-latex-recommended</code>, and <code>texlive-fonts-recommended</code>. Run these commands from the repository root.</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> tools/cases.rb check bezout</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb init runs/demo <span class="at">--cases</span> bezout <span class="at">--engines</span> control-draft,control-negative,control-reference</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb run runs/demo</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb report results/astra63-trees <span class="at">--grader</span> opus-high</span></code></pre></div>
-<p>The first three commands validate and compile three local examples. Open the three PDFs under <code>runs/demo/review/</code> and try grading them before looking at <code>runs/demo/plan.json</code>. The last command reads a published trial and should show three passes. You can do all of this without a model account.</p>
-<h2 id="compare-editors">Compare editors</h2>
-<p>Choose profiles from <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/engines.json">engines.json</a> that your installed CLIs support. The example uses Codex for two edits and Claude for two independent grades. Live calls send the relevant text to your providers and use quota.</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb init runs/first <span class="at">--cases</span> sampling <span class="at">--engines</span> astra-6.3-low,astra-6.3-high</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb run runs/first</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb judge runs/first <span class="at">--grader</span> opus-high</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb report runs/first <span class="at">--grader</span> opus-high</span></code></pre></div>
-<p>For manual grading, skip <code>judge</code>, fill in each <code>review/&lt;id&gt;/grade.json</code> using <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/grading.txt">grading.txt</a>, and run <code>ruby bench.rb report runs/first</code>. The <a href="guide.html">guide</a> covers CLI setup, retries, scoring, LaTeX repairs, blind comparisons, and all 13 cases.</p>
-<h2 id="add-a-proof-from-a-paper">Add a proof from a paper</h2>
-<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> tools/cases.rb new my-lemma</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Replace the five example files in cases/my-lemma/.</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> tools/cases.rb check my-lemma</span></code></pre></div>
-<p>The harness discovers case directories automatically. The <a href="cases.html">case-writing guide</a> walks through the five files, a counterexample, and a private suite for unpublished work.</p>
-<h2 id="inspect-or-regrade-the-results">Inspect or regrade the results</h2>
-<p>The December 2026 snapshot contains <strong>179 model submissions from 28 model and effort settings</strong>. Codex assigned the primary grades. Opus high independently reviewed the anonymized proofs. They agreed on 160 of 179 pass decisions. The label <code>human</code> in the CLI identifies the manually entered grade file, including Codex's primary reviews in this snapshot. Some editor identities were inferable during primary review.</p>
-<p>Later cases went to selected participants. Public cases can become familiar to future models.</p>
-<ul>
-<li><a href="https://github.com/sarielhp/latex-proof-edit-bench/raw/main/results/blind-review.zip">Download the anonymous ballot and 179 proofs</a> to score them yourself before revealing the editors.</li>
-<li><a href="data.html">Browse the results</a> for frozen manuscripts, prompts, raw responses, PDFs, and instructions for reproducing scores.</li>
-<li><a href="reviews.html#pass-decisions-that-changed">See the 19 pass disagreements</a> with links to each grader’s reasoning.</li>
-</ul>
-<h2 id="license-and-sources">License and sources</h2>
-<p>The original harness, documentation, and cases are available under the <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/LICENSE">MIT License</a>. The result records include model-generated submissions and evaluations. Their inclusion conveys no additional rights in third-party material. The <a href="guide.html#related-work">sources and related work</a> describe the warm-up’s mathematical origin and related benchmarks.</p>
+<div class="facts"><a href="tests.html">13 tests</a> &nbsp; · &nbsp; <a href="models.html">18 models</a> &nbsp; · &nbsp; 179 graded submissions</div>
+<article><p>Editing mathematical manuscripts is one of the most useful applications of large language models (LLMs), especially when AI generated the first draft. A model can replace a page of case analysis with one argument. It can also quietly lose a case. In our <a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/conditioned-trees">spanning tree test</a>, several models explained how to construct <strong>an</strong> optimal tree when the next paragraph needed a characterization of <strong>every</strong> optimal tree.</p>
+<p>Each model rewrites a marked proof in an existing LaTeX manuscript. We compile the paper and grade mathematical correctness, structure, and clarity. <strong>A mathematical gap earns zero.</strong></p>
+<p><a href="guide.html">Run the benchmark</a> · <a href="cases.html">Add a test</a> · <a href="reviews.html">Read both reviews</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/raw/main/results/blind-review.zip">Download all 179 proofs</a></p>
+<h2 id="credits">Credits</h2>
+<p>Sariel Har-Peled conceived and directed the benchmark. OpenAI Codex developed the harness, wrote the cases, ran the trials, and assigned the primary grades. Claude Opus high independently graded the anonymous submissions.</p>
+<p><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/LICENSE">MIT license</a> · <a href="guide.html#related-work">Sources and related work</a> · <a href="data.html">Data and scoring notes</a></p>
 </article>
   </main>
   <footer>LaTeX Proof Edit Bench &nbsp; · &nbsp; <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/README.md">Source on GitHub</a></footer>

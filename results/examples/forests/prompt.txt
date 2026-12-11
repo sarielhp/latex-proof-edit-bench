@@ -1,0 +1,54 @@
+Edit the marked proof for the paper's mathematical audience. Use only the supplied context and standard facts at this level.
+Reorganize this around one structural statement that also proves the simultaneous-choice assertion in the following paragraph. Justify the characterization for an arbitrary optimum and retain edge identities.
+Return just one LaTeX proof environment to replace the marked block. Use the existing preamble.
+Work from this text alone, without tools, external files, or searches.
+
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+
+\begin{document}
+Let $G$ be a connected finite undirected multigraph with real edge
+weights. For each weight $t$, contract every component of the subgraph
+of edges lighter than $t$ and retain only the edges of weight $t$.
+Call this multigraph $H_t$, retaining edge identities, loops and
+parallel edges. We use the usual greedy spanning-tree theorem
+(Kruskal with any ordering within a weight class).
+\begin{lemma}\label{lem:classes}
+An edge of weight $t$ belongs to no minimum spanning tree if it is a
+loop in $H_t$, to every minimum spanning tree if it is a bridge in
+$H_t$, and to some but not all minimum spanning trees otherwise.
+\end{lemma}
+% BEGIN EDIT
+\begin{proof}
+First suppose the image is a loop. A path of lighter edges joins its
+ends unless they already agree. A tree containing the edge would split
+into two pieces upon its removal, and a lighter edge on the path would
+cross between the pieces. This would give an improvement. An original
+loop is of course excluded by acyclicity.
+
+Suppose next the image is a bridge. Delete it in its component of
+$H_t$ and take the vertex set on one side, lifting it to the original
+vertices. Assign all other components to the other side. No lighter
+edge crosses this cut, and no other edge of weight $t$ crosses it.
+If a minimum tree omits the edge, the path in the tree joining its
+ends contains a crossing edge of larger weight. Exchanging the two
+reduces the weight, a contradiction.
+
+It remains to handle an edge whose image is neither a loop nor a
+bridge. Run the greedy algorithm giving that edge first priority at
+weight $t$. All lighter edges have been processed and connect only
+within the contracted vertices, so the edge joins distinct current
+components. It is accepted and remains in the tree. For the other
+tree, there is a path between its ends avoiding the edge in $H_t$.
+Order the edges of this path first at this weight. After their
+processing the ends are connected, so the edge under consideration
+is skipped. Both runs yield minimum trees by the greedy theorem.
+\end{proof}
+% END EDIT
+For later use we need the stronger simultaneous choice: one may
+prescribe a spanning forest (one tree per component) in every $H_t$
+at once and realize all the choices in a single minimum spanning tree.
+
+\end{document}
+

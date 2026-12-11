@@ -8,10 +8,10 @@
   <script src="site.js" defer></script>
 </head>
 <body>
-  <header><nav><a href="index.html">Overview</a> <a href="ranking.html">Rankings</a> <a href="reviews.html">Reviews</a> <a href="guide.html">Run tests</a> <a href="cases.html" aria-current="page">Add a case</a> <a href="data.html">Data</a> <a href="https://github.com/sarielhp/latex-proof-edit-bench">GitHub ↗</a></nav></header>
+  <header><nav><a href="index.html">Overview</a> <a href="ranking.html">Rankings</a> <a href="tests.html">Tests</a> <a href="models.html">Models</a> <a href="reviews.html">Reviews</a> <a href="guide.html">Run tests</a> <a href="cases.html" aria-current="page">Add a case</a> <a href="data.html">Data</a> <a href="https://github.com/sarielhp/latex-proof-edit-bench">GitHub ↗</a></nav></header>
   <main>
     <article><h1 id="add-a-proof-editing-case">Add a proof-editing case</h1>
-<p>A case starts with an existing argument. Give the editor a reason to reorganize it and give the reviewer something concrete to check. The strongest cases include a later sentence that actually uses the new argument.</p>
+<p>A case starts with an existing argument. Give the model a reason to reorganize it and give the reviewer something concrete to check. The strongest cases include a later sentence that actually uses the new argument.</p>
 <h2 id="1-make-a-working-copy">1. Make a working copy</h2>
 <p>From the repository root, run</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> tools/cases.rb new my-lemma</span>
@@ -22,7 +22,7 @@
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> tools/cases.rb check my-lemma local-suite</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb init runs/private <span class="at">--suite</span> local-suite <span class="at">--cases</span> my-lemma <span class="at">--engines</span> control-reference</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb run runs/private</span></code></pre></div>
-<p>Edit the files before initializing a real trial. Local controls run offline. A live editor receives the excerpt, preamble, and brief. A hosted judge also receives the reference, rubric, and submission.</p>
+<p>Edit the files before initializing a real trial. Local controls run offline. A live model receives the excerpt, preamble, and brief. A hosted judge also receives the reference, rubric, and submission.</p>
 <h2 id="2-write-the-five-files">2. Write the five files</h2>
 <div class="scroll" tabindex="0"><table>
 <thead>
@@ -35,12 +35,12 @@
 <tbody>
 <tr>
 <td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/bezout/source.tex">source.tex</a></td>
-<td>Editor and grader</td>
+<td>Model and grader</td>
 <td>Definitions, statement, one marked draft proof, and later uses</td>
 </tr>
 <tr>
 <td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/bezout/brief.txt">brief.txt</a></td>
-<td>Editor and grader</td>
+<td>Model and grader</td>
 <td>What the rewrite should accomplish and any permitted standard facts</td>
 </tr>
 <tr>
@@ -109,10 +109,10 @@
 <h2 id="4-freeze-a-comparison">4. Freeze a comparison</h2>
 <div class="sourceCode" id="cb9"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb init runs/comparison <span class="at">--cases</span> my-lemma <span class="at">--engines</span> astra-6.3-low,astra-6.3-high <span class="at">--reps</span> 3</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb run runs/comparison</span></code></pre></div>
-<p>Choose profiles you have access to. This example uses six live editor calls. Each trial snapshots its inputs at initialization. To try an updated brief, initialize a fresh directory. Use the same timeout and number of attempts for each editor. Report the attempts and missing responses together.</p>
+<p>Choose profiles you have access to. This example uses six live model calls. Each trial snapshots its inputs at initialization. To try an updated brief, initialize a fresh directory. Use the same timeout and number of attempts for each model. Report the attempts and missing responses together.</p>
 <h2 id="contribute-upstream">Contribute upstream</h2>
 <p>Submit the five case files, a short note on the source and permission to share it, and the decisive failure example. Keep private manuscripts, credentials, and provider logs out of the contribution. Use a new case name for a changed mathematical task so the historical scores stay interpretable.</p>
-<p>Run <code>ruby tools/cases.rb check</code> and <code>ruby test/bench_test.rb</code> before submitting. For a new editor that uses an existing CLI, copy <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/engines.json">engines.json</a> to <code>engines.local.json</code>, add a profile, and pass <code>--config engines.local.json</code> at initialization. For another CLI, see <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/lib/model.rb">the adapter</a> and <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/test/bench_test.rb">offline stand-ins</a>.</p>
+<p>Run <code>ruby tools/cases.rb check</code> and <code>ruby test/bench_test.rb</code> before submitting. For a new model that uses an existing CLI, copy <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/engines.json">engines.json</a> to <code>engines.local.json</code>, add a profile, and pass <code>--config engines.local.json</code> at initialization. For another CLI, see <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/lib/model.rb">the adapter</a> and <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/test/bench_test.rb">offline stand-ins</a>.</p>
 </article>
   </main>
   <footer>LaTeX Proof Edit Bench &nbsp; · &nbsp; <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/CONTRIBUTING.md">Source on GitHub</a></footer>

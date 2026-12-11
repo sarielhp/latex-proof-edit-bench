@@ -1,0 +1,65 @@
+Edit the marked proof for the paper's mathematical audience. Use only the supplied context and standard facts at this level.
+Give a compact certificate-first proof suitable for the later enumeration. You may invoke conic Carathéodory. Explain the geometric alternative behind necessity in enough detail to cover lower-dimensional feasible sets.
+Return just one LaTeX proof environment to replace the marked block. Use the existing preamble.
+Work from this text alone, without tools, external files, or searches.
+
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{lemma}{Lemma}
+
+\begin{document}
+Let $P=\{y\in\mathbb R^d:n_j\cdot y\le c_j,\ 1\le j\le m\}$
+and $f(y)=\max_{1\le i\le s}(a_i\cdot y+b_i)$ with $s\ge1$.
+At a fixed $x\in P$, let $I$ index the affine pieces attaining the
+maximum and $J$ the tight inequalities. We may use separation from
+a closed convex cone and closedness of finitely generated cones.
+\begin{lemma}\label{lem:sparse}
+The point $x$ minimizes $f$ over $P$ if and only if there are
+$\lambda_i,\mu_j\ge0$ for $i\in I,j\in J$ satisfying
+\begin{equation}\label{eq:certificate}
+ \sum_{i\in I}\lambda_i=1,\qquad
+ \sum_{i\in I}\lambda_i a_i+\sum_{j\in J}\mu_j n_j=0 .
+\end{equation}
+One can choose at most $d+1$ positive coefficients in total.
+\end{lemma}
+% BEGIN EDIT
+\begin{proof}
+First assume the coefficients are supplied. For feasible $y$, every
+affine piece indexed by $i\in I$ has value $f(x)+a_i\cdot(y-x)$ at $y$.
+The average with the given weights is a lower bound on $f(y)$. The
+normal sum evaluated on $y-x$ is nonpositive and cancels the slope sum.
+Thus $f(y)\ge f(x)$.
+
+For necessity, use coordinates $(v,r)$ for displacements in the
+epigraph of $f$. The tight affine inequalities at $(x,f(x))$
+have normals $(a_i,-1)$ and the tight feasibility inequalities have
+normals $(n_j,0)$. Denote their conic hull by $C$. If $(0,-1)$
+were outside $C$, separation gives a pair $(v,r)$ whose product with
+every generator is nonpositive but whose product with $(0,-1)$
+is positive. In particular $r<0$, $n_j\cdot v\le0$ for the tight
+constraints, and $a_i\cdot v\le r$ for active pieces. Inactive
+constraints have positive slack at $x$, and inactive pieces have
+positive slack below $f(x)$. Since there are only finitely many,
+a sufficiently short positive step in direction $(v,r)$ preserves
+all epigraph inequalities and all feasibility inequalities. This
+would lower the height, contradicting minimality. Consequently the
+target belongs to $C$. Equating its last coordinate gives a sum
+of piece coefficients of one; equating the first coordinates gives
+the cancellation identity.
+
+It remains to count terms. Among representations of $(0,-1)$ select
+one with as few nonzero terms as possible. If there were more than
+$d+1$, the supported generators would be linearly dependent in
+$\mathbb R^{d+1}$. Take a dependence, multiply it by minus one
+if necessary so that a coefficient is positive, and subtract a
+multiple of it from the representation. The multiple is the least
+ratio of a representation coefficient to a positive dependence
+coefficient. At least one coefficient vanishes and none is negative,
+contradicting the choice. This establishes the bound.
+\end{proof}
+% END EDIT
+The later enumeration in dimension $d$ uses the total support bound
+in Lemma~\ref{lem:sparse}, even when $P$ has empty interior.
+
+\end{document}
+

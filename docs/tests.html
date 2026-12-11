@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tests · LaTeX Proof Edit Bench</title>
+  <link href="style.css" rel="stylesheet">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header><nav><a href="index.html">Overview</a> <a href="ranking.html">Rankings</a> <a href="tests.html" aria-current="page">Tests</a> <a href="models.html">Models</a> <a href="reviews.html">Reviews</a> <a href="guide.html">Run tests</a> <a href="cases.html">Add a case</a> <a href="data.html">Data</a> <a href="https://github.com/sarielhp/latex-proof-edit-bench">GitHub ↗</a></nav></header>
+  <main>
+    <article><h1 id="proof-editing-tests">Proof-editing tests</h1>
+<p><a href="ranking.html">Rankings</a> · <a href="models.html">Models</a> · <a href="guide.html">Run a test</a> · <a href="cases.html">Add a case</a></p>
+<p>Compare the two PDFs in a row to see how the proof changed inside the manuscript. The input LaTeX marks the editable block. Each prompt includes the instructions, preamble, and complete excerpt. The test name opens its mathematical rubric.</p>
+<p><strong>Best output</strong> means a proof awarded 10/10 by both Codex and Opus high. The last column links to every graded attempt and counts how many received both perfect scores. For ties, the table shows the shortest such proof by whitespace-delimited LaTeX fields. Length affects only the choice of example.</p>
+<p>Four tests have a reference proof only. Their prompts come from the harness and their PDFs show the intended edit. The other rows link to the exact prompts saved during the trials.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Test and rubric</th>
+<th>Input</th>
+<th>Full prompt</th>
+<th>Best output</th>
+<th>Featured model · perfect / graded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/bezout/rubric.txt">Bézout identity</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/bezout/source.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/bezout/input.pdf">PDF</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/bezout/prompt.txt">Prompt</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/bezout/reference.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/bezout/reference.pdf">PDF</a></td>
+<td>Reference only</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/sampling-single/rubric.txt">Sampling with one witness</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/sampling-single/source.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/sampling-single/input.pdf">PDF</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/suite/cases/sampling-single/prompt.txt">Prompt</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/review/843545847bdf96d5/proof.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/review/843545847bdf96d5/paper.pdf">PDF</a></td>
+<td>Qwen4 Max high · <a href="reviews.html#sampling-single">1 of 5</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/sampling/rubric.txt">Overlapping witnesses</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/sampling/source.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/sampling/input.pdf">PDF</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra-low-sol-high/suite/cases/sampling/prompt.txt">Prompt</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra-low-sol-high/review/b6a5d480f0701363/proof.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra-low-sol-high/review/b6a5d480f0701363/paper.pdf">PDF</a></td>
+<td>Astra 6.2 low · <a href="reviews.html#sampling">9 of 28</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/perimeter/rubric.txt">Perimeter of a rectangle union</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/perimeter/source.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/perimeter/input.pdf">PDF</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/perimeter/prompt.txt">Prompt</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/perimeter/reference.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/perimeter/reference.pdf">PDF</a></td>
+<td>Reference only</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/forests/rubric.txt">Minimum spanning tree choices</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/forests/source.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/forests/input.pdf">PDF</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/forests/prompt.txt">Prompt</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/forests/reference.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/forests/reference.pdf">PDF</a></td>
+<td>Reference only</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/active-faces/rubric.txt">Sparse optimality certificates</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/active-faces/source.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/active-faces/input.pdf">PDF</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/active-faces/prompt.txt">Prompt</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/active-faces/reference.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/active-faces/reference.pdf">PDF</a></td>
+<td>Reference only</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/ordered-shortcut/rubric.txt">Ordered shortcuts</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/ordered-shortcut/source.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/ordered-shortcut/input.pdf">PDF</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra-low-sol-high/suite/cases/ordered-shortcut/prompt.txt">Prompt</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-suite-low/review/e42929e0ba08b06a/proof.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-suite-low/review/e42929e0ba08b06a/paper.pdf">PDF</a></td>
+<td>Astra 6.3 low · <a href="reviews.html#ordered-shortcut">6 of 24</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/crossing-cuts/rubric.txt">Graph cuts and real labels</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/crossing-cuts/source.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/crossing-cuts/input.pdf">PDF</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra-low-sol-high/suite/cases/crossing-cuts/prompt.txt">Prompt</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-suite-high/review/d2f0e684598f1fc7/proof.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-suite-high/review/d2f0e684598f1fc7/paper.pdf">PDF</a></td>
+<td>Astra 6.3 high · <a href="reviews.html#crossing-cuts">11 of 22</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/conditioned-trees/rubric.txt">Conditioned spanning trees</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/conditioned-trees/source.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/conditioned-trees/input.pdf">PDF</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra-low-sol-high-trees/suite/cases/conditioned-trees/prompt.txt">Prompt</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-trees/review/a62c346d9c5c2e6e/proof.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-trees/review/a62c346d9c5c2e6e/paper.pdf">PDF</a></td>
+<td>Astra 6.3 high · <a href="reviews.html#conditioned-trees">15 of 66</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/spectral-jets/rubric.txt">Repeated eigenvalues</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/spectral-jets/source.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/spectral-jets/input.pdf">PDF</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/effort-battery/suite/cases/spectral-jets/prompt.txt">Prompt</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/effort-battery/review/ce2a8cf9cf5bfdf3/proof.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/effort-battery/review/ce2a8cf9cf5bfdf3/paper.pdf">PDF</a></td>
+<td>Astra 6.2 medium · <a href="reviews.html#spectral-jets">6 of 6</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/closed-depth/rubric.txt">Rectangle depth boundaries</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/closed-depth/source.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/closed-depth/input.pdf">PDF</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/effort-battery/suite/cases/closed-depth/prompt.txt">Prompt</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/effort-battery/review/96ea6053a8e1641f/proof.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/effort-battery/review/96ea6053a8e1641f/paper.pdf">PDF</a></td>
+<td>Astra 6.2 high · <a href="reviews.html#closed-depth">6 of 6</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/laminar-branchings/rubric.txt">Counting optimal branchings</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/laminar-branchings/source.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/laminar-branchings/input.pdf">PDF</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/effort-battery/suite/cases/laminar-branchings/prompt.txt">Prompt</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/effort-battery/review/46ccba84bc100937/proof.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/effort-battery/review/46ccba84bc100937/paper.pdf">PDF</a></td>
+<td>Astra 6.2 high · <a href="reviews.html#laminar-branchings">6 of 6</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/projection-audit/rubric.txt">Projection counterexample</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/projection-audit/source.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/projection-audit/input.pdf">PDF</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-suite-high/suite/cases/projection-audit/prompt.txt">Prompt</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/projection-audit/review/06ee37d3ccdd944b/proof.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/projection-audit/review/06ee37d3ccdd944b/paper.pdf">PDF</a></td>
+<td>Astra 6.2 medium · <a href="reviews.html#projection-audit">9 of 14</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="follow-up-prompt">Follow-up prompt</h2>
+<p>The original tree brief left one obligation implicit. This variant explicitly asks for the argument that every optimum is covered. It uses the same manuscript and has separate grades.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Test and rubric</th>
+<th>Input</th>
+<th>Full prompt</th>
+<th>Best output</th>
+<th>Featured model · perfect / graded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees-explicit/suite/cases/conditioned-trees-explicit/rubric.txt">Conditioned trees with an explicit hint</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees-explicit/suite/cases/conditioned-trees-explicit/source.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/examples/conditioned-trees-explicit/input.pdf">PDF</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees-explicit/suite/cases/conditioned-trees-explicit/prompt.txt">Prompt</a></td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees-explicit/review/021f389a4b3ca730/proof.tex">LaTeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees-explicit/review/021f389a4b3ca730/paper.pdf">PDF</a></td>
+<td>Astra 6.2 medium · <a href="reviews.html#conditioned-trees-explicit">2 of 2</a></td>
+</tr>
+</tbody>
+</table></div>
+</article>
+  </main>
+  <footer>LaTeX Proof Edit Bench &nbsp; · &nbsp; <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/TESTS.md">Source on GitHub</a></footer>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Proof-editing ranking
 
-[Sort by either grader](https://sarielhp.github.io/latex-proof-edit-bench/ranking.html) · [Coverage](#how-far-the-ranking-reaches) · [Per-case scores](opus-grading.md#rankings-by-case) · [CSV](results/scores.csv) · [Reproduce the ranking](results/README.md#reproduce-the-tables)
+[Sort by either grader](https://sarielhp.github.io/latex-proof-edit-bench/ranking.html) · [Tests](TESTS.md) · [Models](MODELS.md) · [Coverage](#how-far-the-ranking-reaches) · [Per-case scores](opus-grading.md#rankings-by-case) · [CSV](results/scores.csv) · [Reproduce the ranking](results/README.md#reproduce-the-tables)
 
 ## Six matched edits
 
@@ -8,7 +8,7 @@
 
 December 2026 · 21 settings with complete results · 6 edits per setting. Each grader ranks by passes, then points out of 60. Equal results share a rank. Codex and Opus high graded the edits independently. Both are AI graders. A mathematical gap earns zero. A correct proof can still fail if it leaves the requested reorganization undone.
 
-| Codex rank | Editor and effort | Passed | Points | Opus rank | Passed | Points |
+| Codex rank | Model and effort | Passed | Points | Opus rank | Passed | Points |
 |---:|:---|---:|---:|---:|---:|---:|
 | 1 | Astra 6.3 high | 6/6 | 60 | 1 | 6/6 | 60 |
 | 1 | Sol 6.2 medium | 6/6 | 60 | 1 | 6/6 | 60 |
@@ -46,9 +46,9 @@ First-person judgments below refer to the primary Codex review. Some identities 
 
 ## How far the ranking reaches
 
-There are 179 graded submissions from 28 editor and effort settings. This total includes one separate tree trial that used an explicit output budget on the same Qwen model. All 28 settings edited the same sampling proof, 24 edited geometry, 22 edited graph cuts, and 21 returned all three tree edits as well. Earlier performance influenced which models advanced, so averaging all available scores would reward some settings for receiving easier manuscripts. The four-case comparison below uses the standard budgets. Each cell counts passes by the primary grader and by Opus high, in that order. A dash means the setting did not attempt that manuscript. [Per-case scores, proofs and reasons](opus-grading.md)
+There are 179 graded submissions from 28 model and effort settings. This total includes one separate tree trial that used an explicit output budget on the same Qwen model. All 28 settings edited the same sampling proof, 24 edited geometry, 22 edited graph cuts, and 21 returned all three tree edits as well. Earlier performance influenced which models advanced, so averaging all available scores would reward some settings for receiving easier manuscripts. The four-case comparison below uses the standard budgets. Each cell counts passes by the primary grader and by Opus high, in that order. A dash means the setting did not attempt that manuscript. [Per-case scores, proofs and reasons](opus-grading.md)
 
-| Editor settings with the same pass results | Sampling (1) | Geometry (1) | Graph cuts (1) | Trees (3) |
+| Model settings with the same pass results | Sampling (1) | Geometry (1) | Graph cuts (1) | Trees (3) |
 |---|---|---|---|---|
 | Sol low, medium, high | 1/1 | 1/1 | 1/1 | 3/3 |
 | Astra 6.3 high | 1/1 | 1/1 | 1/1 | 3/3 |
@@ -91,7 +91,7 @@ Astra 6.3 high and Sol low passed all seven under both graders. The primary grad
 
 ## GPT-6.3-Astra high and low on conditioned trees
 
-Both graders agreed on all six GPT-6.3-Astra edits of the frozen conditioned-tree manuscript. High passed all three, with a mean editor time of 36.7 seconds. Low passed two of three, averaging 29.1 seconds. Its second attempt derived the correct conditional determinant but omitted the exchange argument needed to show that every optimal tree spans each cost prefix. The earlier GPT-6.2-Astra high passed one of three, and low and medium each passed zero of three. The new low-effort trials were added after the primary reviewer graded 6.3 high. Timing and run order made editor identities inferable in some reviews. [The missed converse](results/astra63-low-trees/review/28eda1909f7d465a/proof.tex) · [A passing low-effort proof](results/astra63-low-trees/review/f231faaa0c2d2118/proof.tex) · [Low-effort trial design](results/astra63-low-trees/DESIGN.md)
+Both graders agreed on all six GPT-6.3-Astra edits of the frozen conditioned-tree manuscript. High passed all three, with a mean runtime of 36.7 seconds. Low passed two of three, averaging 29.1 seconds. Its second attempt derived the correct conditional determinant but omitted the exchange argument needed to show that every optimal tree spans each cost prefix. The earlier GPT-6.2-Astra high passed one of three, and low and medium each passed zero of three. The new low-effort trials were added after the primary reviewer graded 6.3 high. Timing and run order made model identities inferable in some reviews. [The missed converse](results/astra63-low-trees/review/28eda1909f7d465a/proof.tex) · [A passing low-effort proof](results/astra63-low-trees/review/f231faaa0c2d2118/proof.tex) · [Low-effort trial design](results/astra63-low-trees/DESIGN.md)
 
 GPT-6.2-Astra and GPT-6.3-Astra both cost $8 per million uncached input tokens, $0.40 per million cached input tokens and $40 per million output tokens at standard short-context API rates. The saved CLI records provide elapsed times but no billable token counts for these attempts. [OpenAI pricing announcement](https://openai.com/index/introducing-gpt-6-3-astra/)
 
@@ -116,7 +116,7 @@ Two Qwen tree submissions gave wrong conditional probabilities. One ignores excl
 | Qwen4 35B high | 8 / 9 | unavailable, 0, 0 / unavailable, 0, 0 | incomplete |
 | Kimi K3.1 Pro high | 10 / 10 | 0, 0, 0 / 0, 0, 0 | 15 / 19 |
 
-The ranking compares 21 settings with six returned core edits. Three attempts use the same tree manuscript. Rank uses passes first, then points. The primary reviewer could infer some identities from timing and single-editor runs. Opus received anonymous proofs independently.
+The ranking compares 21 settings with six returned core edits. Three attempts use the same tree manuscript. Rank uses passes first, then points. The primary reviewer could infer some identities from timing and single-model runs. Opus received anonymous proofs independently.
 
 The standard-budget Qwen tree slot that produced no proof exhausted the OpenCode limit on three calls. Each call ended after three 32,000-token reasoning segments with zero answer tokens. It has no mathematical score. The separate maximum-budget trial requested 262,144 output tokens and allowed 1,800 seconds. It produced a compilable proof in 401 seconds. Both graders scored it 0/10. Its mixed-event formula assigns probability one to excluding a mandatory edge. The larger allowance produced an answer on this attempt, but the comparison also changed the deadline and used a fresh draw. The elapsed time was within the original 600 seconds. [Maximum-budget proof](results/qwen-max-output-trees/review/9ba62d9801c122c1/proof.tex)
 
@@ -126,13 +126,13 @@ Hydrogen high and Qwen4-35B-A3B high both passed sampling, geometry and graph cu
 
 ## Fable high, Opus medium and Ember max on hard edits
 
-Each editor received the same frozen graph-cut proof once and the same conditioned-tree proof three times. All twelve responses compiled as submitted within the 600-second deadline on their authenticated routes. Ember used OpenCode Go at max throughout. Four initial Go calls returned a routing error before generating text. Loading the existing Go credential restored the original model selector. The primary reviewer used anonymous proof IDs, but timings and runner diagnostics revealed some identities. Opus high received the anonymous proofs independently.
+Each model received the same frozen graph-cut proof once and the same conditioned-tree proof three times. All twelve responses compiled as submitted within the 600-second deadline on their authenticated routes. Ember used OpenCode Go at max throughout. Four initial Go calls returned a routing error before generating text. Loading the existing Go credential restored the original model selector. The primary reviewer used anonymous proof IDs, but timings and runner diagnostics revealed some identities. Opus high received the anonymous proofs independently.
 
 On graph cuts, both graders passed Ember and found the same mathematical gap in Opus medium. Its proof says a union and an intersection cannot both separate an edge. Taking both input sets to be the same singleton endpoint disproves that claim. Fable's graph-cut argument was correct. Its breakpoint list reproves a stronger statement than the final integration requires. The primary reviewer gave it 7/10 for the edit and Opus gave it 10/10.
 
 Fable proved on all three tree attempts that every optimum spans each cost prefix. The primary reviewer gave each 7/10 because the edits still developed unnecessary machinery, including extra pivot criteria and repeated component or rank calculations. Both graders found the converse missing from all three Ember proofs. On Opus medium's second tree attempt, the graders differed about whether citing the characterization of all minimum trees as greedy outputs met the obligation. Opus accepted the citation. The primary reviewer required the same explicit argument used throughout the earlier tree trials.
 
-| Editor | Graph cuts /10, primary / Opus | Tree scores /10, primary | Tree scores /10, Opus | Tree passes of three, primary / Opus |
+| Model | Graph cuts /10, primary / Opus | Tree scores /10, primary | Tree scores /10, Opus | Tree passes of three, primary / Opus |
 |---|---:|---:|---:|---:|
 | Fable high | 7 / 10 | 7, 7, 7 | 10, 10, 10 | 0/3 |
 | Opus medium | 0 / 0 | 7, 0, 0 | 10, 10, 0 | 0/2 |
@@ -142,7 +142,7 @@ Tree scores follow attempt order. [Graph-cut proofs and grades](opus-grading.md#
 
 ## Hard edits on previously untested models
 
-Opus high, Neon high, Carbon medium and Carbon high each received one graph-cut edit and three conditioned-tree edits. Those four settings, Hydrogen xhigh and Sol low also received one projection audit. Each of the six was new to this last manuscript. The prompts, references, rubrics and preambles matched the earlier trials. I scored anonymous submissions using shuffled identifiers before reading their independent grades. I could identify the Sol audit from its retry and the delayed Carbon submissions from timeout diagnostics. Opus high graded each compiled proof without seeing the editor or previous score. [Audit design and prompt](results/hard-followup-audit/suite/cases/projection-audit/prompt.txt) · [Tree design](results/hard-followup-trees/DESIGN.md) · [Graph-cut design](results/hard-followup-cuts/DESIGN.md)
+Opus high, Neon high, Carbon medium and Carbon high each received one graph-cut edit and three conditioned-tree edits. Those four settings, Hydrogen xhigh and Sol low also received one projection audit. Each of the six was new to this last manuscript. The prompts, references, rubrics and preambles matched the earlier trials. I scored anonymous submissions using shuffled identifiers before reading their independent grades. I could identify the Sol audit from its retry and the delayed Carbon submissions from timeout diagnostics. Opus high graded each compiled proof without seeing the model or previous score. [Audit design and prompt](results/hard-followup-audit/suite/cases/projection-audit/prompt.txt) · [Tree design](results/hard-followup-trees/DESIGN.md) · [Graph-cut design](results/hard-followup-cuts/DESIGN.md)
 
 **Hydrogen xhigh passed the projection audit in 243 seconds.** It reconstructed the sign of each missing cycle product with one determinant probe, proved that eight labels were necessary, and produced two rational projections on the same eight labels. I checked both matrices with exact rational arithmetic. All 93 principal minors of orders zero through three agree, and the probabilities on the specified four labels are 0 and 1/64. I scored the edit 8/10 for repeating the spanning-forest reasoning. Opus scored it 9/10. Sol low earned 10/10 from both graders in 34 seconds. [Hydrogen proof](results/hard-followup-audit/review/2195b1d2e2306aa4/proof.tex) · [Sol proof](results/hard-followup-audit/review/314f1a7de31c6218/proof.tex)
 
@@ -152,9 +152,9 @@ Surrounding commentary carries no penalty. For a verified mechanical LaTeX repai
 
 Three original tree calls reached the 600-second limit without a proof. Carbon medium attempt 2 and Carbon high attempts 1 and 2 returned on their first retries, in 473, 535 and 584 seconds respectively. All three used the original deadline. The pass counts describe the returned proofs. On the first call alone Carbon medium returned two of three tree proofs and Carbon high returned one of three. Neon high and Sol low each returned all three on their first calls.
 
-Each pair below gives the primary result followed by Opus high’s. Hydrogen xhigh and Sol low use their saved graph-cut and tree results. Times are observed editor latency.
+Each pair below gives the primary result followed by Opus high’s. Hydrogen xhigh and Sol low use their saved graph-cut and tree results. Times are observed model latency.
 
-| Editor | Graph cuts /10 | Tree passes of 3 | Projection audit /10 | Audit time |
+| Model | Graph cuts /10 | Tree passes of 3 | Projection audit /10 | Audit time |
 |---|---:|---:|---:|---:|
 | Carbon medium | 8 / 10 | 3/3 | 0 / 0 | 456 s |
 | Carbon high | 8 / 10 | 3/3 | 8 / 10 | 465 s |
@@ -165,13 +165,13 @@ Each pair below gives the primary result followed by Opus high’s. Hydrogen xhi
 
 ## Independent Opus high ranking
 
-In the initial independent comparison, Opus reviewed 82 compiled submissions with editor identities and earlier scores withheld. It changed 29 total scores, promoted four edits to passing, and failed two earlier passes. It matched all 30 expected control verdicts. Those historical totals used the original format gate. The current comparison regrades the proof inside each response and ignores surrounding commentary. Full per-case rankings, proof files, and both written reasons appear in the [independent comparison](opus-grading.md).
+In the initial independent comparison, Opus reviewed 82 compiled submissions with model identities and earlier scores withheld. It changed 29 total scores, promoted four edits to passing, and failed two earlier passes. It matched all 30 expected control verdicts. Those historical totals used the original format gate. The current comparison regrades the proof inside each response and ignores surrounding commentary. Full per-case rankings, proof files, and both written reasons appear in the [independent comparison](opus-grading.md).
 
 Opus gave Hydrogen high 10/10 on sampling, geometry and graph cuts, against my 9/8/8. In that cohort it gave 14 of 15 geometry submissions full marks. It accepted the longer case analyses by Fable high and the two GLM high profiles, and required two additional justifications for Kimi's crossing calculation. On the easy sampling task it penalized Nemotron for omitting the explanation of disjointness behind the probability product. The manuscript assumes disjointness explicitly, so I judge this a clarity issue and retain my original pass. [Kimi grade](results/ordered-shortcut/judges/opus-high/e963bb93d82ad0d4.json) · [Nemotron proof](results/sampling-single/review/cc4ded026978703e/proof.tex) · [Nemotron grade](results/sampling-single/judges/opus-high/cc4ded026978703e.json)
 
 ## Astra low and Sol high
 
-These follow-ups used byte-identical briefs, manuscripts, references, rubrics and editor prompts from the original comparisons. On sampling, geometry and graph cuts, Astra low scored 10/10 from both graders. Sol high scored 10/10 on each from Opus and 10/9/10 from me. Each setting submitted once per case. On the conditioned-tree case, each setting submitted three fresh edits. Both graders independently gave the following pass counts.
+These follow-ups used byte-identical briefs, manuscripts, references, rubrics and model prompts from the original comparisons. On sampling, geometry and graph cuts, Astra low scored 10/10 from both graders. Sol high scored 10/10 on each from Opus and 10/9/10 from me. Each setting submitted once per case. On the conditioned-tree case, each setting submitted three fresh edits. Both graders independently gave the following pass counts.
 
 | Setting | Conditioned-tree passes | Scores out of 10 in attempt order |
 |---|---:|---|
@@ -196,9 +196,9 @@ These are the primary reviewer scores. Opus high gave 10/10 to all 18 Sol submis
 
 ## Terra high, Hydrogen high and Sol low
 
-Terra high made one fresh edit each on sampling, geometry and graph cuts and three on conditioned trees. Hydrogen high already had one submission on each common case and made three new tree edits. The primary grader knew the editor for these single-engine follow-ups. Opus received anonymous proofs with the same rubric and reference. [Terra design](results/terra-high/DESIGN.md) · [Hydrogen design](results/hydrogen-trees/DESIGN.md) · [All scores and rationales](opus-grading.md)
+Terra high made one fresh edit each on sampling, geometry and graph cuts and three on conditioned trees. Hydrogen high already had one submission on each common case and made three new tree edits. The primary grader knew the model for these single-engine follow-ups. Opus received anonymous proofs with the same rubric and reference. [Terra design](results/terra-high/DESIGN.md) · [Hydrogen design](results/hydrogen-trees/DESIGN.md) · [All scores and rationales](opus-grading.md)
 
-| Editor | Primary scores on sampling / geometry / graph cuts | Opus scores in the same order | Tree passes by both graders | Mean seconds per shared edit | Mean seconds per tree edit |
+| Model | Primary scores on sampling / geometry / graph cuts | Opus scores in the same order | Tree passes by both graders | Mean seconds per shared edit | Mean seconds per tree edit |
 |---|---|---|---:|---:|---:|
 | Sol low | 10 / 9 / 10 | 10 / 10 / 10 | 3/3 | 19 | 35 |
 | Sol medium | 10 / 10 / 10 | 10 / 10 / 10 | 3/3 | 20 | 48 |
@@ -262,7 +262,7 @@ In the six-engine follow-up, Kimi K3.1 Pro led on sampling with 9/10. Lumen Qwen
 
 ## Harder geometry challenge
 
-Replace a reachability dynamic program with a direct traversal. Derive an exact constant-size evaluation of each pair cost, including reversed projections, a crossing outside the segment, and point segments. This task also asks the editor to supply an implementation argument missing from the draft. [Draft and theorem](results/ordered-shortcut/suite/cases/ordered-shortcut/source.tex)
+Replace a reachability dynamic program with a direct traversal. Derive an exact constant-size evaluation of each pair cost, including reversed projections, a crossing outside the segment, and point segments. This task also asks the model to supply an implementation argument missing from the draft. [Draft and theorem](results/ordered-shortcut/suite/cases/ordered-shortcut/source.tex)
 
 In the original ten-engine geometry comparison, all ten recovered a mathematically correct algorithm and eight passed the editing brief. Both Astra proofs move a feasible pair toward the two individual projection minima until the parameters meet. This single convexity argument replaces several geometric subcases. Hydrogen high built a correct traversal and pair-cost formula but repeated cases, growing 209% against a draft that lacked the implementation proof. Carbon medium and high tied Hydrogen. Fable high and GLM high fell below the structural threshold: each found an exact algorithm but retained enough redundant case analysis to need another rewrite. The reference, unchanged draft and deliberately flawed algorithm produced all three expected control verdicts. [Geometry controls](results/ordered-shortcut-controls/plan.json)
 
@@ -286,7 +286,7 @@ Kimi led the new geometry entrants at 9/10. It reused the feasible intervals to 
 
 ## Graph-cut challenge
 
-Astra medium and high tied for first on sampling. Both got the same new proof-editing task. A program combines independently optimized binary cuts with unequal weights. The manuscript proves existence by nesting specially chosen cuts. The editor must justify the actual choices and characterize the least and greatest among all real minimizers. Both Astra edits use threshold integration for the lower bound and a triangle inequality in the reverse direction for the actual output. Both get full credit. All three controls gave their expected outcomes. [Draft](results/crossing-cuts/suite/cases/crossing-cuts/source.tex) · [Counterexample and grading obligations](results/crossing-cuts/suite/cases/crossing-cuts/rubric.txt)
+Astra medium and high tied for first on sampling. Both got the same new proof-editing task. A program combines independently optimized binary cuts with unequal weights. The manuscript proves existence by nesting specially chosen cuts. The model must justify the actual choices and characterize the least and greatest among all real minimizers. Both Astra edits use threshold integration for the lower bound and a triangle inequality in the reverse direction for the actual output. Both get full credit. All three controls gave their expected outcomes. [Draft](results/crossing-cuts/suite/cases/crossing-cuts/source.tex) · [Counterexample and grading obligations](results/crossing-cuts/suite/cases/crossing-cuts/rubric.txt)
 
 Kimi K3.1 Pro qualified as the geometry leader of the six new engines and matched both Astra edits at 10/10. Its layer integral and matching triangle inequality cover arbitrary independently chosen cuts, followed by a proof of extremality for all real minimizers.
 
