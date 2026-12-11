@@ -95,7 +95,8 @@ PAGES.each do |source, (file, title)|
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       <title>#{title} · LaTeX Proof Editing Benchmark</title>
-      <link href="style.css" rel="stylesheet">
+      <meta name="color-scheme" content="dark">
+      <link href="style.css?theme=dark" rel="stylesheet">
       <script src="site.js" defer></script>
     </head>
     <body>
