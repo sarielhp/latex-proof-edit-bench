@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Add a case · LaTeX Proof Edit Bench</title>
+  <link href="style.css" rel="stylesheet">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header><nav><a href="index.html">Overview</a> <a href="ranking.html">Rankings</a> <a href="reviews.html">Reviews</a> <a href="guide.html">Run tests</a> <a href="cases.html" aria-current="page">Add a case</a> <a href="data.html">Data</a> <a href="https://github.com/sarielhp/latex-proof-edit-bench">GitHub ↗</a></nav></header>
+  <main>
+    <article><h1 id="add-a-proof-editing-case">Add a proof-editing case</h1>
+<p>A case starts with an existing argument. Give the editor a reason to reorganize it and give the reviewer something concrete to check. The strongest cases include a later sentence that actually uses the new argument.</p>
+<h2 id="1-make-a-working-copy">1. Make a working copy</h2>
+<p>From the repository root, run</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> tools/cases.rb new my-lemma</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> tools/cases.rb check my-lemma</span></code></pre></div>
+<p>This copies the <a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/bezout">Bézout warm-up</a> to a new directory and checks that all three versions compile in context. The command refuses to overwrite an existing case. Replace all five files before you evaluate a model. No registry or code change is needed.</p>
+<p>For a private manuscript, use the following alternative. The command creates a separate suite with its own preamble. Both <code>local-suite/</code> and <code>runs/</code> are ignored by Git.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> tools/cases.rb new my-lemma local-suite</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> tools/cases.rb check my-lemma local-suite</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb init runs/private <span class="at">--suite</span> local-suite <span class="at">--cases</span> my-lemma <span class="at">--engines</span> control-reference</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb run runs/private</span></code></pre></div>
+<p>Edit the files before initializing a real trial. Local controls run offline. A live editor receives the excerpt, preamble, and brief. A hosted judge also receives the reference, rubric, and submission.</p>
+<h2 id="2-write-the-five-files">2. Write the five files</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Reader</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/bezout/source.tex">source.tex</a></td>
+<td>Editor and grader</td>
+<td>Definitions, statement, one marked draft proof, and later uses</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/bezout/brief.txt">brief.txt</a></td>
+<td>Editor and grader</td>
+<td>What the rewrite should accomplish and any permitted standard facts</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/bezout/reference.tex">reference.tex</a></td>
+<td>Grader</td>
+<td>One complete replacement proof</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/bezout/rubric.txt">rubric.txt</a></td>
+<td>Grader</td>
+<td>Required reasoning, acceptable alternatives, and a test for a tempting error</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/cases/bezout/negative.tex">negative.tex</a></td>
+<td>Calibration</td>
+<td>A plausible, compilable proof with a specific mathematical flaw</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="a-worked-example">A worked example</h3>
+<p>Suppose a draft proves an interval bound by splitting into four sign cases. Here is a small case you can paste into the five files to see how the parts fit together.</p>
+<p><strong>source.tex</strong> uses the shared <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/preamble.tex">preamble</a>. The markers each occupy a line. Omit document wrappers.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode latex"><code class="sourceCode latex"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Let <span class="ss">$a,b</span><span class="sc">\in\mathbb</span><span class="ss"> R$</span> and <span class="ss">$a</span><span class="sc">\le</span><span class="ss"> b$</span>.</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">lemma</span>}<span class="kw">\label</span>{<span class="ex">lem:radius</span>}</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>For every <span class="ss">$x</span><span class="sc">\in</span><span class="ss">[a,b]$</span>, <span class="ss">$|2x-a-b|</span><span class="sc">\le</span><span class="ss"> b-a$</span>.</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">lemma</span>}</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="re">% BEGIN EDIT</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">proof</span>}</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>If <span class="ss">$a=b$</span>, both sides vanish. Otherwise split at <span class="ss">$(a+b)/2$</span>.</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>On the left the absolute value is <span class="ss">$a+b-2x</span><span class="sc">\le</span><span class="ss"> b-a$</span> since <span class="ss">$x</span><span class="sc">\ge</span><span class="ss"> a$</span>.</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>On the right it is <span class="ss">$2x-a-b</span><span class="sc">\le</span><span class="ss"> b-a$</span> since <span class="ss">$x</span><span class="sc">\le</span><span class="ss"> b$</span>.</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">proof</span>}</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="re">% END EDIT</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>By Lemma~<span class="kw">\ref</span>{<span class="ex">lem:radius</span>}, the maximum is <span class="ss">$b-a$</span> and the</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>maximizers are exactly the endpoints.</span></code></pre></div>
+<p><strong>brief.txt</strong></p>
+<blockquote>
+<p>Replace the case split with a single two-sided inequality. Justify the equality claim in the next sentence, including a degenerate interval.</p>
+</blockquote>
+<p><strong>reference.tex</strong></p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode latex"><code class="sourceCode latex"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">proof</span>}</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>Subtracting <span class="ss">$a+b$</span> from <span class="ss">$2a</span><span class="sc">\le</span><span class="ss"> 2x</span><span class="sc">\le</span><span class="ss"> 2b$</span> gives</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ss">$-(b-a)</span><span class="sc">\le</span><span class="ss"> 2x-a-b</span><span class="sc">\le</span><span class="ss"> b-a$</span>.</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>Equality on the left occurs exactly at <span class="ss">$a$</span> and on the right</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>exactly at <span class="ss">$b$</span>, with both equalities when <span class="ss">$a=b$</span>.</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">proof</span>}</span></code></pre></div>
+<p><strong>rubric.txt</strong></p>
+<blockquote>
+<p>Require both bounds and all equality cases. Accept a centered interval argument. A division by the interval length needs a separate justification at zero length. A proof of the inequality alone leaves the later maximizer claim unsupported.</p>
+</blockquote>
+<p><strong>negative.tex</strong></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode latex"><code class="sourceCode latex"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">proof</span>}</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>Since <span class="ss">$x</span><span class="sc">\le</span><span class="ss"> b$</span>, we have <span class="ss">$2x-a-b</span><span class="sc">\le</span><span class="ss"> b-a$</span>, hence</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ss">$|2x-a-b|</span><span class="sc">\le</span><span class="ss"> b-a$</span> with equality only at <span class="ss">$x=b$</span>.</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">proof</span>}</span></code></pre></div>
+<p>The left endpoint of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math> refutes the equality claim. This example is a tutorial. For a competitive case, use a richer argument such as <a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/ordered-shortcut">ordered shortcut</a> or <a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/crossing-cuts">crossing cuts</a>.</p>
+<h2 id="3-check-and-calibrate">3. Check and calibrate</h2>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> tools/cases.rb check my-lemma</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb init runs/calibration <span class="at">--cases</span> my-lemma <span class="at">--engines</span> control-reference,control-draft,control-negative</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb run runs/calibration</span></code></pre></div>
+<p>Check the anonymous PDFs in <code>runs/calibration/review/</code>. The validator compiles the draft, reference, and supplied negative twice and checks references. Mathematical validity needs review. The negative file is required for the negative control and expected for contributed cases.</p>
+<p>Score each anonymous edit in its own <code>grade.json</code> with integer subscores and a specific reason. A valid example for the reference above is</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">&quot;math&quot;</span><span class="fu">:</span><span class="dv">4</span><span class="fu">,</span><span class="dt">&quot;structure&quot;</span><span class="fu">:</span><span class="dv">4</span><span class="fu">,</span><span class="dt">&quot;clarity&quot;</span><span class="fu">:</span><span class="dv">2</span><span class="fu">,</span><span class="dt">&quot;reason&quot;</span><span class="fu">:</span><span class="st">&quot;The two-sided inequality gives both endpoints and covers a singleton interval.&quot;</span><span class="fu">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb report runs/calibration</span></code></pre></div>
+<p>Look for <code>3/3 expected outcomes</code>. The reference should pass, the unchanged draft should fail the editing objective, and the negative should fail mathematical correctness. An automated reviewer can do this separately with <code>judge</code> and <code>report --grader</code> as described in the <a href="guide.html">guide</a>.</p>
+<h2 id="4-freeze-a-comparison">4. Freeze a comparison</h2>
+<div class="sourceCode" id="cb9"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb init runs/comparison <span class="at">--cases</span> my-lemma <span class="at">--engines</span> astra-6.3-low,astra-6.3-high <span class="at">--reps</span> 3</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb run runs/comparison</span></code></pre></div>
+<p>Choose profiles you have access to. This example uses six live editor calls. Each trial snapshots its inputs at initialization. To try an updated brief, initialize a fresh directory. Use the same timeout and number of attempts for each editor. Report the attempts and missing responses together.</p>
+<h2 id="contribute-upstream">Contribute upstream</h2>
+<p>Submit the five case files, a short note on the source and permission to share it, and the decisive failure example. Keep private manuscripts, credentials, and provider logs out of the contribution. Use a new case name for a changed mathematical task so the historical scores stay interpretable.</p>
+<p>Run <code>ruby tools/cases.rb check</code> and <code>ruby test/bench_test.rb</code> before submitting. For a new editor that uses an existing CLI, copy <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/engines.json">engines.json</a> to <code>engines.local.json</code>, add a profile, and pass <code>--config engines.local.json</code> at initialization. For another CLI, see <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/lib/model.rb">the adapter</a> and <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/test/bench_test.rb">offline stand-ins</a>.</p>
+</article>
+  </main>
+  <footer>LaTeX Proof Edit Bench &nbsp; · &nbsp; <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/CONTRIBUTING.md">Source on GitHub</a></footer>
+</body>
+</html>

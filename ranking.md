@@ -1,6 +1,6 @@
 # Proof-editing ranking
 
-[Coverage](#how-far-the-ranking-reaches) · [Per-case scores](opus-grading.md#rankings-by-case) · [CSV](results/scores.csv) · [Reproduce the ranking](results/README.md#reproduce-the-tables)
+[Sort by either grader](https://sarielhp.github.io/latex-proof-edit-bench/ranking.html) · [Coverage](#how-far-the-ranking-reaches) · [Per-case scores](opus-grading.md#rankings-by-case) · [CSV](results/scores.csv) · [Reproduce the ranking](results/README.md#reproduce-the-tables)
 
 ## Six matched edits
 

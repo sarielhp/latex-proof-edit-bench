@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Data · LaTeX Proof Edit Bench</title>
+  <link href="style.css" rel="stylesheet">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header><nav><a href="index.html">Overview</a> <a href="ranking.html">Rankings</a> <a href="reviews.html">Reviews</a> <a href="guide.html">Run tests</a> <a href="cases.html">Add a case</a> <a href="data.html" aria-current="page">Data</a> <a href="https://github.com/sarielhp/latex-proof-edit-bench">GitHub ↗</a></nav></header>
+  <main>
+    <article><h1 id="reading-the-december-2026-trials">Reading the December 2026 trials</h1>
+<p><a href="ranking.html">Rankings</a> · <a href="reviews.html">Both reviews</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/raw/main/results/scores.csv">CSV</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/raw/main/results/blind-review.zip">Anonymous ballot</a></p>
+<p>The 38 trial directories contain 179 editor submissions, one unavailable editor slot, and 30 calibration controls. Each CSV row is a scheduled slot. The 28 editor and effort settings include a separate output-budget experiment on Qwen4-35B-A3B high, identified by the extra profile suffix <code>-262k</code>. Exclude that diagnostic when comparing standard attempts.</p>
+<h2 id="trace-a-score">Trace a score</h2>
+<p>For example, <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-trees/review/b8cc62a27550bafe/proof.tex">the first Astra 6.3 high tree edit</a> has an <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-trees/suite/cases/conditioned-trees/prompt.txt">editor prompt</a>, <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-trees/private/b8cc62a27550bafe/submission.json">raw response</a>, <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-trees/review/b8cc62a27550bafe/paper.pdf">compiled manuscript</a>, <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-trees/review/b8cc62a27550bafe/grade.json">primary grade</a>, and <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-trees/judges/opus-high/b8cc62a27550bafe.json">Opus grade</a>.</p>
+<p>Within each trial, use <code>plan.json</code> to match anonymous IDs to editor profiles and repetitions. The <code>suite/</code> directory preserves the exact case version and preamble. The name <code>private/</code> refers to information withheld from the reviewer during grading. Its published files contain the editor’s response and run metadata. Executable paths are reduced to program names. Provider session logs are omitted. The failed Qwen slot has a short error summary.</p>
+<h2 id="reproduce-the-tables">Reproduce the tables</h2>
+<p>From the repository root, run</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb report results/astra63-trees</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb report results/astra63-trees <span class="at">--grader</span> opus-high</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> tools/leaderboard.rb</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> tools/scores.rb <span class="kw">|</span> <span class="fu">diff</span> <span class="at">-</span> results/scores.csv</span></code></pre></div>
+<p>The first command uses the primary grade stored in the manual entry field. In this snapshot Codex performed that review. The second uses a fresh Opus high assessment of each anonymous submission recorded during the experiment. Both commands read saved files offline. The third command prints the matched leaderboard from the CSV. The last command recalculates the CSV from all plans and grading records and prints any differences. Ruby’s CSV library is required for export.</p>
+<p>To reproduce the six-edit comparison, filter out controls, exclude the maximum-budget diagnostic, and select sampling, ordered-shortcut, crossing-cuts, and conditioned-trees. Retain profiles with one grade on each of the first three and three tree grades. For each grader, order by pass count then total score, keeping ties. A missing grade has an empty score. Each mathematical failure earns zero. A correct proof can miss the editing threshold. The projection audit is separate.</p>
+<h2 id="regrade-anonymously">Regrade anonymously</h2>
+<p>Download and unpack the ballot before consulting the identity key. Use the case manuscript and rubric with <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/grading.txt">the scoring instructions</a>. Enter one row per submission in <code>ballot.csv</code>. Each folder includes the evaluated proof, raw response, and PDF. Two mechanical corrections also include the original proof and repair note. The anonymized ID joins the ballot to the CSV after review.</p>
+<p>The published grade files are historical observations. Use a new trial directory under <code>runs/</code> to collect more answers. The model names are requested selectors. Provider aliases, effort settings, and CLI behavior can change over time.</p>
+</article>
+  </main>
+  <footer>LaTeX Proof Edit Bench &nbsp; · &nbsp; <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/README.md">Source on GitHub</a></footer>
+</body>
+</html>

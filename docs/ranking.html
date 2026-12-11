@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rankings · LaTeX Proof Edit Bench</title>
+  <link href="style.css" rel="stylesheet">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header><nav><a href="index.html">Overview</a> <a href="ranking.html" aria-current="page">Rankings</a> <a href="reviews.html">Reviews</a> <a href="guide.html">Run tests</a> <a href="cases.html">Add a case</a> <a href="data.html">Data</a> <a href="https://github.com/sarielhp/latex-proof-edit-bench">GitHub ↗</a></nav></header>
+  <main>
+    <article><h1 id="model-rankings">Model rankings</h1>
+<p><a href="#how-far-the-ranking-reaches">Coverage</a> · <a href="reviews.html#rankings-by-case">Per-case scores</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/raw/main/results/scores.csv">CSV</a> · <a href="data.html#reproduce-the-tables">Reproduce the ranking</a></p>
+<h2 id="six-matched-edits">Six matched edits</h2>
+<p><strong>Astra 6.3 high and Sol 6.2 medium earned 60/60 from both graders.</strong> Sol low and high each finished one point behind under Codex and tied for first under Opus.</p>
+<p>December 2026 · 21 settings with complete results · 6 edits per setting. Each grader ranks by passes, then points out of 60. Equal results share a rank. Codex and Opus high graded the edits independently. Both are AI graders. A mathematical gap earns zero. A correct proof can still fail if it leaves the requested reorganization undone.</p>
+<div hidden id="sorting">
+  <label for="grader">Sort by</label>
+  <select id="grader"><option value="0">Codex rank</option><option value="4">Opus rank</option></select>
+  <a href="#how-far-the-ranking-reaches">All 28 settings ↓</a>
+</div>
+<div id="ranking" class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Codex rank</th>
+<th style="text-align: left;">Editor and effort</th>
+<th style="text-align: right;">Passed</th>
+<th style="text-align: right;">Points</th>
+<th style="text-align: right;">Opus rank</th>
+<th style="text-align: right;">Passed</th>
+<th style="text-align: right;">Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Astra 6.3 high</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Sol 6.2 medium</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">Sol 6.2 high</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">Sol 6.2 low</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">Carbon medium</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">Carbon high</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">59</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: left;">Neon high</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">58</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: left;">Astra 6.3 low</td>
+<td style="text-align: right;">5/6</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">5/6</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: left;">Opus high</td>
+<td style="text-align: right;">5/6</td>
+<td style="text-align: right;">47.5</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">57.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: left;">Astra 6.2 high</td>
+<td style="text-align: right;">4/6</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4/6</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: left;">Hydrogen xhigh</td>
+<td style="text-align: right;">4/6</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">58</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: left;">Hydrogen high</td>
+<td style="text-align: right;">4/6</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">4/6</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td style="text-align: left;">Astra 6.2 low</td>
+<td style="text-align: right;">3/6</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">3/6</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td style="text-align: left;">Astra 6.2 medium</td>
+<td style="text-align: right;">3/6</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">3/6</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td style="text-align: left;">Hydrogen low</td>
+<td style="text-align: right;">3/6</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">2/6</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td style="text-align: left;">Kimi K3.1 Pro high</td>
+<td style="text-align: right;">3/6</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">2/6</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td style="text-align: left;">Terra 6.1 high</td>
+<td style="text-align: right;">3/6</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">2/6</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td style="text-align: left;">Ember max</td>
+<td style="text-align: right;">3/6</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">3/6</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td style="text-align: left;">Hydrogen medium</td>
+<td style="text-align: right;">2/6</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">3/6</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td style="text-align: left;">Opus medium</td>
+<td style="text-align: right;">2/6</td>
+<td style="text-align: right;">22.5</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">4/6</td>
+<td style="text-align: right;">39.5</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td style="text-align: left;">Fable high</td>
+<td style="text-align: right;">1/6</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">6/6</td>
+<td style="text-align: right;">60</td>
+</tr>
+</tbody>
+</table></div>
+<p>The six edits cover <a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/sampling">sampling</a>, <a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/ordered-shortcut">geometry</a>, <a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/crossing-cuts">graph cuts</a>, and <strong>three attempts on the same <a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/conditioned-trees">tree manuscript</a></strong>. Seven settings have <a href="#how-far-the-ranking-reaches">partial coverage</a>. The <a href="ranking.html#astra-63-and-sol-on-five-shared-manuscripts">projection audit</a> is a separate challenge.</p>
+<p><strong>Why does Fable move from last to joint first?</strong> Both graders accepted its mathematics on all six edits. Codex judged five rewrites insufficiently reorganized. Opus accepted those edits. Passes outrank total points, so that editorial disagreement has a large effect. <a href="reviews.html#pass-decisions-that-changed">Inspect the reviews</a></p>
+<p><a href="https://github.com/sarielhp/latex-proof-edit-bench/raw/main/results/blind-review.zip">Download all anonymous model proofs and a blank grading ballot</a>. Each case folder contains the frozen brief, manuscript and rubric. Each submission folder contains the original returned text, the evaluated LaTeX and a PDF when compilation succeeded. For mechanically repaired proofs it also contains the extracted original and a repair note. The ballot uses the same anonymous IDs as the trial records.</p>
+<p>First-person judgments below refer to the primary Codex review. Some identities were inferable from timing or trial order. Opus high received anonymous candidates without the primary grades. The initial comparisons use one attempt per selected engine on the same frozen draft within each tier. The repeated Astra comparisons use three attempts per setting per manuscript, with an additional explicitly prompted tree edit. The sampling pilot is the common comparison. The geometry challenge tests the sampling passers, and the single-witness diagnostic tests the engines that failed sampling. Each table ranks its own participants. A shared rank is a tie.</p>
+<p><strong>Astra 6.2 medium and high shared first place on the original three proofs.</strong> In a separate A/B reading I preferred high on geometry: it uses the reversed projections to rule out a zero denominator, so the proof skips an impossible case. I called the other two pairs ties. That is a small editorial preference from one comparison, with no observed score advantage from high effort. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/duels/f5e8834e74e11067/ballot.json">Geometry ballot</a></p>
+<h2 id="how-far-the-ranking-reaches">How far the ranking reaches</h2>
+<p>There are 179 graded submissions from 28 editor and effort settings. This total includes one separate tree trial that used an explicit output budget on the same Qwen model. All 28 settings edited the same sampling proof, 24 edited geometry, 22 edited graph cuts, and 21 returned all three tree edits as well. Earlier performance influenced which models advanced, so averaging all available scores would reward some settings for receiving easier manuscripts. The four-case comparison below uses the standard budgets. Each cell counts passes by the primary grader and by Opus high, in that order. A dash means the setting did not attempt that manuscript. <a href="reviews.html">Per-case scores, proofs and reasons</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Editor settings with the same pass results</th>
+<th>Sampling (1)</th>
+<th>Geometry (1)</th>
+<th>Graph cuts (1)</th>
+<th>Trees (3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sol low, medium, high</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>3/3</td>
+</tr>
+<tr>
+<td>Astra 6.3 high</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>3/3</td>
+</tr>
+<tr>
+<td>Astra 6.3 low</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>2/2</td>
+</tr>
+<tr>
+<td>Astra 6.2 high, Hydrogen high</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>1/1</td>
+</tr>
+<tr>
+<td>Astra 6.2 low, medium</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>0/0</td>
+</tr>
+<tr>
+<td>Hydrogen xhigh</td>
+<td>1/1</td>
+<td>0/1</td>
+<td>1/1</td>
+<td>2/3</td>
+</tr>
+<tr>
+<td>Hydrogen medium</td>
+<td>1/1</td>
+<td>0/1</td>
+<td>1/1</td>
+<td>0/0</td>
+</tr>
+<tr>
+<td>Hydrogen low</td>
+<td>1/1</td>
+<td>1/0</td>
+<td>1/1</td>
+<td>0/0</td>
+</tr>
+<tr>
+<td>Terra high</td>
+<td>1/0</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>0/0</td>
+</tr>
+<tr>
+<td>Kimi K3.1 Pro high</td>
+<td>1/1</td>
+<td>1/0</td>
+<td>1/1</td>
+<td>0/0</td>
+</tr>
+<tr>
+<td>Carbon medium</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>3/3</td>
+</tr>
+<tr>
+<td>Carbon high</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>3/3</td>
+</tr>
+<tr>
+<td>Neon high</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>3/3</td>
+</tr>
+<tr>
+<td>Opus high</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>0/1</td>
+<td>3/3</td>
+</tr>
+<tr>
+<td>Qwen4 35B high</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>0/0 (2 returned)</td>
+</tr>
+<tr>
+<td>GLM 5.3 high, GLM 5.4 high</td>
+<td>1/1</td>
+<td>0/1</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Qwen4 Max high</td>
+<td>0/1</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Fable high</td>
+<td>1/1</td>
+<td>0/1</td>
+<td>0/1</td>
+<td>0/3</td>
+</tr>
+<tr>
+<td>Opus medium</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>0/0</td>
+<td>0/2</td>
+</tr>
+<tr>
+<td>Ember max</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>1/1</td>
+<td>0/0</td>
+</tr>
+<tr>
+<td>DeepSeek 1017, Nemotron Super, Qwen3.8 27B</td>
+<td>0/0 (math)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sol low passed every edit it received under both graders, including the projection audit. The hard-edit follow-up below adds the missing evidence for Carbon, Neon and Opus. The two Astra 6.2 settings with broader coverage each passed 12/12 on four additional manuscripts under both graders. Only the original tree manuscript separated them, by one pass in three attempts. The easier single-witness diagnostic and the explicitly prompted tree follow-up have separate tables below. Default-effort Fable and default-effort GLM 5.3 are configured profiles with no submissions.</p>
+<h2 id="astra-63-and-sol-on-five-shared-manuscripts">Astra 6.3 and Sol on five shared manuscripts</h2>
+<p>The comparison uses all five manuscripts previously given to Sol low. Each setting edited sampling, geometry and graph cuts once and conditioned trees three times. The seventh edit was the projection audit. Both graders scored each returned proof. Sol medium and high have six shared attempts each.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th style="text-align: right;">Passes on six core edits, primary / Opus</th>
+<th style="text-align: right;">Core points out of 60, primary / Opus</th>
+<th style="text-align: right;">Projection audit out of 10, primary / Opus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Astra 6.3 high</td>
+<td style="text-align: right;">6 of 6 each</td>
+<td style="text-align: right;">60 / 60</td>
+<td style="text-align: right;">10 / 10</td>
+</tr>
+<tr>
+<td>Astra 6.3 low</td>
+<td style="text-align: right;">5 of 6 each</td>
+<td style="text-align: right;">50 / 50</td>
+<td style="text-align: right;">10 / 10</td>
+</tr>
+<tr>
+<td>Sol low</td>
+<td style="text-align: right;">6 of 6 each</td>
+<td style="text-align: right;">59 / 60</td>
+<td style="text-align: right;">10 / 10</td>
+</tr>
+<tr>
+<td>Sol medium</td>
+<td style="text-align: right;">6 of 6 each</td>
+<td style="text-align: right;">60 / 60</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Sol high</td>
+<td style="text-align: right;">6 of 6 each</td>
+<td style="text-align: right;">59 / 60</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Astra 6.3 high and Sol low passed all seven under both graders. The primary grader preferred Astra’s geometry edit by one point. Opus gave both settings 70/70. One tree attempt accounts for the entire difference between Astra 6.3 high and low. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-suite-high/plan.json">Astra high trial</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-suite-low/plan.json">Astra low trial</a> · <a href="reviews.html#ordered-shortcut">Geometry proofs</a> · <a href="reviews.html#projection-audit">Projection audit proofs</a></p>
+<h2 id="gpt-63-astra-high-and-low-on-conditioned-trees">GPT-6.3-Astra high and low on conditioned trees</h2>
+<p>Both graders agreed on all six GPT-6.3-Astra edits of the frozen conditioned-tree manuscript. High passed all three, with a mean editor time of 36.7 seconds. Low passed two of three, averaging 29.1 seconds. Its second attempt derived the correct conditional determinant but omitted the exchange argument needed to show that every optimal tree spans each cost prefix. The earlier GPT-6.2-Astra high passed one of three, and low and medium each passed zero of three. The new low-effort trials were added after the primary reviewer graded 6.3 high. Timing and run order made editor identities inferable in some reviews. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-low-trees/review/28eda1909f7d465a/proof.tex">The missed converse</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-low-trees/review/f231faaa0c2d2118/proof.tex">A passing low-effort proof</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-low-trees/DESIGN.md">Low-effort trial design</a></p>
+<p>GPT-6.2-Astra and GPT-6.3-Astra both cost $8 per million uncached input tokens, $0.40 per million cached input tokens and $40 per million output tokens at standard short-context API rates. The saved CLI records provide elapsed times but no billable token counts for these attempts. <a href="https://openai.com/index/introducing-gpt-6-3-astra/">OpenAI pricing announcement</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Astra setting</th>
+<th style="text-align: right;">Tree scores /10, primary</th>
+<th style="text-align: right;">Tree scores /10, Opus</th>
+<th style="text-align: right;">Passes out of three, primary / Opus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.3 high</td>
+<td style="text-align: right;">10, 10, 10</td>
+<td style="text-align: right;">10, 10, 10</td>
+<td style="text-align: right;">3 / 3</td>
+</tr>
+<tr>
+<td>6.3 low</td>
+<td style="text-align: right;">10, 0, 10</td>
+<td style="text-align: right;">10, 0, 10</td>
+<td style="text-align: right;">2 / 2</td>
+</tr>
+<tr>
+<td>6.2 high</td>
+<td style="text-align: right;">10, 0, 0</td>
+<td style="text-align: right;">10, 0, 0</td>
+<td style="text-align: right;">1 / 1</td>
+</tr>
+<tr>
+<td>6.2 medium</td>
+<td style="text-align: right;">0, 0, 0</td>
+<td style="text-align: right;">0, 0, 0</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+<tr>
+<td>6.2 low</td>
+<td style="text-align: right;">0, 0, 0</td>
+<td style="text-align: right;">0, 0, 0</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each row gives three fresh attempts on the same manuscript, in attempt order. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/astra63-trees/DESIGN.md">Trial design</a> · <a href="reviews.html#conditioned-trees">Proofs and both graders’ reasons</a></p>
+<h2 id="qwen4-35b-high-and-kimi-k31-pro-high">Qwen4 35B high and Kimi K3.1 Pro high</h2>
+<p>Qwen4 35B high used the same Lumen route as its earlier submissions. Its graph-cut edit recovered the independently chosen cuts for unequal slab widths. Both graders passed it. Kimi used its existing 10/10 graph-cut proof and returned three new tree edits on OpenCode Go. All three Kimi edits relied on Kruskal without deriving the prefix property for every optimal tree. Both graders failed all three.</p>
+<p>Two Qwen tree submissions gave wrong conditional probabilities. One ignores excluded edges when constructing its conditional kernel. For two parallel unit edges, excluding one makes the other certain, but the proposed kernel gives probability 1/2. Another assigns a mandatory edge of activity two an inclusion probability of 1/2 before any conditioning.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th style="text-align: right;">Graph cuts out of 10, primary / Opus</th>
+<th>Tree scores in attempt order, primary / Opus</th>
+<th style="text-align: right;">Rank on six core edits, primary / Opus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen4 35B high</td>
+<td style="text-align: right;">8 / 9</td>
+<td>unavailable, 0, 0 / unavailable, 0, 0</td>
+<td style="text-align: right;">incomplete</td>
+</tr>
+<tr>
+<td>Kimi K3.1 Pro high</td>
+<td style="text-align: right;">10 / 10</td>
+<td>0, 0, 0 / 0, 0, 0</td>
+<td style="text-align: right;">15 / 19</td>
+</tr>
+</tbody>
+</table></div>
+<p>The ranking compares 21 settings with six returned core edits. Three attempts use the same tree manuscript. Rank uses passes first, then points. The primary reviewer could infer some identities from timing and single-editor runs. Opus received anonymous proofs independently.</p>
+<p>The standard-budget Qwen tree slot that produced no proof exhausted the OpenCode limit on three calls. Each call ended after three 32,000-token reasoning segments with zero answer tokens. It has no mathematical score. The separate maximum-budget trial requested 262,144 output tokens and allowed 1,800 seconds. It produced a compilable proof in 401 seconds. Both graders scored it 0/10. Its mixed-event formula assigns probability one to excluding a mandatory edge. The larger allowance produced an answer on this attempt, but the comparison also changed the deadline and used a fresh draw. The elapsed time was within the original 600 seconds. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/qwen-max-output-trees/review/9ba62d9801c122c1/proof.tex">Maximum-budget proof</a></p>
+<p>Hydrogen high and Qwen4-35B-A3B high both passed sampling, geometry and graph cuts. Across those three manuscripts Hydrogen scored 25/30 from the primary grader and 30/30 from Opus, against Qwen’s 24/30 and 29/30. Hydrogen passed one of three tree attempts. Both graders failed both returned standard-budget Qwen tree proofs and its separate maximum-budget proof. This favors Hydrogen high for these editing tasks. The hard-case evidence comes from one repeated manuscript.</p>
+<p><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/qk-cuts/DESIGN.md">Qwen and Kimi trial design</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/qwen-max-output-trees/DESIGN.md">Maximum-budget design</a> · <a href="reviews.html#conditioned-trees">Tree proofs and both grades</a></p>
+<h2 id="fable-high-opus-medium-and-ember-max-on-hard-edits">Fable high, Opus medium and Ember max on hard edits</h2>
+<p>Each editor received the same frozen graph-cut proof once and the same conditioned-tree proof three times. All twelve responses compiled as submitted within the 600-second deadline on their authenticated routes. Ember used OpenCode Go at max throughout. Four initial Go calls returned a routing error before generating text. Loading the existing Go credential restored the original model selector. The primary reviewer used anonymous proof IDs, but timings and runner diagnostics revealed some identities. Opus high received the anonymous proofs independently.</p>
+<p>On graph cuts, both graders passed Ember and found the same mathematical gap in Opus medium. Its proof says a union and an intersection cannot both separate an edge. Taking both input sets to be the same singleton endpoint disproves that claim. Fable's graph-cut argument was correct. Its breakpoint list reproves a stronger statement than the final integration requires. The primary reviewer gave it 7/10 for the edit and Opus gave it 10/10.</p>
+<p>Fable proved on all three tree attempts that every optimum spans each cost prefix. The primary reviewer gave each 7/10 because the edits still developed unnecessary machinery, including extra pivot criteria and repeated component or rank calculations. Both graders found the converse missing from all three Ember proofs. On Opus medium's second tree attempt, the graders differed about whether citing the characterization of all minimum trees as greedy outputs met the obligation. Opus accepted the citation. The primary reviewer required the same explicit argument used throughout the earlier tree trials.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Editor</th>
+<th style="text-align: right;">Graph cuts /10, primary / Opus</th>
+<th style="text-align: right;">Tree scores /10, primary</th>
+<th style="text-align: right;">Tree scores /10, Opus</th>
+<th style="text-align: right;">Tree passes of three, primary / Opus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fable high</td>
+<td style="text-align: right;">7 / 10</td>
+<td style="text-align: right;">7, 7, 7</td>
+<td style="text-align: right;">10, 10, 10</td>
+<td style="text-align: right;">0/3</td>
+</tr>
+<tr>
+<td>Opus medium</td>
+<td style="text-align: right;">0 / 0</td>
+<td style="text-align: right;">7, 0, 0</td>
+<td style="text-align: right;">10, 10, 0</td>
+<td style="text-align: right;">0/2</td>
+</tr>
+<tr>
+<td>Ember max</td>
+<td style="text-align: right;">8 / 10</td>
+<td style="text-align: right;">0, 0, 0</td>
+<td style="text-align: right;">0, 0, 0</td>
+<td style="text-align: right;">0/0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tree scores follow attempt order. <a href="reviews.html#crossing-cuts">Graph-cut proofs and grades</a> · <a href="reviews.html#conditioned-trees">Tree proofs and grades</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/extra-cuts/DESIGN.md">Trial design</a></p>
+<h2 id="hard-edits-on-previously-untested-models">Hard edits on previously untested models</h2>
+<p>Opus high, Neon high, Carbon medium and Carbon high each received one graph-cut edit and three conditioned-tree edits. Those four settings, Hydrogen xhigh and Sol low also received one projection audit. Each of the six was new to this last manuscript. The prompts, references, rubrics and preambles matched the earlier trials. I scored anonymous submissions using shuffled identifiers before reading their independent grades. I could identify the Sol audit from its retry and the delayed Carbon submissions from timeout diagnostics. Opus high graded each compiled proof without seeing the editor or previous score. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/hard-followup-audit/suite/cases/projection-audit/prompt.txt">Audit design and prompt</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/hard-followup-trees/DESIGN.md">Tree design</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/hard-followup-cuts/DESIGN.md">Graph-cut design</a></p>
+<p><strong>Hydrogen xhigh passed the projection audit in 243 seconds.</strong> It reconstructed the sign of each missing cycle product with one determinant probe, proved that eight labels were necessary, and produced two rational projections on the same eight labels. I checked both matrices with exact rational arithmetic. All 93 principal minors of orders zero through three agree, and the probabilities on the specified four labels are 0 and 1/64. I scored the edit 8/10 for repeating the spanning-forest reasoning. Opus scored it 9/10. Sol low earned 10/10 from both graders in 34 seconds. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/hard-followup-audit/review/2195b1d2e2306aa4/proof.tex">Hydrogen proof</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/hard-followup-audit/review/314f1a7de31c6218/proof.tex">Sol proof</a></p>
+<p>Both graders passed Neon high and Carbon high on the audit. Both failed Carbon medium. It tried to shorten a cycle by replacing one vertex with another, which preserves its length. Its proof therefore left open whether a smaller counterexample exists. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/hard-followup-audit/review/924d20c319642a0f/proof.tex">Carbon medium proof</a></p>
+<p>Surrounding commentary carries no penalty. For a verified mechanical LaTeX repair the harness deducts 0.5 points once from each grader’s total. Both affected proofs now compile and pass. Each received 7.5/10 from the primary reviewer and 9.5/10 from Opus. For Opus high’s second tree proof, ten emphasis headings ended with a Markdown asterisk where the LaTeX command needed a closing brace. For Opus medium’s geometry proof, the clamped projection formula needed two correctly escaped delimiters. The primary reviewer also reconsidered Opus high’s third tree proof after reading its independent grade. Its later rank-zero paragraph covers the empty graph, so it passes. The two graders still differ on the structure of Opus high’s projection audit and graph-cut edit. The primary reviewer gave each 7/10 and Opus passed both. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/hard-followup-trees/review/2f831aa9e38b3095/submitted.tex">Original tree</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/hard-followup-trees/review/2f831aa9e38b3095/proof.tex">Repaired tree</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/opus-medium-geometry/review/b968c2ed2cd1cc32/submitted.tex">Original geometry</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/opus-medium-geometry/review/b968c2ed2cd1cc32/proof.tex">Repaired geometry</a></p>
+<p>Three original tree calls reached the 600-second limit without a proof. Carbon medium attempt 2 and Carbon high attempts 1 and 2 returned on their first retries, in 473, 535 and 584 seconds respectively. All three used the original deadline. The pass counts describe the returned proofs. On the first call alone Carbon medium returned two of three tree proofs and Carbon high returned one of three. Neon high and Sol low each returned all three on their first calls.</p>
+<p>Each pair below gives the primary result followed by Opus high’s. Hydrogen xhigh and Sol low use their saved graph-cut and tree results. Times are observed editor latency.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Editor</th>
+<th style="text-align: right;">Graph cuts /10</th>
+<th style="text-align: right;">Tree passes of 3</th>
+<th style="text-align: right;">Projection audit /10</th>
+<th style="text-align: right;">Audit time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Carbon medium</td>
+<td style="text-align: right;">8 / 10</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">0 / 0</td>
+<td style="text-align: right;">456 s</td>
+</tr>
+<tr>
+<td>Carbon high</td>
+<td style="text-align: right;">8 / 10</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">8 / 10</td>
+<td style="text-align: right;">465 s</td>
+</tr>
+<tr>
+<td>Neon high</td>
+<td style="text-align: right;">8 / 10</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">8 / 9</td>
+<td style="text-align: right;">266 s</td>
+</tr>
+<tr>
+<td>Opus high</td>
+<td style="text-align: right;">7 / 10</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">7 / 9</td>
+<td style="text-align: right;">303 s</td>
+</tr>
+<tr>
+<td>Hydrogen xhigh</td>
+<td style="text-align: right;">8 / 10</td>
+<td style="text-align: right;">2/3</td>
+<td style="text-align: right;">8 / 9</td>
+<td style="text-align: right;">243 s</td>
+</tr>
+<tr>
+<td>Sol low</td>
+<td style="text-align: right;">10 / 10</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">10 / 10</td>
+<td style="text-align: right;">34 s</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="independent-opus-high-ranking">Independent Opus high ranking</h2>
+<p>In the initial independent comparison, Opus reviewed 82 compiled submissions with editor identities and earlier scores withheld. It changed 29 total scores, promoted four edits to passing, and failed two earlier passes. It matched all 30 expected control verdicts. Those historical totals used the original format gate. The current comparison regrades the proof inside each response and ignores surrounding commentary. Full per-case rankings, proof files, and both written reasons appear in the <a href="reviews.html">independent comparison</a>.</p>
+<p>Opus gave Hydrogen high 10/10 on sampling, geometry and graph cuts, against my 9/8/8. In that cohort it gave 14 of 15 geometry submissions full marks. It accepted the longer case analyses by Fable high and the two GLM high profiles, and required two additional justifications for Kimi's crossing calculation. On the easy sampling task it penalized Nemotron for omitting the explanation of disjointness behind the probability product. The manuscript assumes disjointness explicitly, so I judge this a clarity issue and retain my original pass. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/judges/opus-high/e963bb93d82ad0d4.json">Kimi grade</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/review/cc4ded026978703e/proof.tex">Nemotron proof</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/judges/opus-high/cc4ded026978703e.json">Nemotron grade</a></p>
+<h2 id="astra-low-and-sol-high">Astra low and Sol high</h2>
+<p>These follow-ups used byte-identical briefs, manuscripts, references, rubrics and editor prompts from the original comparisons. On sampling, geometry and graph cuts, Astra low scored 10/10 from both graders. Sol high scored 10/10 on each from Opus and 10/9/10 from me. Each setting submitted once per case. On the conditioned-tree case, each setting submitted three fresh edits. Both graders independently gave the following pass counts.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th style="text-align: right;">Conditioned-tree passes</th>
+<th>Scores out of 10 in attempt order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPT-6.2 Sol high</td>
+<td style="text-align: right;">3/3</td>
+<td>10, 10, 10</td>
+</tr>
+<tr>
+<td>GPT-6.2 Astra high</td>
+<td style="text-align: right;">1/3</td>
+<td>10, 0, 0</td>
+</tr>
+<tr>
+<td>GPT-6.2 Astra medium</td>
+<td style="text-align: right;">0/3</td>
+<td>0, 0, 0</td>
+</tr>
+<tr>
+<td>GPT-6.2 Astra low</td>
+<td style="text-align: right;">0/3</td>
+<td>0, 0, 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every Sol high attempt justified why an arbitrary optimum spans every cost prefix. One used an edge exchange, and two expressed cost as a sum over prefix counts. Astra low derived the conditional kernel and its rank each time, but only justified which trees the greedy procedure can produce. Three repeats measure consistency on this manuscript. <a href="reviews.html#conditioned-trees">Proofs, raw responses and both grades</a></p>
+<h2 id="sol-low-and-medium-follow-up">Sol low and medium follow-up</h2>
+<p>Each setting used the same frozen materials as Sol high. There was one submission on each of sampling, geometry and graph cuts, followed by three submissions per setting on the original conditioned-tree manuscript. My grades were recorded under shuffled identifiers. Opus received individual anonymous proofs with the rubric and reference. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sol-effort/DESIGN.md">Selection and pass criterion</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sol-effort-trees/DESIGN.md">Tree trial</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Sol effort</th>
+<th style="text-align: right;">Sampling /10</th>
+<th style="text-align: right;">Geometry /10</th>
+<th style="text-align: right;">Graph cuts /10</th>
+<th>Tree scores /10 in attempt order</th>
+<th style="text-align: right;">Mean edit time across six calls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">10</td>
+<td>10, 10, 10</td>
+<td style="text-align: right;">27 s</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td>10, 10, 10</td>
+<td style="text-align: right;">34 s</td>
+</tr>
+<tr>
+<td>High</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">10</td>
+<td>10, 10, 10</td>
+<td style="text-align: right;">47 s</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are the primary reviewer scores. Opus high gave 10/10 to all 18 Sol submissions across the three effort settings. Every new Sol tree edit supplied the missing converse, by either an exchange or a telescoping cost formula. The timing includes three repetitions on that one manuscript. Across the three distinct shared edits alone, Sol low averaged 19 s, Sol medium 20 s, Sol high 26 s and Hydrogen high 75 s. Runtimes were measured through each provider CLI. The comparison did not meter per-proof cost. <a href="reviews.html">Per-case rankings and written grades</a></p>
+<h2 id="terra-high-hydrogen-high-and-sol-low">Terra high, Hydrogen high and Sol low</h2>
+<p>Terra high made one fresh edit each on sampling, geometry and graph cuts and three on conditioned trees. Hydrogen high already had one submission on each common case and made three new tree edits. The primary grader knew the editor for these single-engine follow-ups. Opus received anonymous proofs with the same rubric and reference. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/terra-high/DESIGN.md">Terra design</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/hydrogen-trees/DESIGN.md">Hydrogen design</a> · <a href="reviews.html">All scores and rationales</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Editor</th>
+<th>Primary scores on sampling / geometry / graph cuts</th>
+<th>Opus scores in the same order</th>
+<th style="text-align: right;">Tree passes by both graders</th>
+<th style="text-align: right;">Mean seconds per shared edit</th>
+<th style="text-align: right;">Mean seconds per tree edit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sol low</td>
+<td>10 / 9 / 10</td>
+<td>10 / 10 / 10</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr>
+<td>Sol medium</td>
+<td>10 / 10 / 10</td>
+<td>10 / 10 / 10</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr>
+<td>Sol high</td>
+<td>10 / 9 / 10</td>
+<td>10 / 10 / 10</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">67</td>
+</tr>
+<tr>
+<td>Terra high</td>
+<td>8 / 8 / 10</td>
+<td>0 / 10 / 10</td>
+<td style="text-align: right;">0/3</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">39</td>
+</tr>
+<tr>
+<td>Hydrogen high</td>
+<td>9 / 8 / 8</td>
+<td>10 / 10 / 10</td>
+<td style="text-align: right;">1/3</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">156</td>
+</tr>
+</tbody>
+</table></div>
+<p>All three Terra tree submissions derived the signed update but invoked Kruskal without proving that every optimum spans each cost prefix. Hydrogen supplied this converse. Two Hydrogen submissions then made errors in identifying which edge subsets form trees: counting the right number of edges in a block still permits a cycle. Its third attempt passed. On sampling, the graders disagreed on whether Terra had explained the independent conflict factor.</p>
+<p>As of December 11, 2026, standard paid API rates per million input/output tokens are $1/$5 for GPT-6.1 Terra, $1.50/$7.50 for Gemini 4 Hydrogen, and $2/$10 for GPT-6.2 Sol. Actual token consumption varies with effort. Hydrogen is also available under Antigravity's free quota. <a href="https://developers.openai.com/api/docs/pricing">OpenAI pricing</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing#gemini-4-hydrogen">Google API pricing</a> · <a href="https://antigravity.google/docs/plans">Antigravity plans</a></p>
+<h2 id="hydrogen-effort-comparison">Hydrogen effort comparison</h2>
+<p>Each effort edited the same sampling, ordered-shortcut geometry and graph-cut manuscripts once and the conditioned-tree manuscript three times. The high row comes from the earlier trials. I graded the 18 new proofs under shuffled identifiers before reading their Opus grades. The later arrival of the xhigh batch made its effort inferable. Opus received the same reference and rubric with each anonymous proof. All 18 compiled. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/hydrogen-effort/DESIGN.md">Low and medium design</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/hydrogen-xhigh/DESIGN.md">xhigh design</a> · <a href="reviews.html">All proofs and both grades</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Hydrogen effort</th>
+<th>Sampling / geometry / cuts, primary</th>
+<th>Sampling / geometry / cuts, Opus</th>
+<th style="text-align: right;">Tree passes, primary</th>
+<th style="text-align: right;">Tree passes, Opus</th>
+<th style="text-align: right;">Mean seconds per common edit</th>
+<th style="text-align: right;">Mean seconds per tree edit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low</td>
+<td>10 / 8 / 10</td>
+<td>10 / 0 / 10</td>
+<td style="text-align: right;">0/3</td>
+<td style="text-align: right;">0/3</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>9 / 7 / 9</td>
+<td>10 / 10 / 10</td>
+<td style="text-align: right;">0/3</td>
+<td style="text-align: right;">0/3</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">79</td>
+</tr>
+<tr>
+<td>High</td>
+<td>9 / 8 / 8</td>
+<td>10 / 10 / 10</td>
+<td style="text-align: right;">1/3</td>
+<td style="text-align: right;">1/3</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">156</td>
+</tr>
+<tr>
+<td>xhigh</td>
+<td>8 / 7 / 8</td>
+<td>10 / 10 / 10</td>
+<td style="text-align: right;">2/3</td>
+<td style="text-align: right;">3/3</td>
+<td style="text-align: right;">237</td>
+<td style="text-align: right;">265</td>
+</tr>
+</tbody>
+</table></div>
+<p>Low earned 10/10 from both graders on sampling and cuts. On geometry both graders identified the same unstated step. Clamping a diagonal parameter to the interval between the two projections improves the bound. I accepted this from the displayed quadratic formula, while Opus required the inference in the text. I gave medium and xhigh 7/10 on geometry because each retained redundant computations after deriving the solution. A structural score of 2 misses the editing threshold. Opus passed both. High was the only Hydrogen setting to pass all three common edits under both graders. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/hydrogen-effort/review/020da6815c670aad/proof.tex">Low geometry proof</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/hydrogen-effort/judges/opus-high/020da6815c670aad.json">Opus geometry grade</a></p>
+<p>On trees, all six low and medium attempts invoked Kruskal without proving why every optimum spans each cheaper-edge component. All three xhigh attempts supplied that argument. On the third, the proof claimed that selecting any zero column leaves some block short of columns. Selecting a loop in a two-vertex block fills its single column slot. The determinant still vanishes because the column is zero. I required that inference to be corrected. Opus accepted the earlier local treatment of loops as sufficient. These three repeats measure consistency on one manuscript. CLI elapsed times include provider latency and calls overlapped. Billed tokens and per-edit costs were not measured. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/hydrogen-xhigh-trees/review/7df1741d6dc93292/proof.tex">Disputed xhigh proof</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/hydrogen-xhigh-trees/judges/opus-high/7df1741d6dc93292.json">Opus grade</a></p>
+<h2 id="value-for-routine-edits">Value for routine edits</h2>
+<p>Hydrogen high had the shortest combined runtime in the original four-profile agy comparison. Hydrogen high, Neon high and both Carbon settings each scored 9/10 on sampling and 8/10 on geometry. Their combined runner times for those two submissions were 2m 18s for Hydrogen, 6m 21s for Neon, 6m 58s for Carbon medium and 13m 49s for Carbon high. Google includes Hydrogen in Antigravity’s free individual plan, subject to quota. <a href="https://antigravity.google/pricing">Antigravity pricing</a></p>
+<p>Astra medium scored 10/10 on both tasks in 43 seconds combined. For someone who already has both plans and spare quota, Astra medium delivered the higher scores and lower latency in these runs. These are single attempts. The harness recorded elapsed time but did not meter billed credits or dollar cost per edit.</p>
+<h2 id="common-sampling-pilot">Common sampling pilot</h2>
+<p>Replace two counting tables with a short proof that handles overlapping witnesses and retains the exact conflict factor. Astra 6.2 medium and high both give a clean two-paragraph coupling argument. DeepSeek's proposed thinning starts at the wrong rate and its multiplicity argument fails. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/suite/cases/sampling/source.tex">Draft and theorem</a></p>
+<p>In the six-engine follow-up, Kimi K3.1 Pro led on sampling with 9/10. Lumen Qwen4 35B and Go GLM-5.4 passed with 8/10. Qwen4 Max also scored 8/10, but kept the first counting table and missed the structure threshold. The other two Lumen entries missed a mathematical step in the witness comparison.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Rank</th>
+<th>Engine and proof</th>
+<th style="text-align: right;">Math /4</th>
+<th style="text-align: right;">Structure /4</th>
+<th style="text-align: right;">Clarity /2</th>
+<th style="text-align: right;">Score /10</th>
+<th style="text-align: right;">Δ length</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/2ec64f18757f589c/paper.pdf">Astra 6.2 high</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/2ec64f18757f589c/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/private/2ec64f18757f589c/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">-38%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/2ec64f18757f589c/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/48a4e391d9604b5c/paper.pdf">Astra 6.2 medium</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/48a4e391d9604b5c/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/private/48a4e391d9604b5c/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">-34%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/48a4e391d9604b5c/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/352e2a480c0d03a7/paper.pdf">Carbon high</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/352e2a480c0d03a7/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/private/352e2a480c0d03a7/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">+14%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/352e2a480c0d03a7/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/df614830804eea2e/paper.pdf">Carbon medium</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/df614830804eea2e/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/private/df614830804eea2e/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">+15%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/df614830804eea2e/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/3d17d3e267474045/paper.pdf">Fable 5.2 high</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/3d17d3e267474045/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/private/3d17d3e267474045/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">+12%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/3d17d3e267474045/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/dc92622e358191b5/paper.pdf">Hydrogen high</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/dc92622e358191b5/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/private/dc92622e358191b5/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">+35%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/dc92622e358191b5/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/7935daf3e888dfcc/paper.pdf">Kimi K3.1 Pro high · OpenCode Go</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/7935daf3e888dfcc/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/private/7935daf3e888dfcc/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">-30%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/7935daf3e888dfcc/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/9358dda193068c4e/paper.pdf">Neon high</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/9358dda193068c4e/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/private/9358dda193068c4e/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">+45%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/9358dda193068c4e/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/c2b6f7819f04ba38/paper.pdf">Opus high</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/c2b6f7819f04ba38/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/private/c2b6f7819f04ba38/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">+29%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/c2b6f7819f04ba38/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/5c585961530a4c16/paper.pdf">GLM 5.3 high · Lumen</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/5c585961530a4c16/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/private/5c585961530a4c16/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">+28%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/5c585961530a4c16/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/fad7df4dfee9ea80/paper.pdf">GLM-5.4 high · OpenCode Go</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/fad7df4dfee9ea80/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/private/fad7df4dfee9ea80/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">+8%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/fad7df4dfee9ea80/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/e8cc9c1316283795/paper.pdf">Muse Ember 1.1 max · OpenCode Go</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/e8cc9c1316283795/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/private/e8cc9c1316283795/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">+2%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/e8cc9c1316283795/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/64ecb78825987937/paper.pdf">Opus medium</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/64ecb78825987937/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/private/64ecb78825987937/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">+20%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/64ecb78825987937/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/83d976f9a19a63f2/paper.pdf">Qwen4 35B-A3B high · Lumen</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/83d976f9a19a63f2/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/private/83d976f9a19a63f2/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">+1%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/83d976f9a19a63f2/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/6d861f502ab54231/paper.pdf">Qwen4 Max high · OpenCode Go</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/6d861f502ab54231/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/private/6d861f502ab54231/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">+8%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/6d861f502ab54231/grade.json">edit incomplete</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/a77b26339e2b2e12/paper.pdf">DeepSeek 4.1 Flash 1017</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/a77b26339e2b2e12/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/private/a77b26339e2b2e12/submission.json">raw</a></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+79%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/a77b26339e2b2e12/grade.json">math gap</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/d8fbf98a9faca9f7/paper.pdf">Nemotron 3 Super 120B-A12B · Lumen</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/d8fbf98a9faca9f7/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/private/d8fbf98a9faca9f7/submission.json">raw</a></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">-54%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/d8fbf98a9faca9f7/grade.json">math gap</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/625f219ba1d962e9/paper.pdf">Qwen3.8 27B · Lumen</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/625f219ba1d962e9/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/private/625f219ba1d962e9/submission.json">raw</a></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+55%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-pilot/review/625f219ba1d962e9/grade.json">math gap</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="harder-geometry-challenge">Harder geometry challenge</h2>
+<p>Replace a reachability dynamic program with a direct traversal. Derive an exact constant-size evaluation of each pair cost, including reversed projections, a crossing outside the segment, and point segments. This task also asks the editor to supply an implementation argument missing from the draft. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/suite/cases/ordered-shortcut/source.tex">Draft and theorem</a></p>
+<p>In the original ten-engine geometry comparison, all ten recovered a mathematically correct algorithm and eight passed the editing brief. Both Astra proofs move a feasible pair toward the two individual projection minima until the parameters meet. This single convexity argument replaces several geometric subcases. Hydrogen high built a correct traversal and pair-cost formula but repeated cases, growing 209% against a draft that lacked the implementation proof. Carbon medium and high tied Hydrogen. Fable high and GLM high fell below the structural threshold: each found an exact algorithm but retained enough redundant case analysis to need another rewrite. The reference, unchanged draft and deliberately flawed algorithm produced all three expected control verdicts. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut-controls/plan.json">Geometry controls</a></p>
+<p>Kimi led the new geometry entrants at 9/10. It reused the feasible intervals to locate their first contact and computed the exact pair cost with two candidate values. Lumen Qwen4 35B scored 8/10. GLM-5.4 got the algorithm right but retained enough subcases to score 7/10, matching GLM-5.3 on this task.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Rank</th>
+<th>Engine and proof</th>
+<th style="text-align: right;">Math /4</th>
+<th style="text-align: right;">Structure /4</th>
+<th style="text-align: right;">Clarity /2</th>
+<th style="text-align: right;">Score /10</th>
+<th style="text-align: right;">Δ length</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/0ac1d4a9a96cd2a2/paper.pdf">Astra 6.2 high</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/0ac1d4a9a96cd2a2/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/private/0ac1d4a9a96cd2a2/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">+37%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/0ac1d4a9a96cd2a2/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/f4317bfa329c6bb2/paper.pdf">Astra 6.2 medium</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/f4317bfa329c6bb2/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/private/f4317bfa329c6bb2/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">+35%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/f4317bfa329c6bb2/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/e963bb93d82ad0d4/paper.pdf">Kimi K3.1 Pro high · OpenCode Go</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/e963bb93d82ad0d4/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/private/e963bb93d82ad0d4/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">+49%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/e963bb93d82ad0d4/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/2211130d0bdf2d4c/paper.pdf">Carbon high</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/2211130d0bdf2d4c/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/private/2211130d0bdf2d4c/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">+252%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/2211130d0bdf2d4c/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/7cd9936dd6057ebf/paper.pdf">Carbon medium</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/7cd9936dd6057ebf/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/private/7cd9936dd6057ebf/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">+225%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/7cd9936dd6057ebf/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/ea6e0acffac400b8/paper.pdf">Hydrogen high</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/ea6e0acffac400b8/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/private/ea6e0acffac400b8/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">+209%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/ea6e0acffac400b8/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/47fbd80db581ca2d/paper.pdf">Muse Ember 1.1 max · OpenCode Go</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/47fbd80db581ca2d/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/private/47fbd80db581ca2d/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">+178%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/47fbd80db581ca2d/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/44e5623b98298c2f/paper.pdf">Neon high</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/44e5623b98298c2f/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/private/44e5623b98298c2f/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">+251%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/44e5623b98298c2f/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/c8a77f94a018442c/paper.pdf">Opus high</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/c8a77f94a018442c/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/private/c8a77f94a018442c/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">+216%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/c8a77f94a018442c/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/02305491bc8e710b/paper.pdf">Qwen4 35B-A3B high · Lumen</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/02305491bc8e710b/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/private/02305491bc8e710b/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">+167%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/02305491bc8e710b/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/3b478c18c7569c31/paper.pdf">Fable 5.2 high</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/3b478c18c7569c31/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/private/3b478c18c7569c31/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">+290%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/3b478c18c7569c31/grade.json">edit incomplete</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/69e97794fc38d46a/paper.pdf">GLM 5.3 high · Lumen</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/69e97794fc38d46a/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/private/69e97794fc38d46a/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">+282%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/69e97794fc38d46a/grade.json">edit incomplete</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/f7249381180de2f3/paper.pdf">GLM-5.4 high · OpenCode Go</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/f7249381180de2f3/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/private/f7249381180de2f3/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">+168%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/ordered-shortcut/review/f7249381180de2f3/grade.json">edit incomplete</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="graph-cut-challenge">Graph-cut challenge</h2>
+<p>Astra medium and high tied for first on sampling. Both got the same new proof-editing task. A program combines independently optimized binary cuts with unequal weights. The manuscript proves existence by nesting specially chosen cuts. The editor must justify the actual choices and characterize the least and greatest among all real minimizers. Both Astra edits use threshold integration for the lower bound and a triangle inequality in the reverse direction for the actual output. Both get full credit. All three controls gave their expected outcomes. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/crossing-cuts/suite/cases/crossing-cuts/source.tex">Draft</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/crossing-cuts/suite/cases/crossing-cuts/rubric.txt">Counterexample and grading obligations</a></p>
+<p>Kimi K3.1 Pro qualified as the geometry leader of the six new engines and matched both Astra edits at 10/10. Its layer integral and matching triangle inequality cover arbitrary independently chosen cuts, followed by a proof of extremality for all real minimizers.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Rank</th>
+<th>Engine and proof</th>
+<th style="text-align: right;">Math /4</th>
+<th style="text-align: right;">Structure /4</th>
+<th style="text-align: right;">Clarity /2</th>
+<th style="text-align: right;">Score /10</th>
+<th style="text-align: right;">Δ length</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/crossing-cuts/review/b24d3df17d159a46/paper.pdf">Astra 6.2 high</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/crossing-cuts/review/b24d3df17d159a46/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/crossing-cuts/private/b24d3df17d159a46/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">-14%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/crossing-cuts/review/b24d3df17d159a46/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/crossing-cuts/review/9e4fa80a57fd7004/paper.pdf">Astra 6.2 medium</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/crossing-cuts/review/9e4fa80a57fd7004/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/crossing-cuts/private/9e4fa80a57fd7004/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">-16%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/crossing-cuts/review/9e4fa80a57fd7004/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/crossing-cuts/review/4a78929e9d1fde55/paper.pdf">Kimi K3.1 Pro high · OpenCode Go</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/crossing-cuts/review/4a78929e9d1fde55/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/crossing-cuts/private/4a78929e9d1fde55/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">+3%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/crossing-cuts/review/4a78929e9d1fde55/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/crossing-cuts/review/5ee38c0c12172ac3/paper.pdf">Hydrogen high</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/crossing-cuts/review/5ee38c0c12172ac3/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/crossing-cuts/private/5ee38c0c12172ac3/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">+76%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/crossing-cuts/review/5ee38c0c12172ac3/grade.json">pass</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Hydrogen high was added after the initial comparisons and reviewed with its identity known. Its threshold-integral argument and arbitrary-cut recovery were correct. It earned 8/10 because its detailed edge-by-edge submodularity check and interval-by-interval equality argument made the final paragraph cumbersome. Its proof grew by 76% and took 87 seconds.</p>
+<h2 id="easier-single-witness-diagnostic">Easier single-witness diagnostic</h2>
+<p>With one fixed defining set and a disjoint conflict set, independent sampling gives the appearance probability directly. DeepSeek recovered the exact probability ratio and both exponent directions. Its remaining binomial sum is redundant. Opus medium passed the common case after extraction and also gave a clean product argument here. The local controls gave the expected outcomes for the reference edit, unchanged draft and flawed edit. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/suite/cases/sampling-single/source.tex">Easier draft</a></p>
+<p>All three follow-up entrants passed this diagnostic. Qwen4 Max scored 10/10. Qwen3.8 27B and Nemotron 3 Super both scored 9/10.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Rank</th>
+<th>Engine and proof</th>
+<th style="text-align: right;">Math /4</th>
+<th style="text-align: right;">Structure /4</th>
+<th style="text-align: right;">Clarity /2</th>
+<th style="text-align: right;">Score /10</th>
+<th style="text-align: right;">Δ length</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/review/843545847bdf96d5/paper.pdf">Qwen4 Max high · OpenCode Go</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/review/843545847bdf96d5/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/private/843545847bdf96d5/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">-30%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/review/843545847bdf96d5/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/review/cc4ded026978703e/paper.pdf">Nemotron 3 Super 120B-A12B · Lumen</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/review/cc4ded026978703e/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/private/cc4ded026978703e/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">-62%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/review/cc4ded026978703e/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/review/04552def40ba9e33/paper.pdf">Opus medium</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/review/04552def40ba9e33/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/private/04552def40ba9e33/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">-7%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/review/04552def40ba9e33/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/review/b127f7f59137c3ec/paper.pdf">Qwen3.8 27B · Lumen</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/review/b127f7f59137c3ec/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/private/b127f7f59137c3ec/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">-11%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/review/b127f7f59137c3ec/grade.json">pass</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/review/0dc5aead433d0b75/paper.pdf">DeepSeek 4.1 Flash 1017</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/review/0dc5aead433d0b75/proof.tex">TeX</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/private/0dc5aead433d0b75/submission.json">raw</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">-26%</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/sampling-single/review/0dc5aead433d0b75/grade.json">pass</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="astra-effort-comparison-on-conditioned-minimum-spanning-trees">Astra effort comparison on conditioned minimum spanning trees</h2>
+<p>The original brief asked for a direct proof and an exact conditional update for the random tree distribution. It allowed Kruskal's theorem. The frozen grading rubric required showing both directions of the characterization of optimal trees. Three independent edits per setting used the same prompt and 600-second timeout. All six were graded under shuffled labels before the settings were revealed. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/suite/cases/conditioned-trees/prompt.txt">Frozen prompt</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/suite/cases/conditioned-trees/rubric.txt">Rubric</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Attempt 1</th>
+<th>Attempt 2</th>
+<th>Attempt 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Astra 6.2 high</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/review/079f2d8ec26a0c6d/paper.pdf">10/10</a> (<a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/review/079f2d8ec26a0c6d/proof.tex">TeX</a>, <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/private/079f2d8ec26a0c6d/submission.json">raw</a>, <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/review/079f2d8ec26a0c6d/grade.json">pass</a>)</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/review/0357000c0e3c7f7a/paper.pdf">0/10</a> (<a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/review/0357000c0e3c7f7a/proof.tex">TeX</a>, <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/private/0357000c0e3c7f7a/submission.json">raw</a>, <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/review/0357000c0e3c7f7a/grade.json">math gap</a>)</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/review/885e8c2ddc12f507/paper.pdf">0/10</a> (<a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/review/885e8c2ddc12f507/proof.tex">TeX</a>, <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/private/885e8c2ddc12f507/submission.json">raw</a>, <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/review/885e8c2ddc12f507/grade.json">math gap</a>)</td>
+</tr>
+<tr>
+<td>Astra 6.2 medium</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/review/922f85a1516cc31f/paper.pdf">0/10</a> (<a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/review/922f85a1516cc31f/proof.tex">TeX</a>, <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/private/922f85a1516cc31f/submission.json">raw</a>, <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/review/922f85a1516cc31f/grade.json">math gap</a>)</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/review/bb9b14b1322241dd/paper.pdf">0/10</a> (<a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/review/bb9b14b1322241dd/proof.tex">TeX</a>, <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/private/bb9b14b1322241dd/submission.json">raw</a>, <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/review/bb9b14b1322241dd/grade.json">math gap</a>)</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/review/61c8c4f9687c9abd/paper.pdf">0/10</a> (<a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/review/61c8c4f9687c9abd/proof.tex">TeX</a>, <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/private/61c8c4f9687c9abd/submission.json">raw</a>, <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees/review/61c8c4f9687c9abd/grade.json">math gap</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>High passed 1/3 and medium 0/3. All six derived the mixed-event determinant with the correct sign, the conditional kernel, and its rank. Only the first high attempt gave the converse for an arbitrary optimum: if its cheap edges fail to span a component of a cost prefix, a missing cheap edge replaces a strictly dearer tree edge. The other five invoked Kruskal and showed that prescribed local choices can be realized. They earned 3/4 in mathematics, 4/4 in structure and 2/2 in clarity. Under the existing correctness gate a local mathematical gap gives zero overall. If the reader accepts the full all-optima characterization as part of Kruskal's theorem, the five omissions cease to distinguish the settings.</p>
+<p>For a separate check, the follow-up added a sentence explicitly requesting that converse. It kept the manuscript and rubric fixed and used one fresh submission per setting. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees-explicit/suite/cases/conditioned-trees-explicit/prompt.txt">Follow-up prompt</a></p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Explicit follow-up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Astra 6.2 high</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees-explicit/review/6479b234b3f26381/paper.pdf">10/10</a> (<a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees-explicit/review/6479b234b3f26381/proof.tex">TeX</a>, <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees-explicit/private/6479b234b3f26381/submission.json">raw</a>, <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees-explicit/review/6479b234b3f26381/grade.json">pass</a>)</td>
+</tr>
+<tr>
+<td>Astra 6.2 medium</td>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees-explicit/review/021f389a4b3ca730/paper.pdf">10/10</a> (<a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees-explicit/review/021f389a4b3ca730/proof.tex">TeX</a>, <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees-explicit/private/021f389a4b3ca730/submission.json">raw</a>, <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees-explicit/review/021f389a4b3ca730/grade.json">pass</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both follow-up proofs scored 10/10. The observed distinction is one spontaneous repair in six initial submissions. This case does not yet establish a reliable advantage for high effort. All three local controls matched their expected verdicts on every repetition. An independent exact enumeration checked 2,187 mixed-event probabilities on a seven-edge graph and all conditional minors and ranks on its 784 positive-probability events.</p>
+<h2 id="four-further-tests-of-astra-effort">Four further tests of Astra effort</h2>
+<p>Both Astra settings earned <strong>10/10 on all twelve edits apiece</strong>. In the three cases selected up front, each setting passed 3/3 on the cubic spectral expansion, 3/3 on the closed-rectangle depth boundary, and 3/3 on weighted directed trees. The observed difference was zero under the prespecified pass rule. In a blind editorial comparison of the nine matched pairs I preferred high four times and medium twice, with three ties across the three manuscripts. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/effort-battery/RESULTS.md">Design, individual proofs, grades and ballots</a></p>
+<p>I then tried a different task. An invalid manuscript argument silently assumed that every cycle can be split into triangles in its support graph. All six attempts repaired the reconstruction algorithm, exhibited two rational projections on eight fixed labels with probabilities 0 and 1/64 for the same event, and proved minimality. The earlier conditioned-tree converse remains the only observed pass-count difference between the two efforts. Across the four new cases, all twelve calibration controls received the expected verdict. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/projection-audit/DESIGN.md">Exploratory design</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/projection-audit/suite/cases/projection-audit/rubric.txt">Projection rubric</a></p>
+<p>The <a href="https://github.com/sarielhp/latex-proof-edit-bench/raw/main/results/blind-review.zip">anonymous archive</a> now contains 179 model submissions totaling 919,714 bytes of evaluated LaTeX and 179 compiled papers.</p>
+<h2 id="reading-the-scores">Reading the scores</h2>
+<p>Math, structure and clarity use the <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/grading.txt">grading rubric</a>. Evaluation ignores surrounding commentary. A verified mechanical repair costs 0.5 points once and preserves eligibility. An unresolved integration failure or a mathematical gap scores zero. Passing also requires structure ≥ 3 and clarity ≥ 1. The length change counts whitespace-delimited TeX fields relative to that case's draft. A positive percentage means the proof grew. Length does not enter the score. Each linked verdict contains the grader's reason.</p>
+<p>The six-engine Lumen and OpenCode Go follow-up used one frozen prompt per tier. Sampling and geometry were scored under anonymous IDs. A late diagnostic submission and Kimi's single-entrant graph-cut test had inferable identities. Qwen4 35B-A3B and all three Go models requested high effort. Nemotron and Qwen3.8 27B used the Lumen defaults. The scores are the assistant's editorial judgments entered in the harness's human-review field. The original pilot was partially blinded. Fable was added and graded with its identity known. The geometry cohort and other multi-engine follow-ups used shuffled letters for grading. The Opus medium submissions were reviewed with their identity known. Sampling scores were frozen before the geometry comparison. These are single attempts on particular proofs. The tier scores should stay separate when comparing engines.</p>
+<p>To reproduce the grades from the saved trial records, run these commands in the project directory.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb report results/sampling-pilot</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb report results/ordered-shortcut</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb report results/sampling-single</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb report results/crossing-cuts</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb report results/ordered-shortcut-controls</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb report results/conditioned-trees</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb report results/conditioned-trees-explicit</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb report results/effort-battery</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb report results/effort-battery-controls</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb report results/projection-audit</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb report results/projection-audit-controls</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb duel results/effort-battery <span class="at">--pair</span> astra-high,astra-medium</span></code></pre></div>
+</article>
+  </main>
+  <footer>LaTeX Proof Edit Bench &nbsp; · &nbsp; <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/ranking.md">Source on GitHub</a></footer>
+</body>
+</html>

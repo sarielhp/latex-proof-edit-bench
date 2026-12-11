@@ -124,3 +124,7 @@ arXivEdits aligns versions of scientific papers and annotates sentence-level rev
 Run ruby test/bench_test.rb for the end-to-end adapter, retry, ranking, PDF and blind-ballot checks. The tests use local CLI stand-ins. All thirteen references, original drafts and intentionally flawed controls compiled in the development environment.
 
 The [ranking](ranking.md) links the live trials and explains their grading coverage.
+
+## Rebuild the website
+
+The [GitHub Pages site](https://sarielhp.github.io/latex-proof-edit-bench/) uses static files from the main branch’s docs directory. Run `ruby tools/site.rb` with Pandoc 3.11 after changing the Markdown pages. The builder reads the same ranking table shown on GitHub and renders the guides and detailed reviews. Commit the generated HTML alongside the source change. The harness itself runs independently of Pandoc.

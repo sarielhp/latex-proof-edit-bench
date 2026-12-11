@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Run tests · LaTeX Proof Edit Bench</title>
+  <link href="style.css" rel="stylesheet">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header><nav><a href="index.html">Overview</a> <a href="ranking.html">Rankings</a> <a href="reviews.html">Reviews</a> <a href="guide.html" aria-current="page">Run tests</a> <a href="cases.html">Add a case</a> <a href="data.html">Data</a> <a href="https://github.com/sarielhp/latex-proof-edit-bench">GitHub ↗</a></nav></header>
+  <main>
+    <article><h1 id="running-latex-proof-edit-bench">Running LaTeX Proof Edit Bench</h1>
+<p><a href="ranking.html">Rankings</a> · <a href="#what-the-cases-ask">Case catalog</a> · <a href="cases.html">Add a case</a> · <a href="data.html">Results archive</a></p>
+<h2 id="choose-a-runner">Choose a runner</h2>
+<p>Every profile in <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/engines.json">engines.json</a> names an executable family, a model selector, and, when applicable, an effort. Install and sign in to the CLIs you intend to run. Confirm the selectors against your account’s catalog. Historical profiles can require a particular subscription, gateway, or CLI version.</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Runner</th>
+<th>Required program</th>
+<th>Example profile</th>
+<th>Where effort goes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codex</td>
+<td><code>codex</code></td>
+<td><code>astra-6.3-high</code></td>
+<td>reasoning effort setting</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td><code>claude</code></td>
+<td><code>opus-high</code></td>
+<td>effort flag</td>
+</tr>
+<tr>
+<td>Antigravity</td>
+<td><code>agy</code></td>
+<td><code>hydrogen-high</code></td>
+<td>model ID</td>
+</tr>
+<tr>
+<td>OpenCode</td>
+<td><code>opencode</code></td>
+<td><code>kimi-k3.1-pro-high</code></td>
+<td>provider variant</td>
+</tr>
+<tr>
+<td>Local controls</td>
+<td>Ruby and TeX</td>
+<td><code>control-reference</code></td>
+<td>offline</td>
+</tr>
+</tbody>
+</table></div>
+<p>To try a different model, copy <code>engines.json</code> to <code>engines.local.json</code>, edit the model selector in a profile or add a named profile, and pass <code>--config engines.local.json</code> to <code>init</code>. Keep the grader and any controls in that file too. Each trial copies the full mapping, so keep credentials in the CLI environment. Use a fresh output directory for each new comparison.</p>
+<h2 id="first-comparison">First comparison</h2>
+<p>Run from this directory with Ruby 3.3+, GNU timeout, and pdfLaTeX with amsmath, amssymb and amsthm. Live engines use their installed, authenticated CLIs. The harness itself uses the Ruby standard library.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb init runs/pilot <span class="dt">\</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--engines</span> ds-1017,neon-high,control-draft,control-negative,control-reference <span class="dt">\</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--cases</span> sampling,perimeter,forests <span class="at">--reps</span> 2</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb run runs/pilot</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb judge runs/pilot <span class="at">--grader</span> opus-high</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb report runs/pilot <span class="at">--grader</span> opus-high</span></code></pre></div>
+<p>This schedules 12 paid-or-quota-using editor calls and 18 local controls. Automated grading can add up to 30 calls. To grade by hand, fill the anonymous grade.json files under runs/pilot/review using grading.txt, then run the report without a grader option. Give reviewers only review/ and grading.txt. Each successful compilation supplies paper.pdf with the theorem, proof and downstream text. plan.json contains the identity key.</p>
+<p>The pilot tests the proposed DeepSeek/Neon ordering. Check where they actually differ and whether the grader catches the controls. Freeze the pass rule before inspecting the rest. The recorded geometry challenge used ordered-shortcut as a held-out task. Use fresh excerpts when evaluating future model revisions. The following command creates a two-case run across the original roster.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb init runs/heldout <span class="dt">\</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--engines</span> astra-medium,astra-high,opus-medium,opus-high,fable,hydrogen-high,neon-high,ds-1017,glm-5.3 <span class="dt">\</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--cases</span> active-faces,ordered-shortcut <span class="at">--reps</span> 3</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb run runs/heldout</span></code></pre></div>
+<p>That run schedules 54 editor calls. Grade it with the same procedure used in the pilot. For a close decision, add several independent excerpts from your own papers. Three repetitions of one lemma still provide evidence about only one lemma. Keep the public warm-up out of the competitive mean by selecting cases explicitly.</p>
+<h2 id="what-the-cases-ask">What the cases ask</h2>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Edit</th>
+<th>A persuasive-looking failure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/bezout">bezout</a></td>
+<td>Turn an IMO 1959 P1 prime-divisor case split into an integer certificate. Public warm-up.</td>
+<td>Distinct residues modulo seven do not imply coprimality.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/sampling-single">sampling-single</a></td>
+<td>Replace two binomial counts by the direct probability that one fixed defining set is present and all conflicts are absent. Easier follow-up.</td>
+<td>Omitting every conflict differs from omitting at least one.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/sampling">sampling</a></td>
+<td>Replace two probability tables by a thinning argument for visibility with overlapping witnesses.</td>
+<td>Summing witness probabilities counts one cell repeatedly.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/perimeter">perimeter</a></td>
+<td>Replace a rectangle-union grid case split with a section argument that explains the sweep implementation.</td>
+<td>An absolute change in section length misses equal-length disjoint sections.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/forests">forests</a></td>
+<td>Unify the three MST edge classes and prove the next paragraph's simultaneous-choice claim.</td>
+<td>Constructing a family of optimal trees leaves open whether it contains every optimum.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/active-faces">active-faces</a></td>
+<td>Reorganize an optimality proof around one sparse certificate, including lower-dimensional polyhedra.</td>
+<td>Sparsifying the slopes and normals separately loses the joint support bound.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/ordered-shortcut">ordered-shortcut</a></td>
+<td>Replace a reachability recursion with a direct traversal and derive a closed finite computation of every ordered pair cost.</td>
+<td>A bisector-only shortcut fails when the crossing lies outside the segment.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/crossing-cuts">crossing-cuts</a></td>
+<td>Reconstruct a real-valued graph labeling from independently optimized binary cuts and prove extremality over every real optimum.</td>
+<td>With unequal slab widths, thresholding the weighted sum need not recover the cuts used to construct it.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/conditioned-trees">conditioned-trees</a></td>
+<td>Replace tree enumeration with a determinant and derive a single conditional update, including its projection rank.</td>
+<td>Showing that prescribed local trees can be output by Kruskal leaves open whether every optimum is represented.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/spectral-jets">spectral-jets</a></td>
+<td>Replace eigenvalue worksheets by a basis-free cubic expansion through repeated ties.</td>
+<td>Dropping the shift in the resolvent changes the third coefficient.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/closed-depth">closed-depth</a></td>
+<td>Recover the exact boundary at a rectangle-depth threshold, including isolated filaments.</td>
+<td>Using only the left and right slabs misses features supported on an event line.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/laminar-branchings">laminar-branchings</a></td>
+<td>Count optimal directed trees by combining nested contractions with one cubic cofactor computation per block.</td>
+<td>Treating entry weights as independent of the entering head gives incorrect counts.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/projection-audit">projection-audit</a></td>
+<td>Repair a false claim about low-order inclusion probabilities and construct a smallest rational counterexample.</td>
+<td>Multiplying triangle equations along absent chords loses the sign on an induced cycle.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The ordered-shortcut case asks for a missing implementation argument as well as simplification. The candidate must handle reversed clipped projections, unequal perpendicular distances and a segment that degenerates to a point. A grader has a numerical counterexample and a complete reference proof. All briefs, drafts, references and negative edits were written for this suite.</p>
+<p>The Astra effort comparison used three independent submissions per effort on conditioned-trees. The separate <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/conditioned-trees-explicit/suite/cases/conditioned-trees-explicit/brief.txt">explicit follow-up</a> adds one instruction about the all-optima converse. Both versions, their grades and proofs are in <a href="ranking.html">ranking.md</a>. Three further cases and an exploratory counterexample task each used three submissions per effort. <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/results/effort-battery/RESULTS.md">Results and individual proofs</a></p>
+<h2 id="scores-and-close-calls">Scores and close calls</h2>
+<p>The harness saves the full response and extracts a single LaTeX proof environment for grading. Introductory text, Markdown fences and closing notes carry no penalty. Two pdfLaTeX passes check integration and unresolved or multiply defined references. For an obvious mechanical error, review a syntax-only correction and use the repair command below before grading. A missing runner or grader leaves the observation pending. Runs resume completed submissions and grades. Retrying a runner failure may submit the prompt again. Use the same timeout across engines, for example --seconds 600. Use --only astra-high on run to retry one profile.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb repair runs/pilot <span class="at">--submission</span> ID <span class="at">--proof</span> corrected.tex <span class="at">--reason</span> <span class="st">&quot;Close the emphasis command.&quot;</span></span></code></pre></div>
+<p>The command recompiles the corrected proof with the frozen manuscript and reference checks. The grader scores that version on the usual rubric. A verified mechanical repair costs 0.5 points once per submission and preserves its pass eligibility. An independent mathematical gap still scores zero. The review directory keeps the extracted submission in submitted.tex, the corrected proof in proof.tex, and the compiled paper.pdf. The private result records the reason, and submission.json keeps the original response.</p>
+<p>Reviewers assign mathematical correctness (0–4), structural improvement (0–4) and clarity (0–2), with written evidence and case-specific mathematical obligations. Mathematical correctness below 4 scores zero. A fully correct edit gets 4 plus structure plus clarity. A pass also requires structure of at least 3 and clarity of at least 1. Thus a cosmetic rewrite of a valid proof can receive partial credit while failing the editing task. Other complete proof strategies qualify. Shortening is a diagnostic measured in whitespace-delimited TeX fields, with no points attached.</p>
+<p>The report orders complete runs by number of passes, then by mean score. Each case has equal weight because the trial fixes the same repetition count throughout. It prints per-case means, failures and mean length reduction on passing edits. Incomplete profiles have a pending mean. Paired wins, ties and losses compare per-case mean scores and show the number of fully paired cases. A case-by-engine pass table flags observed ceilings, floors and incomplete cases. These are descriptive counts for this suite.</p>
+<p>For editors tied at the top, the duel command prepares a fresh anonymous A/B ballot for each matching case and repetition where both passed. Its grader option selects the grades used for eligibility. A human casts the preference.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ruby</span> bench.rb duel runs/heldout <span class="at">--pair</span> astra-high,neon-high <span class="at">--grader</span> opus-high</span></code></pre></div>
+<p>In each duels/ packet read the brief and A.tex and B.tex. Choose the proof you would publish, or a tie. Enter A, B or tie in ballot.json with the decisive reason, then rerun the same command for totals. Packet orientation is randomized independently by trial ID. Compare the pass rates alongside these preferences, which describe only jointly passing submissions.</p>
+<h2 id="calibrating-the-grader">Calibrating the grader</h2>
+<p>The three controls go through the same anonymization, compilation, grading and reporting as model outputs. The reference should pass, the unchanged draft should fail the editing brief, and the deliberately short negative should fail mathematical correctness. The report lists every unexpected or pending control outcome. An automated grader that approves the flawed ordered-shortcut proof has missed a specific testable mathematical error. Inspect its rationale before interpreting close differences. Separate --grader values keep independent reviews. Human adjudication uses review/*/grade.json and the default report.</p>
+<h2 id="runner-settings-and-trial-records">Runner settings and trial records</h2>
+<p>engines.json maps profile names to runner, model ID and optional effort. The Astra low, medium and high profiles request gpt-6.2-astra. The astra-6.3-low and astra-6.3-high profiles request gpt-6.3-astra with their named efforts. The sol-low, sol-medium and sol-high profiles request gpt-6.2-sol at the corresponding effort. The terra-high profile requests gpt-6.1-terra at high effort. Claude requests Opus at medium/high and Fable at that CLI's default effort. The fable-high profile explicitly requests high effort. The agy profiles use the catalog IDs gemini-4-neon-high, gemini-4-hydrogen-{low,medium,high,xhigh}, gemini-4-carbon-medium and gemini-4-carbon-high. These IDs already specify the effort. DeepSeek and GLM use the litellm/lumen routes. The glm-5.3-high profile sends reasoning_effort=high on the GLM 5.3 request. The ember-max profile selects the native max variant of opencode-go/muse-ember-1.1-free and uses the Go account. Supply OPENCODE_API_KEY in the runner environment or connect the Go account in OpenCode. OPENCODE_BIN overrides executable lookup. Edit a copy and pass --config FILE at initialization to use pinned provider IDs.</p>
+<p>For a Lumen high-effort profile, an optional fourth array entry sets the maximum output tokens. The qwen4-35b-high-262k diagnostic requests 262144 via max_tokens on the same model as qwen4-35b-high. Set the run deadline with --seconds. Frozen trial profiles preserve the tested budget.</p>
+<p>The six-engine follow-up uses Qwen4 35B-A3B at high effort on Lumen and the provider defaults for Nemotron 3 Super 120B-A12B and Qwen3.8 27B. OpenCode Go runs Kimi K3.1 Pro, Qwen4 Max and GLM-5.4 at high effort. The exact selectors are in <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/engines.json">engines.json</a>.</p>
+<p>For a second editorial review, open the anonymous proofs in a trial's <code>review/&lt;id&gt;/</code> directory. It contains the candidate's <code>proof.tex</code>, the compiled <code>paper.pdf</code> when available, and the frozen brief, manuscript, reference and rubric. Open <code>grade.json</code> to see the original score after recording your judgment. The candidate's complete returned text is under the <code>text</code> key of <code>private/&lt;id&gt;/submission.json</code>. Use <code>plan.json</code> to reveal model identities. The <a href="ranking.html">ranking</a> links the LaTeX, raw response and grade for each submission.</p>
+<p>Each trial snapshots the selected manuscript files, candidate prompts, rubric and engine mapping. Jobs run one at a time in shuffled order with fresh temporary working directories. Each prompt instructs the editor to work from the supplied text. Claude disables tools, Codex disables shell execution and web search, and the OpenCode adapter requests denied tool permissions. agy uses plan/sandbox mode. Local CLI and account settings can still affect runs; the temporary working directory is not an access-control boundary. For a sealed evaluation, make only the editor input accessible in the runner account. Record CLI versions and use dated model IDs when available. The requested profile, timestamp and runtime are stored privately; the Claude adapter also records returned model-usage keys. Display aliases alone cannot attest a server-side revision.</p>
+<p>The candidate sees the draft, brief and preamble. Graders receive the draft, brief, obligations, a reference and the anonymous submission. The report uses exactly one grading source at a time. Each private job directory contains its raw submission or error. A runner failure returns exit status 2, and the next run retries missing jobs. An invalid model-judge response is retryable. Each trial has an exclusive writer lock.</p>
+<h2 id="add-a-manuscript">Add a manuscript</h2>
+<p>Follow the <a href="cases.html">case tutorial</a> for a worked example, a local suite, and calibration.</p>
+<h2 id="related-work">Related work</h2>
+<p>The bezout case adapts the mathematical statement named imo_1959_p1 in miniF2F. Its manuscript and editing materials are new. This public item makes a reproducible warm-up and has a high chance of being familiar. <a href="https://github.com/openai/miniF2F/blob/main/lean/src/test.lean#L584-L590">miniF2F statement</a></p>
+<p>ImProver evaluates optimization of existing Lean proofs, including modularity and readability. Proofbench adopts the existing-proof editing setup. Its natural-language mathematical assessment requires a reviewer. <a href="https://arxiv.org/abs/2410.04753">ImProver</a></p>
+<p>ProofGrader's ProofBench uses expert scores and problem-specific marking schemes for natural-language proofs. This supports giving reviewers concrete obligations and accepting mathematically different solutions. Proofbench adds an independent score for the editorial work. <a href="https://proofgrader.github.io/">ProofGrader</a></p>
+<p>arXivEdits aligns versions of scientific papers and annotates sentence-level revisions. That is a source of realistic editing patterns; the published annotations do not supply the theorem-specific correctness decisions needed here. The ordered-shortcut case has a research analogue in the backward-pair geometry of segment Fréchet queries. <a href="https://aclanthology.org/2022.emnlp-main.641/">arXivEdits</a> · <a href="https://doi.org/10.4230/LIPIcs.ESA.2022.29">Efficient Fréchet Distance Queries for Segments</a></p>
+<h2 id="verification">Verification</h2>
+<p>Run ruby test/bench_test.rb for the end-to-end adapter, retry, ranking, PDF and blind-ballot checks. The tests use local CLI stand-ins. All thirteen references, original drafts and intentionally flawed controls compiled in the development environment.</p>
+<p>The <a href="ranking.html">ranking</a> links the live trials and explains their grading coverage.</p>
+<h2 id="rebuild-the-website">Rebuild the website</h2>
+<p>The <a href="https://sarielhp.github.io/latex-proof-edit-bench/">GitHub Pages site</a> uses static files from the main branch’s docs directory. Run <code>ruby tools/site.rb</code> with Pandoc 3.11 after changing the Markdown pages. The builder reads the same ranking table shown on GitHub and renders the guides and detailed reviews. Commit the generated HTML alongside the source change. The harness itself runs independently of Pandoc.</p>
+</article>
+  </main>
+  <footer>LaTeX Proof Edit Bench &nbsp; · &nbsp; <a href="https://github.com/sarielhp/latex-proof-edit-bench/blob/main/GUIDE.md">Source on GitHub</a></footer>
+</body>
+</html>

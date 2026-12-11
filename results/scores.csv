@@ -1,16 +1,16 @@
 trial,case,engine,attempt,id,control,seconds,gate,repair,primary_score,primary_verdict,opus_score,opus_verdict
-astra-low-sol-high-trees,conditioned-trees,astra-low,1,2c9bff54a30394c2,false,26.34,ok,,0,math gap,0,math gap
-astra-low-sol-high-trees,conditioned-trees,astra-low,2,edb87c14b8833312,false,30.54,ok,,0,math gap,0,math gap
-astra-low-sol-high-trees,conditioned-trees,astra-low,3,c2f73831c5f387d0,false,27.93,ok,,0,math gap,0,math gap
-astra-low-sol-high-trees,conditioned-trees,sol-high,1,af97f2b146e30386,false,76.15,ok,,10,pass,10,pass
-astra-low-sol-high-trees,conditioned-trees,sol-high,2,96749ee19a61c741,false,53.48,ok,,10,pass,10,pass
-astra-low-sol-high-trees,conditioned-trees,sol-high,3,b0eb796e8a12b49d,false,72.73,ok,,10,pass,10,pass
 astra-low-sol-high,crossing-cuts,astra-low,1,9cfe0193d90af13a,false,18.32,ok,,10,pass,10,pass
 astra-low-sol-high,crossing-cuts,sol-high,1,0e8c49ec384ae7f8,false,28.96,ok,,10,pass,10,pass
 astra-low-sol-high,ordered-shortcut,astra-low,1,2cf764a861f8b54a,false,22.13,ok,,10,pass,10,pass
 astra-low-sol-high,ordered-shortcut,sol-high,1,16ff584d07a6fc3e,false,37.81,ok,,9,pass,10,pass
 astra-low-sol-high,sampling,astra-low,1,b6a5d480f0701363,false,10.92,ok,,10,pass,10,pass
 astra-low-sol-high,sampling,sol-high,1,a2cbdaa011d13c71,false,12.31,ok,,10,pass,10,pass
+astra-low-sol-high-trees,conditioned-trees,astra-low,1,2c9bff54a30394c2,false,26.34,ok,,0,math gap,0,math gap
+astra-low-sol-high-trees,conditioned-trees,astra-low,2,edb87c14b8833312,false,30.54,ok,,0,math gap,0,math gap
+astra-low-sol-high-trees,conditioned-trees,astra-low,3,c2f73831c5f387d0,false,27.93,ok,,0,math gap,0,math gap
+astra-low-sol-high-trees,conditioned-trees,sol-high,1,af97f2b146e30386,false,76.15,ok,,10,pass,10,pass
+astra-low-sol-high-trees,conditioned-trees,sol-high,2,96749ee19a61c741,false,53.48,ok,,10,pass,10,pass
+astra-low-sol-high-trees,conditioned-trees,sol-high,3,b0eb796e8a12b49d,false,72.73,ok,,10,pass,10,pass
 astra63-low-trees,conditioned-trees,astra-6.3-low,1,f231faaa0c2d2118,false,29.54,ok,,10,pass,10,pass
 astra63-low-trees,conditioned-trees,astra-6.3-low,2,28eda1909f7d465a,false,28.4,ok,,0,math gap,0,math gap
 astra63-low-trees,conditioned-trees,astra-6.3-low,3,70bc0e4a34d0b019,false,29.28,ok,,10,pass,10,pass
@@ -25,8 +25,6 @@ astra63-suite-low,sampling,astra-6.3-low,1,2fa095d7d2ba7d67,false,10.15,ok,,10,p
 astra63-trees,conditioned-trees,astra-6.3-high,1,b8cc62a27550bafe,false,41.03,ok,,10,pass,10,pass
 astra63-trees,conditioned-trees,astra-6.3-high,2,9ae78c622ac24fc6,false,35.37,ok,,10,pass,10,pass
 astra63-trees,conditioned-trees,astra-6.3-high,3,a62c346d9c5c2e6e,false,33.58,ok,,10,pass,10,pass
-conditioned-trees-explicit,conditioned-trees-explicit,astra-high,1,6479b234b3f26381,false,40.61,ok,,10,pass,10,pass
-conditioned-trees-explicit,conditioned-trees-explicit,astra-medium,1,021f389a4b3ca730,false,32.65,ok,,10,pass,10,pass
 conditioned-trees,conditioned-trees,astra-high,1,079f2d8ec26a0c6d,false,43.92,ok,,10,pass,10,pass
 conditioned-trees,conditioned-trees,astra-high,2,0357000c0e3c7f7a,false,36.39,ok,,0,math gap,0,math gap
 conditioned-trees,conditioned-trees,astra-high,3,885e8c2ddc12f507,false,37.88,ok,,0,math gap,0,math gap
@@ -42,6 +40,8 @@ conditioned-trees,conditioned-trees,control-negative,3,9d6a9185798300ad,true,0.0
 conditioned-trees,conditioned-trees,control-reference,1,a156b02a2eb56d35,true,0.0,ok,,10,pass,10,pass
 conditioned-trees,conditioned-trees,control-reference,2,8cbdbec0a7f26a3b,true,0.0,ok,,10,pass,10,pass
 conditioned-trees,conditioned-trees,control-reference,3,a543dbc6d4ddec66,true,0.0,ok,,10,pass,10,pass
+conditioned-trees-explicit,conditioned-trees-explicit,astra-high,1,6479b234b3f26381,false,40.61,ok,,10,pass,10,pass
+conditioned-trees-explicit,conditioned-trees-explicit,astra-medium,1,021f389a4b3ca730,false,32.65,ok,,10,pass,10,pass
 crossing-cuts,crossing-cuts,astra-high,1,b24d3df17d159a46,false,17.77,ok,,10,pass,10,pass
 crossing-cuts,crossing-cuts,astra-medium,1,9e4fa80a57fd7004,false,17.29,ok,,10,pass,10,pass
 crossing-cuts,crossing-cuts,control-draft,1,1a7914b02b2f1153,true,0.0,ok,,0,math gap,0,math gap
@@ -49,15 +49,6 @@ crossing-cuts,crossing-cuts,control-negative,1,682244ea2d2af8db,true,0.0,ok,,0,m
 crossing-cuts,crossing-cuts,control-reference,1,828765b87deab105,true,0.0,ok,,10,pass,10,pass
 crossing-cuts,crossing-cuts,hydrogen-high,1,5ee38c0c12172ac3,false,86.53,ok,,8,pass,10,pass
 crossing-cuts,crossing-cuts,kimi-k3.1-pro-high,1,4a78929e9d1fde55,false,68.77,ok,,10,pass,10,pass
-effort-battery-controls,closed-depth,control-draft,1,66216aa2f6c0fe69,true,0.0,ok,,0,math gap,0,math gap
-effort-battery-controls,closed-depth,control-negative,1,b6db2317ab89d5ad,true,0.0,ok,,0,math gap,0,math gap
-effort-battery-controls,closed-depth,control-reference,1,ede8a55bc15758c0,true,0.0,ok,,10,pass,10,pass
-effort-battery-controls,laminar-branchings,control-draft,1,62bfe990360265cd,true,0.0,ok,,0,math gap,0,math gap
-effort-battery-controls,laminar-branchings,control-negative,1,f9d7ad4414a56abd,true,0.0,ok,,0,math gap,0,math gap
-effort-battery-controls,laminar-branchings,control-reference,1,b199085a1208c0af,true,0.0,ok,,10,pass,10,pass
-effort-battery-controls,spectral-jets,control-draft,1,5bec006c0ba8b644,true,0.0,ok,,0,math gap,0,math gap
-effort-battery-controls,spectral-jets,control-negative,1,14affb8a2fe85087,true,0.0,ok,,0,math gap,0,math gap
-effort-battery-controls,spectral-jets,control-reference,1,ea06c9466db13304,true,0.0,ok,,10,pass,10,pass
 effort-battery,closed-depth,astra-high,1,5d4e15f52733fee7,false,37.71,ok,,10,pass,10,pass
 effort-battery,closed-depth,astra-high,2,959e622916d70cce,false,41.89,ok,,10,pass,10,pass
 effort-battery,closed-depth,astra-high,3,96ea6053a8e1641f,false,35.01,ok,,10,pass,10,pass
@@ -76,6 +67,15 @@ effort-battery,spectral-jets,astra-high,3,55a9af3795c303f1,false,27.57,ok,,10,pa
 effort-battery,spectral-jets,astra-medium,1,2f39a4d9a625f753,false,23.26,ok,,10,pass,10,pass
 effort-battery,spectral-jets,astra-medium,2,ce2a8cf9cf5bfdf3,false,25.59,ok,,10,pass,10,pass
 effort-battery,spectral-jets,astra-medium,3,44d1d213417f60f1,false,25.33,ok,,10,pass,10,pass
+effort-battery-controls,closed-depth,control-draft,1,66216aa2f6c0fe69,true,0.0,ok,,0,math gap,0,math gap
+effort-battery-controls,closed-depth,control-negative,1,b6db2317ab89d5ad,true,0.0,ok,,0,math gap,0,math gap
+effort-battery-controls,closed-depth,control-reference,1,ede8a55bc15758c0,true,0.0,ok,,10,pass,10,pass
+effort-battery-controls,laminar-branchings,control-draft,1,62bfe990360265cd,true,0.0,ok,,0,math gap,0,math gap
+effort-battery-controls,laminar-branchings,control-negative,1,f9d7ad4414a56abd,true,0.0,ok,,0,math gap,0,math gap
+effort-battery-controls,laminar-branchings,control-reference,1,b199085a1208c0af,true,0.0,ok,,10,pass,10,pass
+effort-battery-controls,spectral-jets,control-draft,1,5bec006c0ba8b644,true,0.0,ok,,0,math gap,0,math gap
+effort-battery-controls,spectral-jets,control-negative,1,14affb8a2fe85087,true,0.0,ok,,0,math gap,0,math gap
+effort-battery-controls,spectral-jets,control-reference,1,ea06c9466db13304,true,0.0,ok,,10,pass,10,pass
 extra-cuts,crossing-cuts,ember-max,1,2b70decab9130108,false,55.5,ok,,8,pass,10,pass
 extra-cuts,crossing-cuts,fable-high,1,605ff1ddd94fd0dd,false,108.28,ok,,7,edit incomplete,10,pass
 extra-cuts,crossing-cuts,opus-medium,1,f80b141b87a271ea,false,69.12,ok,,0,math gap,0,math gap
@@ -110,31 +110,28 @@ hard-followup-trees,conditioned-trees,neon-high,3,541aae393bc7109a,false,339.46,
 hard-followup-trees,conditioned-trees,opus-high,1,26cb5436bf698ddd,false,325.55,ok,,8,pass,9,pass
 hard-followup-trees,conditioned-trees,opus-high,2,2f831aa9e38b3095,false,255.25,ok,Replace ten Markdown emphasis terminators with closing braces for the matching LaTeX emphasis commands.,7.5,pass,9.5,pass
 hard-followup-trees,conditioned-trees,opus-high,3,a8e34cdf167d51d1,false,309.59,ok,,8,pass,9,pass
-hydrogen-effort-trees,conditioned-trees,hydrogen-low,1,57bca3f6afc5e2f8,false,38.3,ok,,0,math gap,0,math gap
-hydrogen-effort-trees,conditioned-trees,hydrogen-low,2,0551dfa236f59c73,false,39.89,ok,,0,math gap,0,math gap
-hydrogen-effort-trees,conditioned-trees,hydrogen-low,3,014d24c368db87b7,false,48.08,ok,,0,math gap,0,math gap
-hydrogen-effort-trees,conditioned-trees,hydrogen-medium,1,d1e14b78be028ffe,false,70.94,ok,,0,math gap,0,math gap
-hydrogen-effort-trees,conditioned-trees,hydrogen-medium,2,2339010ff9ebdf0b,false,76.84,ok,,0,math gap,0,math gap
-hydrogen-effort-trees,conditioned-trees,hydrogen-medium,3,adcc2cd39976eed8,false,89.64,ok,,0,math gap,0,math gap
 hydrogen-effort,crossing-cuts,hydrogen-low,1,82f11d522d0a4497,false,14.29,ok,,10,pass,10,pass
 hydrogen-effort,crossing-cuts,hydrogen-medium,1,6d53716893205415,false,34.85,ok,,9,pass,10,pass
 hydrogen-effort,ordered-shortcut,hydrogen-low,1,020da6815c670aad,false,22.73,ok,,8,pass,0,math gap
 hydrogen-effort,ordered-shortcut,hydrogen-medium,1,cb3bc711646bc05f,false,56.83,ok,,7,edit incomplete,10,pass
 hydrogen-effort,sampling,hydrogen-low,1,d4a22268e0202158,false,11.1,ok,,10,pass,10,pass
 hydrogen-effort,sampling,hydrogen-medium,1,19c3d4a1e61d0c81,false,17.16,ok,,9,pass,10,pass
+hydrogen-effort-trees,conditioned-trees,hydrogen-low,1,57bca3f6afc5e2f8,false,38.3,ok,,0,math gap,0,math gap
+hydrogen-effort-trees,conditioned-trees,hydrogen-low,2,0551dfa236f59c73,false,39.89,ok,,0,math gap,0,math gap
+hydrogen-effort-trees,conditioned-trees,hydrogen-low,3,014d24c368db87b7,false,48.08,ok,,0,math gap,0,math gap
+hydrogen-effort-trees,conditioned-trees,hydrogen-medium,1,d1e14b78be028ffe,false,70.94,ok,,0,math gap,0,math gap
+hydrogen-effort-trees,conditioned-trees,hydrogen-medium,2,2339010ff9ebdf0b,false,76.84,ok,,0,math gap,0,math gap
+hydrogen-effort-trees,conditioned-trees,hydrogen-medium,3,adcc2cd39976eed8,false,89.64,ok,,0,math gap,0,math gap
 hydrogen-trees,conditioned-trees,hydrogen-high,1,419b298ca9c6c2ea,false,157.69,ok,,0,math gap,0,math gap
 hydrogen-trees,conditioned-trees,hydrogen-high,2,de008b69cfd7d49f,false,157.81,ok,,0,math gap,0,math gap
 hydrogen-trees,conditioned-trees,hydrogen-high,3,55dec6b05db5c7b1,false,153.2,ok,,8,pass,10,pass
-hydrogen-xhigh-trees,conditioned-trees,hydrogen-xhigh,1,174dd80176afc4eb,false,276.24,ok,,8,pass,9,pass
-hydrogen-xhigh-trees,conditioned-trees,hydrogen-xhigh,2,f21e4e5b4bae17e2,false,279.72,ok,,8,pass,9,pass
-hydrogen-xhigh-trees,conditioned-trees,hydrogen-xhigh,3,7df1741d6dc93292,false,239.1,ok,,0,math gap,10,pass
 hydrogen-xhigh,crossing-cuts,hydrogen-xhigh,1,79d3c0cf3810d1c3,false,277.27,ok,,8,pass,10,pass
 hydrogen-xhigh,ordered-shortcut,hydrogen-xhigh,1,885694d92b0573d3,false,244.93,ok,,7,edit incomplete,10,pass
 hydrogen-xhigh,sampling,hydrogen-xhigh,1,d8d530926b33148f,false,188.88,ok,,8,pass,10,pass
+hydrogen-xhigh-trees,conditioned-trees,hydrogen-xhigh,1,174dd80176afc4eb,false,276.24,ok,,8,pass,9,pass
+hydrogen-xhigh-trees,conditioned-trees,hydrogen-xhigh,2,f21e4e5b4bae17e2,false,279.72,ok,,8,pass,9,pass
+hydrogen-xhigh-trees,conditioned-trees,hydrogen-xhigh,3,7df1741d6dc93292,false,239.1,ok,,0,math gap,10,pass
 opus-medium-geometry,ordered-shortcut,opus-medium,1,b968c2ed2cd1cc32,false,64.46,ok,Close the two printed braces in the clamped projection formula with LaTeX delimiter escapes.,7.5,pass,9.5,pass
-ordered-shortcut-controls,ordered-shortcut,control-draft,1,57bf3794710df450,true,0.0,ok,,0,math gap,0,math gap
-ordered-shortcut-controls,ordered-shortcut,control-negative,1,0d4fd205eaeb44fd,true,0.0,ok,,0,math gap,0,math gap
-ordered-shortcut-controls,ordered-shortcut,control-reference,1,d2859b9437e2f453,true,0.0,ok,,10,pass,10,pass
 ordered-shortcut,ordered-shortcut,astra-high,1,0ac1d4a9a96cd2a2,false,24.92,ok,,10,pass,10,pass
 ordered-shortcut,ordered-shortcut,astra-medium,1,f4317bfa329c6bb2,false,29.06,ok,,10,pass,10,pass
 ordered-shortcut,ordered-shortcut,carbon-high,1,2211130d0bdf2d4c,false,458.84,ok,,8,pass,10,pass
@@ -148,15 +145,18 @@ ordered-shortcut,ordered-shortcut,kimi-k3.1-pro-high,1,e963bb93d82ad0d4,false,14
 ordered-shortcut,ordered-shortcut,neon-high,1,44e5623b98298c2f,false,240.55,ok,,8,pass,10,pass
 ordered-shortcut,ordered-shortcut,opus-high,1,c8a77f94a018442c,false,140.93,ok,,8,pass,10,pass
 ordered-shortcut,ordered-shortcut,qwen4-35b-high,1,02305491bc8e710b,false,197.98,ok,,8,pass,10,pass
-projection-audit-controls,projection-audit,control-draft,1,1da80d19a5be7837,true,0.0,ok,,0,math gap,0,math gap
-projection-audit-controls,projection-audit,control-negative,1,edebb659bff2c027,true,0.0,ok,,0,math gap,0,math gap
-projection-audit-controls,projection-audit,control-reference,1,53faf44df4fab645,true,0.0,ok,,10,pass,10,pass
+ordered-shortcut-controls,ordered-shortcut,control-draft,1,57bf3794710df450,true,0.0,ok,,0,math gap,0,math gap
+ordered-shortcut-controls,ordered-shortcut,control-negative,1,0d4fd205eaeb44fd,true,0.0,ok,,0,math gap,0,math gap
+ordered-shortcut-controls,ordered-shortcut,control-reference,1,d2859b9437e2f453,true,0.0,ok,,10,pass,10,pass
 projection-audit,projection-audit,astra-high,1,b10f8993b2e2ac14,false,35.08,ok,,10,pass,10,pass
 projection-audit,projection-audit,astra-high,2,cabf0930c948538c,false,34.28,ok,,10,pass,10,pass
 projection-audit,projection-audit,astra-high,3,cfea8080934d091c,false,33.66,ok,,10,pass,10,pass
 projection-audit,projection-audit,astra-medium,1,2c0cd42151685f6b,false,30.21,ok,,10,pass,10,pass
 projection-audit,projection-audit,astra-medium,2,06ee37d3ccdd944b,false,27.46,ok,,10,pass,10,pass
 projection-audit,projection-audit,astra-medium,3,31b2dd8dfcacbf15,false,33.27,ok,,10,pass,10,pass
+projection-audit-controls,projection-audit,control-draft,1,1da80d19a5be7837,true,0.0,ok,,0,math gap,0,math gap
+projection-audit-controls,projection-audit,control-negative,1,edebb659bff2c027,true,0.0,ok,,0,math gap,0,math gap
+projection-audit-controls,projection-audit,control-reference,1,53faf44df4fab645,true,0.0,ok,,10,pass,10,pass
 qk-cuts,crossing-cuts,qwen4-35b-high,1,df13ccffa2c68bf5,false,191.74,ok,,8,pass,9,pass
 qk-trees-kimi,conditioned-trees,kimi-k3.1-pro-high,1,741c0828a26ff74f,false,133.94,ok,,0,math gap,0,math gap
 qk-trees-kimi,conditioned-trees,kimi-k3.1-pro-high,2,5360387fe435f4bc,false,144.73,ok,,0,math gap,0,math gap
@@ -191,21 +191,21 @@ sampling-single,sampling-single,nemotron-super,1,cc4ded026978703e,false,100.66,o
 sampling-single,sampling-single,opus-medium,1,04552def40ba9e33,false,8.41,ok,,9,pass,10,pass
 sampling-single,sampling-single,qwen3.8-27b,1,b127f7f59137c3ec,false,23.19,ok,,9,pass,10,pass
 sampling-single,sampling-single,qwen4-max-high,1,843545847bdf96d5,false,8.27,ok,,10,pass,10,pass
-sol-effort-trees,conditioned-trees,sol-low,1,d17aa6ecf369d8da,false,33.8,ok,,10,pass,10,pass
-sol-effort-trees,conditioned-trees,sol-low,2,b4aa534d5352c345,false,35.05,ok,,10,pass,10,pass
-sol-effort-trees,conditioned-trees,sol-low,3,1ad37714c66decda,false,35.91,ok,,10,pass,10,pass
-sol-effort-trees,conditioned-trees,sol-medium,1,5bed7e6d1b446e56,false,48.87,ok,,10,pass,10,pass
-sol-effort-trees,conditioned-trees,sol-medium,2,3d1f397b48c1da14,false,47.71,ok,,10,pass,10,pass
-sol-effort-trees,conditioned-trees,sol-medium,3,a86c94e5515f89eb,false,47.97,ok,,10,pass,10,pass
 sol-effort,crossing-cuts,sol-low,1,4a2d9d748e41ddf6,false,21.66,ok,,10,pass,10,pass
 sol-effort,crossing-cuts,sol-medium,1,de2d46d0c09bc476,false,23.95,ok,,10,pass,10,pass
 sol-effort,ordered-shortcut,sol-low,1,0ee5cd5e2fd300aa,false,25.74,ok,,9,pass,10,pass
 sol-effort,ordered-shortcut,sol-medium,1,900ccd3444a6787a,false,26.93,ok,,10,pass,10,pass
 sol-effort,sampling,sol-low,1,442f1cfa61fbfece,false,10.21,ok,,10,pass,10,pass
 sol-effort,sampling,sol-medium,1,befbf96d7b8c8637,false,10.57,ok,,10,pass,10,pass
-terra-high-trees,conditioned-trees,terra-high,1,34d81e0f4bfe7df9,false,40.75,ok,,0,math gap,0,math gap
-terra-high-trees,conditioned-trees,terra-high,2,73419f079546cfd3,false,38.51,ok,,0,math gap,0,math gap
-terra-high-trees,conditioned-trees,terra-high,3,a7333ec2c2b4bee6,false,37.0,ok,,0,math gap,0,math gap
+sol-effort-trees,conditioned-trees,sol-low,1,d17aa6ecf369d8da,false,33.8,ok,,10,pass,10,pass
+sol-effort-trees,conditioned-trees,sol-low,2,b4aa534d5352c345,false,35.05,ok,,10,pass,10,pass
+sol-effort-trees,conditioned-trees,sol-low,3,1ad37714c66decda,false,35.91,ok,,10,pass,10,pass
+sol-effort-trees,conditioned-trees,sol-medium,1,5bed7e6d1b446e56,false,48.87,ok,,10,pass,10,pass
+sol-effort-trees,conditioned-trees,sol-medium,2,3d1f397b48c1da14,false,47.71,ok,,10,pass,10,pass
+sol-effort-trees,conditioned-trees,sol-medium,3,a86c94e5515f89eb,false,47.97,ok,,10,pass,10,pass
 terra-high,crossing-cuts,terra-high,1,ea74b121a293a0fd,false,22.45,ok,,10,pass,10,pass
 terra-high,ordered-shortcut,terra-high,1,a470aed64b850074,false,26.81,ok,,8,pass,10,pass
 terra-high,sampling,terra-high,1,05f6f281f35edd03,false,9.16,ok,,8,pass,0,math gap
+terra-high-trees,conditioned-trees,terra-high,1,34d81e0f4bfe7df9,false,40.75,ok,,0,math gap,0,math gap
+terra-high-trees,conditioned-trees,terra-high,2,73419f079546cfd3,false,38.51,ok,,0,math gap,0,math gap
+terra-high-trees,conditioned-trees,terra-high,3,a7333ec2c2b4bee6,false,37.0,ok,,0,math gap,0,math gap

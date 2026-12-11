@@ -1,6 +1,6 @@
 # LaTeX Proof Edit Bench
 
-**[View the model rankings →](ranking.md)** · [All 28 settings](ranking.md#how-far-the-ranking-reaches) · [Scores by case](opus-grading.md#rankings-by-case) · [Download CSV](results/scores.csv)
+**[View the model rankings →](ranking.md)** · [Website](https://sarielhp.github.io/latex-proof-edit-bench/) · [All 28 settings](ranking.md#how-far-the-ranking-reaches) · [Scores by case](opus-grading.md#rankings-by-case) · [Download CSV](results/scores.csv)
 
 Which models can simplify, reorganize, and repair **existing LaTeX proofs** while preserving the mathematics the rest of the paper depends on?
 
