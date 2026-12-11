@@ -36,7 +36,7 @@ ranks = scores.map do |by_engine|
   by_engine.transform_values { |value| ordered.index(value) + 1 }
 end
 
-puts '| Codex rank | Model and effort | Passed | Points | Opus rank | Passed | Points |'
+puts '| Astra rank | Model and effort | Astra passes | Astra points | Opus rank | Opus passes | Opus points |'
 puts '|---:|:---|---:|---:|---:|---:|---:|'
 groups.keys.sort_by { |key| [ranks.first.fetch(key), display_name(key)] }.each do |key|
   cells = [ranks.first.fetch(key), display_name(key)]

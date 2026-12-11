@@ -53,7 +53,7 @@ def content(source)
     html.sub!('<div class="scroll"', <<~HTML.chomp)
       <div hidden id="sorting">
         <label for="grader">Sort by</label>
-        <select id="grader"><option value="0">Codex rank</option><option value="4">Opus rank</option></select>
+        <select id="grader"><option value="0">Astra rank</option><option value="4">Opus rank</option></select>
         <a href="#how-far-the-ranking-reaches">All 28 settings ↓</a>
       </div>
       <div id="ranking" class="scroll"

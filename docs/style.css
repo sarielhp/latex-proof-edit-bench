@@ -69,7 +69,8 @@ tbody tr { background: var(--panel); }
 table { border-spacing: 0; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; background: var(--panel); }
 th, td { padding: .68rem .82rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
 th { text-align: left; background: var(--raised); color: var(--heading); font-weight: 600; }
-#ranking table { white-space: nowrap; }
+#ranking td { white-space: nowrap; }
+#ranking th { vertical-align: bottom; line-height: 1.3; }
 #ranking td:nth-child(2) { font-weight: 600; }
 #ranking :is(td, th):nth-child(5) { border-left: 1px solid var(--rule); }
 .winner { background: var(--highlight); }

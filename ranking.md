@@ -7,13 +7,13 @@
 
 ## Six matched edits
 
-**Astra 6.3 high and Sol 6.2 medium earned 60/60 from both graders.** Sol low and high each finished one point behind under Codex and tied for first under Opus.
+**Astra 6.3 high and Sol 6.2 medium earned 60/60 from both graders.** Sol low and high each finished one point behind under Astra and tied for first under Opus.
 
 GPT-6.3 Astra helped design the tests and supplied the primary grades through Codex, so its editorial preferences may affect the results. Across the 21 settings below, the two rankings have a Spearman correlation of **0.70** using average ranks for ties. Opus high independently agreed on [160 of 179 pass decisions](opus-grading.md) across all trials.
 
-December 2026 · 21 settings with complete results · 6 edits per setting. Each grader ranks by passes, then points out of 60. Equal results share a rank. Codex and Opus high graded the edits independently. Both are AI graders. A mathematical gap earns zero. A correct proof can still fail if it leaves the requested reorganization undone.
+December 2026 · 21 settings with complete results · 6 edits per setting. Each grader ranks by passes, then points out of 60. Equal results share a rank. Astra 6.3 and Opus high graded the edits independently. Both are AI graders. A mathematical gap earns zero. A correct proof can still fail if it leaves the requested reorganization undone.
 
-| Codex rank | Model and effort | Passed | Points | Opus rank | Passed | Points |
+| Astra rank | Model and effort | Astra passes | Astra points | Opus rank | Opus passes | Opus points |
 |---:|:---|---:|---:|---:|---:|---:|
 | 1 | Astra 6.3 high | 6/6 | 60 | 1 | 6/6 | 60 |
 | 1 | Sol 6.2 medium | 6/6 | 60 | 1 | 6/6 | 60 |
