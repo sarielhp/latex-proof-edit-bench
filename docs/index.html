@@ -28,6 +28,9 @@
 <article><blockquote>
 <p><strong>Potential grading bias.</strong> We built this suite with GPT-6.3 Astra in Codex, which also assigned the primary scores. The tests and grades may favor Astra’s editing style. Claude Opus high independently agreed on 160 of 179 pass decisions. The rankings broadly agree, with <a href="ranking.html#six-matched-edits">some striking exceptions</a>.</p>
 </blockquote>
+<blockquote>
+<p><strong>Scope.</strong> This initial benchmark tests one proof at a time. It does not yet cover rewriting a long, complex argument that spans several interdependent lemmas and theorems. If there’s enough interest, we’ll add such cases.</p>
+</blockquote>
 <p>Editing mathematical manuscripts is one of the most useful applications of large language models (LLMs), especially when AI generated the first draft. A model can replace a page of case analysis with one argument. It can also quietly lose a case. In our <a href="https://github.com/sarielhp/latex-proof-edit-bench/tree/main/cases/conditioned-trees">spanning tree test</a>, several models explained how to construct <strong>an</strong> optimal tree when the next paragraph needed a characterization of <strong>every</strong> optimal tree.</p>
 <p>Each model rewrites a marked proof in an existing LaTeX manuscript. We compile the paper and grade mathematical correctness, structure, and clarity. <strong>A mathematical gap earns zero.</strong></p>
 <p><a href="guide.html">Run the benchmark</a> · <a href="cases.html">Add a test</a> · <a href="reviews.html">Read both reviews</a> · <a href="https://github.com/sarielhp/latex-proof-edit-bench/raw/main/results/blind-review.zip">Download all 179 proofs</a></p>
